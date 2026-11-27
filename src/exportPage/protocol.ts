@@ -27,6 +27,7 @@ export type CliExportFormat = "png" | "apng" | "webm" | "mp4" | "lottie";
 
 export interface CliExportRequest {
   readonly source: string;
+  readonly values?: Readonly<Record<string, string>>;
   readonly format: CliExportFormat;
   readonly fps: number;
   readonly durationSeconds?: number;

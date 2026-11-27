@@ -58,6 +58,17 @@ export function expectedTypeDescription(expected: Token["type"], got: Token): st
   }
 }
 
+/** What `parseBinding` learned about one top-level `let`, for the outside-values check. */
+export interface TopLevelLet {
+  /** "string" or "colour" when the initializer is one settable literal; otherwise null. */
+  readonly settable: "string" | "colour" | null;
+  /** Why the `let` cannot be set; empty when it can. */
+  readonly why: string;
+  readonly line: number;
+  readonly col: number;
+  readonly endCol: number;
+}
+
 export class ParseException extends Error {
   readonly error: CompilerError;
   constructor(error: CompilerError) {
@@ -75,11 +86,17 @@ export class ParserState {
   globalNodeCount = 0;
   templates: Record<string, TemplateDef> = {};
 
+  /** Values set from outside the source (`CompileOptions.values`), by top-level `let` name. */
+  values: Readonly<Record<string, string>> = {};
+  /** Every top-level `let`, so unknown and unsettable names can be reported once they are all seen. */
+  topLevelLets: Map<string, TopLevelLet> = new Map();
+
   // FIX 2: Track active templates to prevent cyclical instantiation
   activeTemplates: Set<string> = new Set();
 
-  constructor(tokens: Token[]) {
+  constructor(tokens: Token[], values: Readonly<Record<string, string>> = {}) {
     this.tokens = tokens;
+    this.values = values;
   }
 
   peek(offset = 0): Token {

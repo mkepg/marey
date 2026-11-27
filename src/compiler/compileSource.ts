@@ -4,6 +4,18 @@ import { typeCheck } from "./typeChecker";
 import type { IRSceneNode } from "./sceneIR";
 import type { AstNode, CompilerError, ObjectNode, Token } from "./types";
 
+export interface CompileOptions {
+  /**
+   * String and colour values for top-level `let`s, by name. Each replaces
+   * that `let`'s initializer before anything reads it. Only a `let` whose
+   * initializer is one string literal, one hex colour or one named colour can
+   * be set; see the language reference, "Values from outside".
+   */
+  readonly values?: Readonly<Record<string, string>>;
+  /** Accepted and not yet read; the reduced-motion variant reads it. */
+  readonly motion?: "full" | "reduced";
+}
+
 export interface CompileOutcome {
   readonly ok: boolean;
   readonly errors: ReadonlyArray<CompilerError>;
@@ -79,7 +91,7 @@ function getAstSymbols(ast: AstNode): string[] {
  * function returns, not a step toward baking any one consumer's log shape in
  * here.
  */
-export function compileSource(source: string): CompileOutcome {
+export function compileSource(source: string, options: CompileOptions = {}): CompileOutcome {
   // Hoisted out of the `try` so the catch block below can still report how
   // many tokens `lex()` produced when a *later* stage is what throws — e.g.
   // the parser's 50-error abort (`parser/state.ts:112-115`,`:137-139`), which
@@ -91,7 +103,7 @@ export function compileSource(source: string): CompileOutcome {
   let tokens: Token[] = [];
   try {
     tokens = lex(source);
-    const { ast, errors: parseErrors, env } = parse(tokens);
+    const { ast, errors: parseErrors, env } = parse(tokens, options.values);
 
     const symbols = new Set<string>();
     if (env) for (const k of Object.keys(env)) symbols.add(k);

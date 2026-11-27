@@ -1,5 +1,6 @@
 import type { CliExportFormat } from "../exportPage/protocol";
 import { EXPORT_FPS } from "../compiler/export/exportDefaults";
+import { parseValueArgs } from "./valueArgs";
 
 export interface ExportArgs {
   readonly file: string;
@@ -7,6 +8,8 @@ export interface ExportArgs {
   readonly fps: number;
   readonly durationSeconds: number | null;
   readonly out: string;
+  /** From `--set` and `--values`; replaces top-level string and colour `let`s. */
+  readonly values: Readonly<Record<string, string>>;
   readonly error: string | null;
 }
 
@@ -28,7 +31,9 @@ const FORMATS = ["png", "apng", "webm", "mp4", "lottie"] as const satisfies read
  */
 export const EXPORT_USAGE =
   `marey export <file> --format <${FORMATS.join("|")}>\n` +
-  `             [--fps <n>] [--duration <s>] [--out <path>]`;
+  `             [--fps <n>] [--duration <s>] [--out <path>]
+` +
+  `             [--set <name=value>]... [--values <file.json>]`;
 
 /**
  * `logo.marey` -> `logo`: strips the directory and the `.marey` extension,
@@ -74,7 +79,12 @@ export function frameFileName(index: number, frameCount: number): string {
  * unrecognized `--`-prefixed token is an error, never a file name (spec §3
  * has no `--scale`, so a stray one must not be silently read as a file).
  */
-export function parseExportArgs(argv: readonly string[]): ExportArgs {
+export function parseExportArgs(rawArgv: readonly string[]): ExportArgs {
+  const split = parseValueArgs(rawArgv);
+  if ("error" in split) {
+    return { file: "", format: FORMATS[0], fps: EXPORT_FPS, durationSeconds: null, out: "", values: {}, error: split.error };
+  }
+  const { values, rest: argv } = split;
   const files: string[] = [];
   let format: CliExportFormat | null = null;
   let fps = EXPORT_FPS;
@@ -172,6 +182,7 @@ export function parseExportArgs(argv: readonly string[]): ExportArgs {
     fps,
     durationSeconds,
     out: out ?? defaultOutPath(file, resolvedFormat),
+    values,
     error,
   };
 }

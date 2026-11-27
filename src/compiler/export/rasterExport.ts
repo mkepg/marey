@@ -51,6 +51,8 @@ import type { IRSceneNode } from "../sceneIR";
  */
 export interface RasterExportOptions {
   readonly source: string;
+  /** String and colour `let` values set from outside the source. */
+  readonly values?: Readonly<Record<string, string>>;
   readonly fps: number;
   /** Explicit export bound in seconds. Overrides the scene's own duration. */
   readonly durationSeconds?: number;
@@ -172,7 +174,7 @@ export async function withRasterExport<T>(
   opts: RasterExportOptions,
   use: (prepared: RasterizingExport) => Promise<T>,
 ): Promise<T> {
-  const outcome = compileSource(opts.source);
+  const outcome = compileSource(opts.source, { values: opts.values });
   if (!outcome.ok || !outcome.ir) {
     throw new Error(
       `Source did not compile: ${outcome.errors.map((e) => `${e.phase}: ${e.message}`).join(" | ")}`,

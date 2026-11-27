@@ -2,24 +2,25 @@ import type { Token, SceneNode, AstValue, ObjectNode, ParseResult } from "../typ
 import { ParserState, describeToken, ParseException } from "./state";
 import { parseObject } from "./parseObject";
 import { parseValue } from "./parseValue";
-import { parseBinding } from "./parseBinding";
+import { parseBinding, checkOutsideValues } from "./parseBinding";
 import { parseGenerate } from "./parseGenerate";
 import { parseTemplate } from "./parseTemplate";
 import { parseUse } from "./parseUse";
 import { consumePropertyName, rejectLegacyBinding, isPropertyNameStart } from "./parseProperty";
 
-export function parse(tokens: Token[]): ParseResult {
-  const state = new ParserState(tokens);
+export function parse(tokens: Token[], values: Readonly<Record<string, string>> = {}): ParseResult {
+  const state = new ParserState(tokens, values);
 
   try {
     rejectLegacyBinding(state);
     while (state.peek().type === "KEYWORD" && (state.peek().value === "let" || state.peek().value === "template")) {
       if (state.peek().value === "let") {
-        parseBinding(state);
+        parseBinding(state, true);
       } else {
         parseTemplate(state);
       }
     }
+    checkOutsideValues(state);
     rejectLegacyBinding(state);
 
     const firstTok = state.peek();

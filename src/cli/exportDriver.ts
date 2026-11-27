@@ -37,6 +37,8 @@ export const EXPORT_LAUNCH_ARGS: readonly string[] = [
 
 export interface ExportSceneOptions {
   readonly source: string;
+  /** String and colour `let` values set from outside the source. */
+  readonly values?: Readonly<Record<string, string>>;
   readonly format: CliExportFormat;
   readonly fps: number;
   readonly durationSeconds: number | null;
@@ -123,8 +125,13 @@ export function assertSameFrameCount(pageFrameCount: number, plannedFrameCount: 
 }
 
 /** Compile and plan in Node, so an unexportable scene is refused before any browser starts (spec §4.4 step 1). */
-function preflight(source: string, fps: number, durationSeconds: number | null): number {
-  const outcome = compileSource(source);
+function preflight(
+  source: string,
+  values: Readonly<Record<string, string>> | undefined,
+  fps: number,
+  durationSeconds: number | null,
+): number {
+  const outcome = compileSource(source, { values });
   if (!outcome.ok || outcome.ir === null) {
     throw new Error(
       outcome.errors
@@ -144,7 +151,7 @@ function defaultPageRoot(): string {
 }
 
 export async function exportScene(opts: ExportSceneOptions): Promise<ExportSceneResult> {
-  const plannedFrameCount = preflight(opts.source, opts.fps, opts.durationSeconds);
+  const plannedFrameCount = preflight(opts.source, opts.values, opts.fps, opts.durationSeconds);
 
   const pageRoot = opts.pageRoot ?? defaultPageRoot();
   if (!existsSync(join(pageRoot, "index.html"))) {
@@ -212,6 +219,7 @@ export async function exportScene(opts: ExportSceneOptions): Promise<ExportScene
 
     const request: CliExportRequest = {
       source: opts.source,
+      ...(opts.values === undefined ? {} : { values: opts.values }),
       format: opts.format,
       fps: opts.fps,
       ...(opts.durationSeconds === null ? {} : { durationSeconds: opts.durationSeconds }),
@@ -263,6 +271,7 @@ export async function runExport(rest: readonly string[]): Promise<number> {
     const source = readFileSync(args.file, "utf8");
     const result = await exportScene({
       source,
+      values: args.values,
       format: args.format,
       fps: args.fps,
       durationSeconds: args.durationSeconds,

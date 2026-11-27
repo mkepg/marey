@@ -26,6 +26,8 @@ export interface ApngExportObserver {
 
 export interface RunApngExportOptions {
   readonly source: string;
+  /** String and colour `let` values set from outside the source. */
+  readonly values?: Readonly<Record<string, string>>;
   readonly fps: number;
   /** Explicit export bound in seconds. Overrides the scene's own duration. */
   readonly durationSeconds?: number;
@@ -75,6 +77,7 @@ export async function runApngExport(opts: RunApngExportOptions): Promise<Uint8Ar
   return withRasterExport(
     {
       source: opts.source,
+      values: opts.values,
       fps: opts.fps,
       durationSeconds: opts.durationSeconds,
       scale: 1,

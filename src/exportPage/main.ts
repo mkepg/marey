@@ -85,7 +85,7 @@ async function postFrame(index: number, png: Uint8Array): Promise<void> {
  * coded size, the APNG's IHDR, the Lottie document's `w`/`h`.
  */
 async function exportFormat(request: CliExportRequest): Promise<CliExportResult> {
-  const { source, fps, durationSeconds } = request;
+  const { source, values, fps, durationSeconds } = request;
   const sampled = recordSampled();
   const observer = { onSampled: sampled.onSampled };
 
@@ -93,6 +93,7 @@ async function exportFormat(request: CliExportRequest): Promise<CliExportResult>
     case "png": {
       const result = await runPngExport({
         source,
+        values,
         fps,
         durationSeconds,
         onPng: (frame, png) => postFrame(frame.index, png),
@@ -110,7 +111,7 @@ async function exportFormat(request: CliExportRequest): Promise<CliExportResult>
       };
     }
     case "apng": {
-      const bytes = await runApngExport({ source, fps, durationSeconds, observer });
+      const bytes = await runApngExport({ source, values, fps, durationSeconds, observer });
       const { hash, frameCount } = sampled.read();
       return { ok: true, fps, frameCount, ...apngSize(bytes), hash, fileBase64: toBase64(bytes), text: null };
     }
@@ -121,6 +122,7 @@ async function exportFormat(request: CliExportRequest): Promise<CliExportResult>
       let planned: { fps: number; frameCount: number; width: number; height: number } | undefined;
       const bytes = await runVideoExport({
         source,
+        values,
         container: request.format,
         fps,
         durationSeconds,
@@ -135,7 +137,7 @@ async function exportFormat(request: CliExportRequest): Promise<CliExportResult>
       return { ok: true, ...planned, hash: sampled.read().hash, fileBase64: toBase64(bytes), text: null };
     }
     case "lottie": {
-      const doc = await runLottieExport({ source, fps, durationSeconds, observer });
+      const doc = await runLottieExport({ source, values, fps, durationSeconds, observer });
       const { hash, frameCount } = sampled.read();
       return {
         ok: true,

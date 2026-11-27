@@ -118,6 +118,8 @@ export interface LottieExportObserver {
 
 export interface RunLottieExportOptions {
   readonly source: string;
+  /** String and colour `let` values set from outside the source. */
+  readonly values?: Readonly<Record<string, string>>;
   readonly fps: number;
   /** Explicit export bound in seconds. Overrides the scene's own duration. */
   readonly durationSeconds?: number;
@@ -166,6 +168,7 @@ export async function runLottieExport(opts: RunLottieExportOptions): Promise<Lot
   return withRasterExport(
     {
       source: opts.source,
+      values: opts.values,
       fps: opts.fps,
       durationSeconds: opts.durationSeconds,
       // Planning runs after the build and before sampling (ruling T8-R1).
