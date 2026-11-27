@@ -1,4 +1,5 @@
-import type { AstNode, ObjectNode, PointValue } from "../types";
+import type { AstNode, AstValue, ObjectNode, PointValue } from "../types";
+import { measureText } from "../textMetrics";
 import type {
   IRSceneNode,
   IRObjectNode,
@@ -42,6 +43,22 @@ import {
   contractStringDefault,
   contractDerivedPositionDefault,
 } from "./resolvers";
+
+/**
+ * The `fontSize` a text object is built at. With `maxWidth`, content wider
+ * than it at the written size is built at the largest size that fits,
+ * `fontSize * maxWidth / measuredWidth`; `maxWidth` itself never reaches the
+ * IR. Content the font cannot measure is reported by the validator
+ * (TYPE_TEXT_UNMEASURABLE), so it keeps its written size here.
+ */
+function effectiveTextFontSize(p: Record<string, AstValue>, content: string): number {
+  const fontSize = resolveNumber(p, "fontSize", contractNumberDefault("text", "fontSize"));
+  const maxWidth = resolveOptionalNumber(p, "maxWidth");
+  if (maxWidth === null) return fontSize;
+  const measured = measureText(content, fontSize);
+  if (!("width" in measured) || measured.width <= maxWidth) return fontSize;
+  return (fontSize * maxWidth) / measured.width;
+}
 
 function buildAnimationFromNode(an: ObjectNode): IRAnimation {
   return {
@@ -255,7 +272,7 @@ export function buildIR(ast: AstNode): IRSceneNode {
           kind:      "text",
           position:  getReqPoint(p, "position"),
           content:   getReqString(p, "content"),
-          fontSize:  resolveNumber(p, "fontSize", contractNumberDefault("text", "fontSize")),
+          fontSize:  effectiveTextFontSize(p, getReqString(p, "content")),
           color:     resolveColor(p, "color", contractStringDefault("text", "color")),
           alpha:     resolveNumber(p, "alpha", contractNumberDefault("text", "alpha")),
           rotation:  resolveNumber(p, "rotation", contractNumberDefault("text", "rotation")),

@@ -27,6 +27,7 @@ import { contractStringDefault } from "./resolvers";
 // `clock.ts`'s re-export of the same function) share one implementation
 // instead of a second `Math.round(seconds * 120)` drifting out of step.
 import { secondsToTicks } from "../sceneIR";
+import { measureText } from "../textMetrics";
 
 type PropKind = AstValue["kind"];
 type PropContract = PropKind | readonly PropKind[];
@@ -889,6 +890,26 @@ export function collectErrors(ast: AstNode): CompilerError[] {
               });
             }
           }
+        }
+      }
+    }
+
+    if (typeName === "text") {
+      // `maxWidth` needs the content measured, which is only possible when the
+      // font covers every character. Without `maxWidth` nothing is measured.
+      const maxWidthVal = node.props["maxWidth"];
+      const contentVal = node.props["content"];
+      if (maxWidthVal?.kind === "number" && contentVal?.kind === "string") {
+        const measured = measureText(contentVal.value, 1);
+        if ("missing" in measured) {
+          const named = measured.missing
+            .map((ch) => `'${ch}' (U+${(ch.codePointAt(0) as number).toString(16).toUpperCase().padStart(4, "0")})`)
+            .join(", ");
+          errors.push({
+            phase: "TYPE",
+            message: `[TYPE_TEXT_UNMEASURABLE] ${label}: 'maxWidth' needs the text measured, but the font has no glyph for ${named}. Remove 'maxWidth' or the uncovered character${measured.missing.length === 1 ? "" : "s"}.`,
+            ...errPosOf(contentVal),
+          });
         }
       }
     }

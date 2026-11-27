@@ -60,12 +60,15 @@ export type DerivedDefaultStrategy = "polygonMinPoint";
  * `animate.from` is the third: absent, the animation starts from whatever
  * value the object holds when it is scheduled, which no literal can name.
  *
+ * `text.maxWidth` is the fourth: absent, the text has no width limit and is
+ * drawn at its `fontSize`; no number means "unlimited".
+ *
  * Declared here rather than left implicit so `languageContract.test.ts`'s gap
  * check keeps enumerating structurally: every optional property still has a
  * documented fallback, and this is a third kind of one rather than an
  * exception to the rule.
  */
-export type AbsentMeaning = "indefinite" | "physicsGravity" | "currentValue";
+export type AbsentMeaning = "indefinite" | "physicsGravity" | "currentValue" | "unlimited";
 
 export interface PropertySpec {
   readonly kinds: ValueKind | readonly ValueKind[];
@@ -300,6 +303,13 @@ const textProperties = Object.freeze({
     "fontSize: 24",
     "24",
     { default: 16, constraint: { kind: "positive" } },
+  ),
+  maxWidth: property(
+    "number",
+    "The widest the text may be drawn, in pixels. Text wider than this at its fontSize is drawn at the largest smaller size that fits.",
+    "maxWidth: 240",
+    "240",
+    { constraint: { kind: "positive" }, absentMeans: "unlimited" },
   ),
   ...visualProperties,
 });
