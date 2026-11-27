@@ -123,9 +123,10 @@ const NPX_CLI = resolveNpmCli("npx");
  * a build's outputs change (a new chunk, a new asset): it is the tarball's own
  * list from `npm pack --json`, measured and not predicted. 127 through 0.7.0;
  * 129 from Phase 10A, which adds `detMath.d.ts` to `dist/lib/types` and
- * `dist/player/types`.
+ * `dist/player/types`; 131 from Phase 10C, which adds `textMetrics.d.ts` to
+ * the same two type graphs.
  */
-const EXPECTED_FILE_COUNT = 129;
+const EXPECTED_FILE_COUNT = 131;
 
 /**
  * Chromium flags for headless WebGL. A literal copy of `EXPORT_LAUNCH_ARGS`

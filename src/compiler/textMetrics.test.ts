@@ -78,6 +78,7 @@ describe("the measurement equals what is drawn", () => {
     "=> <= >= <-> -->", "/* */ // && || ::", "⟵ ⟶ ⟷",
     // a combining mark composes with its base under `ccmp`
     "é ä",
+    "a\tb\nc",
   ];
 
   function sceneTexts(): string[] {
