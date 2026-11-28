@@ -2,7 +2,7 @@ The scene is 960 by 540 pixels with a #0e1a20 background and lasts 10 seconds.
 7 rectangles, band_0 to band_6, are in different colours.
 24 rectangles, paper_0 to paper_23, are all #2a3d40.
 5 rectangles, sky_0 to sky_4, are in different colours.
-2 circles, moonHalo2 to moonHalo1, are all #dfe8ff.
+2 circles, moonHalo1 to moonHalo2, are all #dfe8ff.
 Circle moon is #f4efd8.
 8 circles, star_0 to star_7, are all #f4efd8.
 Group cloudA holds 3 objects.

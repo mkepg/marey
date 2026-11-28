@@ -14,7 +14,7 @@ Rectangle quay is #6f7889.
 Group shine holds 7 objects.
 sky1 to sky9 each change colour to their own colour, starting at 0 s and taking 3 s.
 stars fades to 0%, starting at 0 s and taking 3.2 s.
-stars.star2 to stars.star17 each fade to 20%, starting at 0 s and taking between 1 s and 3 s, going back and forth forever.
+stars.star2, stars.star4, stars.star6, stars.star9 and stars.star10, stars.star12 and stars.star13, stars.star15 and stars.star17 each fade to 20%, starting at 0 s and taking between 1 s and 3 s, going back and forth forever.
 sky turns to 360 degrees, starting at 0 s and taking 12 s, repeating forever.
 sky.sun.sunDisc changes colour to #ff7f3f, starting at 0 s and taking 2.6 s.
 sky.moon turns to -360 degrees, starting at 0 s and taking 12 s, repeating forever.

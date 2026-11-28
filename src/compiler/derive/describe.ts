@@ -63,6 +63,24 @@ function plural(n: number, one: string, many: string): string {
 const localName = (node: IRObjectNode): string => node.id.slice(node.id.lastIndexOf(".") + 1);
 const nameOf = (node: IRObjectNode): string => node.id.replace(/^scene\./, "");
 
+/** The numbers in a name, in order: `dot_3_7` is [3, 7]. */
+function indices(name: string): number[] {
+  return (name.match(/\d+/g) ?? []).map(Number);
+}
+
+function byIndex(a: string, b: string): number {
+  const x = indices(a);
+  const y = indices(b);
+  for (let i = 0; i < Math.min(x.length, y.length); i++) if (x[i] !== y[i]) return x[i] - y[i];
+  return x.length - y.length;
+}
+
+/** `lowest to highest` by index, which is the run's extent whatever its source order. */
+function extent(names: ReadonlyArray<string>): string {
+  const sorted = [...names].sort(byIndex);
+  return `${sorted[0]} to ${sorted[sorted.length - 1]}`;
+}
+
 function countDescendants(node: IRObjectNode): number {
   let n = 0;
   for (const c of node.children) n += 1 + countDescendants(c);
@@ -112,7 +130,7 @@ function describeObjects(nodes: ReadonlyArray<IRObjectNode>): string[] {
     if (starts[i] >= 0 && starts[i] !== i) return; // said with the run's first member
     if (starts[i] === i) {
       const run = nodes.filter((_, j) => starts[j] === i);
-      const head = `${run.length} ${KIND_PLURAL[node.props.kind]}, ${nameOf(run[0])} to ${nameOf(run[run.length - 1])}`;
+      const head = `${run.length} ${KIND_PLURAL[node.props.kind]}, ${extent(run.map(nameOf))}`;
       const colours = new Set(run.map((n) => colourOf(n)));
       if (node.props.kind === "group") out.push(`${head}.`);
       else if (colours.size === 1) out.push(`${head}, are all ${colour(colourOf(node)!)}.`);
@@ -237,6 +255,8 @@ function physicsEnd(p: IRPhysics, base: number): number {
 interface Ctx {
   readonly items: Item[];
   readonly phys: Item[];
+  /** Every node under each run-aware path, in walk order: who a sentence could cover. */
+  readonly population: Map<string, string[]>;
 }
 
 const timeField = (tick: number, pre1: string, preN: string): Field =>
@@ -283,10 +303,12 @@ function animationItem(name: string, chain: string | null, a: IRAnimation, start
   };
 }
 
-function stillItem(name: string, chain: string | null, tick: number, seq: number): Item {
+const STILL_VERB: Record<string, string> = { position: "move", rotation: "turn", scale: "scale" };
+
+function stillItem(name: string, chain: string | null, property: string, tick: number, seq: number): Item {
   return {
-    seq, tick, name, chain, shape: "still", fields: {},
-    render: (subj, _say, plur) => `${subj} ${plur ? "stay" : "stays"} still.`,
+    seq, tick, name, chain, shape: `still:${property}`, fields: {},
+    render: (subj, _say, plur) => `${subj} ${plur ? "do" : "does"} not ${STILL_VERB[property]}.`,
   };
 }
 
@@ -325,11 +347,19 @@ function collect(node: IRObjectNode, chain: string | null, parentKey: string, st
   const key = `${parentKey}/${run ? `run:${runStem(node)}` : local}`;
   const myChain = run || chain !== null ? key : null;
 
-  let still: number | null = null;
+  if (myChain !== null) {
+    const pop = ctx.population.get(myChain);
+    if (pop) pop.push(name);
+    else ctx.population.set(myChain, [name]);
+  }
+
+  // Earliest held animation of each property: a sentence "does not move".
+  const still = new Map<string, number>();
   const addAnim = (a: IRAnimation, base: number): void => {
     const start = base + delayTicks(a);
     if (a.easing === "hold") {
-      if (still === null || start < still) still = start;
+      const at = still.get(a.property);
+      if (at === undefined || start < at) still.set(a.property, start);
     } else {
       ctx.items.push(animationItem(name, myChain, a, start, ctx.items.length));
     }
@@ -345,6 +375,8 @@ function collect(node: IRObjectNode, chain: string | null, parentKey: string, st
     baseEnd = Math.max(baseEnd, physicsEnd(node.props.physics, 0));
   }
 
+  // An object holds at most one `sequence` (TYPE_ONE_STORY), and the runtime
+  // runs `__sequences[0]`, so this loop describes everything that runs.
   for (const seq of node.props.sequences) {
     let at = baseEnd;
     for (const step of seq.steps) {
@@ -365,8 +397,7 @@ function collect(node: IRObjectNode, chain: string | null, parentKey: string, st
     }
   }
 
-  // Earliest held animation: one "stays still" sentence per object.
-  if (still !== null) ctx.items.push(stillItem(name, myChain, still, ctx.items.length));
+  for (const [property, tick] of still) ctx.items.push(stillItem(name, myChain, property, tick, ctx.items.length));
   const childStarts = runStarts(node.children);
   node.children.forEach((c, i) => collect(c, myChain, key, childStarts, i, ctx));
 }
@@ -378,7 +409,7 @@ function collect(node: IRObjectNode, chain: string | null, parentKey: string, st
  * verb, loop, `from` present, ...). The group sits where its earliest member
  * does; a member that is alone in its shape stays a sentence of its own.
  */
-function render(items: ReadonlyArray<Item>): Array<{ tick: number; seq: number; text: string }> {
+function render(items: ReadonlyArray<Item>, population: ReadonlyMap<string, string[]>): Array<{ tick: number; seq: number; text: string }> {
   const groups = new Map<string, Item[]>();
   const out: Array<{ tick: number; seq: number; text: string }> = [];
   const seen = new Map<string, number>();
@@ -403,7 +434,7 @@ function render(items: ReadonlyArray<Item>): Array<{ tick: number; seq: number; 
       continue;
     }
     const s = summarise(g);
-    const subject = `${g[0].name} to ${g[g.length - 1].name}`;
+    const subject = subjectOf(g.map((m) => m.name), population.get(g[0].chain!) ?? []);
     // `each` depends on which fields differ, which only rendering reveals.
     g[0].render(subject, s.say, true, false);
     const each = s.differs();
@@ -416,6 +447,27 @@ function render(items: ReadonlyArray<Item>): Array<{ tick: number; seq: number; 
   return out;
 }
 
+/**
+ * Who a merged sentence names. All of the run: its extent. Only some of it:
+ * those members, as blocks that are contiguous in the run, so the sentence is
+ * never said of a member it is not true of (`t_0 and t_3`, `t_0 to t_2 and t_5`).
+ */
+function subjectOf(names: ReadonlyArray<string>, population: ReadonlyArray<string>): string {
+  const all = [...new Set(population)].sort(byIndex);
+  if (names.length >= all.length) return extent(names);
+  const chosen = new Set(names);
+  const blocks: string[][] = [];
+  let open = false;
+  for (const n of all) {
+    if (!chosen.has(n)) { open = false; continue; }
+    if (open) blocks[blocks.length - 1].push(n);
+    else blocks.push([n]);
+    open = true;
+  }
+  const parts = blocks.map((b) => (b.length === 1 ? b[0] : b.length === 2 ? `${b[0]} and ${b[1]}` : `${b[0]} to ${b[b.length - 1]}`));
+  return parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
+}
+
 function singleSay(it: Item): Say {
   return (key) => {
     const f = it.fields[key];
@@ -423,15 +475,18 @@ function singleSay(it: Item): Say {
   };
 }
 
-/** The description of a compiled scene, one sentence per line. */
+/**
+ * The description of a compiled scene, one sentence per line. The player
+ * imports this by module path; the package API carries `describe` only.
+ */
 export function describeIR(ir: IRSceneNode): string {
-  const ctx: Ctx = { items: [], phys: [] };
+  const ctx: Ctx = { items: [], phys: [], population: new Map() };
   const starts = runStarts(ir.children);
   ir.children.forEach((c, i) => collect(c, null, "", starts, i, ctx));
-  const anims = render(ctx.items);
+  const anims = render(ctx.items, ctx.population);
   // Array.prototype.sort is stable; `seq` keeps source order for equal ticks.
   anims.sort((a, b) => a.tick - b.tick || a.seq - b.seq);
-  const phys = render(ctx.phys).sort((a, b) => a.seq - b.seq);
+  const phys = render(ctx.phys, ctx.population).sort((a, b) => a.seq - b.seq);
   return [sceneSentence(ir), ...describeObjects(ir.children), ...anims.map((a) => a.text), ...phys.map((p) => p.text)].join("\n");
 }
 

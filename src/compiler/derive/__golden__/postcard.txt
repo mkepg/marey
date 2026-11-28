@@ -4,10 +4,10 @@ Group stars holds 9 objects.
 Group sun holds 15 objects.
 Group cloudA holds 6 objects.
 Group cloudB holds 6 objects.
-3 groups, peak2 to peak3.
+3 groups, peak1 to peak3.
 Rectangle lake is #6a9ec0.
 Rectangle deep is #4b7fa3.
-3 groups, mirror2 to mirror3.
+3 groups, mirror1 to mirror3.
 Line waterline is #d6e7ee.
 4 lines, sh1 to sh4, are all #e4f1f8.
 Polygon bankL is #2f4434.
@@ -23,7 +23,7 @@ Polygon cornerBL is #2e2b33.
 Polygon cornerBR is #2e2b33.
 Text caption reads "GREETINGS FROM THE LAKES" and is #2e2b33.
 Text sub reads "three peaks, one horizon, two palettes" and is #2e2b33.
-stars.st2 to stars.st8 each fade to 20%, starting at 0 s and taking between 1 s and 2 s, going back and forth forever.
+stars.st2, stars.st4, stars.st6 and stars.st8 each fade to 20%, starting at 0 s and taking between 1 s and 2 s, going back and forth forever.
 sun.rays turns to 45 degrees, starting at 0 s and taking 8 s, repeating forever.
 cloudA moves to (220, 150), starting at 0 s and taking 4 s, going back and forth forever.
 cloudB moves to (750, 196), starting at 0 s and taking 4 s, going back and forth forever.

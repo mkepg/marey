@@ -1,16 +1,16 @@
 The scene is 960 by 540 pixels with a #070a18 background and lasts 12 seconds.
-8 circles, nebulaA8 to nebulaA1, are all #5b3a96.
-4 circles, nebulaC4 to nebulaC1, are all #7a3f8f.
-8 circles, nebulaB8 to nebulaB1, are all #1d6f86.
-4 circles, nebulaD4 to nebulaD1, are all #2a8a9a.
+8 circles, nebulaA1 to nebulaA8, are all #5b3a96.
+4 circles, nebulaC1 to nebulaC4, are all #7a3f8f.
+8 circles, nebulaB1 to nebulaB8, are all #1d6f86.
+4 circles, nebulaD1 to nebulaD4, are all #2a8a9a.
 36 circles, s1 to s36, are in different colours.
 Group system holds 109 objects.
 Text keyHead reads "ONE TURN" and is #8a90b0.
 3 circles, key1 to key3, are in different colours.
 3 texts, keyT1 to keyT3, are all #c9cde0.
-s3 to s27 each fade to between 20% and 30%, starting at 0 s and taking between 1 s and 3 s, going back and forth forever.
+s3, s7, s14, s17, s22 and s27 each fade to between 20% and 30%, starting at 0 s and taking between 1 s and 3 s, going back and forth forever.
 system.corona scales to (1.08, 1.08), starting at 0 s and taking 3 s, going back and forth forever.
-system.orbit3 to system.orbit1 each turn to between 390 degrees and 610 degrees, starting at 0 s and taking between 4 s and 12 s, repeating forever.
+system.orbit1 to system.orbit3 each turn to between 390 degrees and 610 degrees, starting at 0 s and taking between 4 s and 12 s, repeating forever.
 system.orbit3.planet3.surface3 turns to 360 degrees, starting at 0 s and taking 4 s, repeating forever.
 system.orbit2.planet2.surface2 turns to 360 degrees, starting at 0 s and taking 3 s, repeating forever.
 system.orbit2.planet2.moonOrbit turns to 360 degrees, starting at 0 s and taking 3 s, repeating forever.

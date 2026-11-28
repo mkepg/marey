@@ -1,7 +1,7 @@
 The scene is 960 by 540 pixels with a #f7ead4 background and lasts 8 seconds.
 8 rectangles, sky1 to sky8, are in different colours.
 7 polygons, ray1 to ray7, are all white.
-2 circles, halo2 to halo1, are all #f26b45.
+2 circles, halo1 to halo2, are all #f26b45.
 Circle sun is #e4553b.
 2 lines, gull1 to gull2, are all #1d2c48.
 Polygon headland is #4f7f86.

@@ -173,11 +173,18 @@ suite("describe: reduced motion wording", () => {
     expect(text(anim("scale", "(2, 3)"), { motion: "reduced" })[2]).toBe("r is scaled to (2, 3) at 1 s.");
   });
 
-  it("says a held (looping) animation stays still, once per object", () => {
+  it("says a held (looping) animation does not move, once per property", () => {
     const lines = text(box(`
       animate { property: position, to: (7, 8), duration: 1, loop: true, yoyo: true }
       animate { property: rotation, to: 45, duration: 1, loop: true }`), { motion: "reduced" });
-    expect(lines.slice(2)).toEqual(["r stays still."]);
+    expect(lines.slice(2)).toEqual(["r does not move.", "r does not turn."]);
+  });
+
+  it("does not contradict itself when one property is held and another cut", () => {
+    const lines = text(box(`
+      animate { property: position, to: (7, 8), duration: 1, loop: true }
+      animate { property: rotation, to: 45, duration: 1, delay: 1 }`), { motion: "reduced" });
+    expect(lines.slice(2)).toEqual(["r does not move.", "r turns to 45 degrees at 1 s."]);
   });
 
   it("keeps alpha, colour and essential animations as written", () => {
@@ -284,7 +291,7 @@ suite("describe: runs collapse every sentence kind", () => {
       : `animate { property: alpha, to: 0, duration: 1, loop: true }`));
     expect(lines.slice(2)).toEqual([
       "t_0 fades to 0%, starting at 0 s and taking 1 s.",
-      "t_1 to t_2 fade to 0%, starting at 0 s and taking 1 s, repeating forever.",
+      "t_1 and t_2 fade to 0%, starting at 0 s and taking 1 s, repeating forever.",
     ]);
   });
 
@@ -302,7 +309,7 @@ suite("describe: runs collapse every sentence kind", () => {
     const cut = text(run(2, () => `animate { property: position, to: (7, 8), duration: 2, delay: 1 }`), { motion: "reduced" });
     expect(cut.slice(2)).toEqual(["t_0 to t_1 appear at (7, 8) at 1 s."]);
     const hold = text(run(3, () => `animate { property: position, to: (7, 8), duration: 2, loop: true }`), { motion: "reduced" });
-    expect(hold.slice(2)).toEqual(["t_0 to t_2 stay still."]);
+    expect(hold.slice(2)).toEqual(["t_0 to t_2 do not move."]);
   });
 
   it("collapses physics sentences", () => {
@@ -330,5 +337,38 @@ suite("describe: runs collapse every sentence kind", () => {
       "a fades to 0%, starting at 0 s and taking 1 s.",
       "b fades to 0%, starting at 0 s and taking 1 s.",
     ]);
+  });
+});
+
+suite("describe: a sentence is never said of a member it is not true of", () => {
+  const some = (n: number, has: number[], body: string) =>
+    scene(Array.from({ length: n }, (_, i) => `circle t_${i} { position: (0, 0), radius: 3\n${has.includes(i) ? body : ""}\n}`).join("\n"));
+
+  it("names the members of a partial physics run", () => {
+    const lines = text(some(4, [0, 3], `physics { duration: 2 }`));
+    expect(lines.slice(2)).toEqual(["t_0 and t_3 fall under gravity, for 2 s."]);
+  });
+
+  it("names the members of a partial animation run, in contiguous blocks", () => {
+    const lines = text(some(8, [0, 1, 2, 5], `animate { property: alpha, to: 0, duration: 1 }`));
+    expect(lines.slice(2)).toEqual(["t_0 to t_2 and t_5 fade to 0%, starting at 0 s and taking 1 s."]);
+  });
+
+  it("keeps the extent when every member has it", () => {
+    const lines = text(some(4, [0, 1, 2, 3], `physics { duration: 2 }`));
+    expect(lines.slice(2)).toEqual(["t_0 to t_3 fall under gravity, for 2 s."]);
+  });
+
+  it("gives a lone member its own sentence", () => {
+    const lines = text(some(4, [2], `physics { duration: 2 }`));
+    expect(lines.slice(2)).toEqual(["t_2 falls under gravity, for 2 s."]);
+  });
+
+  it("states a run's extent by index, not by source order", () => {
+    const lines = text(scene(`
+      circle p_9 { position: (1, 1), radius: 5 }
+      circle p_2 { position: (1, 1), radius: 5 }
+      circle p_5 { position: (1, 1), radius: 5 }`));
+    expect(lines[1]).toBe("3 circles, p_2 to p_9, are all white.");
   });
 });

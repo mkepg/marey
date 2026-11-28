@@ -1,6 +1,6 @@
 The scene is 960 by 540 pixels with a #0b0e17 background and lasts 4 seconds.
-6 circles, glowL6 to glowL1, are all #ffe2a8.
-6 circles, glowR6 to glowR1, are all #ffe2a8.
+6 circles, glowL1 to glowL6, are all #ffe2a8.
+6 circles, glowR1 to glowR6, are all #ffe2a8.
 Rectangle mastL is #1a2033.
 Rectangle mastR is #1a2033.
 Rectangle lampsL is #1d2234.

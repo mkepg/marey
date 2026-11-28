@@ -1,5 +1,5 @@
 The scene is 960 by 540 pixels with a #13221f background and lasts 6 seconds.
-10 circles, light10 to light1, are all #f2c27b.
+10 circles, light1 to light10, are all #f2c27b.
 Rectangle windowFrame is #0c1715.
 Rectangle sky is #18273f.
 Rectangle skyLow is #213454.

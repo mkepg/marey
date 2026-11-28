@@ -1,7 +1,7 @@
 The scene is 960 by 540 pixels with a #0d1533 background and lasts 12 seconds.
 8 rectangles, band_0 to band_7, are in different colours.
 16 groups, star_0 to star_15.
-2 circles, halo2 to halo1, are all #f1e9d2.
+2 circles, halo1 to halo2, are all #f1e9d2.
 Circle moon is #f1e9d2.
 Group cloudHigh holds 6 objects.
 Group cloudMid holds 6 objects.
