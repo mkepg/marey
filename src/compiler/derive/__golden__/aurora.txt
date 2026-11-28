@@ -21,176 +21,30 @@ Polygon snowfield is #13233a.
 Line snowRim is #6fd8b8.
 Group cabin holds 21 objects.
 8 groups, pine_0 to pine_7.
-star_0 fades to 15%, starting at 0 s and taking 1 s, going back and forth forever.
-star_1 fades to 15%, starting at 0 s and taking 3 s, going back and forth forever.
-star_2 fades to 15%, starting at 0 s and taking 2 s, going back and forth forever.
-star_3 fades to 15%, starting at 0 s and taking 1.5 s, going back and forth forever.
-star_4 fades to 15%, starting at 0 s and taking 1 s, going back and forth forever.
-star_5 fades to 15%, starting at 0 s and taking 3 s, going back and forth forever.
-star_6 fades to 15%, starting at 0 s and taking 2 s, going back and forth forever.
-star_7 fades to 15%, starting at 0 s and taking 1.5 s, going back and forth forever.
-star_8 fades to 15%, starting at 0 s and taking 1 s, going back and forth forever.
-star_9 fades to 15%, starting at 0 s and taking 3 s, going back and forth forever.
-star_10 fades to 15%, starting at 0 s and taking 2 s, going back and forth forever.
-star_11 fades to 15%, starting at 0 s and taking 1.5 s, going back and forth forever.
-star_12 fades to 15%, starting at 0 s and taking 1 s, going back and forth forever.
-star_13 fades to 15%, starting at 0 s and taking 3 s, going back and forth forever.
-star_14 fades to 15%, starting at 0 s and taking 2 s, going back and forth forever.
-star_15 fades to 15%, starting at 0 s and taking 1.5 s, going back and forth forever.
-star_16 fades to 15%, starting at 0 s and taking 1 s, going back and forth forever.
-star_17 fades to 15%, starting at 0 s and taking 3 s, going back and forth forever.
-star_18 fades to 15%, starting at 0 s and taking 2 s, going back and forth forever.
-star_19 fades to 15%, starting at 0 s and taking 1.5 s, going back and forth forever.
-star_20 fades to 15%, starting at 0 s and taking 1 s, going back and forth forever.
-star_21 fades to 15%, starting at 0 s and taking 3 s, going back and forth forever.
-star_22 fades to 15%, starting at 0 s and taking 2 s, going back and forth forever.
-star_23 fades to 15%, starting at 0 s and taking 1.5 s, going back and forth forever.
-star_24 fades to 15%, starting at 0 s and taking 1 s, going back and forth forever.
-star_25 fades to 15%, starting at 0 s and taking 3 s, going back and forth forever.
-star_26 fades to 15%, starting at 0 s and taking 2 s, going back and forth forever.
-star_27 fades to 15%, starting at 0 s and taking 1.5 s, going back and forth forever.
-airglow_0 changes colour to #a77bff, starting at 0 s and taking 6 s, going back and forth forever.
-airglow_1 changes colour to #a77bff, starting at 0 s and taking 6 s, going back and forth forever.
-airglow_2 changes colour to #a77bff, starting at 0 s and taking 6 s, going back and forth forever.
-airglow_3 changes colour to #a77bff, starting at 0 s and taking 6 s, going back and forth forever.
-airglow_4 changes colour to #a77bff, starting at 0 s and taking 6 s, going back and forth forever.
-airglow_5 changes colour to #a77bff, starting at 0 s and taking 6 s, going back and forth forever.
-airglow_6 changes colour to #a77bff, starting at 0 s and taking 6 s, going back and forth forever.
-airglow_7 changes colour to #a77bff, starting at 0 s and taking 6 s, going back and forth forever.
+star_0 to star_27 each fade to 15%, starting at 0 s and taking between 1 s and 3 s, going back and forth forever.
+airglow_0 to airglow_7 change colour to #a77bff, starting at 0 s and taking 6 s, going back and forth forever.
 farCurtain moves to (680, 146), starting at 0 s and taking 6 s, going back and forth forever.
 farCurtain scales to (1.06, 1.2), starting at 0 s and taking 2 s, going back and forth forever.
-farCurtain.sheet.ribbon_0 changes colour to #e07bd8, starting at 0 s and taking 3 s, going back and forth forever.
-farCurtain.sheet.ribbon_1 changes colour to #e07bd8, starting at 0 s and taking 3 s, going back and forth forever.
-farCurtain.sheet.ribbon_2 changes colour to #e07bd8, starting at 0 s and taking 3 s, going back and forth forever.
-farCurtain.sheet.ribbon_3 changes colour to #a77bff, starting at 0 s and taking 3 s, going back and forth forever.
-farCurtain.sheet.ribbon_4 changes colour to #a77bff, starting at 0 s and taking 3 s, going back and forth forever.
-farCurtain.sheet.ribbon_5 changes colour to #a77bff, starting at 0 s and taking 3 s, going back and forth forever.
+farCurtain.sheet.ribbon_0 to farCurtain.sheet.ribbon_5 each change colour to their own colour, starting at 0 s and taking 3 s, going back and forth forever.
 farCurtain.sheet.hem changes colour to #e07bd8, starting at 0 s and taking 3 s, going back and forth forever.
-farCurtain.sheet.ray_0 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-farCurtain.sheet.ray_1 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-farCurtain.sheet.ray_2 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-farCurtain.sheet.ray_3 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
-farCurtain.sheet.ray_4 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-farCurtain.sheet.ray_5 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-farCurtain.sheet.ray_6 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-farCurtain.sheet.ray_7 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
-farCurtain.sheet.ray_8 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-farCurtain.sheet.ray_9 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-farCurtain.sheet.ray_10 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-farCurtain.sheet.ray_11 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
-farCurtain.sheet.ray_12 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-farCurtain.sheet.ray_13 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-farCurtain.sheet.ray_14 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-farCurtain.sheet.ray_15 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
-farCurtain.sheet.ray_16 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-farCurtain.sheet.ray_17 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-farCurtain.sheet.ray_18 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-farCurtain.sheet.ray_19 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
-farCurtain.sheet.ray_20 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-farCurtain.sheet.ray_21 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-farCurtain.sheet.ray_22 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-farCurtain.sheet.ray_23 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
+farCurtain.sheet.ray_0 to farCurtain.sheet.ray_23 each fade to 2%, starting at 0 s and taking between 0.75 s and 2 s, going back and forth forever.
 highCurtain moves to (340, 190), starting at 0 s and taking 3 s, going back and forth forever.
 highCurtain scales to (1.08, 1.22), starting at 0 s and taking 1.5 s, going back and forth forever.
 highCurtain turns to 3 degrees, starting at 0 s and taking 6 s, going back and forth forever.
-highCurtain.sheet.ribbon_0 changes colour to #a77bff, starting at 0 s and taking 6 s, going back and forth forever.
-highCurtain.sheet.ribbon_1 changes colour to #a77bff, starting at 0 s and taking 6 s, going back and forth forever.
-highCurtain.sheet.ribbon_2 changes colour to #a77bff, starting at 0 s and taking 6 s, going back and forth forever.
-highCurtain.sheet.ribbon_3 changes colour to #3dffb0, starting at 0 s and taking 6 s, going back and forth forever.
-highCurtain.sheet.ribbon_4 changes colour to #3dffb0, starting at 0 s and taking 6 s, going back and forth forever.
-highCurtain.sheet.ribbon_5 changes colour to #3dffb0, starting at 0 s and taking 6 s, going back and forth forever.
+highCurtain.sheet.ribbon_0 to highCurtain.sheet.ribbon_5 each change colour to their own colour, starting at 0 s and taking 6 s, going back and forth forever.
 highCurtain.sheet.hem changes colour to #a77bff, starting at 0 s and taking 6 s, going back and forth forever.
-highCurtain.sheet.ray_0 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-highCurtain.sheet.ray_1 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-highCurtain.sheet.ray_2 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-highCurtain.sheet.ray_3 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
-highCurtain.sheet.ray_4 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-highCurtain.sheet.ray_5 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-highCurtain.sheet.ray_6 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-highCurtain.sheet.ray_7 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
-highCurtain.sheet.ray_8 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-highCurtain.sheet.ray_9 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-highCurtain.sheet.ray_10 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-highCurtain.sheet.ray_11 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
-highCurtain.sheet.ray_12 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-highCurtain.sheet.ray_13 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-highCurtain.sheet.ray_14 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-highCurtain.sheet.ray_15 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
-highCurtain.sheet.ray_16 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-highCurtain.sheet.ray_17 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-highCurtain.sheet.ray_18 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-highCurtain.sheet.ray_19 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
-highCurtain.sheet.ray_20 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-highCurtain.sheet.ray_21 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-highCurtain.sheet.ray_22 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-highCurtain.sheet.ray_23 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
+highCurtain.sheet.ray_0 to highCurtain.sheet.ray_23 each fade to 2%, starting at 0 s and taking between 0.75 s and 2 s, going back and forth forever.
 lowCurtain moves to (610, 270), starting at 0 s and taking 2 s, going back and forth forever.
 lowCurtain scales to (0.94, 1.18), starting at 0 s and taking 3 s, going back and forth forever.
 lowCurtain turns to -2 degrees, starting at 0 s and taking 6 s, going back and forth forever.
-lowCurtain.sheet.ribbon_0 changes colour to #3dffb0, starting at 0 s and taking 6 s, going back and forth forever.
-lowCurtain.sheet.ribbon_1 changes colour to #3dffb0, starting at 0 s and taking 6 s, going back and forth forever.
-lowCurtain.sheet.ribbon_2 changes colour to #3dffb0, starting at 0 s and taking 6 s, going back and forth forever.
-lowCurtain.sheet.ribbon_3 changes colour to #2fd8d0, starting at 0 s and taking 6 s, going back and forth forever.
-lowCurtain.sheet.ribbon_4 changes colour to #2fd8d0, starting at 0 s and taking 6 s, going back and forth forever.
-lowCurtain.sheet.ribbon_5 changes colour to #2fd8d0, starting at 0 s and taking 6 s, going back and forth forever.
+lowCurtain.sheet.ribbon_0 to lowCurtain.sheet.ribbon_5 each change colour to their own colour, starting at 0 s and taking 6 s, going back and forth forever.
 lowCurtain.sheet.hem changes colour to #3dffb0, starting at 0 s and taking 6 s, going back and forth forever.
-lowCurtain.sheet.ray_0 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-lowCurtain.sheet.ray_1 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-lowCurtain.sheet.ray_2 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-lowCurtain.sheet.ray_3 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
-lowCurtain.sheet.ray_4 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-lowCurtain.sheet.ray_5 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-lowCurtain.sheet.ray_6 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-lowCurtain.sheet.ray_7 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
-lowCurtain.sheet.ray_8 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-lowCurtain.sheet.ray_9 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-lowCurtain.sheet.ray_10 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-lowCurtain.sheet.ray_11 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
-lowCurtain.sheet.ray_12 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-lowCurtain.sheet.ray_13 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-lowCurtain.sheet.ray_14 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-lowCurtain.sheet.ray_15 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
-lowCurtain.sheet.ray_16 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-lowCurtain.sheet.ray_17 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-lowCurtain.sheet.ray_18 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-lowCurtain.sheet.ray_19 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
-lowCurtain.sheet.ray_20 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-lowCurtain.sheet.ray_21 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-lowCurtain.sheet.ray_22 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-lowCurtain.sheet.ray_23 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
+lowCurtain.sheet.ray_0 to lowCurtain.sheet.ray_23 each fade to 2%, starting at 0 s and taking between 0.75 s and 2 s, going back and forth forever.
 sideCurtain moves to (150, 246), starting at 0 s and taking 1.5 s, going back and forth forever.
 sideCurtain scales to (1.1, 1.15), starting at 0 s and taking 6 s, going back and forth forever.
-sideCurtain.sheet.ribbon_0 changes colour to #2fd8d0, starting at 0 s and taking 3 s, going back and forth forever.
-sideCurtain.sheet.ribbon_1 changes colour to #2fd8d0, starting at 0 s and taking 3 s, going back and forth forever.
-sideCurtain.sheet.ribbon_2 changes colour to #2fd8d0, starting at 0 s and taking 3 s, going back and forth forever.
-sideCurtain.sheet.ribbon_3 changes colour to #3dffb0, starting at 0 s and taking 3 s, going back and forth forever.
-sideCurtain.sheet.ribbon_4 changes colour to #3dffb0, starting at 0 s and taking 3 s, going back and forth forever.
-sideCurtain.sheet.ribbon_5 changes colour to #3dffb0, starting at 0 s and taking 3 s, going back and forth forever.
+sideCurtain.sheet.ribbon_0 to sideCurtain.sheet.ribbon_5 each change colour to their own colour, starting at 0 s and taking 3 s, going back and forth forever.
 sideCurtain.sheet.hem changes colour to #2fd8d0, starting at 0 s and taking 3 s, going back and forth forever.
-sideCurtain.sheet.ray_0 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-sideCurtain.sheet.ray_1 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-sideCurtain.sheet.ray_2 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-sideCurtain.sheet.ray_3 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
-sideCurtain.sheet.ray_4 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-sideCurtain.sheet.ray_5 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-sideCurtain.sheet.ray_6 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-sideCurtain.sheet.ray_7 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
-sideCurtain.sheet.ray_8 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-sideCurtain.sheet.ray_9 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-sideCurtain.sheet.ray_10 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-sideCurtain.sheet.ray_11 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
-sideCurtain.sheet.ray_12 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-sideCurtain.sheet.ray_13 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-sideCurtain.sheet.ray_14 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-sideCurtain.sheet.ray_15 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
-sideCurtain.sheet.ray_16 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-sideCurtain.sheet.ray_17 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-sideCurtain.sheet.ray_18 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-sideCurtain.sheet.ray_19 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
-sideCurtain.sheet.ray_20 fades to 2%, starting at 0 s and taking 0.75 s, going back and forth forever.
-sideCurtain.sheet.ray_21 fades to 2%, starting at 0 s and taking 1 s, going back and forth forever.
-sideCurtain.sheet.ray_22 fades to 2%, starting at 0 s and taking 1.5 s, going back and forth forever.
-sideCurtain.sheet.ray_23 fades to 2%, starting at 0 s and taking 2 s, going back and forth forever.
+sideCurtain.sheet.ray_0 to sideCurtain.sheet.ray_23 each fade to 2%, starting at 0 s and taking between 0.75 s and 2 s, going back and forth forever.
 farRidge changes colour to #a77bff, starting at 0 s and taking 6 s, going back and forth forever.
 capA.snow changes colour to #d8cff4, starting at 0 s and taking 6 s, going back and forth forever.
 capB.snow changes colour to #d8cff4, starting at 0 s and taking 6 s, going back and forth forever.
@@ -201,12 +55,8 @@ capF.snow changes colour to #d8cff4, starting at 0 s and taking 6 s, going back 
 capG.snow changes colour to #d8cff4, starting at 0 s and taking 6 s, going back and forth forever.
 snowfield changes colour to #1d2040, starting at 0 s and taking 6 s, going back and forth forever.
 snowRim changes colour to #9a86e6, starting at 0 s and taking 6 s, going back and forth forever.
-cabin.smoke_0 moves to (-5, -84), starting at 0 s and taking 2 s, repeating forever.
-cabin.smoke_0 fades to 22%, starting at 0 s and taking 1 s, going back and forth forever.
-cabin.smoke_1 moves to (-1, -90), starting at 0 s and taking 3 s, repeating forever.
-cabin.smoke_1 fades to 22%, starting at 0 s and taking 1.5 s, going back and forth forever.
-cabin.smoke_2 moves to (3, -96), starting at 0 s and taking 4 s, repeating forever.
-cabin.smoke_2 fades to 22%, starting at 0 s and taking 2 s, going back and forth forever.
+cabin.smoke_0 to cabin.smoke_2 each move to their own position, starting at 0 s and taking between 2 s and 4 s, repeating forever.
+cabin.smoke_0 to cabin.smoke_2 each fade to 22%, starting at 0 s and taking between 1 s and 2 s, going back and forth forever.
 meteor fades to 90%, starting at 7 s and taking 0.1 s.
 meteor moves to (820, 118), starting at 7.1 s and taking 0.6 s.
 meteor fades to 0%, starting at 7.1 s and taking 0.6 s.

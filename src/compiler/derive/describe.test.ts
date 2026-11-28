@@ -45,7 +45,7 @@ suite("describe: scene and objects", () => {
     expect(lines.filter((l) => l.includes("bar"))).toEqual(["7 rectangles, bar_0 to bar_6, are all red."]);
   });
 
-  it("does not join a run broken by another object, or of another kind", () => {
+  it("keeps a run together across other objects, but not across kinds", () => {
     const lines = text(scene(`
       circle p_0 { position: (1, 1), radius: 5 }
       circle p_1 { position: (1, 1), radius: 5 }
@@ -53,9 +53,8 @@ suite("describe: scene and objects", () => {
       circle p_2 { position: (1, 1), radius: 5 }
       rectangle p_3 { position: (1, 1), size: (4, 4) }`));
     expect(lines.slice(1)).toEqual([
-      "2 circles, p_0 to p_1, are all white.",
+      "3 circles, p_0 to p_2, are all white.",
       "Rectangle mid is white.",
-      "Circle p_2 is white.",
       "Rectangle p_3 is white.",
     ]);
   });
@@ -69,6 +68,24 @@ suite("describe: scene and objects", () => {
 });
 
 const box = (body: string) => scene(`rectangle r { position: (0, 0), size: (10, 10)\n${body}\n}`);
+
+suite("describe: names that make a run", () => {
+  it("takes bare trailing digits and several indices", () => {
+    const lines = text(scene(`
+      circle sky1 { position: (1, 1), radius: 5 }
+      circle sky2 { position: (1, 1), radius: 5 }
+      circle dot_0_0 { position: (1, 1), radius: 5 }
+      circle dot_0_1 { position: (1, 1), radius: 5 }
+      circle dot_1 { position: (1, 1), radius: 5 }
+      circle solo7 { position: (1, 1), radius: 5 }`));
+    expect(lines.slice(1)).toEqual([
+      "2 circles, sky1 to sky2, are all white.",
+      "2 circles, dot_0_0 to dot_0_1, are all white.",
+      "Circle dot_1 is white.",
+      "Circle solo7 is white.",
+    ]);
+  });
+});
 
 suite("describe: animations", () => {
   it("uses a fixed verb for each property", () => {
@@ -230,5 +247,88 @@ suite("describe: errors and determinism", () => {
   it("is deterministic", () => {
     const src = box(`animate { property: alpha, to: 0.5, duration: 1 }`);
     expect(text(src)).toEqual(text(src));
+  });
+});
+
+const run = (n: number, body: (i: number) => string) =>
+  scene(Array.from({ length: n }, (_, i) => `circle t_${i} { position: (0, 0), radius: 3\n${body(i)}\n}`).join("\n"));
+
+suite("describe: runs collapse every sentence kind", () => {
+  it("collapses identical animations of a run to one sentence", () => {
+    const lines = text(run(4, () => `animate { property: alpha, to: 0.5, duration: 1 }`));
+    expect(lines.slice(2)).toEqual(["t_0 to t_3 fade to 50%, starting at 0 s and taking 1 s."]);
+  });
+
+  it("states differing times as a range and differing points as their own", () => {
+    const lines = text(run(3, (i) => `animate { property: position, to: (${i}, 9), delay: ${i}, duration: ${i + 1} }`));
+    expect(lines.slice(2)).toEqual([
+      "t_0 to t_2 each move to their own position, starting between 0 s and 2 s and taking between 1 s and 3 s.",
+    ]);
+  });
+
+  it("states differing numbers of rotation and alpha as ranges, colours as their own", () => {
+    const lines = text(run(2, (i) => `
+      animate { property: rotation, to: ${10 + i * 80}, duration: 1 }
+      animate { property: alpha, to: ${0.1 + i * 0.8}, duration: 1 }
+      animate { property: color, to: ${i === 0 ? "red" : "blue"}, duration: 1 }`));
+    expect(lines.slice(2)).toEqual([
+      "t_0 to t_1 each turn to between 10 degrees and 90 degrees, starting at 0 s and taking 1 s.",
+      "t_0 to t_1 each fade to between 10% and 90%, starting at 0 s and taking 1 s.",
+      "t_0 to t_1 each change colour to their own colour, starting at 0 s and taking 1 s.",
+    ]);
+  });
+
+  it("keeps members that differ in kind of sentence apart", () => {
+    const lines = text(run(3, (i) => i === 0
+      ? `animate { property: alpha, to: 0, duration: 1 }`
+      : `animate { property: alpha, to: 0, duration: 1, loop: true }`));
+    expect(lines.slice(2)).toEqual([
+      "t_0 fades to 0%, starting at 0 s and taking 1 s.",
+      "t_1 to t_2 fade to 0%, starting at 0 s and taking 1 s, repeating forever.",
+    ]);
+  });
+
+  it("keeps an object's several animations of one shape apart", () => {
+    const lines = text(run(2, () => `
+      animate { property: alpha, to: 0, duration: 1 }
+      sequence { animate { property: alpha, to: 1, duration: 1 } }`));
+    expect(lines.slice(2)).toEqual([
+      "t_0 to t_1 fade to 0%, starting at 0 s and taking 1 s.",
+      "t_0 to t_1 fade to 100%, starting at 1 s and taking 1 s.",
+    ]);
+  });
+
+  it("collapses reduced-motion cut and hold sentences", () => {
+    const cut = text(run(2, () => `animate { property: position, to: (7, 8), duration: 2, delay: 1 }`), { motion: "reduced" });
+    expect(cut.slice(2)).toEqual(["t_0 to t_1 appear at (7, 8) at 1 s."]);
+    const hold = text(run(3, () => `animate { property: position, to: (7, 8), duration: 2, loop: true }`), { motion: "reduced" });
+    expect(hold.slice(2)).toEqual(["t_0 to t_2 stay still."]);
+  });
+
+  it("collapses physics sentences", () => {
+    const falls = text(run(3, () => `physics { duration: indefinitely }`));
+    expect(falls.slice(2)).toEqual(["t_0 to t_2 fall under gravity."]);
+    const fixed = text(run(3, () => `physics { lockPosition: true }`));
+    expect(fixed.slice(2)).toEqual(["t_0 to t_2 are fixed in place."]);
+    const moving = text(run(2, (i) => `physics { gravity: (0, 0), velocity: (${i + 1}, 0), duration: indefinitely }`));
+    expect(moving.slice(2)).toEqual(["t_0 to t_1 each are set moving at their own velocity."]);
+  });
+
+  it("collapses across the members of an outer run, naming the inner objects", () => {
+    const src = scene(Array.from({ length: 2 }, (_, g) => `group g_${g} {
+      circle spark_0 { position: (0, 0), radius: 3, animate { property: alpha, to: 0, duration: 1, delay: ${g} } }
+      circle spark_1 { position: (0, 0), radius: 3, animate { property: alpha, to: 0, duration: 1, delay: ${g} } }
+    }`).join("\n"));
+    expect(text(src).slice(2)).toEqual(["g_0.spark_0 to g_1.spark_1 each fade to 0%, starting between 0 s and 1 s and taking 1 s."]);
+  });
+
+  it("leaves objects outside any run as their own sentences", () => {
+    const lines = text(scene(`
+      circle a { position: (0, 0), radius: 3, animate { property: alpha, to: 0, duration: 1 } }
+      circle b { position: (0, 0), radius: 3, animate { property: alpha, to: 0, duration: 1 } }`));
+    expect(lines.slice(3)).toEqual([
+      "a fades to 0%, starting at 0 s and taking 1 s.",
+      "b fades to 0%, starting at 0 s and taking 1 s.",
+    ]);
   });
 });

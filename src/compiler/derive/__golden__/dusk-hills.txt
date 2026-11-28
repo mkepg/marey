@@ -4,49 +4,16 @@ Group nightfall holds 40 objects.
 Group sun holds 17 objects.
 4 polygons, ridge_0 to ridge_3, are in different colours.
 Group flock holds 18 objects.
-band_0 changes colour to #0d0f2b, starting at 0 s and taking 6 s, going back and forth forever.
-band_1 changes colour to #131536, starting at 0 s and taking 6 s, going back and forth forever.
-band_2 changes colour to #1a1b41, starting at 0 s and taking 6 s, going back and forth forever.
-band_3 changes colour to #23224d, starting at 0 s and taking 6 s, going back and forth forever.
-band_4 changes colour to #2f2858, starting at 0 s and taking 6 s, going back and forth forever.
-band_5 changes colour to #3d2f66, starting at 0 s and taking 6 s, going back and forth forever.
+band_0 to band_5 each change colour to their own colour, starting at 0 s and taking 6 s, going back and forth forever.
 nightfall fades to 100%, starting at 0 s and taking 6 s, going back and forth forever.
-nightfall.star_0.spark fades to 30%, starting at 0 s and taking 0.5 s, going back and forth forever.
-nightfall.star_1.spark fades to 30%, starting at 0 s and taking 0.75 s, going back and forth forever.
-nightfall.star_2.spark fades to 30%, starting at 0 s and taking 1 s, going back and forth forever.
-nightfall.star_3.spark fades to 30%, starting at 0 s and taking 1.5 s, going back and forth forever.
-nightfall.star_4.spark fades to 30%, starting at 0 s and taking 0.5 s, going back and forth forever.
-nightfall.star_5.spark fades to 30%, starting at 0 s and taking 0.75 s, going back and forth forever.
-nightfall.star_6.spark fades to 30%, starting at 0 s and taking 1 s, going back and forth forever.
-nightfall.star_7.spark fades to 30%, starting at 0 s and taking 1.5 s, going back and forth forever.
-nightfall.star_8.spark fades to 30%, starting at 0 s and taking 0.5 s, going back and forth forever.
-nightfall.star_9.spark fades to 30%, starting at 0 s and taking 0.75 s, going back and forth forever.
-nightfall.star_10.spark fades to 30%, starting at 0 s and taking 1 s, going back and forth forever.
-nightfall.star_11.spark fades to 30%, starting at 0 s and taking 1.5 s, going back and forth forever.
-nightfall.star_12.spark fades to 30%, starting at 0 s and taking 0.5 s, going back and forth forever.
-nightfall.star_13.spark fades to 30%, starting at 0 s and taking 0.75 s, going back and forth forever.
-nightfall.star_14.spark fades to 30%, starting at 0 s and taking 1 s, going back and forth forever.
-nightfall.star_15.spark fades to 30%, starting at 0 s and taking 1.5 s, going back and forth forever.
-nightfall.star_16.spark fades to 30%, starting at 0 s and taking 0.5 s, going back and forth forever.
-nightfall.star_17.spark fades to 30%, starting at 0 s and taking 0.75 s, going back and forth forever.
-nightfall.star_18.spark fades to 30%, starting at 0 s and taking 1 s, going back and forth forever.
-nightfall.star_19.spark fades to 30%, starting at 0 s and taking 1.5 s, going back and forth forever.
+nightfall.star_0.spark to nightfall.star_19.spark each fade to 30%, starting at 0 s and taking between 0.5 s and 1.5 s, going back and forth forever.
 sun.body moves to (0, 185), starting at 0 s and taking 6 s, going back and forth forever.
-sun.body.eye_0 scales to (1, 0.15), starting at 0 s and taking 6 s, going back and forth forever.
-sun.body.brow_0 moves to (-35.36, -54.05), starting at 0 s and taking 6 s, going back and forth forever.
-sun.body.brow_0 turns to -10 degrees, starting at 0 s and taking 6 s, going back and forth forever.
-sun.body.eye_1 scales to (1, 0.15), starting at 0 s and taking 6 s, going back and forth forever.
-sun.body.brow_1 moves to (35.36, -54.05), starting at 0 s and taking 6 s, going back and forth forever.
-sun.body.brow_1 turns to 10 degrees, starting at 0 s and taking 6 s, going back and forth forever.
+sun.body.eye_0 to sun.body.eye_1 scale to (1, 0.15), starting at 0 s and taking 6 s, going back and forth forever.
+sun.body.brow_0 to sun.body.brow_1 each move to their own position, starting at 0 s and taking 6 s, going back and forth forever.
+sun.body.brow_0 to sun.body.brow_1 each turn to between -10 degrees and 10 degrees, starting at 0 s and taking 6 s, going back and forth forever.
 sun.body.mouth scales to (0.7, 0.7), starting at 0 s and taking 6 s, going back and forth forever.
-ridge_0 changes colour to #201a40, starting at 0 s and taking 6 s, going back and forth forever.
-ridge_1 changes colour to #171333, starting at 0 s and taking 6 s, going back and forth forever.
-ridge_2 changes colour to #100d25, starting at 0 s and taking 6 s, going back and forth forever.
-ridge_3 changes colour to #090716, starting at 0 s and taking 6 s, going back and forth forever.
+ridge_0 to ridge_3 each change colour to their own colour, starting at 0 s and taking 6 s, going back and forth forever.
 flock moves to (930, 0), starting at 0 s and taking 6 s, repeating forever.
-flock.lead.wing_0 turns to -40 degrees, starting at 0 s and taking 0.25 s, going back and forth forever.
-flock.lead.wing_1 turns to 40 degrees, starting at 0 s and taking 0.25 s, going back and forth forever.
-flock.left.wing_0 turns to 0 degrees, starting at 0 s and taking 0.25 s, going back and forth forever.
-flock.left.wing_1 turns to 0 degrees, starting at 0 s and taking 0.25 s, going back and forth forever.
-flock.last.wing_0 turns to -40 degrees, starting at 0 s and taking 0.25 s, going back and forth forever.
-flock.last.wing_1 turns to 40 degrees, starting at 0 s and taking 0.25 s, going back and forth forever.
+flock.lead.wing_0 to flock.lead.wing_1 each turn to between -40 degrees and 40 degrees, starting at 0 s and taking 0.25 s, going back and forth forever.
+flock.left.wing_0 to flock.left.wing_1 turn to 0 degrees, starting at 0 s and taking 0.25 s, going back and forth forever.
+flock.last.wing_0 to flock.last.wing_1 each turn to between -40 degrees and 40 degrees, starting at 0 s and taking 0.25 s, going back and forth forever.

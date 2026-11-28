@@ -1,31 +1,11 @@
 The scene is 960 by 540 pixels with a #14182b background and lasts 3 seconds.
 Text title reads "easing: spring" and is #f3ead7.
 Text caption reads "bounce sets how far each card swings past its size" and is #aeb6d6.
-Rectangle card_0 is #7fe0cf.
-Text tag_0 reads "0" and is #7fe0cf.
-Rectangle card_1 is #b9c3ff.
-Text tag_1 reads "0.2" and is #b9c3ff.
-Rectangle card_2 is #ffd36e.
-Text tag_2 reads "0.4" and is #ffd36e.
-Rectangle card_3 is #f1ae79.
-Text tag_3 reads "0.6" and is #f1ae79.
-Rectangle card_4 is #e4553b.
-Text tag_4 reads "0.9" and is #e4553b.
+5 rectangles, card_0 to card_4, are in different colours.
+5 texts, tag_0 to tag_4, are in different colours.
 title moves from (480, 40) to (480, 92), starting at 0 s and taking 0.9 s.
 title fades from 0% to 100%, starting at 0 s and taking 0.3 s.
 caption fades from 0% to 100%, starting at 0.3 s and taking 0.4 s.
-card_0 scales from (0.2, 0.2) to (1, 1), starting at 0.5 s and taking 1.2 s.
-card_0 fades from 0% to 100%, starting at 0.5 s and taking 0.2 s.
-card_1 scales from (0.2, 0.2) to (1, 1), starting at 0.65 s and taking 1.2 s.
-card_1 fades from 0% to 100%, starting at 0.65 s and taking 0.2 s.
-tag_0 fades from 0% to 100%, starting at 0.7 s and taking 0.3 s.
-card_2 scales from (0.2, 0.2) to (1, 1), starting at 0.8 s and taking 1.2 s.
-card_2 fades from 0% to 100%, starting at 0.8 s and taking 0.2 s.
-tag_1 fades from 0% to 100%, starting at 0.85 s and taking 0.3 s.
-card_3 scales from (0.2, 0.2) to (1, 1), starting at 0.95 s and taking 1.2 s.
-card_3 fades from 0% to 100%, starting at 0.95 s and taking 0.2 s.
-tag_2 fades from 0% to 100%, starting at 1 s and taking 0.3 s.
-card_4 scales from (0.2, 0.2) to (1, 1), starting at 1.1 s and taking 1.2 s.
-card_4 fades from 0% to 100%, starting at 1.1 s and taking 0.2 s.
-tag_3 fades from 0% to 100%, starting at 1.15 s and taking 0.3 s.
-tag_4 fades from 0% to 100%, starting at 1.3 s and taking 0.3 s.
+card_0 to card_4 each scale from (0.2, 0.2) to (1, 1), starting between 0.5 s and 1.1 s and taking 1.2 s.
+card_0 to card_4 each fade from 0% to 100%, starting between 0.5 s and 1.1 s and taking 0.2 s.
+tag_0 to tag_4 each fade from 0% to 100%, starting between 0.7 s and 1.3 s and taking 0.3 s.

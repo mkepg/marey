@@ -1,49 +1,16 @@
 The scene is 960 by 540 pixels with a #f7ead4 background and lasts 8 seconds.
-Rectangle sky1 is #f8ecd8.
-Rectangle sky2 is #f7e2c4.
-Rectangle sky3 is #f6d7b0.
-Rectangle sky4 is #f5cb9d.
-Rectangle sky5 is #f3bd8a.
-Rectangle sky6 is #f1ae79.
-Rectangle sky7 is #ee9e6b.
-Rectangle sky8 is #eb8e60.
-Polygon ray1 is white.
-Polygon ray2 is white.
-Polygon ray3 is white.
-Polygon ray4 is white.
-Polygon ray5 is white.
-Polygon ray6 is white.
-Polygon ray7 is white.
-Circle halo2 is #f26b45.
-Circle halo1 is #f26b45.
+8 rectangles, sky1 to sky8, are in different colours.
+7 polygons, ray1 to ray7, are all white.
+2 circles, halo2 to halo1, are all #f26b45.
 Circle sun is #e4553b.
-Line gull1 is #1d2c48.
-Line gull2 is #1d2c48.
+2 lines, gull1 to gull2, are all #1d2c48.
 Polygon headland is #4f7f86.
 Rectangle tower is #fbf3e4.
 Rectangle band is #e4553b.
 Rectangle lamp is #1d2c48.
-Rectangle sea1 is #2f8a94.
-Rectangle sea2 is #267584.
-Rectangle sea3 is #1e6174.
-Rectangle sea4 is #174d62.
-Rectangle sea5 is #113b50.
-Line glare1 is #f4a06c.
-Line glare2 is #f4a06c.
-Line glare3 is #f4a06c.
-Line glare4 is #f4a06c.
-Line glare5 is #f4a06c.
-Line wave1 is #8fd0cc.
-Line wave2 is #8fd0cc.
-Line wave3 is #8fd0cc.
-Line wave4 is #7cc0bf.
-Line wave5 is #7cc0bf.
-Line wave6 is #7cc0bf.
-Line wave7 is #6aaeb0.
-Line wave8 is #6aaeb0.
-Line wave9 is #6aaeb0.
-Line wave10 is #5c9da2.
-Line wave11 is #5c9da2.
+5 rectangles, sea1 to sea5, are in different colours.
+5 lines, glare1 to glare5, are all #f4a06c.
+11 lines, wave1 to wave11, are in different colours.
 Polygon shadow is #0b2a3a.
 Polygon hull is #1d2c48.
 Polygon stripe is #e4553b.

@@ -1,16 +1,7 @@
 The scene is 960 by 540 pixels with a #0e1117 background and lasts 7 seconds.
 Polygon shaftA is #f4efe6.
 Polygon shaftB is #f4efe6.
-Circle glow10 is #ff7a4a.
-Circle glow9 is #ff7a4a.
-Circle glow8 is #ff7a4a.
-Circle glow7 is #ff8052.
-Circle glow6 is #ff8052.
-Circle glow5 is #ff8a5c.
-Circle glow4 is #ff8a5c.
-Circle glow3 is #ff9466.
-Circle glow2 is #ff9a6e.
-Circle glow1 is #ffa47a.
+10 circles, glow10 to glow1, are in different colours.
 Group frame holds 15 objects.
 Group card holds 7 objects.
 shaftA moves to (300, 270), starting at 0 s and taking 3.5 s, then returning.

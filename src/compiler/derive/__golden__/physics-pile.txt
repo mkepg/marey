@@ -4,57 +4,12 @@ The scene is 800 by 600 pixels with a #1a1b41 background and lasts 7 seconds.
 8 rectangles, crate_0 to crate_7, are in different colours.
 7 polygons, wedge_0 to wedge_6, are in different colours.
 3 rectangles, plank_0 to plank_2, are in different colours.
-ball_0 fades to 100%, starting at 0 s and taking 0.01 s.
-ball_3 fades to 100%, starting at 0 s and taking 0.01 s.
-ball_6 fades to 100%, starting at 0 s and taking 0.01 s.
-crate_1 fades to 100%, starting at 0 s and taking 0.01 s.
-crate_4 fades to 100%, starting at 0 s and taking 0.01 s.
-crate_7 fades to 100%, starting at 0 s and taking 0.01 s.
-wedge_2 fades to 100%, starting at 0 s and taking 0.01 s.
-wedge_5 fades to 100%, starting at 0 s and taking 0.01 s.
-plank_1 fades to 100%, starting at 0 s and taking 0.01 s.
-ball_1 fades to 100%, starting at 1.4 s and taking 0.01 s.
-ball_4 fades to 100%, starting at 1.4 s and taking 0.01 s.
-ball_7 fades to 100%, starting at 1.4 s and taking 0.01 s.
-crate_2 fades to 100%, starting at 1.4 s and taking 0.01 s.
-crate_5 fades to 100%, starting at 1.4 s and taking 0.01 s.
-wedge_0 fades to 100%, starting at 1.4 s and taking 0.01 s.
-wedge_3 fades to 100%, starting at 1.4 s and taking 0.01 s.
-wedge_6 fades to 100%, starting at 1.4 s and taking 0.01 s.
-plank_2 fades to 100%, starting at 1.4 s and taking 0.01 s.
-ball_2 fades to 100%, starting at 2.8 s and taking 0.01 s.
-ball_5 fades to 100%, starting at 2.8 s and taking 0.01 s.
-crate_0 fades to 100%, starting at 2.8 s and taking 0.01 s.
-crate_3 fades to 100%, starting at 2.8 s and taking 0.01 s.
-crate_6 fades to 100%, starting at 2.8 s and taking 0.01 s.
-wedge_1 fades to 100%, starting at 2.8 s and taking 0.01 s.
-wedge_4 fades to 100%, starting at 2.8 s and taking 0.01 s.
-plank_0 fades to 100%, starting at 2.8 s and taking 0.01 s.
-wall_0 takes part in the physics simulation, for 0.05 s.
-wall_1 takes part in the physics simulation, for 0.05 s.
-ball_0 falls under gravity, from 0.01 s, for 7 s.
-ball_1 falls under gravity, from 1.41 s, for 5.6 s.
-ball_2 falls under gravity, from 2.81 s, for 4.2 s.
-ball_3 falls under gravity, from 0.01 s, for 7 s.
-ball_4 falls under gravity, from 1.41 s, for 5.6 s.
-ball_5 falls under gravity, from 2.81 s, for 4.2 s.
-ball_6 falls under gravity, from 0.01 s, for 7 s.
-ball_7 falls under gravity, from 1.41 s, for 5.6 s.
-crate_0 falls under gravity, from 2.81 s, for 4.2 s.
-crate_1 falls under gravity, from 0.01 s, for 7 s.
-crate_2 falls under gravity, from 1.41 s, for 5.6 s.
-crate_3 falls under gravity, from 2.81 s, for 4.2 s.
-crate_4 falls under gravity, from 0.01 s, for 7 s.
-crate_5 falls under gravity, from 1.41 s, for 5.6 s.
-crate_6 falls under gravity, from 2.81 s, for 4.2 s.
-crate_7 falls under gravity, from 0.01 s, for 7 s.
-wedge_0 falls under gravity, from 1.41 s, for 5.6 s.
-wedge_1 falls under gravity, from 2.81 s, for 4.2 s.
-wedge_2 falls under gravity, from 0.01 s, for 7 s.
-wedge_3 falls under gravity, from 1.41 s, for 5.6 s.
-wedge_4 falls under gravity, from 2.81 s, for 4.2 s.
-wedge_5 falls under gravity, from 0.01 s, for 7 s.
-wedge_6 falls under gravity, from 1.41 s, for 5.6 s.
-plank_0 falls under gravity, from 2.81 s, for 4.2 s.
-plank_1 falls under gravity, from 0.01 s, for 7 s.
-plank_2 falls under gravity, from 1.41 s, for 5.6 s.
+ball_0 to ball_7 each fade to 100%, starting between 0 s and 2.8 s and taking 0.01 s.
+crate_0 to crate_7 each fade to 100%, starting between 0 s and 2.8 s and taking 0.01 s.
+wedge_0 to wedge_6 each fade to 100%, starting between 0 s and 2.8 s and taking 0.01 s.
+plank_0 to plank_2 each fade to 100%, starting between 0 s and 2.8 s and taking 0.01 s.
+wall_0 to wall_1 take part in the physics simulation, for 0.05 s.
+ball_0 to ball_7 each fall under gravity, starting between 0.01 s and 2.81 s, for between 4.2 s and 7 s.
+crate_0 to crate_7 each fall under gravity, starting between 0.01 s and 2.81 s, for between 4.2 s and 7 s.
+wedge_0 to wedge_6 each fall under gravity, starting between 0.01 s and 2.81 s, for between 4.2 s and 7 s.
+plank_0 to plank_2 each fall under gravity, starting between 0.01 s and 2.81 s, for between 4.2 s and 7 s.

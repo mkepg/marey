@@ -1,84 +1,18 @@
 The scene is 960 by 540 pixels with a #070a18 background and lasts 12 seconds.
-Circle nebulaA8 is #5b3a96.
-Circle nebulaA7 is #5b3a96.
-Circle nebulaA6 is #5b3a96.
-Circle nebulaA5 is #5b3a96.
-Circle nebulaA4 is #5b3a96.
-Circle nebulaA3 is #5b3a96.
-Circle nebulaA2 is #5b3a96.
-Circle nebulaA1 is #5b3a96.
-Circle nebulaC4 is #7a3f8f.
-Circle nebulaC3 is #7a3f8f.
-Circle nebulaC2 is #7a3f8f.
-Circle nebulaC1 is #7a3f8f.
-Circle nebulaB8 is #1d6f86.
-Circle nebulaB7 is #1d6f86.
-Circle nebulaB6 is #1d6f86.
-Circle nebulaB5 is #1d6f86.
-Circle nebulaB4 is #1d6f86.
-Circle nebulaB3 is #1d6f86.
-Circle nebulaB2 is #1d6f86.
-Circle nebulaB1 is #1d6f86.
-Circle nebulaD4 is #2a8a9a.
-Circle nebulaD3 is #2a8a9a.
-Circle nebulaD2 is #2a8a9a.
-Circle nebulaD1 is #2a8a9a.
-Circle s1 is #dfe6ff.
-Circle s2 is #dfe6ff.
-Circle s3 is #fff3d6.
-Circle s4 is #dfe6ff.
-Circle s5 is #dfe6ff.
-Circle s6 is #dfe6ff.
-Circle s7 is #cfe0ff.
-Circle s8 is #dfe6ff.
-Circle s9 is #dfe6ff.
-Circle s10 is #fff3d6.
-Circle s11 is #dfe6ff.
-Circle s12 is #dfe6ff.
-Circle s13 is #dfe6ff.
-Circle s14 is #cfe0ff.
-Circle s15 is #dfe6ff.
-Circle s16 is #dfe6ff.
-Circle s17 is #fff3d6.
-Circle s18 is #dfe6ff.
-Circle s19 is #dfe6ff.
-Circle s20 is #dfe6ff.
-Circle s21 is #dfe6ff.
-Circle s22 is #cfe0ff.
-Circle s23 is #dfe6ff.
-Circle s24 is #dfe6ff.
-Circle s25 is #fff3d6.
-Circle s26 is #dfe6ff.
-Circle s27 is #dfe6ff.
-Circle s28 is #dfe6ff.
-Circle s29 is #dfe6ff.
-Circle s30 is #dfe6ff.
-Circle s31 is #dfe6ff.
-Circle s32 is #dfe6ff.
-Circle s33 is #dfe6ff.
-Circle s34 is #cfe0ff.
-Circle s35 is #dfe6ff.
-Circle s36 is #dfe6ff.
+8 circles, nebulaA8 to nebulaA1, are all #5b3a96.
+4 circles, nebulaC4 to nebulaC1, are all #7a3f8f.
+8 circles, nebulaB8 to nebulaB1, are all #1d6f86.
+4 circles, nebulaD4 to nebulaD1, are all #2a8a9a.
+36 circles, s1 to s36, are in different colours.
 Group system holds 109 objects.
 Text keyHead reads "ONE TURN" and is #8a90b0.
-Circle key1 is #e07a4f.
-Text keyT1 reads "4 s" and is #c9cde0.
-Circle key2 is #3d8fc0.
-Text keyT2 reads "6 s, its moon 3 s" and is #c9cde0.
-Circle key3 is #b79be0.
-Text keyT3 reads "12 s" and is #c9cde0.
-s3 fades to 25%, starting at 0 s and taking 1.5 s, going back and forth forever.
-s7 fades to 20%, starting at 0 s and taking 2 s, going back and forth forever.
-s14 fades to 30%, starting at 0 s and taking 3 s, going back and forth forever.
-s17 fades to 20%, starting at 0 s and taking 1 s, going back and forth forever.
-s22 fades to 25%, starting at 0 s and taking 2 s, going back and forth forever.
-s27 fades to 30%, starting at 0 s and taking 1.5 s, going back and forth forever.
+3 circles, key1 to key3, are in different colours.
+3 texts, keyT1 to keyT3, are all #c9cde0.
+s3 to s27 each fade to between 20% and 30%, starting at 0 s and taking between 1 s and 3 s, going back and forth forever.
 system.corona scales to (1.08, 1.08), starting at 0 s and taking 3 s, going back and forth forever.
-system.orbit3 turns to 610 degrees, starting at 0 s and taking 12 s, repeating forever.
+system.orbit3 to system.orbit1 each turn to between 390 degrees and 610 degrees, starting at 0 s and taking between 4 s and 12 s, repeating forever.
 system.orbit3.planet3.surface3 turns to 360 degrees, starting at 0 s and taking 4 s, repeating forever.
-system.orbit2 turns to 510 degrees, starting at 0 s and taking 6 s, repeating forever.
 system.orbit2.planet2.surface2 turns to 360 degrees, starting at 0 s and taking 3 s, repeating forever.
 system.orbit2.planet2.moonOrbit turns to 360 degrees, starting at 0 s and taking 3 s, repeating forever.
 system.orbit2.planet2.moonOrbit.moonLight turns to -360 degrees, starting at 0 s and taking 3 s, repeating forever.
-system.orbit1 turns to 390 degrees, starting at 0 s and taking 4 s, repeating forever.
 system.orbit1.planet1.surface1 turns to 360 degrees, starting at 0 s and taking 2 s, repeating forever.

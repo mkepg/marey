@@ -232,6 +232,29 @@ colours prints by name; any other prints as hex. The output is deterministic
 and golden-tested. It describes what the source states, not what a scene
 means.
 
+**Amended 2026-11-29: the run rule covers every sentence kind.** The
+description is a text alternative for a screen reader, and one sentence per
+animation or physics block made a generated scene's description thousands of
+lines long (fireworks: 5344 lines, 403 KB). So the run rule of item 2 applies
+to animation and physics sentences too. A run is two or more siblings of one
+kind, under one parent, whose names are one stem plus indices: `bar_3`,
+`dot_3_7` (a run's members may carry several indices) or `sky4`; the members
+need not be adjacent, because a `generate` that emits several objects per
+iteration interleaves its runs. Sentences of run members (and of the members'
+descendants, which carry the same path through the run) that differ only in
+the member's name and per-member values are one sentence: `tile_0 to tile_23
+fall under gravity.` Fields all members share are stated once; differing
+times, durations, rotations and opacities are a range (`starting between 0 s
+and 1.1 s`), and differing points, colours and scales are `their own`
+position, colour or size, with `each` before the verb. A member whose
+sentence differs in kind (another property, verb, loop, `yoyo` or `from`, a
+cut or a hold under reduced motion, or a different physics form) is in a
+separate group, and a lone member keeps its own sentence. Bound: a gallery
+scene's description is at most 60 lines. Eight scenes exceed it because they
+hold many distinct hand-named objects or long keyframe lists, which no run
+rule shortens; the golden test lists them by name and fails if the list is
+wrong in either direction.
+
 ### 5.2 Accessibility in the player
 
 `<marey-player>` gives its canvas `role="img"` and an `aria-label` of the

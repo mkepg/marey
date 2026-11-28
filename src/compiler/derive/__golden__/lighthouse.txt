@@ -1,8 +1,7 @@
 The scene is 960 by 540 pixels with a #0d1533 background and lasts 12 seconds.
 8 rectangles, band_0 to band_7, are in different colours.
 16 groups, star_0 to star_15.
-Circle halo2 is #f1e9d2.
-Circle halo1 is #f1e9d2.
+2 circles, halo2 to halo1, are all #f1e9d2.
 Circle moon is #f1e9d2.
 Group cloudHigh holds 6 objects.
 Group cloudMid holds 6 objects.
@@ -20,8 +19,7 @@ Group front holds 18 objects.
 Polygon cliff is #0a1430.
 Line ridge is #23335e.
 Polygon tower is #e9e4da.
-Polygon band1 is #c2413a.
-Polygon band2 is #c2413a.
+2 polygons, band1 to band2, are all #c2413a.
 Rectangle door is #1f2440.
 Rectangle win is #ffe7a3.
 Rectangle deck is #1f2440.
@@ -31,22 +29,7 @@ Rectangle barR is #1f2440.
 Polygon roof is #c2413a.
 Circle finial is #1f2440.
 Group flare holds 2 objects.
-star_0.spark fades to 25%, starting at 0 s and taking 1 s, going back and forth forever.
-star_1.spark fades to 25%, starting at 0 s and taking 1.5 s, going back and forth forever.
-star_2.spark fades to 25%, starting at 0 s and taking 2 s, going back and forth forever.
-star_3.spark fades to 25%, starting at 0 s and taking 3 s, going back and forth forever.
-star_4.spark fades to 25%, starting at 0 s and taking 1 s, going back and forth forever.
-star_5.spark fades to 25%, starting at 0 s and taking 1.5 s, going back and forth forever.
-star_6.spark fades to 25%, starting at 0 s and taking 2 s, going back and forth forever.
-star_7.spark fades to 25%, starting at 0 s and taking 3 s, going back and forth forever.
-star_8.spark fades to 25%, starting at 0 s and taking 1 s, going back and forth forever.
-star_9.spark fades to 25%, starting at 0 s and taking 1.5 s, going back and forth forever.
-star_10.spark fades to 25%, starting at 0 s and taking 2 s, going back and forth forever.
-star_11.spark fades to 25%, starting at 0 s and taking 3 s, going back and forth forever.
-star_12.spark fades to 25%, starting at 0 s and taking 1 s, going back and forth forever.
-star_13.spark fades to 25%, starting at 0 s and taking 1.5 s, going back and forth forever.
-star_14.spark fades to 25%, starting at 0 s and taking 2 s, going back and forth forever.
-star_15.spark fades to 25%, starting at 0 s and taking 3 s, going back and forth forever.
+star_0.spark to star_15.spark each fade to 25%, starting at 0 s and taking between 1 s and 3 s, going back and forth forever.
 cloudHigh.drift moves to (40, 0), starting at 0 s and taking 6 s, going back and forth forever.
 cloudMid.drift moves to (40, 0), starting at 0 s and taking 6 s, going back and forth forever.
 cloudLow.drift moves to (40, 0), starting at 0 s and taking 6 s, going back and forth forever.
@@ -60,16 +43,7 @@ boat.bob moves to (0, -4), starting at 0 s and taking 1.5 s, going back and fort
 boat.bob.rock turns to 5 degrees, starting at 0 s and taking 2 s, going back and forth forever.
 near moves to (0, 0), starting at 0 s and taking 4 s, repeating forever.
 front moves to (-220, 0), starting at 0 s and taking 6 s, repeating forever.
-glint_0 fades to 8%, starting at 0 s and taking 1 s, going back and forth forever.
-glint_1 fades to 8%, starting at 0 s and taking 1.5 s, going back and forth forever.
-glint_2 fades to 8%, starting at 0 s and taking 2 s, going back and forth forever.
-glint_3 fades to 8%, starting at 0 s and taking 1 s, going back and forth forever.
-glint_4 fades to 8%, starting at 0 s and taking 1.5 s, going back and forth forever.
-glint_5 fades to 8%, starting at 0 s and taking 2 s, going back and forth forever.
-glint_6 fades to 8%, starting at 0 s and taking 1 s, going back and forth forever.
-glint_7 fades to 8%, starting at 0 s and taking 1.5 s, going back and forth forever.
-glint_8 fades to 8%, starting at 0 s and taking 2 s, going back and forth forever.
-glint_9 fades to 8%, starting at 0 s and taking 1 s, going back and forth forever.
+glint_0 to glint_9 each fade to 8%, starting at 0 s and taking between 1 s and 2 s, going back and forth forever.
 flare fades to 100%, starting at 0 s and taking 1 s.
 beamRight scales to (0, 0), starting at 1 s and taking 0.01 s.
 beamLeft scales to (0, 1), starting at 1 s and taking 0.01 s.

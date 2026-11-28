@@ -1,23 +1,11 @@
 The scene is 960 by 540 pixels with a #13221f background and lasts 6 seconds.
-Circle light10 is #f2c27b.
-Circle light9 is #f2c27b.
-Circle light8 is #f2c27b.
-Circle light7 is #f2c27b.
-Circle light6 is #f2c27b.
-Circle light5 is #f2c27b.
-Circle light4 is #f2c27b.
-Circle light3 is #f2c27b.
-Circle light2 is #f2c27b.
-Circle light1 is #f2c27b.
+10 circles, light10 to light1, are all #f2c27b.
 Rectangle windowFrame is #0c1715.
 Rectangle sky is #18273f.
 Rectangle skyLow is #213454.
 Circle moonHalo is #e9e4d0.
 Circle moon is #e9e4d0.
-Circle star1 is #e9e4d0.
-Circle star2 is #e9e4d0.
-Circle star3 is #e9e4d0.
-Circle star4 is #e9e4d0.
+4 circles, star1 to star4, are all #e9e4d0.
 Polygon hill is #0f1a24.
 Rectangle mullionV is #0c1715.
 Rectangle mullionH is #0c1715.
@@ -27,34 +15,22 @@ Line railLight is #2c4440.
 Rectangle deskTop is #3a2416.
 Rectangle deskFront is #24160e.
 Line deskEdge is #5a3a24.
-Rectangle book1 is #6e2a26.
+2 rectangles, book1 to book2, are in different colours.
 Rectangle book1Band is #c79a52.
-Rectangle book2 is #2c4a63.
 Rectangle book2Band is #c79a52.
 Polygon sheet is #e7dfcc.
-Line staff1 is #6b5a48.
-Line staff2 is #6b5a48.
-Line staff3 is #6b5a48.
-Line staff4 is #6b5a48.
+4 lines, staff1 to staff4, are all #6b5a48.
 Rectangle pencil is #e3b448.
 Polygon pencilTip is #e8cfa2.
 Circle contact is black.
 Polygon side is #4a2716.
 Polygon body is #7a4527.
 Line edgeLight is #a8673e.
-Line grain1 is #5f341c.
-Line grain2 is #5f341c.
+2 lines, grain1 to grain2, are all #5f341c.
 Polygon cap is #5e341d.
 Polygon recess is #2e190f.
 Polygon plate is #e9dcc0.
-Line tick1 is #6b4a2c.
-Line tick2 is #6b4a2c.
-Line tick3 is #6b4a2c.
-Line tick4 is #6b4a2c.
-Line tick5 is #6b4a2c.
-Line tick6 is #6b4a2c.
-Line tick7 is #6b4a2c.
-Line tick8 is #6b4a2c.
+8 lines, tick1 to tick8, are all #6b4a2c.
 Rectangle keyStem is #b8862f.
 Circle keyHead is #d9a441.
 Rectangle rodShadow is black.
@@ -69,24 +45,9 @@ Circle hubCap is #f6d88e.
 Rectangle plinth is #5e341d.
 Line plinthLight is #9a5c35.
 Rectangle plinthShade is #3e2112.
-Circle glass1 is #2a1810.
-Circle glass2 is #2a1810.
-Circle glass3 is #2a1810.
-Circle glass4 is #2a1810.
-Circle glass5 is #2a1810.
-Circle glass6 is #2a1810.
-Circle halo1 is #ff6a4d.
-Circle lamp1 is #ff7a5c.
-Circle halo2 is #ffb347.
-Circle lamp2 is #ffd27a.
-Circle halo3 is #ffb347.
-Circle lamp3 is #ffd27a.
-Circle halo4 is #ffb347.
-Circle lamp4 is #ffd27a.
-Circle halo5 is #ffb347.
-Circle lamp5 is #ffd27a.
-Circle halo6 is #ffb347.
-Circle lamp6 is #ffd27a.
+6 circles, glass1 to glass6, are all #2a1810.
+6 circles, halo1 to halo6, are in different colours.
+6 circles, lamp1 to lamp6, are in different colours.
 Circle deskGlow is #ffb347.
 rodShadow turns to 28 degrees, starting at 0 s and taking 1 s, going back and forth forever.
 rodShadowCore turns to 28 degrees, starting at 0 s and taking 1 s, going back and forth forever.
@@ -95,16 +56,6 @@ rod turns to 28 degrees, starting at 0 s and taking 1 s, going back and forth fo
 knob turns to 28 degrees, starting at 0 s and taking 1 s, going back and forth forever.
 weight turns to 28 degrees, starting at 0 s and taking 1 s, going back and forth forever.
 shine turns to 28 degrees, starting at 0 s and taking 1 s, going back and forth forever.
-halo1 fades to 35%, starting at 0 s and taking 0.45 s, then returning.
-lamp1 fades to 100%, starting at 0 s and taking 0.45 s, then returning.
+halo1 to halo6 each fade to 35%, starting between 0 s and 5 s and taking 0.45 s, then returning.
+lamp1 to lamp6 each fade to 100%, starting between 0 s and 5 s and taking 0.45 s, then returning.
 deskGlow fades to 22%, starting at 0 s and taking 0.5 s, going back and forth forever.
-halo2 fades to 35%, starting at 1 s and taking 0.45 s, then returning.
-lamp2 fades to 100%, starting at 1 s and taking 0.45 s, then returning.
-halo3 fades to 35%, starting at 2 s and taking 0.45 s, then returning.
-lamp3 fades to 100%, starting at 2 s and taking 0.45 s, then returning.
-halo4 fades to 35%, starting at 3 s and taking 0.45 s, then returning.
-lamp4 fades to 100%, starting at 3 s and taking 0.45 s, then returning.
-halo5 fades to 35%, starting at 4 s and taking 0.45 s, then returning.
-lamp5 fades to 100%, starting at 4 s and taking 0.45 s, then returning.
-halo6 fades to 35%, starting at 5 s and taking 0.45 s, then returning.
-lamp6 fades to 100%, starting at 5 s and taking 0.45 s, then returning.

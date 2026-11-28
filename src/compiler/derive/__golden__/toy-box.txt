@@ -1,52 +1,10 @@
 The scene is 960 by 540 pixels with a #7e4c2a background and lasts 8 seconds.
-Rectangle plank_0 is #7e4c2a.
-Line seam_0 is #4e2c16.
-Line grainA_0 is #5e351b.
-Line grainB_0 is #a26a40.
-Circle nailT_0 is #3d2412.
-Circle nailB_0 is #3d2412.
-Rectangle plank_1 is #8a5532.
-Line seam_1 is #4e2c16.
-Line grainA_1 is #5e351b.
-Line grainB_1 is #a26a40.
-Circle nailT_1 is #3d2412.
-Circle nailB_1 is #3d2412.
-Rectangle plank_2 is #784827.
-Line seam_2 is #4e2c16.
-Line grainA_2 is #5e351b.
-Line grainB_2 is #a26a40.
-Circle nailT_2 is #3d2412.
-Circle nailB_2 is #3d2412.
-Rectangle plank_3 is #8e5935.
-Line seam_3 is #4e2c16.
-Line grainA_3 is #5e351b.
-Line grainB_3 is #a26a40.
-Circle nailT_3 is #3d2412.
-Circle nailB_3 is #3d2412.
-Rectangle plank_4 is #804d2b.
-Line seam_4 is #4e2c16.
-Line grainA_4 is #5e351b.
-Line grainB_4 is #a26a40.
-Circle nailT_4 is #3d2412.
-Circle nailB_4 is #3d2412.
-Rectangle plank_5 is #885331.
-Line seam_5 is #4e2c16.
-Line grainA_5 is #5e351b.
-Line grainB_5 is #a26a40.
-Circle nailT_5 is #3d2412.
-Circle nailB_5 is #3d2412.
-Rectangle plank_6 is #7b4a29.
-Line seam_6 is #4e2c16.
-Line grainA_6 is #5e351b.
-Line grainB_6 is #a26a40.
-Circle nailT_6 is #3d2412.
-Circle nailB_6 is #3d2412.
-Rectangle plank_7 is #8c5734.
-Line seam_7 is #4e2c16.
-Line grainA_7 is #5e351b.
-Line grainB_7 is #a26a40.
-Circle nailT_7 is #3d2412.
-Circle nailB_7 is #3d2412.
+8 rectangles, plank_0 to plank_7, are in different colours.
+8 lines, seam_0 to seam_7, are all #4e2c16.
+8 lines, grainA_0 to grainA_7, are all #5e351b.
+8 lines, grainB_0 to grainB_7, are all #a26a40.
+8 circles, nailT_0 to nailT_7, are all #3d2412.
+8 circles, nailB_0 to nailB_7, are all #3d2412.
 Rectangle floorBack is #9a6a42.
 Rectangle footing is #4e2c16.
 Rectangle floor is #9a6a42.
@@ -57,43 +15,25 @@ Line friezeTop is #c9a46a.
 Line friezeLow is #c9a46a.
 26 texts, paint_0 to paint_25, are in different colours.
 8 circles, mote_0 to mote_7, are all #ffdca6.
-Group b0 holds 3 objects.
-Group k0 holds 3 objects.
-Group k1 holds 3 objects.
+4 groups, b0 to b3.
+6 groups, k0 to k5.
 Group m holds 4 objects.
-Group s0 holds 3 objects.
-Group d0 holds 5 objects.
+3 groups, s0 to s2.
+2 groups, d0 to d1.
 Group a holds 4 objects.
 Group wedge holds 2 objects.
-Group k2 holds 3 objects.
 Group lpiece holds 3 objects.
-Group b1 holds 3 objects.
 Group r holds 4 objects.
 Group car holds 7 objects.
-Group b2 holds 5 objects.
-Group k3 holds 3 objects.
 Group e holds 4 objects.
-Group s1 holds 3 objects.
 Group wedge2 holds 2 objects.
-Group k4 holds 3 objects.
 Group y holds 4 objects.
-Group b3 holds 5 objects.
-Group d1 holds 5 objects.
-Group s2 holds 3 objects.
-Group k5 holds 3 objects.
 Rectangle shadeL is #2a1a10.
 Rectangle shadeR is #2a1a10.
 Rectangle shadeR2 is #2a1a10.
 Rectangle shadeT is #2a1a10.
 Group lid holds 54 objects.
-mote_0 moves to (130, 126), starting at 0 s and taking 2 s, going back and forth forever.
-mote_1 moves to (202, 206), starting at 0 s and taking 4 s, going back and forth forever.
-mote_2 moves to (300, 96), starting at 0 s and taking 2 s, going back and forth forever.
-mote_3 moves to (152, 276), starting at 0 s and taking 4 s, going back and forth forever.
-mote_4 moves to (350, 236), starting at 0 s and taking 2 s, going back and forth forever.
-mote_5 moves to (242, 336), starting at 0 s and taking 4 s, going back and forth forever.
-mote_6 moves to (100, 206), starting at 0 s and taking 2 s, going back and forth forever.
-mote_7 moves to (372, 156), starting at 0 s and taking 4 s, going back and forth forever.
+mote_0 to mote_7 each move to their own position, starting at 0 s and taking between 2 s and 4 s, going back and forth forever.
 lid moves to (480, -330), starting at 0 s and taking 0.4 s.
 lid moves to (480, -330), starting at 0.4 s and taking 6.95 s.
 lid moves to (480, 270), starting at 7.35 s and taking 0.45 s.
@@ -101,26 +41,16 @@ lid moves to (480, 258), starting at 7.8 s and taking 0.05 s.
 lid moves to (480, 270), starting at 7.85 s and taking 0.05 s.
 floor takes part in the physics simulation, for 0.05 s.
 b0.ball falls under gravity.
-k0.brick falls under gravity and is set moving at (20, -40).
-k1.brick falls under gravity and is set moving at (-20, -40).
+k0.brick to k5.brick each fall under gravity and are set moving at their own velocity.
 m.cube falls under gravity and is set moving at (40, -60).
-s0.ball falls under gravity and is set moving at (-60, -80).
-d0.die falls under gravity and is set moving at (10, -60).
+s0.ball to s2.ball each fall under gravity and are set moving at their own velocity.
+d0.die to d1.die each fall under gravity and are set moving at their own velocity.
 a.cube falls under gravity and is set moving at (0, -90).
 wedge falls under gravity and is set moving at (30, -120).
-k2.brick falls under gravity and is set moving at (-40, -120).
 lpiece falls under gravity and is set moving at (-80, -120).
-b1.ball falls under gravity and is set moving at (60, -140).
+b1.ball to b3.ball each fall under gravity and are set moving at their own velocity.
 r.cube falls under gravity and is set moving at (0, -140).
 car falls under gravity and is set moving at (-60, -160).
-b2.ball falls under gravity and is set moving at (-50, -60).
-k3.brick falls under gravity and is set moving at (30, -180).
 e.cube falls under gravity and is set moving at (-10, -200).
-s1.ball falls under gravity and is set moving at (100, -220).
 wedge2 falls under gravity and is set moving at (-60, -200).
-k4.brick falls under gravity and is set moving at (40, -220).
 y.cube falls under gravity and is set moving at (-30, -240).
-b3.ball falls under gravity and is set moving at (40, -40).
-d1.die falls under gravity and is set moving at (-60, -240).
-s2.ball falls under gravity and is set moving at (-120, -260).
-k5.brick falls under gravity and is set moving at (10, -260).

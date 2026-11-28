@@ -4,342 +4,51 @@ The scene is 960 by 540 pixels with a #0d1030 background and lasts 10 seconds.
 Polygon wash is #ffe9a8.
 Polygon wash2 is #ffe9a8.
 Polygon backing is #1c2358.
-Polygon backing2 is #222a63.
-Polygon backing3 is #27306c.
-Circle peg_0_0 is #e8b44a.
-Circle shine_0_0 is #f3e9d2.
-Circle peg_0_1 is #e8b44a.
-Circle shine_0_1 is #f3e9d2.
-Circle peg_1_1 is #e8b44a.
-Circle shine_1_1 is #f3e9d2.
-Circle peg_0_2 is #e8b44a.
-Circle shine_0_2 is #f3e9d2.
-Circle peg_1_2 is #e8b44a.
-Circle shine_1_2 is #f3e9d2.
-Circle peg_2_2 is #e8b44a.
-Circle shine_2_2 is #f3e9d2.
-Circle peg_0_3 is #e8b44a.
-Circle shine_0_3 is #f3e9d2.
-Circle peg_1_3 is #e8b44a.
-Circle shine_1_3 is #f3e9d2.
-Circle peg_2_3 is #e8b44a.
-Circle shine_2_3 is #f3e9d2.
-Circle peg_3_3 is #e8b44a.
-Circle shine_3_3 is #f3e9d2.
-Circle peg_0_4 is #e8b44a.
-Circle shine_0_4 is #f3e9d2.
-Circle peg_1_4 is #e8b44a.
-Circle shine_1_4 is #f3e9d2.
-Circle peg_2_4 is #e8b44a.
-Circle shine_2_4 is #f3e9d2.
-Circle peg_3_4 is #e8b44a.
-Circle shine_3_4 is #f3e9d2.
-Circle peg_4_4 is #e8b44a.
-Circle shine_4_4 is #f3e9d2.
-Circle peg_0_5 is #e8b44a.
-Circle shine_0_5 is #f3e9d2.
-Circle peg_1_5 is #e8b44a.
-Circle shine_1_5 is #f3e9d2.
-Circle peg_2_5 is #e8b44a.
-Circle shine_2_5 is #f3e9d2.
-Circle peg_3_5 is #e8b44a.
-Circle shine_3_5 is #f3e9d2.
-Circle peg_4_5 is #e8b44a.
-Circle shine_4_5 is #f3e9d2.
-Circle peg_5_5 is #e8b44a.
-Circle shine_5_5 is #f3e9d2.
-Circle peg_0_6 is #e8b44a.
-Circle shine_0_6 is #f3e9d2.
-Circle peg_1_6 is #e8b44a.
-Circle shine_1_6 is #f3e9d2.
-Circle peg_2_6 is #e8b44a.
-Circle shine_2_6 is #f3e9d2.
-Circle peg_3_6 is #e8b44a.
-Circle shine_3_6 is #f3e9d2.
-Circle peg_4_6 is #e8b44a.
-Circle shine_4_6 is #f3e9d2.
-Circle peg_5_6 is #e8b44a.
-Circle shine_5_6 is #f3e9d2.
-Circle peg_6_6 is #e8b44a.
-Circle shine_6_6 is #f3e9d2.
-Circle peg_0_7 is #e8b44a.
-Circle shine_0_7 is #f3e9d2.
-Circle peg_1_7 is #e8b44a.
-Circle shine_1_7 is #f3e9d2.
-Circle peg_2_7 is #e8b44a.
-Circle shine_2_7 is #f3e9d2.
-Circle peg_3_7 is #e8b44a.
-Circle shine_3_7 is #f3e9d2.
-Circle peg_4_7 is #e8b44a.
-Circle shine_4_7 is #f3e9d2.
-Circle peg_5_7 is #e8b44a.
-Circle shine_5_7 is #f3e9d2.
-Circle peg_6_7 is #e8b44a.
-Circle shine_6_7 is #f3e9d2.
-Circle peg_7_7 is #e8b44a.
-Circle shine_7_7 is #f3e9d2.
-Rectangle neck_0 is #e8b44a.
-Rectangle rail_0 is #e8b44a.
-Rectangle wall_0 is #e8b44a.
-Rectangle neck_1 is #e8b44a.
-Rectangle rail_1 is #e8b44a.
-Rectangle wall_1 is #e8b44a.
+2 polygons, backing2 to backing3, are in different colours.
+36 circles, peg_0_0 to peg_7_7, are all #e8b44a.
+36 circles, shine_0_0 to shine_7_7, are all #f3e9d2.
+2 rectangles, neck_0 to neck_1, are all #e8b44a.
+2 rectangles, rail_0 to rail_1, are all #e8b44a.
+2 rectangles, wall_0 to wall_1, are all #e8b44a.
 9 texts, score_0 to score_8, are all #f3e9d2.
-Rectangle divider_0 is #f3e9d2.
-Circle cap_0 is #f3e9d2.
-Rectangle divider_1 is #f3e9d2.
-Circle cap_1 is #f3e9d2.
-Rectangle divider_2 is #f3e9d2.
-Circle cap_2 is #f3e9d2.
-Rectangle divider_3 is #f3e9d2.
-Circle cap_3 is #f3e9d2.
-Rectangle divider_4 is #f3e9d2.
-Circle cap_4 is #f3e9d2.
-Rectangle divider_5 is #f3e9d2.
-Circle cap_5 is #f3e9d2.
-Rectangle divider_6 is #f3e9d2.
-Circle cap_6 is #f3e9d2.
-Rectangle divider_7 is #f3e9d2.
-Circle cap_7 is #f3e9d2.
+8 rectangles, divider_0 to divider_7, are all #f3e9d2.
+8 circles, cap_0 to cap_7, are all #f3e9d2.
 10 rectangles, slat_0 to slat_9, are all #c23b55.
 Rectangle paddle is #ff6b6b.
 16 groups, disc_0 to disc_15.
-Rectangle post_0 is #f3e9d2.
-8 rectangles, stripe_0_0 to stripe_7_0, are all #c23b55.
-Rectangle sign_0 is #2a1630.
-Rectangle signIn_0 is #c23b55.
-10 circles, signBulb_0_0 to signBulb_9_0, are all #ffe9a8.
-Rectangle post_1 is #f3e9d2.
-8 rectangles, stripe_0_1 to stripe_7_1, are all #c23b55.
-Rectangle sign_1 is #2a1630.
-Rectangle signIn_1 is #c23b55.
-10 circles, signBulb_0_1 to signBulb_9_1, are all #ffe9a8.
+2 rectangles, post_0 to post_1, are all #f3e9d2.
+16 rectangles, stripe_0_0 to stripe_7_1, are all #c23b55.
+2 rectangles, sign_0 to sign_1, are all #2a1630.
+2 rectangles, signIn_0 to signIn_1, are all #c23b55.
+20 circles, signBulb_0_0 to signBulb_9_1, are all #ffe9a8.
 6 texts, title_0 to title_5, are all #f3e9d2.
 Text prizeA reads "TOP" and is #f3e9d2.
 Text prizeB reads "PRIZE" and is #f3e9d2.
 Text prizeC reads "500" and is #ffe9a8.
 Rectangle counter is #2a1630.
-Rectangle counterSide_0 is #2a1630.
-Rectangle sideTop_0 is #e8b44a.
-Rectangle counterSide_1 is #2a1630.
-Rectangle sideTop_1 is #e8b44a.
+2 rectangles, counterSide_0 to counterSide_1, are all #2a1630.
+2 rectangles, sideTop_0 to sideTop_1, are all #e8b44a.
 Rectangle counterTop is #e8b44a.
 8 rectangles, panel_0 to panel_7, are all #331b3a.
 16 circles, lamp_0 to lamp_15, are all #ffe9a8.
-Rectangle canvas_0 is #c23b55.
-Circle scallop_0 is #c23b55.
-Rectangle canvas_1 is #f3e9d2.
-Circle scallop_1 is #f3e9d2.
-Rectangle canvas_2 is #c23b55.
-Circle scallop_2 is #c23b55.
-Rectangle canvas_3 is #f3e9d2.
-Circle scallop_3 is #f3e9d2.
-Rectangle canvas_4 is #c23b55.
-Circle scallop_4 is #c23b55.
-Rectangle canvas_5 is #f3e9d2.
-Circle scallop_5 is #f3e9d2.
-Rectangle canvas_6 is #c23b55.
-Circle scallop_6 is #c23b55.
-Rectangle canvas_7 is #f3e9d2.
-Circle scallop_7 is #f3e9d2.
-Rectangle canvas_8 is #c23b55.
-Circle scallop_8 is #c23b55.
-Rectangle canvas_9 is #f3e9d2.
-Circle scallop_9 is #f3e9d2.
-Rectangle canvas_10 is #c23b55.
-Circle scallop_10 is #c23b55.
-Rectangle canvas_11 is #f3e9d2.
-Circle scallop_11 is #f3e9d2.
-Rectangle canvas_12 is #c23b55.
-Circle scallop_12 is #c23b55.
-Rectangle canvas_13 is #f3e9d2.
-Circle scallop_13 is #f3e9d2.
-Rectangle canvas_14 is #c23b55.
-Circle scallop_14 is #c23b55.
-Rectangle canvas_15 is #f3e9d2.
-Circle scallop_15 is #f3e9d2.
+16 rectangles, canvas_0 to canvas_15, are in different colours.
+16 circles, scallop_0 to scallop_15, are in different colours.
 Rectangle pelmet is #e8b44a.
 16 circles, bulb_0 to bulb_15, are all #ffe9a8.
-star_0 fades to 20%, starting at 0 s and taking 1 s, going back and forth forever.
-star_1 fades to 20%, starting at 0 s and taking 2.5 s, going back and forth forever.
-star_2 fades to 20%, starting at 0 s and taking 1 s, going back and forth forever.
-star_3 fades to 20%, starting at 0 s and taking 2.5 s, going back and forth forever.
-star_4 fades to 20%, starting at 0 s and taking 1 s, going back and forth forever.
-star_5 fades to 20%, starting at 0 s and taking 2.5 s, going back and forth forever.
-star_6 fades to 20%, starting at 0 s and taking 1 s, going back and forth forever.
-star_7 fades to 20%, starting at 0 s and taking 2.5 s, going back and forth forever.
-star_8 fades to 20%, starting at 0 s and taking 1 s, going back and forth forever.
-star_9 fades to 20%, starting at 0 s and taking 2.5 s, going back and forth forever.
+star_0 to star_9 each fade to 20%, starting at 0 s and taking between 1 s and 2.5 s, going back and forth forever.
 paddle moves to (514, 104), starting at 0 s and taking 1.25 s, going back and forth forever.
 paddle turns to 18 degrees, starting at 0 s and taking 1.25 s, going back and forth forever.
-disc_0 moves to (477, -30), starting at 0 s and taking 0.3 s.
-disc_1 moves to (482, -56), starting at 0 s and taking 0.5 s.
-disc_2 moves to (479, -82), starting at 0 s and taking 0.7 s.
-disc_3 moves to (484, -108), starting at 0 s and taking 0.9 s.
-disc_4 moves to (476, -134), starting at 0 s and taking 1.1 s.
-disc_5 moves to (481, -160), starting at 0 s and taking 1.3 s.
-disc_6 moves to (483, -186), starting at 0 s and taking 1.5 s.
-disc_7 moves to (478, -212), starting at 0 s and taking 1.7 s.
-disc_8 moves to (477, -238), starting at 0 s and taking 1.9 s.
-disc_9 moves to (482, -264), starting at 0 s and taking 2.1 s.
-disc_10 moves to (479, -290), starting at 0 s and taking 2.3 s.
-disc_11 moves to (484, -316), starting at 0 s and taking 2.5 s.
-disc_12 moves to (476, -342), starting at 0 s and taking 2.7 s.
-disc_13 moves to (481, -368), starting at 0 s and taking 2.9 s.
-disc_14 moves to (483, -394), starting at 0 s and taking 3.1 s.
-disc_15 moves to (478, -420), starting at 0 s and taking 3.3 s.
-signBulb_0_0 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-signBulb_1_0 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-signBulb_2_0 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-signBulb_3_0 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-signBulb_4_0 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-signBulb_5_0 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-signBulb_6_0 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-signBulb_7_0 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-signBulb_8_0 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-signBulb_9_0 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-signBulb_0_1 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-signBulb_1_1 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-signBulb_2_1 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-signBulb_3_1 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-signBulb_4_1 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-signBulb_5_1 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-signBulb_6_1 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-signBulb_7_1 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-signBulb_8_1 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-signBulb_9_1 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-lamp_0 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-lamp_1 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-lamp_2 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-lamp_3 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-lamp_4 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-lamp_5 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-lamp_6 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-lamp_7 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-lamp_8 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-lamp_9 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-lamp_10 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-lamp_11 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-lamp_12 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-lamp_13 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-lamp_14 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-lamp_15 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-bulb_0 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-bulb_1 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-bulb_2 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-bulb_3 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-bulb_4 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-bulb_5 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-bulb_6 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-bulb_7 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-bulb_8 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-bulb_9 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-bulb_10 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-bulb_11 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-bulb_12 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-bulb_13 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-bulb_14 fades to 25%, starting at 0 s and taking 0.5 s, going back and forth forever.
-bulb_15 fades to 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
-slat_0 turns to 90 degrees, starting at 7.8 s and taking 1 s, then returning.
-slat_1 turns to 90 degrees, starting at 7.8 s and taking 1 s, then returning.
-slat_2 turns to 90 degrees, starting at 7.8 s and taking 1 s, then returning.
-slat_3 turns to 90 degrees, starting at 7.8 s and taking 1 s, then returning.
-slat_4 turns to 90 degrees, starting at 7.8 s and taking 1 s, then returning.
-slat_5 turns to 90 degrees, starting at 7.8 s and taking 1 s, then returning.
-slat_6 turns to 90 degrees, starting at 7.8 s and taking 1 s, then returning.
-slat_7 turns to 90 degrees, starting at 7.8 s and taking 1 s, then returning.
-slat_8 turns to 90 degrees, starting at 7.8 s and taking 1 s, then returning.
-slat_9 turns to 90 degrees, starting at 7.8 s and taking 1 s, then returning.
-peg_0_0 is fixed in place.
-peg_0_1 is fixed in place.
-peg_1_1 is fixed in place.
-peg_0_2 is fixed in place.
-peg_1_2 is fixed in place.
-peg_2_2 is fixed in place.
-peg_0_3 is fixed in place.
-peg_1_3 is fixed in place.
-peg_2_3 is fixed in place.
-peg_3_3 is fixed in place.
-peg_0_4 is fixed in place.
-peg_1_4 is fixed in place.
-peg_2_4 is fixed in place.
-peg_3_4 is fixed in place.
-peg_4_4 is fixed in place.
-peg_0_5 is fixed in place.
-peg_1_5 is fixed in place.
-peg_2_5 is fixed in place.
-peg_3_5 is fixed in place.
-peg_4_5 is fixed in place.
-peg_5_5 is fixed in place.
-peg_0_6 is fixed in place.
-peg_1_6 is fixed in place.
-peg_2_6 is fixed in place.
-peg_3_6 is fixed in place.
-peg_4_6 is fixed in place.
-peg_5_6 is fixed in place.
-peg_6_6 is fixed in place.
-peg_0_7 is fixed in place.
-peg_1_7 is fixed in place.
-peg_2_7 is fixed in place.
-peg_3_7 is fixed in place.
-peg_4_7 is fixed in place.
-peg_5_7 is fixed in place.
-peg_6_7 is fixed in place.
-peg_7_7 is fixed in place.
-neck_0 is fixed in place.
-rail_0 is fixed in place.
-wall_0 is fixed in place.
-neck_1 is fixed in place.
-rail_1 is fixed in place.
-wall_1 is fixed in place.
-divider_0 is fixed in place.
-divider_1 is fixed in place.
-divider_2 is fixed in place.
-divider_3 is fixed in place.
-divider_4 is fixed in place.
-divider_5 is fixed in place.
-divider_6 is fixed in place.
-divider_7 is fixed in place.
-slat_0 is fixed in place.
-slat_1 is fixed in place.
-slat_2 is fixed in place.
-slat_3 is fixed in place.
-slat_4 is fixed in place.
-slat_5 is fixed in place.
-slat_6 is fixed in place.
-slat_7 is fixed in place.
-slat_8 is fixed in place.
-slat_9 is fixed in place.
+disc_0 to disc_15 each move to their own position, starting at 0 s and taking between 0.3 s and 3.3 s.
+signBulb_0_0 to signBulb_9_1 each fade to between 25% and 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
+lamp_0 to lamp_15 each fade to between 25% and 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
+bulb_0 to bulb_15 each fade to between 25% and 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
+slat_0 to slat_9 turn to 90 degrees, starting at 7.8 s and taking 1 s, then returning.
+peg_0_0 to peg_7_7 are fixed in place.
+neck_0 to neck_1 are fixed in place.
+rail_0 to rail_1 are fixed in place.
+wall_0 to wall_1 are fixed in place.
+divider_0 to divider_7 are fixed in place.
+slat_0 to slat_9 are fixed in place.
 paddle is fixed in place.
-disc_0 falls under gravity, from 0.3 s, for 7.5 s.
-disc_0 falls under gravity, from 7.8 s, for 2 s.
-disc_1 falls under gravity, from 0.5 s, for 7.3 s.
-disc_1 falls under gravity, from 7.8 s, for 2 s.
-disc_2 falls under gravity, from 0.7 s, for 7.1 s.
-disc_2 falls under gravity, from 7.8 s, for 2 s.
-disc_3 falls under gravity, from 0.9 s, for 6.9 s.
-disc_3 falls under gravity, from 7.8 s, for 2 s.
-disc_4 falls under gravity, from 1.1 s, for 6.7 s.
-disc_4 falls under gravity, from 7.8 s, for 2 s.
-disc_5 falls under gravity, from 1.3 s, for 6.5 s.
-disc_5 falls under gravity, from 7.8 s, for 2 s.
-disc_6 falls under gravity, from 1.5 s, for 6.3 s.
-disc_6 falls under gravity, from 7.8 s, for 2 s.
-disc_7 falls under gravity, from 1.7 s, for 6.1 s.
-disc_7 falls under gravity, from 7.8 s, for 2 s.
-disc_8 falls under gravity, from 1.9 s, for 5.9 s.
-disc_8 falls under gravity, from 7.8 s, for 2 s.
-disc_9 falls under gravity, from 2.1 s, for 5.7 s.
-disc_9 falls under gravity, from 7.8 s, for 2 s.
-disc_10 falls under gravity, from 2.3 s, for 5.5 s.
-disc_10 falls under gravity, from 7.8 s, for 2 s.
-disc_11 falls under gravity, from 2.5 s, for 5.3 s.
-disc_11 falls under gravity, from 7.8 s, for 2 s.
-disc_12 falls under gravity, from 2.7 s, for 5.1 s.
-disc_12 falls under gravity, from 7.8 s, for 2 s.
-disc_13 falls under gravity, from 2.9 s, for 4.9 s.
-disc_13 falls under gravity, from 7.8 s, for 2 s.
-disc_14 falls under gravity, from 3.1 s, for 4.7 s.
-disc_14 falls under gravity, from 7.8 s, for 2 s.
-disc_15 falls under gravity, from 3.3 s, for 4.5 s.
-disc_15 falls under gravity, from 7.8 s, for 2 s.
+disc_0 to disc_15 each fall under gravity, starting between 0.3 s and 3.3 s, for between 4.5 s and 7.5 s.
+disc_0 to disc_15 fall under gravity, from 7.8 s, for 2 s.
