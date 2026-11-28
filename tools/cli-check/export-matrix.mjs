@@ -16,6 +16,14 @@
  *   `w`/`h`, all at the scene's size; webm and mp4 by the coded size
  *   mediabunny reads from the container, at exactly twice the scene's size
  *   (`VIDEO_SCALE`);
+ * - the variant rows (Phase 10C): `values-variant` exported with `--set`'s
+ *   value and `reduced-variant` exported with `--motion reduced`, each in every
+ *   format. A row passes only when its export differs from the same scene
+ *   exported with no options, repeats byte for byte (mp4 on its frame hash),
+ *   carries the same frame hash as the variant's png export, and shows the
+ *   variant in the output itself (`checkVariantContent`). Dropping `values` or
+ *   `motion` anywhere on the path from the CLI to the encoder turns the rows
+ *   of that format red, because the scene is then exported as written;
  * - the font refusal (5C deferral 14): `bar-chart` as png with the font
  *   request aborted must reject with a message that starts with
  *   `[EXPORT_FONT_UNAVAILABLE]`.
@@ -37,10 +45,12 @@
  * Usage:
  *   npm run build:export-page && npm run build:cli
  *   node tools/cli-check/export-matrix.mjs                     # default mode
+ *   node tools/cli-check/export-matrix.mjs --only reduced-variant  # rows whose label contains the text
  *   node tools/cli-check/export-matrix.mjs --compare-seams [--url http://localhost:5199]
  */
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { inflateSync } from "node:zlib";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ALL_FORMATS, BufferSource, Input } from "mediabunny";
@@ -61,6 +71,28 @@ const SCENES = [
 ];
 
 const FORMATS = ["png", "apng", "webm", "mp4", "lottie"];
+
+/**
+ * The two variant scenes (Phase 10C), 200x150 each, and the option each is
+ * exported with. `accent` is `#38bdf8` in the source and `#ff8800` here.
+ */
+const VARIANT_ACCENT = "#ff8800";
+const VARIANTS = [
+  {
+    name: "values-variant",
+    path: "tools/cli-check/scenes/values-variant.marey",
+    width: 200,
+    height: 150,
+    options: { values: { accent: VARIANT_ACCENT } },
+  },
+  {
+    name: "reduced-variant",
+    path: "tools/cli-check/scenes/reduced-variant.marey",
+    width: 200,
+    height: 150,
+    options: { motion: "reduced" },
+  },
+];
 
 /**
  * The formats whose two runs must give byte-identical output. mp4 is not one
@@ -203,6 +235,202 @@ async function runCase(scene, format) {
   return { ok: problems.length === 0, ms, detail };
 }
 
+// ---------------------------------------------------------------------------
+// The variant rows
+
+/**
+ * Decodes a PNG's first image (an APNG's default image is its first frame) to
+ * 8-bit RGBA rows. Handles colour types 2 and 6, 8 bits, no interlace, every
+ * filter: all the exporter writes. `null` for anything else.
+ */
+function decodePng(bytes) {
+  const buf = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  if (pngSize(bytes) === null) return null;
+  let at = 8;
+  let header = null;
+  const idat = [];
+  while (at + 8 <= buf.byteLength) {
+    const length = buf.readUInt32BE(at);
+    const type = buf.subarray(at + 4, at + 8).toString("latin1");
+    const body = buf.subarray(at + 8, at + 8 + length);
+    if (type === "IHDR") header = { width: body.readUInt32BE(0), height: body.readUInt32BE(4), depth: body[8], color: body[9], interlace: body[12] };
+    if (type === "IDAT") idat.push(body);
+    if (type === "IEND") break;
+    at += 12 + length;
+  }
+  if (header === null || header.depth !== 8 || header.interlace !== 0 || (header.color !== 2 && header.color !== 6)) return null;
+  const { width, height } = header;
+  const bpp = header.color === 6 ? 4 : 3;
+  const stride = width * bpp;
+  const raw = inflateSync(Buffer.concat(idat));
+  const rows = Buffer.alloc(height * stride);
+  for (let y = 0; y < height; y++) {
+    const filter = raw[y * (stride + 1)];
+    const src = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1));
+    for (let i = 0; i < stride; i++) {
+      const a = i >= bpp ? rows[y * stride + i - bpp] : 0;
+      const b = y > 0 ? rows[(y - 1) * stride + i] : 0;
+      const c = i >= bpp && y > 0 ? rows[(y - 1) * stride + i - bpp] : 0;
+      let predictor = 0;
+      if (filter === 1) predictor = a;
+      else if (filter === 2) predictor = b;
+      else if (filter === 3) predictor = (a + b) >> 1;
+      else if (filter === 4) {
+        const p = a + b - c;
+        const pa = Math.abs(p - a);
+        const pb = Math.abs(p - b);
+        const pc = Math.abs(p - c);
+        predictor = pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+      }
+      rows[y * stride + i] = (src[i] + predictor) & 0xff;
+    }
+  }
+  const pixel = (x, y) => {
+    const o = y * stride + x * bpp;
+    return [rows[o], rows[o + 1], rows[o + 2]];
+  };
+  return { width, height, pixel };
+}
+
+const hexToRgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const rgbText = (rgb) => `rgb(${rgb.join(",")})`;
+const sameRgb = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+
+/**
+ * The x of the middle of the ball's extent in one decoded frame of
+ * `reduced-variant`: the span of pixels that differ from the background,
+ * read off row 75, the ball's row. `null` when there is no ball.
+ */
+function ballCentre(image) {
+  const background = hexToRgb("#101820");
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (let x = 0; x < image.width; x++) {
+    if (!sameRgb(image.pixel(x, 75), background)) {
+      lo = Math.min(lo, x);
+      hi = Math.max(hi, x);
+    }
+  }
+  return hi < lo ? null : (lo + hi + 1) / 2;
+}
+
+/** A Lottie document's layer by name. */
+const layerOf = (doc, name) => doc.layers.find((l) => l.nm === name);
+const fillOf = (layer) => layer.shapes.find((s) => s.ty === "fl");
+/** The keyframes' values of a Lottie property, or its one static value. */
+const valuesOf = (prop) => (prop.a === 1 ? prop.k.map((k) => k.s) : [prop.k]);
+const rgb01 = (hex) => hexToRgb(hex).map((n) => n / 255);
+
+/**
+ * What the output itself shows of the variant, beside the frame hash every
+ * format is gated on. Returns the problems found, and the same facts for the
+ * default export so a check that passes on both would show.
+ *
+ * - `values-variant`, png and apng: the box's centre pixel in the first image
+ *   is the set colour (and the source's colour in the default export); png
+ *   also the dot's pixel in the last frame, which the colour animation
+ *   reaches. Lottie: the box's fill and the dot's last colour keyframe.
+ * - `reduced-variant`, png: the ball's centre in every frame is its start or
+ *   its end and never between, while the default export does pass between.
+ *   Lottie: every keyframe of the position track is the start or the end.
+ *   (The track is a linear ramp between frames 0 and 1, so a player drawing
+ *   between frames shows an intermediate position: the encoder samples at
+ *   frame times and cannot tell a cut from a one-frame move. Reported in the
+ *   Phase 10C notes, not gated here.)
+ * - webm and mp4: no decoder runs in Node, so these rows are gated on the
+ *   frame hash and, for webm, on the bytes differing from the default's.
+ */
+function checkVariantContent(variant, format, variantRun, defaultRun) {
+  const problems = [];
+  const accent = hexToRgb(VARIANT_ACCENT);
+  const source = hexToRgb("#38bdf8");
+  if (variant.name === "values-variant") {
+    if (format === "png" || format === "apng") {
+      const first = (run) => decodePng(format === "png" ? run.frames[0] : run.file);
+      const a = first(variantRun);
+      const d = first(defaultRun);
+      if (a === null || d === null) return ["a png could not be decoded"];
+      const got = a.pixel(60, 75);
+      const was = d.pixel(60, 75);
+      if (!sameRgb(got, accent)) problems.push(`box pixel ${rgbText(got)}, expected ${rgbText(accent)}`);
+      if (!sameRgb(was, source)) problems.push(`default box pixel ${rgbText(was)}, expected ${rgbText(source)}`);
+      if (format === "png") {
+        const last = decodePng(variantRun.frames[variantRun.frames.length - 1]);
+        const dot = last === null ? null : last.pixel(150, 75);
+        if (dot === null || !sameRgb(dot, accent)) problems.push(`last frame's dot pixel ${dot === null ? "unreadable" : rgbText(dot)}, expected ${rgbText(accent)}`);
+      }
+    } else if (format === "lottie") {
+      const read = (run) => JSON.parse(Buffer.from(run.file).toString("utf8"));
+      const a = read(variantRun);
+      const d = read(defaultRun);
+      const box = valuesOf(fillOf(layerOf(a, "box")).c)[0];
+      const boxDefault = valuesOf(fillOf(layerOf(d, "box")).c)[0];
+      if (!sameRgb(box, rgb01(VARIANT_ACCENT))) problems.push(`box fill ${JSON.stringify(box)}, expected ${JSON.stringify(rgb01(VARIANT_ACCENT))}`);
+      if (!sameRgb(boxDefault, rgb01("#38bdf8"))) problems.push(`default box fill ${JSON.stringify(boxDefault)}`);
+      const dots = valuesOf(fillOf(layerOf(a, "dot")).c);
+      const dotEnd = dots[dots.length - 1];
+      if (!sameRgb(dotEnd, rgb01(VARIANT_ACCENT))) problems.push(`dot's last colour ${JSON.stringify(dotEnd)}, expected ${JSON.stringify(rgb01(VARIANT_ACCENT))}`);
+    }
+  } else if (variant.name === "reduced-variant") {
+    const START = 30;
+    const END = 170;
+    const between = (x) => x !== START && x !== END;
+    if (format === "png") {
+      const centres = (run) => run.frames.map((f) => ballCentre(decodePng(f)));
+      const reduced = centres(variantRun);
+      const full = centres(defaultRun);
+      if (reduced.some((x) => x === null)) problems.push("a reduced frame has no ball");
+      const stray = reduced.findIndex((x) => x !== null && Math.abs(x - START) > 1 && Math.abs(x - END) > 1);
+      if (stray >= 0) problems.push(`reduced frame ${stray} has the ball at x ${reduced[stray]}, between ${START} and ${END}`);
+      if (!full.some((x) => x !== null && Math.abs(x - START) > 1 && Math.abs(x - END) > 1)) {
+        problems.push("the default export never takes an intermediate position, so this check could not fail");
+      }
+    } else if (format === "lottie") {
+      const x = (run) => valuesOf(JSON.parse(Buffer.from(run.file).toString("utf8")).layers.find((l) => l.nm === "ball").ks.p.x).map((v) => v[0] ?? v);
+      const reduced = x(variantRun);
+      if (reduced.some(between)) problems.push(`position keyframes ${JSON.stringify(reduced)} include a value between ${START} and ${END}`);
+      if (!x(defaultRun).some(between)) problems.push("the default export has no intermediate position keyframe, so this check could not fail");
+    }
+  }
+  return problems;
+}
+
+async function runVariantCase(variant, format, cache) {
+  const source = readFileSync(resolve(ROOT, variant.path), "utf8");
+  const request = { source, format, fps: FPS, durationSeconds: null };
+  const started = Date.now();
+  const runs = [];
+  let plain;
+  try {
+    plain = await exportScene(request);
+    for (let i = 0; i < 2; i++) runs.push(await exportScene({ ...request, ...variant.options }));
+  } catch (e) {
+    return { ok: false, ms: Date.now() - started, detail: `export threw: ${e.message}` };
+  }
+  const ms = Date.now() - started;
+  const [a, b] = runs;
+  const [shaA, shaB, shaPlain] = [a, b, plain].map(sha256Of);
+
+  const problems = [
+    ...(await checkOne(format, variant, a, "run 1")),
+    ...(await checkOne(format, variant, b, "run 2")),
+  ];
+  if (BYTE_GATED_FORMATS.has(format) && shaA !== shaB) problems.push(`sha256 differs between runs: ${shaA.slice(0, 16)} vs ${shaB.slice(0, 16)}`);
+  if (a.hash !== b.hash) problems.push(`hash differs between runs: ${a.hash} vs ${b.hash}`);
+  if (a.hash === plain.hash) problems.push(`hash ${a.hash} equals the default export's: the option did not reach the sampler`);
+  if (BYTE_GATED_FORMATS.has(format) && shaA === shaPlain) problems.push("output bytes equal the default export's");
+  // One variant, one sampler: every format of it hashes the same frames.
+  const key = variant.name;
+  if (format === "png") cache.set(key, a.hash);
+  else if (cache.get(key) !== undefined && cache.get(key) !== a.hash) problems.push(`hash ${a.hash} differs from the png export's ${cache.get(key)}`);
+  problems.push(...checkVariantContent(variant, format, a, plain));
+
+  const detail =
+    `${a.frameCount} frames  ${sizeText(a)}  sha256 ${shaA.slice(0, 16)}  frames ${a.hash} (default ${plain.hash})` +
+    (problems.length > 0 ? `  | ${problems.join("; ")}` : "");
+  return { ok: problems.length === 0, ms, detail };
+}
+
 async function runFontAbort() {
   const scene = SCENES.find((s) => s.name === "bar-chart");
   const started = Date.now();
@@ -228,18 +456,35 @@ function printLine(label, result) {
   console.log(`${result.ok ? "ok  " : "FAIL"}  ${label.padEnd(28)} ${seconds} s  ${result.detail}`);
 }
 
+/** `--only <text>`: run only the rows whose label contains the text. */
+const onlyIndex = process.argv.indexOf("--only");
+const only = onlyIndex >= 0 ? process.argv[onlyIndex + 1] : "";
+const wanted = (label) => label.includes(only);
+
 async function defaultMode() {
   let failed = 0;
   for (const scene of SCENES) {
     for (const format of FORMATS) {
+      if (!wanted(`${scene.name} ${format}`)) continue;
       const result = await runCase(scene, format);
       printLine(`${scene.name} ${format}`, result);
       if (!result.ok) failed++;
     }
   }
-  const font = await runFontAbort();
-  printLine(`bar-chart png, font aborted`, font);
-  if (!font.ok) failed++;
+  const variantHashes = new Map();
+  for (const variant of VARIANTS) {
+    for (const format of FORMATS) {
+      if (!wanted(`${variant.name} ${format}`)) continue;
+      const result = await runVariantCase(variant, format, variantHashes);
+      printLine(`${variant.name} ${format}`, result);
+      if (!result.ok) failed++;
+    }
+  }
+  if (wanted("bar-chart png, font aborted")) {
+    const font = await runFontAbort();
+    printLine(`bar-chart png, font aborted`, font);
+    if (!font.ok) failed++;
+  }
   return failed;
 }
 

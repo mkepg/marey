@@ -196,6 +196,8 @@ const BASELINE: Readonly<Record<string, string>> = {
   "../../../site/gallery/sunrise.marey": "1d86398c",
   "../../../site/gallery/title-card.marey": "text",
   "../../../site/gallery/toy-box.marey": "text",
+  "../../../tools/cli-check/scenes/reduced-variant.marey": "8846cdc4",
+  "../../../tools/cli-check/scenes/values-variant.marey": "64dfee30",
   "../../../tools/share-image/share-image.marey": "text",
   "../../../tools/visual-check/scenes/bars-reveal.marey": "text",
   "../../../tools/visual-check/scenes/color-sequence.marey": "text",

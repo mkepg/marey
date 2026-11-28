@@ -1,0 +1,16 @@
+// Export-matrix fixture for `--motion reduced`. The ball's slide is
+// decorative, so the reduced variant cuts it from x = 30 to x = 170 on its
+// first tick; the fade is not travel and runs as written.
+scene {
+  size: (200, 150)
+  background: #101820
+  duration: 1
+
+  circle ball {
+    position: (30, 75)
+    radius: 12
+    color: #38bdf8
+    animate { property: position, to: (170, 75), duration: 0.5, easing: easeInOut }
+    animate { property: alpha, to: 0.6, duration: 0.5, easing: linear }
+  }
+}

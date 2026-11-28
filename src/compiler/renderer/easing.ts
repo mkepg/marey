@@ -120,8 +120,10 @@ export function releaseEndOf(anim: Pick<IRAnimation, "handoff" | "yoyo" | "loop"
  *
  * `cut` and `hold` are the reduced-motion variant's internal curves (Phase
  * 10C spec §4.2), never written in source. Neither is reshaped for a release
- * end: their last ticks do not move, so `finalTickVelocity` hands a body over
- * at rest with no case of its own.
+ * end: for an animation of two or more ticks their last ticks do not move, so
+ * `finalTickVelocity` hands a body over at rest with no case of its own. A
+ * one-tick animation is already a cut, and hands off the same velocity as in
+ * full motion.
  */
 export function evaluateEasing(
   t: number,

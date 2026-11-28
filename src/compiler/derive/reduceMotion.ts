@@ -16,8 +16,10 @@
  *   this changes no step's length.
  *
  * A hand-off needs no case of its own: `finalTickVelocity` reads the curve's
- * last ticks, which under `cut` and `hold` do not move, so the body starts at
- * rest. `alpha` and `color` (a fade is the usual substitute for movement),
+ * last ticks, which under `cut` and `hold` do not move once the animation is
+ * two or more ticks long, so the body starts at rest. A one-tick animation is
+ * already a cut in full motion, so it hands off the same velocity in both
+ * modes. `alpha` and `color` (a fade is the usual substitute for movement),
  * essential animations and `physics` are left as they are.
  *
  * Pure: the input is not changed. Imports nothing from the DOM or PixiJS.

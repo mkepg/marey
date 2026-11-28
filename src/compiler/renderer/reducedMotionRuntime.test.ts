@@ -213,3 +213,40 @@ describe("reduced motion at runtime: loop and yoyo hold", () => {
     expect(trace(SOURCE, "reduced", 80).samples).toEqual(trace(SOURCE, "full", 80).samples);
   });
 });
+
+describe("reduced motion at runtime: a parallel step mixing a cut and a fade", () => {
+  // The longer child decides when the parallel ends, so both orders are
+  // checked: the cut child shorter than the fade, and the cut child longer.
+  const parallelScene = (positionDuration: number, alphaDuration: number) => `scene {
+  size: (400, 300)
+  circle c {
+    position: (100, 100)
+    radius: 10
+    sequence {
+      parallel {
+        animate { property: position, to: (300, 100), duration: ${positionDuration}, easing: easeInOut }
+        animate { property: alpha, to: 0.25, duration: ${alphaDuration}, easing: linear }
+      }
+      animate { property: alpha, to: 1, duration: 0.5, easing: linear }
+    }
+  }
+}`;
+
+  it.each([
+    ["the fade outlasts the cut", 0.25, 1],
+    ["the cut outlasts the fade", 1, 0.25],
+  ])("ends on the same tick in both modes when %s", (_name, positionDuration, alphaDuration) => {
+    const source = parallelScene(positionDuration, alphaDuration);
+    const full = trace(source, "full", 240);
+    const reduced = trace(source, "reduced", 240);
+    // The step after the parallel starts on the tick the parallel ends, so
+    // every alpha sample, before and after it, is the same in both modes.
+    expect(reduced.samples.map((s) => s.alpha)).toEqual(full.samples.map((s) => s.alpha));
+    expect(settledAt(reduced.samples, (s) => s.alpha)).toBe(settledAt(full.samples, (s) => s.alpha));
+    // Position cuts to `to` and never takes an intermediate value; full
+    // motion does, so the comparison above is between two different paths.
+    for (const [tick, s] of reduced.samples.entries()) expect([100, 300], `x at tick ${tick}`).toContain(s.x);
+    expect(reduced.samples[240].x).toBe(300);
+    expect(full.samples.some((s) => s.x > 100 && s.x < 300)).toBe(true);
+  });
+});
