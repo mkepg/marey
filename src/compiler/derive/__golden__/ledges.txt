@@ -1,0 +1,37 @@
+The scene is 800 by 600 pixels with a #1a1b41 background and lasts 9 seconds.
+3 rectangles, ledge_0 to ledge_2, are all #6b4a7a.
+Rectangle paddle is #feb93e.
+24 rectangles, tile_0 to tile_23, are in different colours.
+3 groups, crate_0 to crate_2.
+paddle moves to (500, 350), starting at 0 s and taking 1 s, going back and forth forever.
+ledge_0 is fixed in place.
+ledge_1 is fixed in place.
+ledge_2 is fixed in place.
+paddle is fixed in place.
+tile_0 falls under gravity.
+tile_1 falls under gravity.
+tile_2 falls under gravity.
+tile_3 falls under gravity.
+tile_4 falls under gravity.
+tile_5 falls under gravity.
+tile_6 falls under gravity.
+tile_7 falls under gravity.
+tile_8 falls under gravity.
+tile_9 falls under gravity.
+tile_10 falls under gravity.
+tile_11 falls under gravity.
+tile_12 falls under gravity.
+tile_13 falls under gravity.
+tile_14 falls under gravity.
+tile_15 falls under gravity.
+tile_16 falls under gravity.
+tile_17 falls under gravity.
+tile_18 falls under gravity.
+tile_19 falls under gravity.
+tile_20 falls under gravity.
+tile_21 falls under gravity.
+tile_22 falls under gravity.
+tile_23 falls under gravity.
+crate_0 falls under gravity.
+crate_1 falls under gravity.
+crate_2 falls under gravity.

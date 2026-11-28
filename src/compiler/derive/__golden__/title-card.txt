@@ -1,0 +1,57 @@
+The scene is 960 by 540 pixels with a #0e1117 background and lasts 7 seconds.
+Polygon shaftA is #f4efe6.
+Polygon shaftB is #f4efe6.
+Circle glow10 is #ff7a4a.
+Circle glow9 is #ff7a4a.
+Circle glow8 is #ff7a4a.
+Circle glow7 is #ff8052.
+Circle glow6 is #ff8052.
+Circle glow5 is #ff8a5c.
+Circle glow4 is #ff8a5c.
+Circle glow3 is #ff9466.
+Circle glow2 is #ff9a6e.
+Circle glow1 is #ffa47a.
+Group frame holds 15 objects.
+Group card holds 7 objects.
+shaftA moves to (300, 270), starting at 0 s and taking 3.5 s, then returning.
+shaftB moves to (640, 270), starting at 0 s and taking 3.5 s, then returning.
+frame scales to (1, 1), starting at 0 s and taking 0.5 s.
+frame.playhead moves to (140, 192), starting at 0 s and taking 7 s.
+card scales to (1.04, 1.04), starting at 0 s and taking 7 s.
+card.barTop scales to (0, 1), starting at 0 s and taking 0.3 s.
+card.edgeTop scales to (0, 1), starting at 0 s and taking 0.45 s.
+card.barBottom scales to (0, 1), starting at 0 s and taking 0.5 s.
+card.edgeBottom scales to (0, 1), starting at 0 s and taking 0.65 s.
+card.title fades to 0%, starting at 0 s and taking 0.6 s.
+card.underline scales to (0, 1), starting at 0 s and taking 1.3 s.
+card.subtitle fades to 0%, starting at 0 s and taking 1.7 s.
+card.barTop scales to (1, 1), starting at 0.3 s and taking 0.5 s.
+card.edgeTop scales to (1, 1), starting at 0.45 s and taking 0.5 s.
+frame scales to (1, 1), starting at 0.5 s and taking 5.1 s.
+card.barBottom scales to (1, 1), starting at 0.5 s and taking 0.5 s.
+card.title moves to (0, 0), starting at 0.6 s and taking 0.8 s.
+card.title fades to 100%, starting at 0.6 s and taking 0.6 s.
+card.edgeBottom scales to (1, 1), starting at 0.65 s and taking 0.5 s.
+card.barTop scales to (1, 1), starting at 0.8 s and taking 4.4 s.
+card.edgeTop scales to (1, 1), starting at 0.95 s and taking 4.15 s.
+card.barBottom scales to (1, 1), starting at 1 s and taking 4 s.
+card.edgeBottom scales to (1, 1), starting at 1.15 s and taking 3.55 s.
+card.underline scales to (1, 1), starting at 1.3 s and taking 0.5 s.
+card.title fades to 100%, starting at 1.4 s and taking 3.4 s.
+card.subtitle moves to (-270, 72), starting at 1.7 s and taking 0.6 s.
+card.subtitle fades to 100%, starting at 1.7 s and taking 0.6 s.
+card.underline scales to (1, 1), starting at 1.8 s and taking 2.8 s.
+card.subtitle fades to 100%, starting at 2.3 s and taking 2.1 s.
+card.subtitle fades to 0%, starting at 4.4 s and taking 0.4 s.
+card.underline fades to 0%, starting at 4.6 s and taking 0.4 s.
+card.edgeBottom scales to (0, 1), starting at 4.7 s and taking 0.4 s.
+card.edgeBottom fades to 0%, starting at 4.7 s and taking 0.4 s.
+card.title moves to (0, -14), starting at 4.8 s and taking 0.45 s.
+card.title fades to 0%, starting at 4.8 s and taking 0.45 s.
+card.barBottom scales to (0, 1), starting at 5 s and taking 0.4 s.
+card.barBottom fades to 0%, starting at 5 s and taking 0.4 s.
+card.edgeTop scales to (0, 1), starting at 5.1 s and taking 0.4 s.
+card.edgeTop fades to 0%, starting at 5.1 s and taking 0.4 s.
+card.barTop scales to (0, 1), starting at 5.2 s and taking 0.4 s.
+card.barTop fades to 0%, starting at 5.2 s and taking 0.4 s.
+frame scales to (0, 0), starting at 5.6 s and taking 0.4 s.

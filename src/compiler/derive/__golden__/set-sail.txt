@@ -1,0 +1,68 @@
+The scene is 960 by 540 pixels with a #f7ead4 background and lasts 8 seconds.
+Rectangle sky1 is #f8ecd8.
+Rectangle sky2 is #f7e2c4.
+Rectangle sky3 is #f6d7b0.
+Rectangle sky4 is #f5cb9d.
+Rectangle sky5 is #f3bd8a.
+Rectangle sky6 is #f1ae79.
+Rectangle sky7 is #ee9e6b.
+Rectangle sky8 is #eb8e60.
+Polygon ray1 is white.
+Polygon ray2 is white.
+Polygon ray3 is white.
+Polygon ray4 is white.
+Polygon ray5 is white.
+Polygon ray6 is white.
+Polygon ray7 is white.
+Circle halo2 is #f26b45.
+Circle halo1 is #f26b45.
+Circle sun is #e4553b.
+Line gull1 is #1d2c48.
+Line gull2 is #1d2c48.
+Polygon headland is #4f7f86.
+Rectangle tower is #fbf3e4.
+Rectangle band is #e4553b.
+Rectangle lamp is #1d2c48.
+Rectangle sea1 is #2f8a94.
+Rectangle sea2 is #267584.
+Rectangle sea3 is #1e6174.
+Rectangle sea4 is #174d62.
+Rectangle sea5 is #113b50.
+Line glare1 is #f4a06c.
+Line glare2 is #f4a06c.
+Line glare3 is #f4a06c.
+Line glare4 is #f4a06c.
+Line glare5 is #f4a06c.
+Line wave1 is #8fd0cc.
+Line wave2 is #8fd0cc.
+Line wave3 is #8fd0cc.
+Line wave4 is #7cc0bf.
+Line wave5 is #7cc0bf.
+Line wave6 is #7cc0bf.
+Line wave7 is #6aaeb0.
+Line wave8 is #6aaeb0.
+Line wave9 is #6aaeb0.
+Line wave10 is #5c9da2.
+Line wave11 is #5c9da2.
+Polygon shadow is #0b2a3a.
+Polygon hull is #1d2c48.
+Polygon stripe is #e4553b.
+Line mast is #1d2c48.
+Polygon mainsail is #fbf3e4.
+Polygon jib is #efe0c4.
+Polygon pennant is #e4553b.
+Rectangle bannerEdge is #fbf3e4.
+Rectangle banner is #1d2c48.
+Text title reads "SET SAIL" and is #fbf3e4.
+Text strap reads "THE MORNING CROSSING" and is #1d2c48.
+Rectangle frameTop is #fbf3e4.
+Rectangle frameBottom is #fbf3e4.
+Rectangle frameLeft is #fbf3e4.
+Rectangle frameRight is #fbf3e4.
+shadow moves to (470, 452), starting at 0 s and taking 8 s.
+hull moves to (470, 432), starting at 0 s and taking 8 s.
+stripe moves to (470, 425), starting at 0 s and taking 8 s.
+mast moves to (470, 420), starting at 0 s and taking 8 s.
+mainsail moves to (474, 412), starting at 0 s and taking 8 s.
+jib moves to (466, 412), starting at 0 s and taking 8 s.
+pennant moves to (471, 260), starting at 0 s and taking 8 s.

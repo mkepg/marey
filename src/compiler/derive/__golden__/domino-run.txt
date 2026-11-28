@@ -1,0 +1,198 @@
+The scene is 960 by 540 pixels with a #0e1a20 background and lasts 10 seconds.
+7 rectangles, band_0 to band_6, are in different colours.
+24 rectangles, paper_0 to paper_23, are all #2a3d40.
+5 rectangles, sky_0 to sky_4, are in different colours.
+Circle moonHalo2 is #dfe8ff.
+Circle moonHalo1 is #dfe8ff.
+Circle moon is #f4efd8.
+8 circles, star_0 to star_7, are all #f4efd8.
+Group cloudA holds 3 objects.
+Group cloudB holds 3 objects.
+Polygon roofs is #0b1426.
+4 rectangles, roofLight_0 to roofLight_3, are all #ffd9a0.
+2 rectangles, jamb_0 to jamb_1, are all #2b1f17.
+Rectangle head is #2b1f17.
+Rectangle sill is #3b2a1e.
+Rectangle sillLit is #6b4f39.
+Rectangle mullion is #2b1f17.
+Rectangle transom is #2b1f17.
+Polygon moonbeam is #cfe0ff.
+Polygon moonbeam2 is #cfe0ff.
+3 polygons, lampLight_0 to lampLight_2, are all #ffc477.
+Circle shadeGlow is #ffc477.
+Circle clockRim is #2b1f17.
+Circle clockFace is #e9dcc0.
+12 circles, mark_0 to mark_11, are all #2b1f17.
+Line hourHand is #2b1f17.
+Line minuteHand is #2b1f17.
+Circle clockPin is #c9a24a.
+Group pendulum holds 3 objects.
+Rectangle desk is #4e301c.
+Rectangle deskEdge is #9a6a42.
+Rectangle deskLip is #6b4428.
+Rectangle drawer_0 is #573620.
+Rectangle drawerLip_0 is #7a4f2f.
+Circle knob_0 is #c9a24a.
+Rectangle drawer_1 is #573620.
+Rectangle drawerLip_1 is #7a4f2f.
+Circle knob_1 is #c9a24a.
+5 lines, grain_0 to grain_4, are all #3e2615.
+Circle pool is #ffc477.
+Group stackA holds 3 objects.
+Group stackB holds 3 objects.
+Group stackC holds 3 objects.
+Rectangle ruler is #d9c27a.
+Group rulerMarks holds 21 objects.
+Rectangle stair_0 is #7a2f2f.
+Rectangle leaves_0 is #efe3c8.
+Rectangle stair_1 is #2e5947.
+Rectangle leaves_1 is #efe3c8.
+Rectangle stair_2 is #2b3f66.
+Rectangle leaves_2 is #efe3c8.
+Rectangle stair_3 is #b8862f.
+Rectangle leaves_3 is #efe3c8.
+Group cupInside holds 3 objects.
+Rectangle tea is #6b3b1f.
+13 groups, domino_0 to domino_12.
+Group marble holds 3 objects.
+Group ball holds 3 objects.
+Circle saucer is #d9cfbb.
+Circle handle is #f1e8d6.
+Circle handleIn is #1d2e31.
+Polygon bowl is #f1e8d6.
+Rectangle band is #2f5fa8.
+Rectangle rim is #fffaf0.
+4 circles, drop_0 to drop_3, are all #c58a5a.
+Group steam1 holds 2 objects.
+Group steam2 holds 2 objects.
+Group steam3 holds 2 objects.
+Rectangle lampFoot is #c9a24a.
+Rectangle lampStem is #a8843a.
+Rectangle lampArm is #a8843a.
+Polygon shade is #2f6b4f.
+Rectangle shadeLit is #ffd9a0.
+star_0 fades to 20%, starting at 0 s and taking 1 s, going back and forth forever.
+star_1 fades to 20%, starting at 0 s and taking 1.25 s, going back and forth forever.
+star_2 fades to 20%, starting at 0 s and taking 2.5 s, going back and forth forever.
+star_3 fades to 20%, starting at 0 s and taking 5 s, going back and forth forever.
+star_4 fades to 20%, starting at 0 s and taking 1 s, going back and forth forever.
+star_5 fades to 20%, starting at 0 s and taking 1.25 s, going back and forth forever.
+star_6 fades to 20%, starting at 0 s and taking 2.5 s, going back and forth forever.
+star_7 fades to 20%, starting at 0 s and taking 5 s, going back and forth forever.
+cloudA moves to (350, 100), starting at 0 s and taking 5 s, going back and forth forever.
+cloudB moves to (452, 182), starting at 0 s and taking 5 s, going back and forth forever.
+pendulum turns to 12 degrees, starting at 0 s and taking 1 s, going back and forth forever.
+domino_0.tile moves to (0, 0), starting at 0 s and taking 0.45 s.
+domino_1.tile moves to (0, 0), starting at 0 s and taking 0.6 s.
+domino_2.tile moves to (0, 0), starting at 0 s and taking 0.75 s.
+domino_3.tile moves to (0, 0), starting at 0 s and taking 0.9 s.
+domino_4.tile moves to (0, 0), starting at 0 s and taking 1.05 s.
+domino_5.tile moves to (0, 0), starting at 0 s and taking 1.2 s.
+domino_6.tile moves to (0, 0), starting at 0 s and taking 1.35 s.
+domino_7.tile moves to (0, 0), starting at 0 s and taking 1.5 s.
+domino_8.tile moves to (0, 0), starting at 0 s and taking 1.65 s.
+domino_9.tile moves to (0, 0), starting at 0 s and taking 1.8 s.
+domino_10.tile moves to (0, 0), starting at 0 s and taking 1.95 s.
+domino_11.tile moves to (0, 0), starting at 0 s and taking 2.1 s.
+domino_12.tile moves to (0, 0), starting at 0 s and taking 2.25 s.
+marble moves to (110, 375), starting at 0 s and taking 0.6 s.
+ball moves to (835, 373), starting at 0 s and taking 2.4 s.
+drop_0 fades to 0%, starting at 0 s and taking 3.15 s.
+drop_1 fades to 0%, starting at 0 s and taking 3.15 s.
+drop_2 fades to 0%, starting at 0 s and taking 3.15 s.
+drop_3 fades to 0%, starting at 0 s and taking 3.15 s.
+steam1.wisp moves to (0, -36), starting at 0 s and taking 2.5 s, repeating forever.
+steam1.wisp fades to 100%, starting at 0 s and taking 1.25 s, going back and forth forever.
+steam2.wisp moves to (0, -36), starting at 0 s and taking 2.5 s, repeating forever.
+steam2.wisp fades to 100%, starting at 0 s and taking 1.25 s, going back and forth forever.
+steam3.wisp moves to (0, -36), starting at 0 s and taking 2.5 s, repeating forever.
+steam3.wisp fades to 100%, starting at 0 s and taking 1.25 s, going back and forth forever.
+drop_0 moves to (822.2, 384), starting at 3.15 s and taking 0.22 s.
+drop_0 fades to 100%, starting at 3.15 s and taking 0.05 s.
+drop_1 moves to (842, 372), starting at 3.15 s and taking 0.22 s.
+drop_1 fades to 100%, starting at 3.15 s and taking 0.05 s.
+drop_2 moves to (864, 374), starting at 3.15 s and taking 0.22 s.
+drop_2 fades to 100%, starting at 3.15 s and taking 0.05 s.
+drop_3 moves to (883.8, 386), starting at 3.15 s and taking 0.22 s.
+drop_3 fades to 100%, starting at 3.15 s and taking 0.05 s.
+drop_0 moves to (813.8, 404), starting at 3.37 s and taking 0.22 s.
+drop_0 fades to 0%, starting at 3.37 s and taking 0.22 s.
+drop_1 moves to (839, 404), starting at 3.37 s and taking 0.22 s.
+drop_1 fades to 0%, starting at 3.37 s and taking 0.22 s.
+drop_2 moves to (867, 404), starting at 3.37 s and taking 0.22 s.
+drop_2 fades to 0%, starting at 3.37 s and taking 0.22 s.
+drop_3 moves to (892.2, 404), starting at 3.37 s and taking 0.22 s.
+drop_3 fades to 0%, starting at 3.37 s and taking 0.22 s.
+drop_0 moves to (839, 402), starting at 3.58 s and taking 0.05 s.
+drop_1 moves to (848, 402), starting at 3.58 s and taking 0.05 s.
+drop_2 moves to (858, 402), starting at 3.58 s and taking 0.05 s.
+drop_3 moves to (867, 402), starting at 3.58 s and taking 0.05 s.
+marble moves to (110, 375), starting at 4.4 s and taking 0.25 s.
+marble moves to (18.6, 333.8), starting at 4.65 s and taking 0.5 s.
+marble turns to 0 degrees, starting at 4.65 s and taking 0.5 s.
+domino_0.tile moves to (0, 0), starting at 4.95 s and taking 0.5 s.
+domino_0.tile turns to 0 degrees, starting at 4.95 s and taking 0.5 s.
+domino_1.tile moves to (0, 0), starting at 5.1 s and taking 0.5 s.
+domino_1.tile turns to 0 degrees, starting at 5.1 s and taking 0.5 s.
+marble moves to (18.6, 333.8), starting at 5.15 s and taking 4.85 s.
+domino_2.tile moves to (0, 0), starting at 5.25 s and taking 0.5 s.
+domino_2.tile turns to 0 degrees, starting at 5.25 s and taking 0.5 s.
+domino_3.tile moves to (0, 0), starting at 5.4 s and taking 0.5 s.
+domino_3.tile turns to 0 degrees, starting at 5.4 s and taking 0.5 s.
+domino_0.tile moves to (0, 0), starting at 5.45 s and taking 4.55 s.
+domino_4.tile moves to (0, 0), starting at 5.55 s and taking 0.5 s.
+domino_4.tile turns to 0 degrees, starting at 5.55 s and taking 0.5 s.
+domino_1.tile moves to (0, 0), starting at 5.6 s and taking 4.4 s.
+domino_5.tile moves to (0, 0), starting at 5.7 s and taking 0.5 s.
+domino_5.tile turns to 0 degrees, starting at 5.7 s and taking 0.5 s.
+domino_2.tile moves to (0, 0), starting at 5.75 s and taking 4.25 s.
+domino_6.tile moves to (0, 0), starting at 5.85 s and taking 0.5 s.
+domino_6.tile turns to 0 degrees, starting at 5.85 s and taking 0.5 s.
+domino_3.tile moves to (0, 0), starting at 5.9 s and taking 4.1 s.
+domino_7.tile moves to (0, 0), starting at 6 s and taking 0.5 s.
+domino_7.tile turns to 0 degrees, starting at 6 s and taking 0.5 s.
+domino_4.tile moves to (0, 0), starting at 6.05 s and taking 3.95 s.
+domino_8.tile moves to (0, 0), starting at 6.15 s and taking 0.5 s.
+domino_8.tile turns to 0 degrees, starting at 6.15 s and taking 0.5 s.
+domino_5.tile moves to (0, 0), starting at 6.2 s and taking 3.8 s.
+domino_9.tile moves to (0, 0), starting at 6.3 s and taking 0.5 s.
+domino_9.tile turns to 0 degrees, starting at 6.3 s and taking 0.5 s.
+domino_6.tile moves to (0, 0), starting at 6.35 s and taking 3.65 s.
+domino_10.tile moves to (0, 0), starting at 6.45 s and taking 0.5 s.
+domino_10.tile turns to 0 degrees, starting at 6.45 s and taking 0.5 s.
+domino_7.tile moves to (0, 0), starting at 6.5 s and taking 3.5 s.
+domino_11.tile moves to (0, 0), starting at 6.6 s and taking 0.5 s.
+domino_11.tile turns to 0 degrees, starting at 6.6 s and taking 0.5 s.
+domino_8.tile moves to (0, 0), starting at 6.65 s and taking 3.35 s.
+domino_12.tile moves to (0, 0), starting at 6.75 s and taking 0.5 s.
+domino_12.tile turns to 0 degrees, starting at 6.75 s and taking 0.5 s.
+domino_9.tile moves to (0, 0), starting at 6.8 s and taking 3.2 s.
+domino_10.tile moves to (0, 0), starting at 6.95 s and taking 3.05 s.
+domino_11.tile moves to (0, 0), starting at 7.1 s and taking 2.9 s.
+domino_12.tile moves to (0, 0), starting at 7.25 s and taking 2.75 s.
+ball moves to (850, 330), starting at 7.3 s and taking 0.35 s.
+ball moves to (835, 373), starting at 7.65 s and taking 0.35 s.
+ball turns to 0 degrees, starting at 7.65 s and taking 0.35 s.
+ball moves to (835, 373), starting at 8 s and taking 2 s.
+desk is fixed in place.
+ruler is fixed in place.
+stair_0 is fixed in place.
+stair_1 is fixed in place.
+stair_2 is fixed in place.
+stair_3 is fixed in place.
+cupInside is fixed in place.
+domino_0.tile falls under gravity, from 0.45 s, for 4.5 s.
+domino_1.tile falls under gravity, from 0.6 s, for 4.5 s.
+domino_2.tile falls under gravity, from 0.75 s, for 4.5 s.
+domino_3.tile falls under gravity, from 0.9 s, for 4.5 s.
+domino_4.tile falls under gravity, from 1.05 s, for 4.5 s.
+domino_5.tile falls under gravity, from 1.2 s, for 4.5 s.
+domino_6.tile falls under gravity, from 1.35 s, for 4.5 s.
+domino_7.tile falls under gravity, from 1.5 s, for 4.5 s.
+domino_8.tile falls under gravity, from 1.65 s, for 4.5 s.
+domino_9.tile falls under gravity, from 1.8 s, for 4.5 s.
+domino_10.tile falls under gravity, from 1.95 s, for 4.5 s.
+domino_11.tile falls under gravity, from 2.1 s, for 4.5 s.
+domino_12.tile falls under gravity, from 2.25 s, for 4.5 s.
+marble falls under gravity, from 0.6 s, for 3.8 s.
+ball falls under gravity, from 2.4 s, for 4.9 s.

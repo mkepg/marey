@@ -1,0 +1,2091 @@
+The scene is 960 by 540 pixels with a #120c09 background and lasts 12 seconds.
+8 rectangles, wall_0 to wall_7, are in different colours.
+6 rectangles, seam_0 to seam_5, are all black.
+Rectangle rail is black.
+Rectangle shelf is #2e1a10.
+Rectangle shelfLip is #4a2c19.
+Rectangle spineUp_0 is #3a1c1c.
+Rectangle spineBand_0 is #b58b45.
+Rectangle spineUp_1 is #24332a.
+Rectangle spineBand_1 is #b58b45.
+Rectangle spineUp_2 is #3d3220.
+Rectangle spineBand_2 is #b58b45.
+Rectangle spineUp_3 is #2a2433.
+Rectangle spineBand_3 is #b58b45.
+Rectangle spineUp_4 is #43261a.
+Rectangle spineBand_4 is #b58b45.
+Rectangle spineUp_5 is #3a1c1c.
+Rectangle spineBand_5 is #b58b45.
+Rectangle spineUp_6 is #24332a.
+Rectangle spineBand_6 is #b58b45.
+Rectangle spineUp_7 is #3d3220.
+Rectangle spineBand_7 is #b58b45.
+Rectangle spineUp_8 is #2a2433.
+Rectangle spineBand_8 is #b58b45.
+Polygon leaning is #33251a.
+Group roomGlow holds 13 objects.
+Rectangle desk is #3a2114.
+Rectangle deskTop is #6e4126.
+Rectangle deskEdge is #94603a.
+4 lines, woodGrain_0 to woodGrain_3, are all #24130b.
+Group deskGlow holds 13 objects.
+Rectangle book_0 is #5b2a2a.
+Rectangle pages_0 is #e6dcc2.
+Rectangle band_0 is #b58b45.
+Rectangle band2_0 is #b58b45.
+Rectangle book_1 is #2f4a3c.
+Rectangle pages_1 is #e6dcc2.
+Rectangle band_1 is #b58b45.
+Rectangle band2_1 is #b58b45.
+Rectangle book_2 is #6b5530.
+Rectangle pages_2 is #e6dcc2.
+Rectangle band_2 is #b58b45.
+Rectangle band2_2 is #b58b45.
+Polygon inkwell is #1c2b33.
+Rectangle inkNeck is #26394a.
+Line inkShine is white.
+Line quill is #d9cfb8.
+Polygon feather is #e8dfca.
+Circle dish is #b58b45.
+Circle dishTop is #d0a95c.
+Rectangle candle is #efe3c6.
+Rectangle candleS is #d4c4a0.
+Circle drip is #f8efd8.
+Rectangle drip2 is #f8efd8.
+Rectangle wick is #2a1a10.
+Group flameGlow holds 13 objects.
+Group flicker holds 2 objects.
+Circle shadow is black.
+38 polygons, wall_0_0_0 to wall_18_1_0, are all #dcecff.
+Rectangle cap_0 is #8a552c.
+38 polygons, wall_0_0_1 to wall_18_1_1, are all #dcecff.
+Rectangle cap_1 is #8a552c.
+Group underlay holds 14 objects.
+Group topSand holds 14 objects.
+150 circles, grain_0_0 to grain_0_14, are in different colours.
+Group lift holds 121 objects.
+Group shine holds 6 objects.
+roomGlow.pulse fades to 70%, starting at 0 s and taking 3 s, going back and forth forever.
+deskGlow.pulse fades to 70%, starting at 0 s and taking 3 s, going back and forth forever.
+flameGlow.pulse fades to 70%, starting at 0 s and taking 0.75 s, going back and forth forever.
+flicker scales to (0.88, 1.14), starting at 0 s and taking 0.25 s, going back and forth forever.
+flicker turns to 4 degrees, starting at 0 s and taking 0.75 s, going back and forth forever.
+shadow fades to 55%, starting at 0 s and taking 4.2 s.
+wall_0_0_0 moves to (457.7, 255.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_1_0_0 moves to (452.1, 245.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_2_0_0 moves to (446.6, 235.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_3_0_0 moves to (441.4, 225.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_4_0_0 moves to (436.5, 215.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_5_0_0 moves to (431.95, 205.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_6_0_0 moves to (427.9, 195.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_7_0_0 moves to (424.4, 185.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_8_0_0 moves to (421.5, 175.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_9_0_0 moves to (419.25, 165.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_10_0_0 moves to (417.65, 155.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_11_0_0 moves to (416.75, 145.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_12_0_0 moves to (416.6, 135.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_13_0_0 moves to (417.2, 125.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_14_0_0 moves to (418.5, 115.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_15_0_0 moves to (420.45, 105.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_16_0_0 moves to (423.1, 95.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_17_0_0 moves to (426.35, 85.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_18_0_0 moves to (430.15, 75.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_0_1_0 moves to (502.3, 255.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_1_1_0 moves to (507.9, 245.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_2_1_0 moves to (513.4, 235.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_3_1_0 moves to (518.6, 225.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_4_1_0 moves to (523.5, 215.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_5_1_0 moves to (528.05, 205.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_6_1_0 moves to (532.1, 195.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_7_1_0 moves to (535.6, 185.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_8_1_0 moves to (538.5, 175.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_9_1_0 moves to (540.75, 165.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_10_1_0 moves to (542.35, 155.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_11_1_0 moves to (543.25, 145.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_12_1_0 moves to (543.4, 135.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_13_1_0 moves to (542.8, 125.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_14_1_0 moves to (541.5, 115.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_15_1_0 moves to (539.55, 105.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_16_1_0 moves to (536.9, 95.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_17_1_0 moves to (533.65, 85.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_18_1_0 moves to (529.85, 75.5), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_0_0_1 moves to (459.2, 267), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_1_0_1 moves to (453.6, 277), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_2_0_1 moves to (448.1, 287), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_3_0_1 moves to (442.9, 297), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_4_0_1 moves to (438, 307), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_5_0_1 moves to (433.45, 317), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_6_0_1 moves to (429.4, 327), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_7_0_1 moves to (425.9, 337), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_8_0_1 moves to (423, 347), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_9_0_1 moves to (420.75, 357), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_10_0_1 moves to (419.15, 367), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_11_0_1 moves to (418.25, 377), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_12_0_1 moves to (418.1, 387), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_13_0_1 moves to (418.7, 397), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_14_0_1 moves to (420, 407), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_15_0_1 moves to (421.95, 417), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_16_0_1 moves to (424.6, 427), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_17_0_1 moves to (427.85, 437), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_18_0_1 moves to (431.65, 447), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_0_1_1 moves to (500.8, 267), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_1_1_1 moves to (506.4, 277), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_2_1_1 moves to (511.9, 287), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_3_1_1 moves to (517.1, 297), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_4_1_1 moves to (522, 307), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_5_1_1 moves to (526.55, 317), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_6_1_1 moves to (530.6, 327), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_7_1_1 moves to (534.1, 337), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_8_1_1 moves to (537, 347), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_9_1_1 moves to (539.25, 357), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_10_1_1 moves to (540.85, 367), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_11_1_1 moves to (541.75, 377), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_12_1_1 moves to (541.9, 387), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_13_1_1 moves to (541.3, 397), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_14_1_1 moves to (540, 407), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_15_1_1 moves to (538.05, 417), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_16_1_1 moves to (535.4, 427), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_17_1_1 moves to (532.15, 437), starting at 0 s and taking 0.05 s, going back and forth forever.
+wall_18_1_1 moves to (528.35, 447), starting at 0 s and taking 0.05 s, going back and forth forever.
+underlay fades to 0%, starting at 0 s and taking 3.6 s.
+topSand fades to 0%, starting at 0 s and taking 5.79 s.
+lift moves to (480, 262), starting at 0 s and taking 4.2 s.
+lift.turn turns to 0 degrees, starting at 0 s and taking 4.45 s.
+lift.turn.heapShape_0 fades to 0%, starting at 0 s and taking 4.19 s.
+lift.turn.packed_0 fades to 0%, starting at 0 s and taking 4.85 s.
+lift.turn.heapShape_1 fades to 0%, starting at 0 s and taking 10.19 s.
+lift.turn.packed_1 fades to 0%, starting at 0 s and taking 10.85 s.
+shine fades to 100%, starting at 0 s and taking 4.2 s.
+underlay fades to 100%, starting at 3.6 s and taking 0.4 s.
+underlay fades to 100%, starting at 4 s and taking 0.19 s.
+grain_0_0 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_1_0 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_2_0 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_3_0 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_4_0 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_5_0 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_6_0 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_7_0 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_8_0 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_0_1 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_1_1 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_2_1 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_3_1 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_4_1 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_5_1 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_6_1 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_7_1 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_8_1 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_9_1 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_0_2 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_1_2 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_2_2 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_3_2 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_4_2 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_5_2 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_6_2 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_7_2 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_8_2 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_9_2 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_10_2 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_0_3 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_1_3 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_2_3 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_3_3 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_4_3 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_5_3 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_6_3 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_7_3 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_8_3 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_9_3 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_0_4 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_1_4 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_2_4 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_3_4 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_4_4 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_5_4 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_6_4 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_7_4 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_8_4 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_9_4 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_10_4 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_0_5 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_1_5 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_2_5 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_3_5 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_4_5 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_5_5 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_6_5 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_7_5 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_8_5 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_9_5 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_10_5 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_11_5 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_0_6 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_1_6 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_2_6 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_3_6 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_4_6 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_5_6 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_6_6 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_7_6 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_8_6 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_9_6 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_10_6 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_0_7 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_1_7 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_2_7 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_3_7 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_4_7 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_5_7 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_6_7 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_7_7 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_8_7 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_9_7 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_10_7 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_11_7 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_0_8 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_1_8 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_2_8 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_3_8 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_4_8 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_5_8 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_6_8 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_7_8 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_8_8 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_9_8 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_10_8 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_11_8 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_12_8 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_0_9 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_1_9 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_2_9 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_3_9 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_4_9 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_5_9 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_6_9 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_7_9 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_8_9 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_9_9 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_10_9 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_11_9 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_0_10 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_1_10 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_2_10 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_3_10 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_4_10 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_5_10 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_6_10 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_7_10 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_8_10 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_9_10 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_10_10 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_11_10 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_12_10 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_0_11 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_1_11 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_2_11 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_3_11 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_4_11 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_5_11 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_6_11 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_7_11 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_8_11 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_9_11 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_10_11 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_11_11 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_0_12 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_1_12 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_2_12 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_3_12 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_4_12 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_5_12 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_6_12 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_7_12 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_8_12 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_9_12 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_10_12 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_0_13 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_1_13 fades to 0%, starting at 4 s and taking 0.2 s.
+grain_0_14 fades to 0%, starting at 4 s and taking 0.2 s.
+underlay fades to 0%, starting at 4.19 s and taking 0.01 s.
+lift.turn.heapShape_0 fades to 100%, starting at 4.19 s and taking 0.01 s.
+shadow fades to 15%, starting at 4.2 s and taking 0.3 s.
+underlay fades to 0%, starting at 4.2 s and taking 5.4 s.
+grain_0_0 moves to (512.4, 76.6), starting at 4.2 s and taking 1.6 s.
+grain_0_0 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_1_0 moves to (504.3, 76.6), starting at 4.2 s and taking 1.6 s.
+grain_1_0 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_2_0 moves to (496.2, 76.6), starting at 4.2 s and taking 1.6 s.
+grain_2_0 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_3_0 moves to (488.1, 76.6), starting at 4.2 s and taking 1.6 s.
+grain_3_0 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_4_0 moves to (480, 76.6), starting at 4.2 s and taking 1.6 s.
+grain_4_0 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_5_0 moves to (471.9, 76.6), starting at 4.2 s and taking 1.6 s.
+grain_5_0 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_6_0 moves to (463.8, 76.6), starting at 4.2 s and taking 1.6 s.
+grain_6_0 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_7_0 moves to (455.7, 76.6), starting at 4.2 s and taking 1.6 s.
+grain_7_0 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_8_0 moves to (447.6, 76.6), starting at 4.2 s and taking 1.6 s.
+grain_8_0 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_0_1 moves to (516.45, 83.62), starting at 4.2 s and taking 1.6 s.
+grain_0_1 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_1_1 moves to (508.35, 83.62), starting at 4.2 s and taking 1.6 s.
+grain_1_1 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_2_1 moves to (500.25, 83.62), starting at 4.2 s and taking 1.6 s.
+grain_2_1 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_3_1 moves to (492.15, 83.62), starting at 4.2 s and taking 1.6 s.
+grain_3_1 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_4_1 moves to (484.05, 83.62), starting at 4.2 s and taking 1.6 s.
+grain_4_1 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_5_1 moves to (475.95, 83.62), starting at 4.2 s and taking 1.6 s.
+grain_5_1 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_6_1 moves to (467.85, 83.62), starting at 4.2 s and taking 1.6 s.
+grain_6_1 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_7_1 moves to (459.75, 83.62), starting at 4.2 s and taking 1.6 s.
+grain_7_1 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_8_1 moves to (451.65, 83.62), starting at 4.2 s and taking 1.6 s.
+grain_8_1 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_9_1 moves to (443.55, 83.62), starting at 4.2 s and taking 1.6 s.
+grain_9_1 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_0_2 moves to (520.5, 90.63), starting at 4.2 s and taking 1.6 s.
+grain_0_2 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_1_2 moves to (512.4, 90.63), starting at 4.2 s and taking 1.6 s.
+grain_1_2 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_2_2 moves to (504.3, 90.63), starting at 4.2 s and taking 1.6 s.
+grain_2_2 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_3_2 moves to (496.2, 90.63), starting at 4.2 s and taking 1.6 s.
+grain_3_2 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_4_2 moves to (488.1, 90.63), starting at 4.2 s and taking 1.6 s.
+grain_4_2 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_5_2 moves to (480, 90.63), starting at 4.2 s and taking 1.6 s.
+grain_5_2 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_6_2 moves to (471.9, 90.63), starting at 4.2 s and taking 1.6 s.
+grain_6_2 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_7_2 moves to (463.8, 90.63), starting at 4.2 s and taking 1.6 s.
+grain_7_2 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_8_2 moves to (455.7, 90.63), starting at 4.2 s and taking 1.6 s.
+grain_8_2 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_9_2 moves to (447.6, 90.63), starting at 4.2 s and taking 1.6 s.
+grain_9_2 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_10_2 moves to (439.5, 90.63), starting at 4.2 s and taking 1.6 s.
+grain_10_2 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_0_3 moves to (516.45, 97.65), starting at 4.2 s and taking 1.6 s.
+grain_0_3 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_1_3 moves to (508.35, 97.65), starting at 4.2 s and taking 1.6 s.
+grain_1_3 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_2_3 moves to (500.25, 97.65), starting at 4.2 s and taking 1.6 s.
+grain_2_3 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_3_3 moves to (492.15, 97.65), starting at 4.2 s and taking 1.6 s.
+grain_3_3 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_4_3 moves to (484.05, 97.65), starting at 4.2 s and taking 1.6 s.
+grain_4_3 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_5_3 moves to (475.95, 97.65), starting at 4.2 s and taking 1.6 s.
+grain_5_3 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_6_3 moves to (467.85, 97.65), starting at 4.2 s and taking 1.6 s.
+grain_6_3 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_7_3 moves to (459.75, 97.65), starting at 4.2 s and taking 1.6 s.
+grain_7_3 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_8_3 moves to (451.65, 97.65), starting at 4.2 s and taking 1.6 s.
+grain_8_3 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_9_3 moves to (443.55, 97.65), starting at 4.2 s and taking 1.6 s.
+grain_9_3 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_0_4 moves to (520.5, 104.66), starting at 4.2 s and taking 1.6 s.
+grain_0_4 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_1_4 moves to (512.4, 104.66), starting at 4.2 s and taking 1.6 s.
+grain_1_4 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_2_4 moves to (504.3, 104.66), starting at 4.2 s and taking 1.6 s.
+grain_2_4 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_3_4 moves to (496.2, 104.66), starting at 4.2 s and taking 1.6 s.
+grain_3_4 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_4_4 moves to (488.1, 104.66), starting at 4.2 s and taking 1.6 s.
+grain_4_4 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_5_4 moves to (480, 104.66), starting at 4.2 s and taking 1.6 s.
+grain_5_4 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_6_4 moves to (471.9, 104.66), starting at 4.2 s and taking 1.6 s.
+grain_6_4 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_7_4 moves to (463.8, 104.66), starting at 4.2 s and taking 1.6 s.
+grain_7_4 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_8_4 moves to (455.7, 104.66), starting at 4.2 s and taking 1.6 s.
+grain_8_4 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_9_4 moves to (447.6, 104.66), starting at 4.2 s and taking 1.6 s.
+grain_9_4 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_10_4 moves to (439.5, 104.66), starting at 4.2 s and taking 1.6 s.
+grain_10_4 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_0_5 moves to (524.55, 111.67), starting at 4.2 s and taking 1.6 s.
+grain_0_5 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_1_5 moves to (516.45, 111.67), starting at 4.2 s and taking 1.6 s.
+grain_1_5 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_2_5 moves to (508.35, 111.67), starting at 4.2 s and taking 1.6 s.
+grain_2_5 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_3_5 moves to (500.25, 111.67), starting at 4.2 s and taking 1.6 s.
+grain_3_5 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_4_5 moves to (492.15, 111.67), starting at 4.2 s and taking 1.6 s.
+grain_4_5 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_5_5 moves to (484.05, 111.67), starting at 4.2 s and taking 1.6 s.
+grain_5_5 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_6_5 moves to (475.95, 111.67), starting at 4.2 s and taking 1.6 s.
+grain_6_5 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_7_5 moves to (467.85, 111.67), starting at 4.2 s and taking 1.6 s.
+grain_7_5 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_8_5 moves to (459.75, 111.67), starting at 4.2 s and taking 1.6 s.
+grain_8_5 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_9_5 moves to (451.65, 111.67), starting at 4.2 s and taking 1.6 s.
+grain_9_5 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_10_5 moves to (443.55, 111.67), starting at 4.2 s and taking 1.6 s.
+grain_10_5 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_11_5 moves to (435.45, 111.67), starting at 4.2 s and taking 1.6 s.
+grain_11_5 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_0_6 moves to (520.5, 118.69), starting at 4.2 s and taking 1.6 s.
+grain_0_6 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_1_6 moves to (512.4, 118.69), starting at 4.2 s and taking 1.6 s.
+grain_1_6 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_2_6 moves to (504.3, 118.69), starting at 4.2 s and taking 1.6 s.
+grain_2_6 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_3_6 moves to (496.2, 118.69), starting at 4.2 s and taking 1.6 s.
+grain_3_6 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_4_6 moves to (488.1, 118.69), starting at 4.2 s and taking 1.6 s.
+grain_4_6 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_5_6 moves to (480, 118.69), starting at 4.2 s and taking 1.6 s.
+grain_5_6 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_6_6 moves to (471.9, 118.69), starting at 4.2 s and taking 1.6 s.
+grain_6_6 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_7_6 moves to (463.8, 118.69), starting at 4.2 s and taking 1.6 s.
+grain_7_6 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_8_6 moves to (455.7, 118.69), starting at 4.2 s and taking 1.6 s.
+grain_8_6 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_9_6 moves to (447.6, 118.69), starting at 4.2 s and taking 1.6 s.
+grain_9_6 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_10_6 moves to (439.5, 118.69), starting at 4.2 s and taking 1.6 s.
+grain_10_6 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_0_7 moves to (524.55, 125.7), starting at 4.2 s and taking 1.6 s.
+grain_0_7 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_1_7 moves to (516.45, 125.7), starting at 4.2 s and taking 1.6 s.
+grain_1_7 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_2_7 moves to (508.35, 125.7), starting at 4.2 s and taking 1.6 s.
+grain_2_7 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_3_7 moves to (500.25, 125.7), starting at 4.2 s and taking 1.6 s.
+grain_3_7 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_4_7 moves to (492.15, 125.7), starting at 4.2 s and taking 1.6 s.
+grain_4_7 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_5_7 moves to (484.05, 125.7), starting at 4.2 s and taking 1.6 s.
+grain_5_7 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_6_7 moves to (475.95, 125.7), starting at 4.2 s and taking 1.6 s.
+grain_6_7 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_7_7 moves to (467.85, 125.7), starting at 4.2 s and taking 1.6 s.
+grain_7_7 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_8_7 moves to (459.75, 125.7), starting at 4.2 s and taking 1.6 s.
+grain_8_7 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_9_7 moves to (451.65, 125.7), starting at 4.2 s and taking 1.6 s.
+grain_9_7 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_10_7 moves to (443.55, 125.7), starting at 4.2 s and taking 1.6 s.
+grain_10_7 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_11_7 moves to (435.45, 125.7), starting at 4.2 s and taking 1.6 s.
+grain_11_7 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_0_8 moves to (528.6, 132.72), starting at 4.2 s and taking 1.6 s.
+grain_0_8 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_1_8 moves to (520.5, 132.72), starting at 4.2 s and taking 1.6 s.
+grain_1_8 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_2_8 moves to (512.4, 132.72), starting at 4.2 s and taking 1.6 s.
+grain_2_8 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_3_8 moves to (504.3, 132.72), starting at 4.2 s and taking 1.6 s.
+grain_3_8 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_4_8 moves to (496.2, 132.72), starting at 4.2 s and taking 1.6 s.
+grain_4_8 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_5_8 moves to (488.1, 132.72), starting at 4.2 s and taking 1.6 s.
+grain_5_8 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_6_8 moves to (480, 132.72), starting at 4.2 s and taking 1.6 s.
+grain_6_8 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_7_8 moves to (471.9, 132.72), starting at 4.2 s and taking 1.6 s.
+grain_7_8 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_8_8 moves to (463.8, 132.72), starting at 4.2 s and taking 1.6 s.
+grain_8_8 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_9_8 moves to (455.7, 132.72), starting at 4.2 s and taking 1.6 s.
+grain_9_8 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_10_8 moves to (447.6, 132.72), starting at 4.2 s and taking 1.6 s.
+grain_10_8 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_11_8 moves to (439.5, 132.72), starting at 4.2 s and taking 1.6 s.
+grain_11_8 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_12_8 moves to (431.4, 132.72), starting at 4.2 s and taking 1.6 s.
+grain_12_8 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_0_9 moves to (524.55, 139.73), starting at 4.2 s and taking 1.6 s.
+grain_0_9 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_1_9 moves to (516.45, 139.73), starting at 4.2 s and taking 1.6 s.
+grain_1_9 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_2_9 moves to (508.35, 139.73), starting at 4.2 s and taking 1.6 s.
+grain_2_9 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_3_9 moves to (500.25, 139.73), starting at 4.2 s and taking 1.6 s.
+grain_3_9 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_4_9 moves to (492.15, 139.73), starting at 4.2 s and taking 1.6 s.
+grain_4_9 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_5_9 moves to (484.05, 139.73), starting at 4.2 s and taking 1.6 s.
+grain_5_9 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_6_9 moves to (475.95, 139.73), starting at 4.2 s and taking 1.6 s.
+grain_6_9 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_7_9 moves to (467.85, 139.73), starting at 4.2 s and taking 1.6 s.
+grain_7_9 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_8_9 moves to (459.75, 139.73), starting at 4.2 s and taking 1.6 s.
+grain_8_9 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_9_9 moves to (451.65, 139.73), starting at 4.2 s and taking 1.6 s.
+grain_9_9 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_10_9 moves to (443.55, 139.73), starting at 4.2 s and taking 1.6 s.
+grain_10_9 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_11_9 moves to (435.45, 139.73), starting at 4.2 s and taking 1.6 s.
+grain_11_9 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_0_10 moves to (528.6, 146.75), starting at 4.2 s and taking 1.6 s.
+grain_0_10 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_1_10 moves to (520.5, 146.75), starting at 4.2 s and taking 1.6 s.
+grain_1_10 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_2_10 moves to (512.4, 146.75), starting at 4.2 s and taking 1.6 s.
+grain_2_10 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_3_10 moves to (504.3, 146.75), starting at 4.2 s and taking 1.6 s.
+grain_3_10 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_4_10 moves to (496.2, 146.75), starting at 4.2 s and taking 1.6 s.
+grain_4_10 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_5_10 moves to (488.1, 146.75), starting at 4.2 s and taking 1.6 s.
+grain_5_10 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_6_10 moves to (480, 146.75), starting at 4.2 s and taking 1.6 s.
+grain_6_10 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_7_10 moves to (471.9, 146.75), starting at 4.2 s and taking 1.6 s.
+grain_7_10 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_8_10 moves to (463.8, 146.75), starting at 4.2 s and taking 1.6 s.
+grain_8_10 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_9_10 moves to (455.7, 146.75), starting at 4.2 s and taking 1.6 s.
+grain_9_10 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_10_10 moves to (447.6, 146.75), starting at 4.2 s and taking 1.6 s.
+grain_10_10 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_11_10 moves to (439.5, 146.75), starting at 4.2 s and taking 1.6 s.
+grain_11_10 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_12_10 moves to (431.4, 146.75), starting at 4.2 s and taking 1.6 s.
+grain_12_10 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_0_11 moves to (524.55, 153.76), starting at 4.2 s and taking 1.6 s.
+grain_0_11 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_1_11 moves to (516.45, 153.76), starting at 4.2 s and taking 1.6 s.
+grain_1_11 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_2_11 moves to (508.35, 153.76), starting at 4.2 s and taking 1.6 s.
+grain_2_11 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_3_11 moves to (500.25, 153.76), starting at 4.2 s and taking 1.6 s.
+grain_3_11 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_4_11 moves to (492.15, 153.76), starting at 4.2 s and taking 1.6 s.
+grain_4_11 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_5_11 moves to (484.05, 153.76), starting at 4.2 s and taking 1.6 s.
+grain_5_11 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_6_11 moves to (475.95, 153.76), starting at 4.2 s and taking 1.6 s.
+grain_6_11 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_7_11 moves to (467.85, 153.76), starting at 4.2 s and taking 1.6 s.
+grain_7_11 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_8_11 moves to (459.75, 153.76), starting at 4.2 s and taking 1.6 s.
+grain_8_11 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_9_11 moves to (451.65, 153.76), starting at 4.2 s and taking 1.6 s.
+grain_9_11 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_10_11 moves to (443.55, 153.76), starting at 4.2 s and taking 1.6 s.
+grain_10_11 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_11_11 moves to (435.45, 153.76), starting at 4.2 s and taking 1.6 s.
+grain_11_11 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_0_12 moves to (520.5, 160.78), starting at 4.2 s and taking 1.6 s.
+grain_0_12 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_1_12 moves to (512.4, 160.78), starting at 4.2 s and taking 1.6 s.
+grain_1_12 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_2_12 moves to (504.3, 160.78), starting at 4.2 s and taking 1.6 s.
+grain_2_12 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_3_12 moves to (496.2, 160.78), starting at 4.2 s and taking 1.6 s.
+grain_3_12 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_4_12 moves to (488.1, 160.78), starting at 4.2 s and taking 1.6 s.
+grain_4_12 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_5_12 moves to (480, 160.78), starting at 4.2 s and taking 1.6 s.
+grain_5_12 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_6_12 moves to (471.9, 160.78), starting at 4.2 s and taking 1.6 s.
+grain_6_12 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_7_12 moves to (463.8, 160.78), starting at 4.2 s and taking 1.6 s.
+grain_7_12 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_8_12 moves to (455.7, 160.78), starting at 4.2 s and taking 1.6 s.
+grain_8_12 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_9_12 moves to (447.6, 160.78), starting at 4.2 s and taking 1.6 s.
+grain_9_12 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_10_12 moves to (439.5, 160.78), starting at 4.2 s and taking 1.6 s.
+grain_10_12 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_0_13 moves to (484.05, 167.8), starting at 4.2 s and taking 1.6 s.
+grain_0_13 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_1_13 moves to (475.95, 167.8), starting at 4.2 s and taking 1.6 s.
+grain_1_13 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+grain_0_14 moves to (480, 174.81), starting at 4.2 s and taking 1.6 s.
+grain_0_14 turns to 0 degrees, starting at 4.2 s and taking 1.6 s.
+lift moves to (480, 222), starting at 4.2 s and taking 0.3 s.
+lift.turn.heapShape_0 fades to 100%, starting at 4.2 s and taking 0.66 s.
+shine fades to 0%, starting at 4.2 s and taking 0.25 s.
+lift.turn turns to 180 degrees, starting at 4.45 s and taking 1 s.
+shine fades to 0%, starting at 4.45 s and taking 1 s.
+shadow fades to 15%, starting at 4.5 s and taking 0.95 s.
+lift moves to (480, 222), starting at 4.5 s and taking 0.95 s.
+lift.turn.packed_0 fades to 100%, starting at 4.85 s and taking 0.01 s.
+lift.turn.heapShape_0 fades to 0%, starting at 4.86 s and taking 0.1 s.
+lift.turn.packed_0 scales to (1, 1), starting at 4.86 s and taking 0.4 s.
+lift.turn.packed_0 moves to (0, 136.5), starting at 4.86 s and taking 0.4 s.
+lift.turn.packed_0 fades to 100%, starting at 5.26 s and taking 0.53 s.
+shadow fades to 55%, starting at 5.45 s and taking 0.3 s.
+lift moves to (480, 262), starting at 5.45 s and taking 0.3 s.
+lift.turn turns to 180 degrees, starting at 5.45 s and taking 5 s.
+shine fades to 100%, starting at 5.45 s and taking 0.3 s.
+shadow fades to 55%, starting at 5.75 s and taking 4.45 s.
+lift moves to (480, 262), starting at 5.75 s and taking 4.45 s.
+shine fades to 100%, starting at 5.75 s and taking 4.45 s.
+topSand fades to 100%, starting at 5.79 s and taking 0.01 s.
+lift.turn.packed_0 fades to 0%, starting at 5.79 s and taking 0.01 s.
+topSand fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_0_0 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_0_0 moves to (512.4, 76.6), starting at 5.8 s and taking 0.2 s.
+grain_1_0 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_1_0 moves to (504.3, 76.6), starting at 5.8 s and taking 0.2 s.
+grain_2_0 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_2_0 moves to (496.2, 76.6), starting at 5.8 s and taking 0.2 s.
+grain_3_0 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_3_0 moves to (488.1, 76.6), starting at 5.8 s and taking 0.2 s.
+grain_4_0 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_4_0 moves to (480, 76.6), starting at 5.8 s and taking 0.2 s.
+grain_5_0 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_5_0 moves to (471.9, 76.6), starting at 5.8 s and taking 0.2 s.
+grain_6_0 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_6_0 moves to (463.8, 76.6), starting at 5.8 s and taking 0.2 s.
+grain_7_0 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_7_0 moves to (455.7, 76.6), starting at 5.8 s and taking 0.2 s.
+grain_8_0 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_8_0 moves to (447.6, 76.6), starting at 5.8 s and taking 0.2 s.
+grain_0_1 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_0_1 moves to (516.45, 83.62), starting at 5.8 s and taking 0.2 s.
+grain_1_1 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_1_1 moves to (508.35, 83.62), starting at 5.8 s and taking 0.2 s.
+grain_2_1 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_2_1 moves to (500.25, 83.62), starting at 5.8 s and taking 0.2 s.
+grain_3_1 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_3_1 moves to (492.15, 83.62), starting at 5.8 s and taking 0.2 s.
+grain_4_1 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_4_1 moves to (484.05, 83.62), starting at 5.8 s and taking 0.2 s.
+grain_5_1 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_5_1 moves to (475.95, 83.62), starting at 5.8 s and taking 0.2 s.
+grain_6_1 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_6_1 moves to (467.85, 83.62), starting at 5.8 s and taking 0.2 s.
+grain_7_1 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_7_1 moves to (459.75, 83.62), starting at 5.8 s and taking 0.2 s.
+grain_8_1 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_8_1 moves to (451.65, 83.62), starting at 5.8 s and taking 0.2 s.
+grain_9_1 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_9_1 moves to (443.55, 83.62), starting at 5.8 s and taking 0.2 s.
+grain_0_2 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_0_2 moves to (520.5, 90.63), starting at 5.8 s and taking 0.2 s.
+grain_1_2 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_1_2 moves to (512.4, 90.63), starting at 5.8 s and taking 0.2 s.
+grain_2_2 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_2_2 moves to (504.3, 90.63), starting at 5.8 s and taking 0.2 s.
+grain_3_2 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_3_2 moves to (496.2, 90.63), starting at 5.8 s and taking 0.2 s.
+grain_4_2 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_4_2 moves to (488.1, 90.63), starting at 5.8 s and taking 0.2 s.
+grain_5_2 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_5_2 moves to (480, 90.63), starting at 5.8 s and taking 0.2 s.
+grain_6_2 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_6_2 moves to (471.9, 90.63), starting at 5.8 s and taking 0.2 s.
+grain_7_2 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_7_2 moves to (463.8, 90.63), starting at 5.8 s and taking 0.2 s.
+grain_8_2 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_8_2 moves to (455.7, 90.63), starting at 5.8 s and taking 0.2 s.
+grain_9_2 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_9_2 moves to (447.6, 90.63), starting at 5.8 s and taking 0.2 s.
+grain_10_2 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_10_2 moves to (439.5, 90.63), starting at 5.8 s and taking 0.2 s.
+grain_0_3 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_0_3 moves to (516.45, 97.65), starting at 5.8 s and taking 0.2 s.
+grain_1_3 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_1_3 moves to (508.35, 97.65), starting at 5.8 s and taking 0.2 s.
+grain_2_3 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_2_3 moves to (500.25, 97.65), starting at 5.8 s and taking 0.2 s.
+grain_3_3 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_3_3 moves to (492.15, 97.65), starting at 5.8 s and taking 0.2 s.
+grain_4_3 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_4_3 moves to (484.05, 97.65), starting at 5.8 s and taking 0.2 s.
+grain_5_3 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_5_3 moves to (475.95, 97.65), starting at 5.8 s and taking 0.2 s.
+grain_6_3 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_6_3 moves to (467.85, 97.65), starting at 5.8 s and taking 0.2 s.
+grain_7_3 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_7_3 moves to (459.75, 97.65), starting at 5.8 s and taking 0.2 s.
+grain_8_3 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_8_3 moves to (451.65, 97.65), starting at 5.8 s and taking 0.2 s.
+grain_9_3 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_9_3 moves to (443.55, 97.65), starting at 5.8 s and taking 0.2 s.
+grain_0_4 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_0_4 moves to (520.5, 104.66), starting at 5.8 s and taking 0.2 s.
+grain_1_4 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_1_4 moves to (512.4, 104.66), starting at 5.8 s and taking 0.2 s.
+grain_2_4 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_2_4 moves to (504.3, 104.66), starting at 5.8 s and taking 0.2 s.
+grain_3_4 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_3_4 moves to (496.2, 104.66), starting at 5.8 s and taking 0.2 s.
+grain_4_4 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_4_4 moves to (488.1, 104.66), starting at 5.8 s and taking 0.2 s.
+grain_5_4 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_5_4 moves to (480, 104.66), starting at 5.8 s and taking 0.2 s.
+grain_6_4 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_6_4 moves to (471.9, 104.66), starting at 5.8 s and taking 0.2 s.
+grain_7_4 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_7_4 moves to (463.8, 104.66), starting at 5.8 s and taking 0.2 s.
+grain_8_4 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_8_4 moves to (455.7, 104.66), starting at 5.8 s and taking 0.2 s.
+grain_9_4 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_9_4 moves to (447.6, 104.66), starting at 5.8 s and taking 0.2 s.
+grain_10_4 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_10_4 moves to (439.5, 104.66), starting at 5.8 s and taking 0.2 s.
+grain_0_5 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_0_5 moves to (524.55, 111.67), starting at 5.8 s and taking 0.2 s.
+grain_1_5 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_1_5 moves to (516.45, 111.67), starting at 5.8 s and taking 0.2 s.
+grain_2_5 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_2_5 moves to (508.35, 111.67), starting at 5.8 s and taking 0.2 s.
+grain_3_5 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_3_5 moves to (500.25, 111.67), starting at 5.8 s and taking 0.2 s.
+grain_4_5 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_4_5 moves to (492.15, 111.67), starting at 5.8 s and taking 0.2 s.
+grain_5_5 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_5_5 moves to (484.05, 111.67), starting at 5.8 s and taking 0.2 s.
+grain_6_5 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_6_5 moves to (475.95, 111.67), starting at 5.8 s and taking 0.2 s.
+grain_7_5 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_7_5 moves to (467.85, 111.67), starting at 5.8 s and taking 0.2 s.
+grain_8_5 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_8_5 moves to (459.75, 111.67), starting at 5.8 s and taking 0.2 s.
+grain_9_5 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_9_5 moves to (451.65, 111.67), starting at 5.8 s and taking 0.2 s.
+grain_10_5 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_10_5 moves to (443.55, 111.67), starting at 5.8 s and taking 0.2 s.
+grain_11_5 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_11_5 moves to (435.45, 111.67), starting at 5.8 s and taking 0.2 s.
+grain_0_6 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_0_6 moves to (520.5, 118.69), starting at 5.8 s and taking 0.2 s.
+grain_1_6 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_1_6 moves to (512.4, 118.69), starting at 5.8 s and taking 0.2 s.
+grain_2_6 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_2_6 moves to (504.3, 118.69), starting at 5.8 s and taking 0.2 s.
+grain_3_6 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_3_6 moves to (496.2, 118.69), starting at 5.8 s and taking 0.2 s.
+grain_4_6 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_4_6 moves to (488.1, 118.69), starting at 5.8 s and taking 0.2 s.
+grain_5_6 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_5_6 moves to (480, 118.69), starting at 5.8 s and taking 0.2 s.
+grain_6_6 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_6_6 moves to (471.9, 118.69), starting at 5.8 s and taking 0.2 s.
+grain_7_6 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_7_6 moves to (463.8, 118.69), starting at 5.8 s and taking 0.2 s.
+grain_8_6 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_8_6 moves to (455.7, 118.69), starting at 5.8 s and taking 0.2 s.
+grain_9_6 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_9_6 moves to (447.6, 118.69), starting at 5.8 s and taking 0.2 s.
+grain_10_6 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_10_6 moves to (439.5, 118.69), starting at 5.8 s and taking 0.2 s.
+grain_0_7 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_0_7 moves to (524.55, 125.7), starting at 5.8 s and taking 0.2 s.
+grain_1_7 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_1_7 moves to (516.45, 125.7), starting at 5.8 s and taking 0.2 s.
+grain_2_7 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_2_7 moves to (508.35, 125.7), starting at 5.8 s and taking 0.2 s.
+grain_3_7 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_3_7 moves to (500.25, 125.7), starting at 5.8 s and taking 0.2 s.
+grain_4_7 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_4_7 moves to (492.15, 125.7), starting at 5.8 s and taking 0.2 s.
+grain_5_7 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_5_7 moves to (484.05, 125.7), starting at 5.8 s and taking 0.2 s.
+grain_6_7 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_6_7 moves to (475.95, 125.7), starting at 5.8 s and taking 0.2 s.
+grain_7_7 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_7_7 moves to (467.85, 125.7), starting at 5.8 s and taking 0.2 s.
+grain_8_7 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_8_7 moves to (459.75, 125.7), starting at 5.8 s and taking 0.2 s.
+grain_9_7 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_9_7 moves to (451.65, 125.7), starting at 5.8 s and taking 0.2 s.
+grain_10_7 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_10_7 moves to (443.55, 125.7), starting at 5.8 s and taking 0.2 s.
+grain_11_7 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_11_7 moves to (435.45, 125.7), starting at 5.8 s and taking 0.2 s.
+grain_0_8 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_0_8 moves to (528.6, 132.72), starting at 5.8 s and taking 0.2 s.
+grain_1_8 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_1_8 moves to (520.5, 132.72), starting at 5.8 s and taking 0.2 s.
+grain_2_8 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_2_8 moves to (512.4, 132.72), starting at 5.8 s and taking 0.2 s.
+grain_3_8 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_3_8 moves to (504.3, 132.72), starting at 5.8 s and taking 0.2 s.
+grain_4_8 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_4_8 moves to (496.2, 132.72), starting at 5.8 s and taking 0.2 s.
+grain_5_8 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_5_8 moves to (488.1, 132.72), starting at 5.8 s and taking 0.2 s.
+grain_6_8 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_6_8 moves to (480, 132.72), starting at 5.8 s and taking 0.2 s.
+grain_7_8 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_7_8 moves to (471.9, 132.72), starting at 5.8 s and taking 0.2 s.
+grain_8_8 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_8_8 moves to (463.8, 132.72), starting at 5.8 s and taking 0.2 s.
+grain_9_8 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_9_8 moves to (455.7, 132.72), starting at 5.8 s and taking 0.2 s.
+grain_10_8 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_10_8 moves to (447.6, 132.72), starting at 5.8 s and taking 0.2 s.
+grain_11_8 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_11_8 moves to (439.5, 132.72), starting at 5.8 s and taking 0.2 s.
+grain_12_8 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_12_8 moves to (431.4, 132.72), starting at 5.8 s and taking 0.2 s.
+grain_0_9 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_0_9 moves to (524.55, 139.73), starting at 5.8 s and taking 0.2 s.
+grain_1_9 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_1_9 moves to (516.45, 139.73), starting at 5.8 s and taking 0.2 s.
+grain_2_9 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_2_9 moves to (508.35, 139.73), starting at 5.8 s and taking 0.2 s.
+grain_3_9 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_3_9 moves to (500.25, 139.73), starting at 5.8 s and taking 0.2 s.
+grain_4_9 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_4_9 moves to (492.15, 139.73), starting at 5.8 s and taking 0.2 s.
+grain_5_9 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_5_9 moves to (484.05, 139.73), starting at 5.8 s and taking 0.2 s.
+grain_6_9 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_6_9 moves to (475.95, 139.73), starting at 5.8 s and taking 0.2 s.
+grain_7_9 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_7_9 moves to (467.85, 139.73), starting at 5.8 s and taking 0.2 s.
+grain_8_9 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_8_9 moves to (459.75, 139.73), starting at 5.8 s and taking 0.2 s.
+grain_9_9 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_9_9 moves to (451.65, 139.73), starting at 5.8 s and taking 0.2 s.
+grain_10_9 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_10_9 moves to (443.55, 139.73), starting at 5.8 s and taking 0.2 s.
+grain_11_9 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_11_9 moves to (435.45, 139.73), starting at 5.8 s and taking 0.2 s.
+grain_0_10 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_0_10 moves to (528.6, 146.75), starting at 5.8 s and taking 0.2 s.
+grain_1_10 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_1_10 moves to (520.5, 146.75), starting at 5.8 s and taking 0.2 s.
+grain_2_10 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_2_10 moves to (512.4, 146.75), starting at 5.8 s and taking 0.2 s.
+grain_3_10 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_3_10 moves to (504.3, 146.75), starting at 5.8 s and taking 0.2 s.
+grain_4_10 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_4_10 moves to (496.2, 146.75), starting at 5.8 s and taking 0.2 s.
+grain_5_10 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_5_10 moves to (488.1, 146.75), starting at 5.8 s and taking 0.2 s.
+grain_6_10 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_6_10 moves to (480, 146.75), starting at 5.8 s and taking 0.2 s.
+grain_7_10 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_7_10 moves to (471.9, 146.75), starting at 5.8 s and taking 0.2 s.
+grain_8_10 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_8_10 moves to (463.8, 146.75), starting at 5.8 s and taking 0.2 s.
+grain_9_10 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_9_10 moves to (455.7, 146.75), starting at 5.8 s and taking 0.2 s.
+grain_10_10 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_10_10 moves to (447.6, 146.75), starting at 5.8 s and taking 0.2 s.
+grain_11_10 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_11_10 moves to (439.5, 146.75), starting at 5.8 s and taking 0.2 s.
+grain_12_10 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_12_10 moves to (431.4, 146.75), starting at 5.8 s and taking 0.2 s.
+grain_0_11 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_0_11 moves to (524.55, 153.76), starting at 5.8 s and taking 0.2 s.
+grain_1_11 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_1_11 moves to (516.45, 153.76), starting at 5.8 s and taking 0.2 s.
+grain_2_11 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_2_11 moves to (508.35, 153.76), starting at 5.8 s and taking 0.2 s.
+grain_3_11 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_3_11 moves to (500.25, 153.76), starting at 5.8 s and taking 0.2 s.
+grain_4_11 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_4_11 moves to (492.15, 153.76), starting at 5.8 s and taking 0.2 s.
+grain_5_11 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_5_11 moves to (484.05, 153.76), starting at 5.8 s and taking 0.2 s.
+grain_6_11 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_6_11 moves to (475.95, 153.76), starting at 5.8 s and taking 0.2 s.
+grain_7_11 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_7_11 moves to (467.85, 153.76), starting at 5.8 s and taking 0.2 s.
+grain_8_11 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_8_11 moves to (459.75, 153.76), starting at 5.8 s and taking 0.2 s.
+grain_9_11 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_9_11 moves to (451.65, 153.76), starting at 5.8 s and taking 0.2 s.
+grain_10_11 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_10_11 moves to (443.55, 153.76), starting at 5.8 s and taking 0.2 s.
+grain_11_11 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_11_11 moves to (435.45, 153.76), starting at 5.8 s and taking 0.2 s.
+grain_0_12 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_0_12 moves to (520.5, 160.78), starting at 5.8 s and taking 0.2 s.
+grain_1_12 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_1_12 moves to (512.4, 160.78), starting at 5.8 s and taking 0.2 s.
+grain_2_12 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_2_12 moves to (504.3, 160.78), starting at 5.8 s and taking 0.2 s.
+grain_3_12 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_3_12 moves to (496.2, 160.78), starting at 5.8 s and taking 0.2 s.
+grain_4_12 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_4_12 moves to (488.1, 160.78), starting at 5.8 s and taking 0.2 s.
+grain_5_12 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_5_12 moves to (480, 160.78), starting at 5.8 s and taking 0.2 s.
+grain_6_12 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_6_12 moves to (471.9, 160.78), starting at 5.8 s and taking 0.2 s.
+grain_7_12 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_7_12 moves to (463.8, 160.78), starting at 5.8 s and taking 0.2 s.
+grain_8_12 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_8_12 moves to (455.7, 160.78), starting at 5.8 s and taking 0.2 s.
+grain_9_12 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_9_12 moves to (447.6, 160.78), starting at 5.8 s and taking 0.2 s.
+grain_10_12 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_10_12 moves to (439.5, 160.78), starting at 5.8 s and taking 0.2 s.
+grain_0_13 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_0_13 moves to (484.05, 167.8), starting at 5.8 s and taking 0.2 s.
+grain_1_13 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_1_13 moves to (475.95, 167.8), starting at 5.8 s and taking 0.2 s.
+grain_0_14 fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_0_14 moves to (480, 174.81), starting at 5.8 s and taking 0.2 s.
+topSand fades to 0%, starting at 5.9 s and taking 0.1 s.
+topSand fades to 0%, starting at 6 s and taking 5.77 s.
+underlay fades to 100%, starting at 9.6 s and taking 0.4 s.
+underlay fades to 100%, starting at 10 s and taking 0.19 s.
+grain_0_0 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_1_0 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_2_0 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_3_0 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_4_0 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_5_0 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_6_0 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_7_0 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_8_0 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_0_1 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_1_1 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_2_1 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_3_1 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_4_1 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_5_1 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_6_1 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_7_1 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_8_1 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_9_1 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_0_2 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_1_2 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_2_2 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_3_2 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_4_2 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_5_2 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_6_2 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_7_2 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_8_2 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_9_2 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_10_2 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_0_3 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_1_3 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_2_3 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_3_3 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_4_3 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_5_3 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_6_3 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_7_3 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_8_3 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_9_3 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_0_4 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_1_4 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_2_4 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_3_4 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_4_4 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_5_4 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_6_4 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_7_4 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_8_4 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_9_4 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_10_4 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_0_5 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_1_5 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_2_5 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_3_5 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_4_5 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_5_5 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_6_5 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_7_5 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_8_5 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_9_5 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_10_5 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_11_5 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_0_6 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_1_6 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_2_6 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_3_6 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_4_6 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_5_6 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_6_6 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_7_6 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_8_6 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_9_6 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_10_6 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_0_7 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_1_7 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_2_7 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_3_7 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_4_7 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_5_7 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_6_7 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_7_7 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_8_7 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_9_7 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_10_7 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_11_7 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_0_8 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_1_8 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_2_8 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_3_8 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_4_8 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_5_8 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_6_8 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_7_8 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_8_8 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_9_8 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_10_8 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_11_8 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_12_8 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_0_9 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_1_9 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_2_9 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_3_9 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_4_9 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_5_9 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_6_9 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_7_9 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_8_9 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_9_9 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_10_9 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_11_9 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_0_10 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_1_10 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_2_10 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_3_10 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_4_10 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_5_10 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_6_10 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_7_10 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_8_10 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_9_10 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_10_10 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_11_10 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_12_10 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_0_11 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_1_11 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_2_11 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_3_11 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_4_11 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_5_11 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_6_11 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_7_11 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_8_11 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_9_11 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_10_11 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_11_11 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_0_12 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_1_12 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_2_12 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_3_12 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_4_12 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_5_12 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_6_12 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_7_12 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_8_12 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_9_12 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_10_12 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_0_13 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_1_13 fades to 0%, starting at 10 s and taking 0.2 s.
+grain_0_14 fades to 0%, starting at 10 s and taking 0.2 s.
+underlay fades to 0%, starting at 10.19 s and taking 0.01 s.
+lift.turn.heapShape_1 fades to 100%, starting at 10.19 s and taking 0.01 s.
+shadow fades to 15%, starting at 10.2 s and taking 0.3 s.
+grain_0_0 moves to (447.6, 76.6), starting at 10.2 s and taking 1.58 s.
+grain_0_0 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_1_0 moves to (455.7, 76.6), starting at 10.2 s and taking 1.58 s.
+grain_1_0 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_2_0 moves to (463.8, 76.6), starting at 10.2 s and taking 1.58 s.
+grain_2_0 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_3_0 moves to (471.9, 76.6), starting at 10.2 s and taking 1.58 s.
+grain_3_0 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_4_0 moves to (480, 76.6), starting at 10.2 s and taking 1.58 s.
+grain_4_0 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_5_0 moves to (488.1, 76.6), starting at 10.2 s and taking 1.58 s.
+grain_5_0 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_6_0 moves to (496.2, 76.6), starting at 10.2 s and taking 1.58 s.
+grain_6_0 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_7_0 moves to (504.3, 76.6), starting at 10.2 s and taking 1.58 s.
+grain_7_0 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_8_0 moves to (512.4, 76.6), starting at 10.2 s and taking 1.58 s.
+grain_8_0 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_0_1 moves to (443.55, 83.62), starting at 10.2 s and taking 1.58 s.
+grain_0_1 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_1_1 moves to (451.65, 83.62), starting at 10.2 s and taking 1.58 s.
+grain_1_1 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_2_1 moves to (459.75, 83.62), starting at 10.2 s and taking 1.58 s.
+grain_2_1 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_3_1 moves to (467.85, 83.62), starting at 10.2 s and taking 1.58 s.
+grain_3_1 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_4_1 moves to (475.95, 83.62), starting at 10.2 s and taking 1.58 s.
+grain_4_1 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_5_1 moves to (484.05, 83.62), starting at 10.2 s and taking 1.58 s.
+grain_5_1 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_6_1 moves to (492.15, 83.62), starting at 10.2 s and taking 1.58 s.
+grain_6_1 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_7_1 moves to (500.25, 83.62), starting at 10.2 s and taking 1.58 s.
+grain_7_1 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_8_1 moves to (508.35, 83.62), starting at 10.2 s and taking 1.58 s.
+grain_8_1 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_9_1 moves to (516.45, 83.62), starting at 10.2 s and taking 1.58 s.
+grain_9_1 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_0_2 moves to (439.5, 90.63), starting at 10.2 s and taking 1.58 s.
+grain_0_2 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_1_2 moves to (447.6, 90.63), starting at 10.2 s and taking 1.58 s.
+grain_1_2 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_2_2 moves to (455.7, 90.63), starting at 10.2 s and taking 1.58 s.
+grain_2_2 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_3_2 moves to (463.8, 90.63), starting at 10.2 s and taking 1.58 s.
+grain_3_2 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_4_2 moves to (471.9, 90.63), starting at 10.2 s and taking 1.58 s.
+grain_4_2 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_5_2 moves to (480, 90.63), starting at 10.2 s and taking 1.58 s.
+grain_5_2 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_6_2 moves to (488.1, 90.63), starting at 10.2 s and taking 1.58 s.
+grain_6_2 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_7_2 moves to (496.2, 90.63), starting at 10.2 s and taking 1.58 s.
+grain_7_2 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_8_2 moves to (504.3, 90.63), starting at 10.2 s and taking 1.58 s.
+grain_8_2 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_9_2 moves to (512.4, 90.63), starting at 10.2 s and taking 1.58 s.
+grain_9_2 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_10_2 moves to (520.5, 90.63), starting at 10.2 s and taking 1.58 s.
+grain_10_2 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_0_3 moves to (443.55, 97.65), starting at 10.2 s and taking 1.58 s.
+grain_0_3 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_1_3 moves to (451.65, 97.65), starting at 10.2 s and taking 1.58 s.
+grain_1_3 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_2_3 moves to (459.75, 97.65), starting at 10.2 s and taking 1.58 s.
+grain_2_3 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_3_3 moves to (467.85, 97.65), starting at 10.2 s and taking 1.58 s.
+grain_3_3 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_4_3 moves to (475.95, 97.65), starting at 10.2 s and taking 1.58 s.
+grain_4_3 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_5_3 moves to (484.05, 97.65), starting at 10.2 s and taking 1.58 s.
+grain_5_3 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_6_3 moves to (492.15, 97.65), starting at 10.2 s and taking 1.58 s.
+grain_6_3 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_7_3 moves to (500.25, 97.65), starting at 10.2 s and taking 1.58 s.
+grain_7_3 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_8_3 moves to (508.35, 97.65), starting at 10.2 s and taking 1.58 s.
+grain_8_3 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_9_3 moves to (516.45, 97.65), starting at 10.2 s and taking 1.58 s.
+grain_9_3 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_0_4 moves to (439.5, 104.66), starting at 10.2 s and taking 1.58 s.
+grain_0_4 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_1_4 moves to (447.6, 104.66), starting at 10.2 s and taking 1.58 s.
+grain_1_4 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_2_4 moves to (455.7, 104.66), starting at 10.2 s and taking 1.58 s.
+grain_2_4 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_3_4 moves to (463.8, 104.66), starting at 10.2 s and taking 1.58 s.
+grain_3_4 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_4_4 moves to (471.9, 104.66), starting at 10.2 s and taking 1.58 s.
+grain_4_4 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_5_4 moves to (480, 104.66), starting at 10.2 s and taking 1.58 s.
+grain_5_4 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_6_4 moves to (488.1, 104.66), starting at 10.2 s and taking 1.58 s.
+grain_6_4 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_7_4 moves to (496.2, 104.66), starting at 10.2 s and taking 1.58 s.
+grain_7_4 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_8_4 moves to (504.3, 104.66), starting at 10.2 s and taking 1.58 s.
+grain_8_4 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_9_4 moves to (512.4, 104.66), starting at 10.2 s and taking 1.58 s.
+grain_9_4 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_10_4 moves to (520.5, 104.66), starting at 10.2 s and taking 1.58 s.
+grain_10_4 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_0_5 moves to (435.45, 111.67), starting at 10.2 s and taking 1.58 s.
+grain_0_5 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_1_5 moves to (443.55, 111.67), starting at 10.2 s and taking 1.58 s.
+grain_1_5 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_2_5 moves to (451.65, 111.67), starting at 10.2 s and taking 1.58 s.
+grain_2_5 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_3_5 moves to (459.75, 111.67), starting at 10.2 s and taking 1.58 s.
+grain_3_5 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_4_5 moves to (467.85, 111.67), starting at 10.2 s and taking 1.58 s.
+grain_4_5 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_5_5 moves to (475.95, 111.67), starting at 10.2 s and taking 1.58 s.
+grain_5_5 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_6_5 moves to (484.05, 111.67), starting at 10.2 s and taking 1.58 s.
+grain_6_5 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_7_5 moves to (492.15, 111.67), starting at 10.2 s and taking 1.58 s.
+grain_7_5 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_8_5 moves to (500.25, 111.67), starting at 10.2 s and taking 1.58 s.
+grain_8_5 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_9_5 moves to (508.35, 111.67), starting at 10.2 s and taking 1.58 s.
+grain_9_5 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_10_5 moves to (516.45, 111.67), starting at 10.2 s and taking 1.58 s.
+grain_10_5 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_11_5 moves to (524.55, 111.67), starting at 10.2 s and taking 1.58 s.
+grain_11_5 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_0_6 moves to (439.5, 118.69), starting at 10.2 s and taking 1.58 s.
+grain_0_6 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_1_6 moves to (447.6, 118.69), starting at 10.2 s and taking 1.58 s.
+grain_1_6 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_2_6 moves to (455.7, 118.69), starting at 10.2 s and taking 1.58 s.
+grain_2_6 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_3_6 moves to (463.8, 118.69), starting at 10.2 s and taking 1.58 s.
+grain_3_6 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_4_6 moves to (471.9, 118.69), starting at 10.2 s and taking 1.58 s.
+grain_4_6 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_5_6 moves to (480, 118.69), starting at 10.2 s and taking 1.58 s.
+grain_5_6 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_6_6 moves to (488.1, 118.69), starting at 10.2 s and taking 1.58 s.
+grain_6_6 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_7_6 moves to (496.2, 118.69), starting at 10.2 s and taking 1.58 s.
+grain_7_6 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_8_6 moves to (504.3, 118.69), starting at 10.2 s and taking 1.58 s.
+grain_8_6 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_9_6 moves to (512.4, 118.69), starting at 10.2 s and taking 1.58 s.
+grain_9_6 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_10_6 moves to (520.5, 118.69), starting at 10.2 s and taking 1.58 s.
+grain_10_6 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_0_7 moves to (435.45, 125.7), starting at 10.2 s and taking 1.58 s.
+grain_0_7 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_1_7 moves to (443.55, 125.7), starting at 10.2 s and taking 1.58 s.
+grain_1_7 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_2_7 moves to (451.65, 125.7), starting at 10.2 s and taking 1.58 s.
+grain_2_7 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_3_7 moves to (459.75, 125.7), starting at 10.2 s and taking 1.58 s.
+grain_3_7 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_4_7 moves to (467.85, 125.7), starting at 10.2 s and taking 1.58 s.
+grain_4_7 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_5_7 moves to (475.95, 125.7), starting at 10.2 s and taking 1.58 s.
+grain_5_7 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_6_7 moves to (484.05, 125.7), starting at 10.2 s and taking 1.58 s.
+grain_6_7 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_7_7 moves to (492.15, 125.7), starting at 10.2 s and taking 1.58 s.
+grain_7_7 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_8_7 moves to (500.25, 125.7), starting at 10.2 s and taking 1.58 s.
+grain_8_7 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_9_7 moves to (508.35, 125.7), starting at 10.2 s and taking 1.58 s.
+grain_9_7 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_10_7 moves to (516.45, 125.7), starting at 10.2 s and taking 1.58 s.
+grain_10_7 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_11_7 moves to (524.55, 125.7), starting at 10.2 s and taking 1.58 s.
+grain_11_7 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_0_8 moves to (431.4, 132.72), starting at 10.2 s and taking 1.58 s.
+grain_0_8 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_1_8 moves to (439.5, 132.72), starting at 10.2 s and taking 1.58 s.
+grain_1_8 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_2_8 moves to (447.6, 132.72), starting at 10.2 s and taking 1.58 s.
+grain_2_8 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_3_8 moves to (455.7, 132.72), starting at 10.2 s and taking 1.58 s.
+grain_3_8 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_4_8 moves to (463.8, 132.72), starting at 10.2 s and taking 1.58 s.
+grain_4_8 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_5_8 moves to (471.9, 132.72), starting at 10.2 s and taking 1.58 s.
+grain_5_8 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_6_8 moves to (480, 132.72), starting at 10.2 s and taking 1.58 s.
+grain_6_8 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_7_8 moves to (488.1, 132.72), starting at 10.2 s and taking 1.58 s.
+grain_7_8 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_8_8 moves to (496.2, 132.72), starting at 10.2 s and taking 1.58 s.
+grain_8_8 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_9_8 moves to (504.3, 132.72), starting at 10.2 s and taking 1.58 s.
+grain_9_8 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_10_8 moves to (512.4, 132.72), starting at 10.2 s and taking 1.58 s.
+grain_10_8 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_11_8 moves to (520.5, 132.72), starting at 10.2 s and taking 1.58 s.
+grain_11_8 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_12_8 moves to (528.6, 132.72), starting at 10.2 s and taking 1.58 s.
+grain_12_8 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_0_9 moves to (435.45, 139.73), starting at 10.2 s and taking 1.58 s.
+grain_0_9 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_1_9 moves to (443.55, 139.73), starting at 10.2 s and taking 1.58 s.
+grain_1_9 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_2_9 moves to (451.65, 139.73), starting at 10.2 s and taking 1.58 s.
+grain_2_9 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_3_9 moves to (459.75, 139.73), starting at 10.2 s and taking 1.58 s.
+grain_3_9 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_4_9 moves to (467.85, 139.73), starting at 10.2 s and taking 1.58 s.
+grain_4_9 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_5_9 moves to (475.95, 139.73), starting at 10.2 s and taking 1.58 s.
+grain_5_9 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_6_9 moves to (484.05, 139.73), starting at 10.2 s and taking 1.58 s.
+grain_6_9 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_7_9 moves to (492.15, 139.73), starting at 10.2 s and taking 1.58 s.
+grain_7_9 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_8_9 moves to (500.25, 139.73), starting at 10.2 s and taking 1.58 s.
+grain_8_9 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_9_9 moves to (508.35, 139.73), starting at 10.2 s and taking 1.58 s.
+grain_9_9 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_10_9 moves to (516.45, 139.73), starting at 10.2 s and taking 1.58 s.
+grain_10_9 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_11_9 moves to (524.55, 139.73), starting at 10.2 s and taking 1.58 s.
+grain_11_9 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_0_10 moves to (431.4, 146.75), starting at 10.2 s and taking 1.58 s.
+grain_0_10 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_1_10 moves to (439.5, 146.75), starting at 10.2 s and taking 1.58 s.
+grain_1_10 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_2_10 moves to (447.6, 146.75), starting at 10.2 s and taking 1.58 s.
+grain_2_10 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_3_10 moves to (455.7, 146.75), starting at 10.2 s and taking 1.58 s.
+grain_3_10 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_4_10 moves to (463.8, 146.75), starting at 10.2 s and taking 1.58 s.
+grain_4_10 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_5_10 moves to (471.9, 146.75), starting at 10.2 s and taking 1.58 s.
+grain_5_10 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_6_10 moves to (480, 146.75), starting at 10.2 s and taking 1.58 s.
+grain_6_10 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_7_10 moves to (488.1, 146.75), starting at 10.2 s and taking 1.58 s.
+grain_7_10 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_8_10 moves to (496.2, 146.75), starting at 10.2 s and taking 1.58 s.
+grain_8_10 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_9_10 moves to (504.3, 146.75), starting at 10.2 s and taking 1.58 s.
+grain_9_10 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_10_10 moves to (512.4, 146.75), starting at 10.2 s and taking 1.58 s.
+grain_10_10 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_11_10 moves to (520.5, 146.75), starting at 10.2 s and taking 1.58 s.
+grain_11_10 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_12_10 moves to (528.6, 146.75), starting at 10.2 s and taking 1.58 s.
+grain_12_10 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_0_11 moves to (435.45, 153.76), starting at 10.2 s and taking 1.58 s.
+grain_0_11 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_1_11 moves to (443.55, 153.76), starting at 10.2 s and taking 1.58 s.
+grain_1_11 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_2_11 moves to (451.65, 153.76), starting at 10.2 s and taking 1.58 s.
+grain_2_11 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_3_11 moves to (459.75, 153.76), starting at 10.2 s and taking 1.58 s.
+grain_3_11 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_4_11 moves to (467.85, 153.76), starting at 10.2 s and taking 1.58 s.
+grain_4_11 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_5_11 moves to (475.95, 153.76), starting at 10.2 s and taking 1.58 s.
+grain_5_11 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_6_11 moves to (484.05, 153.76), starting at 10.2 s and taking 1.58 s.
+grain_6_11 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_7_11 moves to (492.15, 153.76), starting at 10.2 s and taking 1.58 s.
+grain_7_11 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_8_11 moves to (500.25, 153.76), starting at 10.2 s and taking 1.58 s.
+grain_8_11 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_9_11 moves to (508.35, 153.76), starting at 10.2 s and taking 1.58 s.
+grain_9_11 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_10_11 moves to (516.45, 153.76), starting at 10.2 s and taking 1.58 s.
+grain_10_11 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_11_11 moves to (524.55, 153.76), starting at 10.2 s and taking 1.58 s.
+grain_11_11 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_0_12 moves to (439.5, 160.78), starting at 10.2 s and taking 1.58 s.
+grain_0_12 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_1_12 moves to (447.6, 160.78), starting at 10.2 s and taking 1.58 s.
+grain_1_12 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_2_12 moves to (455.7, 160.78), starting at 10.2 s and taking 1.58 s.
+grain_2_12 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_3_12 moves to (463.8, 160.78), starting at 10.2 s and taking 1.58 s.
+grain_3_12 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_4_12 moves to (471.9, 160.78), starting at 10.2 s and taking 1.58 s.
+grain_4_12 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_5_12 moves to (480, 160.78), starting at 10.2 s and taking 1.58 s.
+grain_5_12 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_6_12 moves to (488.1, 160.78), starting at 10.2 s and taking 1.58 s.
+grain_6_12 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_7_12 moves to (496.2, 160.78), starting at 10.2 s and taking 1.58 s.
+grain_7_12 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_8_12 moves to (504.3, 160.78), starting at 10.2 s and taking 1.58 s.
+grain_8_12 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_9_12 moves to (512.4, 160.78), starting at 10.2 s and taking 1.58 s.
+grain_9_12 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_10_12 moves to (520.5, 160.78), starting at 10.2 s and taking 1.58 s.
+grain_10_12 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_0_13 moves to (475.95, 167.8), starting at 10.2 s and taking 1.58 s.
+grain_0_13 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_1_13 moves to (484.05, 167.8), starting at 10.2 s and taking 1.58 s.
+grain_1_13 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+grain_0_14 moves to (480, 174.81), starting at 10.2 s and taking 1.58 s.
+grain_0_14 turns to 0 degrees, starting at 10.2 s and taking 1.58 s.
+lift moves to (480, 222), starting at 10.2 s and taking 0.3 s.
+lift.turn.heapShape_1 fades to 100%, starting at 10.2 s and taking 0.66 s.
+shine fades to 0%, starting at 10.2 s and taking 0.25 s.
+lift.turn turns to 0 degrees, starting at 10.45 s and taking 1 s.
+shine fades to 0%, starting at 10.45 s and taking 1 s.
+shadow fades to 15%, starting at 10.5 s and taking 0.95 s.
+lift moves to (480, 222), starting at 10.5 s and taking 0.95 s.
+lift.turn.packed_1 fades to 100%, starting at 10.85 s and taking 0.01 s.
+lift.turn.heapShape_1 fades to 0%, starting at 10.86 s and taking 0.1 s.
+lift.turn.packed_1 scales to (1, 1), starting at 10.86 s and taking 0.4 s.
+lift.turn.packed_1 moves to (0, -136.5), starting at 10.86 s and taking 0.4 s.
+lift.turn.packed_1 fades to 100%, starting at 11.26 s and taking 0.51 s.
+shadow fades to 55%, starting at 11.45 s and taking 0.3 s.
+lift moves to (480, 262), starting at 11.45 s and taking 0.3 s.
+shine fades to 100%, starting at 11.45 s and taking 0.3 s.
+topSand fades to 100%, starting at 11.77 s and taking 0.01 s.
+lift.turn.packed_1 fades to 0%, starting at 11.77 s and taking 0.01 s.
+topSand fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_0_0 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_0_0 moves to (447.6, 76.6), starting at 11.78 s and taking 0.4 s.
+grain_1_0 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_1_0 moves to (455.7, 76.6), starting at 11.78 s and taking 0.4 s.
+grain_2_0 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_2_0 moves to (463.8, 76.6), starting at 11.78 s and taking 0.4 s.
+grain_3_0 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_3_0 moves to (471.9, 76.6), starting at 11.78 s and taking 0.4 s.
+grain_4_0 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_4_0 moves to (480, 76.6), starting at 11.78 s and taking 0.4 s.
+grain_5_0 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_5_0 moves to (488.1, 76.6), starting at 11.78 s and taking 0.4 s.
+grain_6_0 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_6_0 moves to (496.2, 76.6), starting at 11.78 s and taking 0.4 s.
+grain_7_0 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_7_0 moves to (504.3, 76.6), starting at 11.78 s and taking 0.4 s.
+grain_8_0 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_8_0 moves to (512.4, 76.6), starting at 11.78 s and taking 0.4 s.
+grain_0_1 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_0_1 moves to (443.55, 83.62), starting at 11.78 s and taking 0.4 s.
+grain_1_1 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_1_1 moves to (451.65, 83.62), starting at 11.78 s and taking 0.4 s.
+grain_2_1 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_2_1 moves to (459.75, 83.62), starting at 11.78 s and taking 0.4 s.
+grain_3_1 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_3_1 moves to (467.85, 83.62), starting at 11.78 s and taking 0.4 s.
+grain_4_1 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_4_1 moves to (475.95, 83.62), starting at 11.78 s and taking 0.4 s.
+grain_5_1 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_5_1 moves to (484.05, 83.62), starting at 11.78 s and taking 0.4 s.
+grain_6_1 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_6_1 moves to (492.15, 83.62), starting at 11.78 s and taking 0.4 s.
+grain_7_1 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_7_1 moves to (500.25, 83.62), starting at 11.78 s and taking 0.4 s.
+grain_8_1 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_8_1 moves to (508.35, 83.62), starting at 11.78 s and taking 0.4 s.
+grain_9_1 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_9_1 moves to (516.45, 83.62), starting at 11.78 s and taking 0.4 s.
+grain_0_2 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_0_2 moves to (439.5, 90.63), starting at 11.78 s and taking 0.4 s.
+grain_1_2 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_1_2 moves to (447.6, 90.63), starting at 11.78 s and taking 0.4 s.
+grain_2_2 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_2_2 moves to (455.7, 90.63), starting at 11.78 s and taking 0.4 s.
+grain_3_2 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_3_2 moves to (463.8, 90.63), starting at 11.78 s and taking 0.4 s.
+grain_4_2 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_4_2 moves to (471.9, 90.63), starting at 11.78 s and taking 0.4 s.
+grain_5_2 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_5_2 moves to (480, 90.63), starting at 11.78 s and taking 0.4 s.
+grain_6_2 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_6_2 moves to (488.1, 90.63), starting at 11.78 s and taking 0.4 s.
+grain_7_2 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_7_2 moves to (496.2, 90.63), starting at 11.78 s and taking 0.4 s.
+grain_8_2 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_8_2 moves to (504.3, 90.63), starting at 11.78 s and taking 0.4 s.
+grain_9_2 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_9_2 moves to (512.4, 90.63), starting at 11.78 s and taking 0.4 s.
+grain_10_2 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_10_2 moves to (520.5, 90.63), starting at 11.78 s and taking 0.4 s.
+grain_0_3 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_0_3 moves to (443.55, 97.65), starting at 11.78 s and taking 0.4 s.
+grain_1_3 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_1_3 moves to (451.65, 97.65), starting at 11.78 s and taking 0.4 s.
+grain_2_3 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_2_3 moves to (459.75, 97.65), starting at 11.78 s and taking 0.4 s.
+grain_3_3 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_3_3 moves to (467.85, 97.65), starting at 11.78 s and taking 0.4 s.
+grain_4_3 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_4_3 moves to (475.95, 97.65), starting at 11.78 s and taking 0.4 s.
+grain_5_3 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_5_3 moves to (484.05, 97.65), starting at 11.78 s and taking 0.4 s.
+grain_6_3 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_6_3 moves to (492.15, 97.65), starting at 11.78 s and taking 0.4 s.
+grain_7_3 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_7_3 moves to (500.25, 97.65), starting at 11.78 s and taking 0.4 s.
+grain_8_3 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_8_3 moves to (508.35, 97.65), starting at 11.78 s and taking 0.4 s.
+grain_9_3 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_9_3 moves to (516.45, 97.65), starting at 11.78 s and taking 0.4 s.
+grain_0_4 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_0_4 moves to (439.5, 104.66), starting at 11.78 s and taking 0.4 s.
+grain_1_4 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_1_4 moves to (447.6, 104.66), starting at 11.78 s and taking 0.4 s.
+grain_2_4 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_2_4 moves to (455.7, 104.66), starting at 11.78 s and taking 0.4 s.
+grain_3_4 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_3_4 moves to (463.8, 104.66), starting at 11.78 s and taking 0.4 s.
+grain_4_4 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_4_4 moves to (471.9, 104.66), starting at 11.78 s and taking 0.4 s.
+grain_5_4 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_5_4 moves to (480, 104.66), starting at 11.78 s and taking 0.4 s.
+grain_6_4 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_6_4 moves to (488.1, 104.66), starting at 11.78 s and taking 0.4 s.
+grain_7_4 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_7_4 moves to (496.2, 104.66), starting at 11.78 s and taking 0.4 s.
+grain_8_4 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_8_4 moves to (504.3, 104.66), starting at 11.78 s and taking 0.4 s.
+grain_9_4 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_9_4 moves to (512.4, 104.66), starting at 11.78 s and taking 0.4 s.
+grain_10_4 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_10_4 moves to (520.5, 104.66), starting at 11.78 s and taking 0.4 s.
+grain_0_5 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_0_5 moves to (435.45, 111.67), starting at 11.78 s and taking 0.4 s.
+grain_1_5 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_1_5 moves to (443.55, 111.67), starting at 11.78 s and taking 0.4 s.
+grain_2_5 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_2_5 moves to (451.65, 111.67), starting at 11.78 s and taking 0.4 s.
+grain_3_5 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_3_5 moves to (459.75, 111.67), starting at 11.78 s and taking 0.4 s.
+grain_4_5 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_4_5 moves to (467.85, 111.67), starting at 11.78 s and taking 0.4 s.
+grain_5_5 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_5_5 moves to (475.95, 111.67), starting at 11.78 s and taking 0.4 s.
+grain_6_5 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_6_5 moves to (484.05, 111.67), starting at 11.78 s and taking 0.4 s.
+grain_7_5 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_7_5 moves to (492.15, 111.67), starting at 11.78 s and taking 0.4 s.
+grain_8_5 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_8_5 moves to (500.25, 111.67), starting at 11.78 s and taking 0.4 s.
+grain_9_5 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_9_5 moves to (508.35, 111.67), starting at 11.78 s and taking 0.4 s.
+grain_10_5 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_10_5 moves to (516.45, 111.67), starting at 11.78 s and taking 0.4 s.
+grain_11_5 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_11_5 moves to (524.55, 111.67), starting at 11.78 s and taking 0.4 s.
+grain_0_6 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_0_6 moves to (439.5, 118.69), starting at 11.78 s and taking 0.4 s.
+grain_1_6 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_1_6 moves to (447.6, 118.69), starting at 11.78 s and taking 0.4 s.
+grain_2_6 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_2_6 moves to (455.7, 118.69), starting at 11.78 s and taking 0.4 s.
+grain_3_6 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_3_6 moves to (463.8, 118.69), starting at 11.78 s and taking 0.4 s.
+grain_4_6 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_4_6 moves to (471.9, 118.69), starting at 11.78 s and taking 0.4 s.
+grain_5_6 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_5_6 moves to (480, 118.69), starting at 11.78 s and taking 0.4 s.
+grain_6_6 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_6_6 moves to (488.1, 118.69), starting at 11.78 s and taking 0.4 s.
+grain_7_6 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_7_6 moves to (496.2, 118.69), starting at 11.78 s and taking 0.4 s.
+grain_8_6 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_8_6 moves to (504.3, 118.69), starting at 11.78 s and taking 0.4 s.
+grain_9_6 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_9_6 moves to (512.4, 118.69), starting at 11.78 s and taking 0.4 s.
+grain_10_6 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_10_6 moves to (520.5, 118.69), starting at 11.78 s and taking 0.4 s.
+grain_0_7 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_0_7 moves to (435.45, 125.7), starting at 11.78 s and taking 0.4 s.
+grain_1_7 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_1_7 moves to (443.55, 125.7), starting at 11.78 s and taking 0.4 s.
+grain_2_7 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_2_7 moves to (451.65, 125.7), starting at 11.78 s and taking 0.4 s.
+grain_3_7 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_3_7 moves to (459.75, 125.7), starting at 11.78 s and taking 0.4 s.
+grain_4_7 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_4_7 moves to (467.85, 125.7), starting at 11.78 s and taking 0.4 s.
+grain_5_7 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_5_7 moves to (475.95, 125.7), starting at 11.78 s and taking 0.4 s.
+grain_6_7 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_6_7 moves to (484.05, 125.7), starting at 11.78 s and taking 0.4 s.
+grain_7_7 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_7_7 moves to (492.15, 125.7), starting at 11.78 s and taking 0.4 s.
+grain_8_7 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_8_7 moves to (500.25, 125.7), starting at 11.78 s and taking 0.4 s.
+grain_9_7 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_9_7 moves to (508.35, 125.7), starting at 11.78 s and taking 0.4 s.
+grain_10_7 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_10_7 moves to (516.45, 125.7), starting at 11.78 s and taking 0.4 s.
+grain_11_7 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_11_7 moves to (524.55, 125.7), starting at 11.78 s and taking 0.4 s.
+grain_0_8 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_0_8 moves to (431.4, 132.72), starting at 11.78 s and taking 0.4 s.
+grain_1_8 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_1_8 moves to (439.5, 132.72), starting at 11.78 s and taking 0.4 s.
+grain_2_8 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_2_8 moves to (447.6, 132.72), starting at 11.78 s and taking 0.4 s.
+grain_3_8 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_3_8 moves to (455.7, 132.72), starting at 11.78 s and taking 0.4 s.
+grain_4_8 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_4_8 moves to (463.8, 132.72), starting at 11.78 s and taking 0.4 s.
+grain_5_8 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_5_8 moves to (471.9, 132.72), starting at 11.78 s and taking 0.4 s.
+grain_6_8 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_6_8 moves to (480, 132.72), starting at 11.78 s and taking 0.4 s.
+grain_7_8 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_7_8 moves to (488.1, 132.72), starting at 11.78 s and taking 0.4 s.
+grain_8_8 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_8_8 moves to (496.2, 132.72), starting at 11.78 s and taking 0.4 s.
+grain_9_8 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_9_8 moves to (504.3, 132.72), starting at 11.78 s and taking 0.4 s.
+grain_10_8 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_10_8 moves to (512.4, 132.72), starting at 11.78 s and taking 0.4 s.
+grain_11_8 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_11_8 moves to (520.5, 132.72), starting at 11.78 s and taking 0.4 s.
+grain_12_8 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_12_8 moves to (528.6, 132.72), starting at 11.78 s and taking 0.4 s.
+grain_0_9 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_0_9 moves to (435.45, 139.73), starting at 11.78 s and taking 0.4 s.
+grain_1_9 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_1_9 moves to (443.55, 139.73), starting at 11.78 s and taking 0.4 s.
+grain_2_9 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_2_9 moves to (451.65, 139.73), starting at 11.78 s and taking 0.4 s.
+grain_3_9 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_3_9 moves to (459.75, 139.73), starting at 11.78 s and taking 0.4 s.
+grain_4_9 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_4_9 moves to (467.85, 139.73), starting at 11.78 s and taking 0.4 s.
+grain_5_9 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_5_9 moves to (475.95, 139.73), starting at 11.78 s and taking 0.4 s.
+grain_6_9 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_6_9 moves to (484.05, 139.73), starting at 11.78 s and taking 0.4 s.
+grain_7_9 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_7_9 moves to (492.15, 139.73), starting at 11.78 s and taking 0.4 s.
+grain_8_9 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_8_9 moves to (500.25, 139.73), starting at 11.78 s and taking 0.4 s.
+grain_9_9 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_9_9 moves to (508.35, 139.73), starting at 11.78 s and taking 0.4 s.
+grain_10_9 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_10_9 moves to (516.45, 139.73), starting at 11.78 s and taking 0.4 s.
+grain_11_9 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_11_9 moves to (524.55, 139.73), starting at 11.78 s and taking 0.4 s.
+grain_0_10 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_0_10 moves to (431.4, 146.75), starting at 11.78 s and taking 0.4 s.
+grain_1_10 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_1_10 moves to (439.5, 146.75), starting at 11.78 s and taking 0.4 s.
+grain_2_10 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_2_10 moves to (447.6, 146.75), starting at 11.78 s and taking 0.4 s.
+grain_3_10 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_3_10 moves to (455.7, 146.75), starting at 11.78 s and taking 0.4 s.
+grain_4_10 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_4_10 moves to (463.8, 146.75), starting at 11.78 s and taking 0.4 s.
+grain_5_10 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_5_10 moves to (471.9, 146.75), starting at 11.78 s and taking 0.4 s.
+grain_6_10 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_6_10 moves to (480, 146.75), starting at 11.78 s and taking 0.4 s.
+grain_7_10 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_7_10 moves to (488.1, 146.75), starting at 11.78 s and taking 0.4 s.
+grain_8_10 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_8_10 moves to (496.2, 146.75), starting at 11.78 s and taking 0.4 s.
+grain_9_10 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_9_10 moves to (504.3, 146.75), starting at 11.78 s and taking 0.4 s.
+grain_10_10 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_10_10 moves to (512.4, 146.75), starting at 11.78 s and taking 0.4 s.
+grain_11_10 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_11_10 moves to (520.5, 146.75), starting at 11.78 s and taking 0.4 s.
+grain_12_10 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_12_10 moves to (528.6, 146.75), starting at 11.78 s and taking 0.4 s.
+grain_0_11 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_0_11 moves to (435.45, 153.76), starting at 11.78 s and taking 0.4 s.
+grain_1_11 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_1_11 moves to (443.55, 153.76), starting at 11.78 s and taking 0.4 s.
+grain_2_11 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_2_11 moves to (451.65, 153.76), starting at 11.78 s and taking 0.4 s.
+grain_3_11 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_3_11 moves to (459.75, 153.76), starting at 11.78 s and taking 0.4 s.
+grain_4_11 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_4_11 moves to (467.85, 153.76), starting at 11.78 s and taking 0.4 s.
+grain_5_11 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_5_11 moves to (475.95, 153.76), starting at 11.78 s and taking 0.4 s.
+grain_6_11 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_6_11 moves to (484.05, 153.76), starting at 11.78 s and taking 0.4 s.
+grain_7_11 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_7_11 moves to (492.15, 153.76), starting at 11.78 s and taking 0.4 s.
+grain_8_11 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_8_11 moves to (500.25, 153.76), starting at 11.78 s and taking 0.4 s.
+grain_9_11 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_9_11 moves to (508.35, 153.76), starting at 11.78 s and taking 0.4 s.
+grain_10_11 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_10_11 moves to (516.45, 153.76), starting at 11.78 s and taking 0.4 s.
+grain_11_11 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_11_11 moves to (524.55, 153.76), starting at 11.78 s and taking 0.4 s.
+grain_0_12 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_0_12 moves to (439.5, 160.78), starting at 11.78 s and taking 0.4 s.
+grain_1_12 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_1_12 moves to (447.6, 160.78), starting at 11.78 s and taking 0.4 s.
+grain_2_12 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_2_12 moves to (455.7, 160.78), starting at 11.78 s and taking 0.4 s.
+grain_3_12 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_3_12 moves to (463.8, 160.78), starting at 11.78 s and taking 0.4 s.
+grain_4_12 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_4_12 moves to (471.9, 160.78), starting at 11.78 s and taking 0.4 s.
+grain_5_12 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_5_12 moves to (480, 160.78), starting at 11.78 s and taking 0.4 s.
+grain_6_12 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_6_12 moves to (488.1, 160.78), starting at 11.78 s and taking 0.4 s.
+grain_7_12 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_7_12 moves to (496.2, 160.78), starting at 11.78 s and taking 0.4 s.
+grain_8_12 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_8_12 moves to (504.3, 160.78), starting at 11.78 s and taking 0.4 s.
+grain_9_12 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_9_12 moves to (512.4, 160.78), starting at 11.78 s and taking 0.4 s.
+grain_10_12 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_10_12 moves to (520.5, 160.78), starting at 11.78 s and taking 0.4 s.
+grain_0_13 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_0_13 moves to (475.95, 167.8), starting at 11.78 s and taking 0.4 s.
+grain_1_13 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_1_13 moves to (484.05, 167.8), starting at 11.78 s and taking 0.4 s.
+grain_0_14 fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_0_14 moves to (480, 174.81), starting at 11.78 s and taking 0.4 s.
+topSand fades to 0%, starting at 11.88 s and taking 0.1 s.
+topSand fades to 0%, starting at 11.98 s and taking 1 s.
+wall_0_0_0 is fixed in place.
+wall_1_0_0 is fixed in place.
+wall_2_0_0 is fixed in place.
+wall_3_0_0 is fixed in place.
+wall_4_0_0 is fixed in place.
+wall_5_0_0 is fixed in place.
+wall_6_0_0 is fixed in place.
+wall_7_0_0 is fixed in place.
+wall_8_0_0 is fixed in place.
+wall_9_0_0 is fixed in place.
+wall_10_0_0 is fixed in place.
+wall_11_0_0 is fixed in place.
+wall_12_0_0 is fixed in place.
+wall_13_0_0 is fixed in place.
+wall_14_0_0 is fixed in place.
+wall_15_0_0 is fixed in place.
+wall_16_0_0 is fixed in place.
+wall_17_0_0 is fixed in place.
+wall_18_0_0 is fixed in place.
+wall_0_1_0 is fixed in place.
+wall_1_1_0 is fixed in place.
+wall_2_1_0 is fixed in place.
+wall_3_1_0 is fixed in place.
+wall_4_1_0 is fixed in place.
+wall_5_1_0 is fixed in place.
+wall_6_1_0 is fixed in place.
+wall_7_1_0 is fixed in place.
+wall_8_1_0 is fixed in place.
+wall_9_1_0 is fixed in place.
+wall_10_1_0 is fixed in place.
+wall_11_1_0 is fixed in place.
+wall_12_1_0 is fixed in place.
+wall_13_1_0 is fixed in place.
+wall_14_1_0 is fixed in place.
+wall_15_1_0 is fixed in place.
+wall_16_1_0 is fixed in place.
+wall_17_1_0 is fixed in place.
+wall_18_1_0 is fixed in place.
+cap_0 is fixed in place.
+wall_0_0_1 is fixed in place.
+wall_1_0_1 is fixed in place.
+wall_2_0_1 is fixed in place.
+wall_3_0_1 is fixed in place.
+wall_4_0_1 is fixed in place.
+wall_5_0_1 is fixed in place.
+wall_6_0_1 is fixed in place.
+wall_7_0_1 is fixed in place.
+wall_8_0_1 is fixed in place.
+wall_9_0_1 is fixed in place.
+wall_10_0_1 is fixed in place.
+wall_11_0_1 is fixed in place.
+wall_12_0_1 is fixed in place.
+wall_13_0_1 is fixed in place.
+wall_14_0_1 is fixed in place.
+wall_15_0_1 is fixed in place.
+wall_16_0_1 is fixed in place.
+wall_17_0_1 is fixed in place.
+wall_18_0_1 is fixed in place.
+wall_0_1_1 is fixed in place.
+wall_1_1_1 is fixed in place.
+wall_2_1_1 is fixed in place.
+wall_3_1_1 is fixed in place.
+wall_4_1_1 is fixed in place.
+wall_5_1_1 is fixed in place.
+wall_6_1_1 is fixed in place.
+wall_7_1_1 is fixed in place.
+wall_8_1_1 is fixed in place.
+wall_9_1_1 is fixed in place.
+wall_10_1_1 is fixed in place.
+wall_11_1_1 is fixed in place.
+wall_12_1_1 is fixed in place.
+wall_13_1_1 is fixed in place.
+wall_14_1_1 is fixed in place.
+wall_15_1_1 is fixed in place.
+wall_16_1_1 is fixed in place.
+wall_17_1_1 is fixed in place.
+wall_18_1_1 is fixed in place.
+cap_1 is fixed in place.
+grain_0_0 falls under gravity, from 0 s, for 4 s.
+grain_0_0 falls under gravity, from 6 s, for 4 s.
+grain_1_0 falls under gravity, from 0 s, for 4 s.
+grain_1_0 falls under gravity, from 6 s, for 4 s.
+grain_2_0 falls under gravity, from 0 s, for 4 s.
+grain_2_0 falls under gravity, from 6 s, for 4 s.
+grain_3_0 falls under gravity, from 0 s, for 4 s.
+grain_3_0 falls under gravity, from 6 s, for 4 s.
+grain_4_0 falls under gravity, from 0 s, for 4 s.
+grain_4_0 falls under gravity, from 6 s, for 4 s.
+grain_5_0 falls under gravity, from 0 s, for 4 s.
+grain_5_0 falls under gravity, from 6 s, for 4 s.
+grain_6_0 falls under gravity, from 0 s, for 4 s.
+grain_6_0 falls under gravity, from 6 s, for 4 s.
+grain_7_0 falls under gravity, from 0 s, for 4 s.
+grain_7_0 falls under gravity, from 6 s, for 4 s.
+grain_8_0 falls under gravity, from 0 s, for 4 s.
+grain_8_0 falls under gravity, from 6 s, for 4 s.
+grain_0_1 falls under gravity, from 0 s, for 4 s.
+grain_0_1 falls under gravity, from 6 s, for 4 s.
+grain_1_1 falls under gravity, from 0 s, for 4 s.
+grain_1_1 falls under gravity, from 6 s, for 4 s.
+grain_2_1 falls under gravity, from 0 s, for 4 s.
+grain_2_1 falls under gravity, from 6 s, for 4 s.
+grain_3_1 falls under gravity, from 0 s, for 4 s.
+grain_3_1 falls under gravity, from 6 s, for 4 s.
+grain_4_1 falls under gravity, from 0 s, for 4 s.
+grain_4_1 falls under gravity, from 6 s, for 4 s.
+grain_5_1 falls under gravity, from 0 s, for 4 s.
+grain_5_1 falls under gravity, from 6 s, for 4 s.
+grain_6_1 falls under gravity, from 0 s, for 4 s.
+grain_6_1 falls under gravity, from 6 s, for 4 s.
+grain_7_1 falls under gravity, from 0 s, for 4 s.
+grain_7_1 falls under gravity, from 6 s, for 4 s.
+grain_8_1 falls under gravity, from 0 s, for 4 s.
+grain_8_1 falls under gravity, from 6 s, for 4 s.
+grain_9_1 falls under gravity, from 0 s, for 4 s.
+grain_9_1 falls under gravity, from 6 s, for 4 s.
+grain_0_2 falls under gravity, from 0 s, for 4 s.
+grain_0_2 falls under gravity, from 6 s, for 4 s.
+grain_1_2 falls under gravity, from 0 s, for 4 s.
+grain_1_2 falls under gravity, from 6 s, for 4 s.
+grain_2_2 falls under gravity, from 0 s, for 4 s.
+grain_2_2 falls under gravity, from 6 s, for 4 s.
+grain_3_2 falls under gravity, from 0 s, for 4 s.
+grain_3_2 falls under gravity, from 6 s, for 4 s.
+grain_4_2 falls under gravity, from 0 s, for 4 s.
+grain_4_2 falls under gravity, from 6 s, for 4 s.
+grain_5_2 falls under gravity, from 0 s, for 4 s.
+grain_5_2 falls under gravity, from 6 s, for 4 s.
+grain_6_2 falls under gravity, from 0 s, for 4 s.
+grain_6_2 falls under gravity, from 6 s, for 4 s.
+grain_7_2 falls under gravity, from 0 s, for 4 s.
+grain_7_2 falls under gravity, from 6 s, for 4 s.
+grain_8_2 falls under gravity, from 0 s, for 4 s.
+grain_8_2 falls under gravity, from 6 s, for 4 s.
+grain_9_2 falls under gravity, from 0 s, for 4 s.
+grain_9_2 falls under gravity, from 6 s, for 4 s.
+grain_10_2 falls under gravity, from 0 s, for 4 s.
+grain_10_2 falls under gravity, from 6 s, for 4 s.
+grain_0_3 falls under gravity, from 0 s, for 4 s.
+grain_0_3 falls under gravity, from 6 s, for 4 s.
+grain_1_3 falls under gravity, from 0 s, for 4 s.
+grain_1_3 falls under gravity, from 6 s, for 4 s.
+grain_2_3 falls under gravity, from 0 s, for 4 s.
+grain_2_3 falls under gravity, from 6 s, for 4 s.
+grain_3_3 falls under gravity, from 0 s, for 4 s.
+grain_3_3 falls under gravity, from 6 s, for 4 s.
+grain_4_3 falls under gravity, from 0 s, for 4 s.
+grain_4_3 falls under gravity, from 6 s, for 4 s.
+grain_5_3 falls under gravity, from 0 s, for 4 s.
+grain_5_3 falls under gravity, from 6 s, for 4 s.
+grain_6_3 falls under gravity, from 0 s, for 4 s.
+grain_6_3 falls under gravity, from 6 s, for 4 s.
+grain_7_3 falls under gravity, from 0 s, for 4 s.
+grain_7_3 falls under gravity, from 6 s, for 4 s.
+grain_8_3 falls under gravity, from 0 s, for 4 s.
+grain_8_3 falls under gravity, from 6 s, for 4 s.
+grain_9_3 falls under gravity, from 0 s, for 4 s.
+grain_9_3 falls under gravity, from 6 s, for 4 s.
+grain_0_4 falls under gravity, from 0 s, for 4 s.
+grain_0_4 falls under gravity, from 6 s, for 4 s.
+grain_1_4 falls under gravity, from 0 s, for 4 s.
+grain_1_4 falls under gravity, from 6 s, for 4 s.
+grain_2_4 falls under gravity, from 0 s, for 4 s.
+grain_2_4 falls under gravity, from 6 s, for 4 s.
+grain_3_4 falls under gravity, from 0 s, for 4 s.
+grain_3_4 falls under gravity, from 6 s, for 4 s.
+grain_4_4 falls under gravity, from 0 s, for 4 s.
+grain_4_4 falls under gravity, from 6 s, for 4 s.
+grain_5_4 falls under gravity, from 0 s, for 4 s.
+grain_5_4 falls under gravity, from 6 s, for 4 s.
+grain_6_4 falls under gravity, from 0 s, for 4 s.
+grain_6_4 falls under gravity, from 6 s, for 4 s.
+grain_7_4 falls under gravity, from 0 s, for 4 s.
+grain_7_4 falls under gravity, from 6 s, for 4 s.
+grain_8_4 falls under gravity, from 0 s, for 4 s.
+grain_8_4 falls under gravity, from 6 s, for 4 s.
+grain_9_4 falls under gravity, from 0 s, for 4 s.
+grain_9_4 falls under gravity, from 6 s, for 4 s.
+grain_10_4 falls under gravity, from 0 s, for 4 s.
+grain_10_4 falls under gravity, from 6 s, for 4 s.
+grain_0_5 falls under gravity, from 0 s, for 4 s.
+grain_0_5 falls under gravity, from 6 s, for 4 s.
+grain_1_5 falls under gravity, from 0 s, for 4 s.
+grain_1_5 falls under gravity, from 6 s, for 4 s.
+grain_2_5 falls under gravity, from 0 s, for 4 s.
+grain_2_5 falls under gravity, from 6 s, for 4 s.
+grain_3_5 falls under gravity, from 0 s, for 4 s.
+grain_3_5 falls under gravity, from 6 s, for 4 s.
+grain_4_5 falls under gravity, from 0 s, for 4 s.
+grain_4_5 falls under gravity, from 6 s, for 4 s.
+grain_5_5 falls under gravity, from 0 s, for 4 s.
+grain_5_5 falls under gravity, from 6 s, for 4 s.
+grain_6_5 falls under gravity, from 0 s, for 4 s.
+grain_6_5 falls under gravity, from 6 s, for 4 s.
+grain_7_5 falls under gravity, from 0 s, for 4 s.
+grain_7_5 falls under gravity, from 6 s, for 4 s.
+grain_8_5 falls under gravity, from 0 s, for 4 s.
+grain_8_5 falls under gravity, from 6 s, for 4 s.
+grain_9_5 falls under gravity, from 0 s, for 4 s.
+grain_9_5 falls under gravity, from 6 s, for 4 s.
+grain_10_5 falls under gravity, from 0 s, for 4 s.
+grain_10_5 falls under gravity, from 6 s, for 4 s.
+grain_11_5 falls under gravity, from 0 s, for 4 s.
+grain_11_5 falls under gravity, from 6 s, for 4 s.
+grain_0_6 falls under gravity, from 0 s, for 4 s.
+grain_0_6 falls under gravity, from 6 s, for 4 s.
+grain_1_6 falls under gravity, from 0 s, for 4 s.
+grain_1_6 falls under gravity, from 6 s, for 4 s.
+grain_2_6 falls under gravity, from 0 s, for 4 s.
+grain_2_6 falls under gravity, from 6 s, for 4 s.
+grain_3_6 falls under gravity, from 0 s, for 4 s.
+grain_3_6 falls under gravity, from 6 s, for 4 s.
+grain_4_6 falls under gravity, from 0 s, for 4 s.
+grain_4_6 falls under gravity, from 6 s, for 4 s.
+grain_5_6 falls under gravity, from 0 s, for 4 s.
+grain_5_6 falls under gravity, from 6 s, for 4 s.
+grain_6_6 falls under gravity, from 0 s, for 4 s.
+grain_6_6 falls under gravity, from 6 s, for 4 s.
+grain_7_6 falls under gravity, from 0 s, for 4 s.
+grain_7_6 falls under gravity, from 6 s, for 4 s.
+grain_8_6 falls under gravity, from 0 s, for 4 s.
+grain_8_6 falls under gravity, from 6 s, for 4 s.
+grain_9_6 falls under gravity, from 0 s, for 4 s.
+grain_9_6 falls under gravity, from 6 s, for 4 s.
+grain_10_6 falls under gravity, from 0 s, for 4 s.
+grain_10_6 falls under gravity, from 6 s, for 4 s.
+grain_0_7 falls under gravity, from 0 s, for 4 s.
+grain_0_7 falls under gravity, from 6 s, for 4 s.
+grain_1_7 falls under gravity, from 0 s, for 4 s.
+grain_1_7 falls under gravity, from 6 s, for 4 s.
+grain_2_7 falls under gravity, from 0 s, for 4 s.
+grain_2_7 falls under gravity, from 6 s, for 4 s.
+grain_3_7 falls under gravity, from 0 s, for 4 s.
+grain_3_7 falls under gravity, from 6 s, for 4 s.
+grain_4_7 falls under gravity, from 0 s, for 4 s.
+grain_4_7 falls under gravity, from 6 s, for 4 s.
+grain_5_7 falls under gravity, from 0 s, for 4 s.
+grain_5_7 falls under gravity, from 6 s, for 4 s.
+grain_6_7 falls under gravity, from 0 s, for 4 s.
+grain_6_7 falls under gravity, from 6 s, for 4 s.
+grain_7_7 falls under gravity, from 0 s, for 4 s.
+grain_7_7 falls under gravity, from 6 s, for 4 s.
+grain_8_7 falls under gravity, from 0 s, for 4 s.
+grain_8_7 falls under gravity, from 6 s, for 4 s.
+grain_9_7 falls under gravity, from 0 s, for 4 s.
+grain_9_7 falls under gravity, from 6 s, for 4 s.
+grain_10_7 falls under gravity, from 0 s, for 4 s.
+grain_10_7 falls under gravity, from 6 s, for 4 s.
+grain_11_7 falls under gravity, from 0 s, for 4 s.
+grain_11_7 falls under gravity, from 6 s, for 4 s.
+grain_0_8 falls under gravity, from 0 s, for 4 s.
+grain_0_8 falls under gravity, from 6 s, for 4 s.
+grain_1_8 falls under gravity, from 0 s, for 4 s.
+grain_1_8 falls under gravity, from 6 s, for 4 s.
+grain_2_8 falls under gravity, from 0 s, for 4 s.
+grain_2_8 falls under gravity, from 6 s, for 4 s.
+grain_3_8 falls under gravity, from 0 s, for 4 s.
+grain_3_8 falls under gravity, from 6 s, for 4 s.
+grain_4_8 falls under gravity, from 0 s, for 4 s.
+grain_4_8 falls under gravity, from 6 s, for 4 s.
+grain_5_8 falls under gravity, from 0 s, for 4 s.
+grain_5_8 falls under gravity, from 6 s, for 4 s.
+grain_6_8 falls under gravity, from 0 s, for 4 s.
+grain_6_8 falls under gravity, from 6 s, for 4 s.
+grain_7_8 falls under gravity, from 0 s, for 4 s.
+grain_7_8 falls under gravity, from 6 s, for 4 s.
+grain_8_8 falls under gravity, from 0 s, for 4 s.
+grain_8_8 falls under gravity, from 6 s, for 4 s.
+grain_9_8 falls under gravity, from 0 s, for 4 s.
+grain_9_8 falls under gravity, from 6 s, for 4 s.
+grain_10_8 falls under gravity, from 0 s, for 4 s.
+grain_10_8 falls under gravity, from 6 s, for 4 s.
+grain_11_8 falls under gravity, from 0 s, for 4 s.
+grain_11_8 falls under gravity, from 6 s, for 4 s.
+grain_12_8 falls under gravity, from 0 s, for 4 s.
+grain_12_8 falls under gravity, from 6 s, for 4 s.
+grain_0_9 falls under gravity, from 0 s, for 4 s.
+grain_0_9 falls under gravity, from 6 s, for 4 s.
+grain_1_9 falls under gravity, from 0 s, for 4 s.
+grain_1_9 falls under gravity, from 6 s, for 4 s.
+grain_2_9 falls under gravity, from 0 s, for 4 s.
+grain_2_9 falls under gravity, from 6 s, for 4 s.
+grain_3_9 falls under gravity, from 0 s, for 4 s.
+grain_3_9 falls under gravity, from 6 s, for 4 s.
+grain_4_9 falls under gravity, from 0 s, for 4 s.
+grain_4_9 falls under gravity, from 6 s, for 4 s.
+grain_5_9 falls under gravity, from 0 s, for 4 s.
+grain_5_9 falls under gravity, from 6 s, for 4 s.
+grain_6_9 falls under gravity, from 0 s, for 4 s.
+grain_6_9 falls under gravity, from 6 s, for 4 s.
+grain_7_9 falls under gravity, from 0 s, for 4 s.
+grain_7_9 falls under gravity, from 6 s, for 4 s.
+grain_8_9 falls under gravity, from 0 s, for 4 s.
+grain_8_9 falls under gravity, from 6 s, for 4 s.
+grain_9_9 falls under gravity, from 0 s, for 4 s.
+grain_9_9 falls under gravity, from 6 s, for 4 s.
+grain_10_9 falls under gravity, from 0 s, for 4 s.
+grain_10_9 falls under gravity, from 6 s, for 4 s.
+grain_11_9 falls under gravity, from 0 s, for 4 s.
+grain_11_9 falls under gravity, from 6 s, for 4 s.
+grain_0_10 falls under gravity, from 0 s, for 4 s.
+grain_0_10 falls under gravity, from 6 s, for 4 s.
+grain_1_10 falls under gravity, from 0 s, for 4 s.
+grain_1_10 falls under gravity, from 6 s, for 4 s.
+grain_2_10 falls under gravity, from 0 s, for 4 s.
+grain_2_10 falls under gravity, from 6 s, for 4 s.
+grain_3_10 falls under gravity, from 0 s, for 4 s.
+grain_3_10 falls under gravity, from 6 s, for 4 s.
+grain_4_10 falls under gravity, from 0 s, for 4 s.
+grain_4_10 falls under gravity, from 6 s, for 4 s.
+grain_5_10 falls under gravity, from 0 s, for 4 s.
+grain_5_10 falls under gravity, from 6 s, for 4 s.
+grain_6_10 falls under gravity, from 0 s, for 4 s.
+grain_6_10 falls under gravity, from 6 s, for 4 s.
+grain_7_10 falls under gravity, from 0 s, for 4 s.
+grain_7_10 falls under gravity, from 6 s, for 4 s.
+grain_8_10 falls under gravity, from 0 s, for 4 s.
+grain_8_10 falls under gravity, from 6 s, for 4 s.
+grain_9_10 falls under gravity, from 0 s, for 4 s.
+grain_9_10 falls under gravity, from 6 s, for 4 s.
+grain_10_10 falls under gravity, from 0 s, for 4 s.
+grain_10_10 falls under gravity, from 6 s, for 4 s.
+grain_11_10 falls under gravity, from 0 s, for 4 s.
+grain_11_10 falls under gravity, from 6 s, for 4 s.
+grain_12_10 falls under gravity, from 0 s, for 4 s.
+grain_12_10 falls under gravity, from 6 s, for 4 s.
+grain_0_11 falls under gravity, from 0 s, for 4 s.
+grain_0_11 falls under gravity, from 6 s, for 4 s.
+grain_1_11 falls under gravity, from 0 s, for 4 s.
+grain_1_11 falls under gravity, from 6 s, for 4 s.
+grain_2_11 falls under gravity, from 0 s, for 4 s.
+grain_2_11 falls under gravity, from 6 s, for 4 s.
+grain_3_11 falls under gravity, from 0 s, for 4 s.
+grain_3_11 falls under gravity, from 6 s, for 4 s.
+grain_4_11 falls under gravity, from 0 s, for 4 s.
+grain_4_11 falls under gravity, from 6 s, for 4 s.
+grain_5_11 falls under gravity, from 0 s, for 4 s.
+grain_5_11 falls under gravity, from 6 s, for 4 s.
+grain_6_11 falls under gravity, from 0 s, for 4 s.
+grain_6_11 falls under gravity, from 6 s, for 4 s.
+grain_7_11 falls under gravity, from 0 s, for 4 s.
+grain_7_11 falls under gravity, from 6 s, for 4 s.
+grain_8_11 falls under gravity, from 0 s, for 4 s.
+grain_8_11 falls under gravity, from 6 s, for 4 s.
+grain_9_11 falls under gravity, from 0 s, for 4 s.
+grain_9_11 falls under gravity, from 6 s, for 4 s.
+grain_10_11 falls under gravity, from 0 s, for 4 s.
+grain_10_11 falls under gravity, from 6 s, for 4 s.
+grain_11_11 falls under gravity, from 0 s, for 4 s.
+grain_11_11 falls under gravity, from 6 s, for 4 s.
+grain_0_12 falls under gravity, from 0 s, for 4 s.
+grain_0_12 falls under gravity, from 6 s, for 4 s.
+grain_1_12 falls under gravity, from 0 s, for 4 s.
+grain_1_12 falls under gravity, from 6 s, for 4 s.
+grain_2_12 falls under gravity, from 0 s, for 4 s.
+grain_2_12 falls under gravity, from 6 s, for 4 s.
+grain_3_12 falls under gravity, from 0 s, for 4 s.
+grain_3_12 falls under gravity, from 6 s, for 4 s.
+grain_4_12 falls under gravity, from 0 s, for 4 s.
+grain_4_12 falls under gravity, from 6 s, for 4 s.
+grain_5_12 falls under gravity, from 0 s, for 4 s.
+grain_5_12 falls under gravity, from 6 s, for 4 s.
+grain_6_12 falls under gravity, from 0 s, for 4 s.
+grain_6_12 falls under gravity, from 6 s, for 4 s.
+grain_7_12 falls under gravity, from 0 s, for 4 s.
+grain_7_12 falls under gravity, from 6 s, for 4 s.
+grain_8_12 falls under gravity, from 0 s, for 4 s.
+grain_8_12 falls under gravity, from 6 s, for 4 s.
+grain_9_12 falls under gravity, from 0 s, for 4 s.
+grain_9_12 falls under gravity, from 6 s, for 4 s.
+grain_10_12 falls under gravity, from 0 s, for 4 s.
+grain_10_12 falls under gravity, from 6 s, for 4 s.
+grain_0_13 falls under gravity, from 0 s, for 4 s.
+grain_0_13 falls under gravity, from 6 s, for 4 s.
+grain_1_13 falls under gravity, from 0 s, for 4 s.
+grain_1_13 falls under gravity, from 6 s, for 4 s.
+grain_0_14 falls under gravity, from 0 s, for 4 s.
+grain_0_14 falls under gravity, from 6 s, for 4 s.

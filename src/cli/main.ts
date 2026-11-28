@@ -1,5 +1,6 @@
 import { runCheck, CHECK_USAGE } from "./check";
 import { EXPORT_USAGE } from "./exportArgs";
+import { runDescribe, DESCRIBE_USAGE } from "./describe";
 import { runExport } from "./exportDriver";
 import packageJson from "../../package.json";
 
@@ -12,6 +13,7 @@ import packageJson from "../../package.json";
 export const COMMANDS: Readonly<Record<string, (rest: readonly string[]) => Promise<number>>> = {
   check: runCheck,
   export: runExport,
+  describe: runDescribe,
 };
 
 /**
@@ -32,7 +34,7 @@ export { exportScene, EXPORT_LAUNCH_ARGS } from "./exportDriver";
  * are both 13 characters) precisely because neither constant carries its own
  * "Usage: " prefix.
  */
-const USAGE = ["Usage:", CHECK_USAGE, EXPORT_USAGE, "marey --help", "marey --version"].join("\n");
+const USAGE = ["Usage:", CHECK_USAGE, EXPORT_USAGE, DESCRIBE_USAGE, "marey --help", "marey --version"].join("\n");
 
 /** The bundle entry `bin/marey.mjs` calls with `process.argv.slice(2)`. */
 export async function main(argv: readonly string[]): Promise<number> {

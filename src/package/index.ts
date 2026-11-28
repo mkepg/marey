@@ -18,3 +18,5 @@ export function compile(source: string, options?: CompileOptions): CompileResult
 export type * from "../compiler/sceneIR";
 export type { CompilerError } from "../compiler/types";
 export type { CompileOptions } from "../compiler/compileSource";
+
+export { describe } from "../compiler/derive/describe";

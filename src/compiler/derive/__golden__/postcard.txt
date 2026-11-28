@@ -1,0 +1,52 @@
+The scene is 960 by 540 pixels with a #f2e8d5 background and lasts 8 seconds.
+Rectangle sky0 is #6fa8d8.
+Rectangle sky1 is #9cc6e4.
+Rectangle sky2 is #d6e7ee.
+Rectangle sky3 is #b7cddc.
+Group stars holds 9 objects.
+Group sun holds 15 objects.
+Group cloudA holds 6 objects.
+Group cloudB holds 6 objects.
+Group peak2 holds 2 objects.
+Group peak1 holds 2 objects.
+Group peak3 holds 2 objects.
+Rectangle lake is #6a9ec0.
+Rectangle deep is #4b7fa3.
+Group mirror2 holds 2 objects.
+Group mirror1 holds 2 objects.
+Group mirror3 holds 2 objects.
+Line waterline is #d6e7ee.
+Line sh1 is #e4f1f8.
+Line sh2 is #e4f1f8.
+Line sh3 is #e4f1f8.
+Line sh4 is #e4f1f8.
+Polygon bankL is #2f4434.
+Polygon bankR is #2f4434.
+Polygon pine1 is #1f3226.
+Polygon pine2 is #1f3226.
+Polygon pine3 is #1f3226.
+Polygon pine4 is #1f3226.
+Polygon pine5 is #1f3226.
+Polygon pine6 is #1f3226.
+Polygon pine7 is #1f3226.
+Rectangle edgeTop is #f2e8d5.
+Rectangle edgeLeft is #f2e8d5.
+Rectangle edgeRight is #f2e8d5.
+Rectangle captionBar is #f2e8d5.
+Polygon cornerTL is #2e2b33.
+Polygon cornerTR is #2e2b33.
+Polygon cornerBL is #2e2b33.
+Polygon cornerBR is #2e2b33.
+Text caption reads "GREETINGS FROM THE LAKES" and is #2e2b33.
+Text sub reads "three peaks, one horizon, two palettes" and is #2e2b33.
+stars.st2 fades to 20%, starting at 0 s and taking 1 s, going back and forth forever.
+stars.st4 fades to 20%, starting at 0 s and taking 2 s, going back and forth forever.
+stars.st6 fades to 20%, starting at 0 s and taking 1 s, going back and forth forever.
+stars.st8 fades to 20%, starting at 0 s and taking 2 s, going back and forth forever.
+sun.rays turns to 45 degrees, starting at 0 s and taking 8 s, repeating forever.
+cloudA moves to (220, 150), starting at 0 s and taking 4 s, going back and forth forever.
+cloudB moves to (750, 196), starting at 0 s and taking 4 s, going back and forth forever.
+sh1 fades to 15%, starting at 0 s and taking 1 s, going back and forth forever.
+sh2 fades to 10%, starting at 0 s and taking 2 s, going back and forth forever.
+sh3 fades to 10%, starting at 0 s and taking 1 s, going back and forth forever.
+sh4 fades to 5%, starting at 0 s and taking 2 s, going back and forth forever.

@@ -1,0 +1,131 @@
+The scene is 960 by 540 pixels with a #141838 background and lasts 6 seconds.
+Circle star1 is #c9c6e8.
+Circle star2 is #c9c6e8.
+Circle star3 is #e6e2ff.
+Circle star4 is #c9c6e8.
+Circle star5 is #e6e2ff.
+Circle star6 is #c9c6e8.
+Circle star7 is #c9c6e8.
+Circle star8 is #e6e2ff.
+Circle star9 is #c9c6e8.
+Circle star10 is #c9c6e8.
+Circle star11 is #c9c6e8.
+Circle star12 is #c9c6e8.
+Rectangle dawn1 is #1f2050.
+Rectangle dawn2 is #2e2759.
+Rectangle dawn3 is #452d63.
+Rectangle dawn4 is #643369.
+Rectangle dawn5 is #8c3c6b.
+Rectangle dawn6 is #b84f68.
+Rectangle dawn7 is #df7363.
+Rectangle dawn8 is #f6a167.
+Circle glow is #f0936a.
+Circle halo is #fbbb72.
+Circle rim is #ffdb94.
+Circle core is #fff4d8.
+Rectangle cloudArim is #f0907a.
+Circle cloudArl is #f0907a.
+Circle cloudArr is #f0907a.
+Rectangle cloudA is #563a72.
+Circle cloudAl is #563a72.
+Circle cloudAr is #563a72.
+Circle cloudA1 is #563a72.
+Circle cloudA2 is #563a72.
+Circle cloudA3 is #563a72.
+Circle cloudA4 is #563a72.
+Circle cloudA5 is #563a72.
+Rectangle cloudBrim is #ffc480.
+Circle cloudBrl is #ffc480.
+Circle cloudBrr is #ffc480.
+Rectangle cloudB is #6a3768.
+Circle cloudBl is #6a3768.
+Circle cloudBr is #6a3768.
+Circle cloudB1 is #6a3768.
+Circle cloudB2 is #6a3768.
+Circle cloudB3 is #6a3768.
+Circle cloudB4 is #6a3768.
+Circle cloudB5 is #6a3768.
+Rectangle cloudCrim is #e07a72.
+Circle cloudCrl is #e07a72.
+Circle cloudCrr is #e07a72.
+Rectangle cloudC is #5e3a70.
+Circle cloudCl is #5e3a70.
+Circle cloudCr is #5e3a70.
+Circle cloudC1 is #5e3a70.
+Circle cloudC2 is #5e3a70.
+Circle cloudC3 is #5e3a70.
+Circle far1 is #5c3a66.
+Circle far2 is #5c3a66.
+Circle far3 is #5c3a66.
+Circle near1 is #34254c.
+Circle near2 is #34254c.
+Circle near3 is #34254c.
+Rectangle sea is #272250.
+Rectangle seaRose is #8c4a76.
+Rectangle seaPlum is #5a3a6c.
+Rectangle seaDeep is #3a2d5e.
+Rectangle swell1 is #a85a78.
+Rectangle swell2 is #74467a.
+Rectangle swell3 is #4f3a6e.
+Rectangle swell4 is #3c3064.
+Rectangle swell5 is #352b5e.
+Rectangle swell6 is #322a5c.
+Rectangle glint1 is #ffe6b0.
+Rectangle glint2 is #f6a167.
+Rectangle glint3 is #ffe6b0.
+Rectangle glint4 is #ffcf8a.
+Rectangle glint5 is #f6a167.
+Rectangle glint6 is #ffe6b0.
+Rectangle glint7 is #ffcf8a.
+Rectangle glint8 is #ffe6b0.
+Rectangle glint9 is #f6a167.
+Rectangle glint10 is #ffcf8a.
+Rectangle seaLit is #c96a74.
+Rectangle mast is #2a1f40.
+Rectangle cabin is #2a1f40.
+Rectangle hull is #2a1f40.
+Circle duneBack is #1c1634.
+Circle beach is #17112c.
+Circle duneFront is #110d22.
+Rectangle reed1 is #1c1634.
+Rectangle reed2 is #1c1634.
+Rectangle reed3 is #1c1634.
+Rectangle reed4 is #1c1634.
+Rectangle reed5 is #1c1634.
+Rectangle reed6 is #1c1634.
+Rectangle reed7 is #110d22.
+Rectangle reed8 is #110d22.
+Rectangle reed9 is #110d22.
+Rectangle reed10 is #110d22.
+Rectangle reed11 is #110d22.
+dawn1 moves to (480, 240), starting at 0 s and taking 5 s.
+dawn2 moves to (480, 300), starting at 0 s and taking 5.5 s.
+dawn3 moves to (480, 350), starting at 0 s and taking 6 s.
+dawn4 moves to (480, 395), starting at 0 s and taking 6 s.
+dawn5 moves to (480, 435), starting at 0 s and taking 6 s.
+dawn6 moves to (480, 468), starting at 0 s and taking 6 s.
+dawn7 moves to (480, 495), starting at 0 s and taking 6 s.
+dawn8 moves to (480, 515), starting at 0 s and taking 6 s.
+glow moves to (600, 205), starting at 0 s and taking 6 s.
+halo moves to (600, 205), starting at 0 s and taking 6 s.
+rim moves to (600, 205), starting at 0 s and taking 6 s.
+core moves to (600, 205), starting at 0 s and taking 6 s.
+swell1 moves to (110, 352), starting at 0 s and taking 6 s.
+swell2 moves to (790, 362), starting at 0 s and taking 6 s.
+swell3 moves to (296, 390), starting at 0 s and taking 6 s.
+swell4 moves to (840, 424), starting at 0 s and taking 6 s.
+swell5 moves to (166, 446), starting at 0 s and taking 6 s.
+swell6 moves to (370, 482), starting at 0 s and taking 6 s.
+glint1 moves to (600, 342), starting at 0 s and taking 6 s.
+glint2 moves to (594, 346), starting at 0 s and taking 6 s.
+glint3 moves to (604, 352), starting at 0 s and taking 6 s.
+glint4 moves to (596, 363), starting at 0 s and taking 6 s.
+glint5 moves to (607, 376), starting at 0 s and taking 6 s.
+glint6 moves to (598, 391), starting at 0 s and taking 6 s.
+glint7 moves to (590, 408), starting at 0 s and taking 6 s.
+glint8 moves to (610, 428), starting at 0 s and taking 6 s.
+glint9 moves to (596, 451), starting at 0 s and taking 6 s.
+glint10 moves to (604, 477), starting at 0 s and taking 6 s.
+mast moves to (842, 321), starting at 0 s and taking 6 s.
+cabin moves to (830, 327), starting at 0 s and taking 6 s.
+hull moves to (836, 333), starting at 0 s and taking 6 s.

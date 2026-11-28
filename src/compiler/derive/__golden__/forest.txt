@@ -1,0 +1,219 @@
+The scene is 960 by 540 pixels with a #090e22 background and lasts 12 seconds.
+10 rectangles, band_0 to band_9, are in different colours.
+18 circles, star_0 to star_17, are all #d9e0fb.
+6 circles, halo_0 to halo_5, are all #d9e0fb.
+Circle moon is #f4eed8.
+Circle mare1 is #c9c3b0.
+Circle mare2 is #c9c3b0.
+Group far holds 181 objects.
+Group farFog holds 4 objects.
+Group middle holds 109 objects.
+Group nearFog holds 4 objects.
+Rectangle field1 is #151d36.
+Rectangle field2 is #111830.
+Group pool holds 4 objects.
+Group lowFog holds 4 objects.
+20 groups, fly_0 to fly_19.
+Group near holds 55 objects.
+star_0 fades to 20%, starting at 0 s and taking 1 s, going back and forth forever.
+star_1 fades to 20%, starting at 0 s and taking 1.5 s, going back and forth forever.
+star_2 fades to 20%, starting at 0 s and taking 2 s, going back and forth forever.
+star_3 fades to 20%, starting at 0 s and taking 3 s, going back and forth forever.
+star_4 fades to 20%, starting at 0 s and taking 1 s, going back and forth forever.
+star_5 fades to 20%, starting at 0 s and taking 1.5 s, going back and forth forever.
+star_6 fades to 20%, starting at 0 s and taking 2 s, going back and forth forever.
+star_7 fades to 20%, starting at 0 s and taking 3 s, going back and forth forever.
+star_8 fades to 20%, starting at 0 s and taking 1 s, going back and forth forever.
+star_9 fades to 20%, starting at 0 s and taking 1.5 s, going back and forth forever.
+star_10 fades to 20%, starting at 0 s and taking 2 s, going back and forth forever.
+star_11 fades to 20%, starting at 0 s and taking 3 s, going back and forth forever.
+star_12 fades to 20%, starting at 0 s and taking 1 s, going back and forth forever.
+star_13 fades to 20%, starting at 0 s and taking 1.5 s, going back and forth forever.
+star_14 fades to 20%, starting at 0 s and taking 2 s, going back and forth forever.
+star_15 fades to 20%, starting at 0 s and taking 3 s, going back and forth forever.
+star_16 fades to 20%, starting at 0 s and taking 1 s, going back and forth forever.
+star_17 fades to 20%, starting at 0 s and taking 1.5 s, going back and forth forever.
+far.tree_0.crown turns to 0.8 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+far.tree_1.crown turns to -0.6 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+far.tree_2.crown turns to 1 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+far.tree_3.crown turns to -0.9 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+far.tree_4.crown turns to 0.8 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+far.tree_5.crown turns to -0.6 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+far.tree_6.crown turns to 1 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+far.tree_7.crown turns to -0.9 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+far.tree_8.crown turns to 0.8 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+far.tree_9.crown turns to -0.6 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+far.tree_10.crown turns to 1 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+far.tree_11.crown turns to -0.9 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+far.tree_12.crown turns to 0.8 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+far.tree_13.crown turns to -0.6 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+far.tree_14.crown turns to 1 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+far.tree_15.crown turns to -0.9 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+far.tree_16.crown turns to 0.8 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+far.tree_17.crown turns to -0.6 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+far.tree_18.crown turns to 1 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+far.tree_19.crown turns to -0.9 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+farFog.bank moves to (40, 0), starting at 0 s and taking 6 s, going back and forth forever.
+farFog.bank fades to 100%, starting at 0 s and taking 3 s, going back and forth forever.
+middle.tree_0.crown turns to 1.6 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+middle.tree_1.crown turns to -1.2 degrees, starting at 0 s and taking 3 s, going back and forth forever.
+middle.tree_2.crown turns to 1.4 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+middle.tree_3.crown turns to -1.8 degrees, starting at 0 s and taking 3 s, going back and forth forever.
+middle.tree_4.crown turns to 1.6 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+middle.tree_5.crown turns to -1.2 degrees, starting at 0 s and taking 3 s, going back and forth forever.
+middle.tree_6.crown turns to 1.4 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+middle.tree_7.crown turns to -1.8 degrees, starting at 0 s and taking 3 s, going back and forth forever.
+middle.tree_8.crown turns to 1.6 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+middle.tree_9.crown turns to -1.2 degrees, starting at 0 s and taking 3 s, going back and forth forever.
+middle.tree_10.crown turns to 1.4 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+middle.tree_11.crown turns to -1.8 degrees, starting at 0 s and taking 3 s, going back and forth forever.
+nearFog.bank moves to (40, 0), starting at 0 s and taking 6 s, going back and forth forever.
+nearFog.bank fades to 100%, starting at 0 s and taking 3 s, going back and forth forever.
+lowFog.bank moves to (40, 0), starting at 0 s and taking 6 s, going back and forth forever.
+lowFog.bank fades to 100%, starting at 0 s and taking 3 s, going back and forth forever.
+fly_0.hover moves to (10, -8), starting at 0 s and taking 2 s, going back and forth forever.
+fly_0.hover.light fades to 100%, starting at 0 s and taking 0.3 s.
+fly_1.hover moves to (-12, -6), starting at 0 s and taking 2 s, going back and forth forever.
+fly_2.hover moves to (8, 10), starting at 0 s and taking 2 s, going back and forth forever.
+fly_3.hover moves to (-6, 12), starting at 0 s and taking 2 s, going back and forth forever.
+fly_4.hover moves to (10, -8), starting at 0 s and taking 2 s, going back and forth forever.
+fly_5.hover moves to (-12, -6), starting at 0 s and taking 2 s, going back and forth forever.
+fly_6.hover moves to (8, 10), starting at 0 s and taking 2 s, going back and forth forever.
+fly_7.hover moves to (-6, 12), starting at 0 s and taking 2 s, going back and forth forever.
+fly_8.hover moves to (10, -8), starting at 0 s and taking 2 s, going back and forth forever.
+fly_9.hover moves to (-12, -6), starting at 0 s and taking 2 s, going back and forth forever.
+fly_10.hover moves to (8, 10), starting at 0 s and taking 2 s, going back and forth forever.
+fly_11.hover moves to (-6, 12), starting at 0 s and taking 2 s, going back and forth forever.
+fly_12.hover moves to (10, -8), starting at 0 s and taking 2 s, going back and forth forever.
+fly_13.hover moves to (-12, -6), starting at 0 s and taking 2 s, going back and forth forever.
+fly_14.hover moves to (8, 10), starting at 0 s and taking 2 s, going back and forth forever.
+fly_15.hover moves to (-6, 12), starting at 0 s and taking 2 s, going back and forth forever.
+fly_16.hover moves to (10, -8), starting at 0 s and taking 2 s, going back and forth forever.
+fly_17.hover moves to (-12, -6), starting at 0 s and taking 2 s, going back and forth forever.
+fly_18.hover moves to (8, 10), starting at 0 s and taking 2 s, going back and forth forever.
+fly_19.hover moves to (-6, 12), starting at 0 s and taking 2 s, going back and forth forever.
+near.tree_0.crown turns to 2.4 degrees, starting at 0 s and taking 3 s, going back and forth forever.
+near.tree_1.crown turns to -2 degrees, starting at 0 s and taking 3 s, going back and forth forever.
+near.tree_2.crown turns to 1.8 degrees, starting at 0 s and taking 3 s, going back and forth forever.
+near.tree_3.crown turns to -2.6 degrees, starting at 0 s and taking 3 s, going back and forth forever.
+near.tree_4.crown turns to 2.2 degrees, starting at 0 s and taking 3 s, going back and forth forever.
+near.tree_5.crown turns to -1.6 degrees, starting at 0 s and taking 3 s, going back and forth forever.
+fly_8.hover.light fades to 100%, starting at 0.2 s and taking 0.3 s.
+fly_0.hover.light fades to 0%, starting at 0.3 s and taking 0.9 s.
+fly_16.hover.light fades to 100%, starting at 0.4 s and taking 0.3 s.
+fly_3.hover.light fades to 100%, starting at 0.5 s and taking 0.3 s.
+fly_8.hover.light fades to 0%, starting at 0.5 s and taking 0.9 s.
+fly_11.hover.light fades to 100%, starting at 0.7 s and taking 0.3 s.
+fly_16.hover.light fades to 0%, starting at 0.7 s and taking 0.9 s.
+fly_3.hover.light fades to 0%, starting at 0.8 s and taking 0.9 s.
+fly_19.hover.light fades to 100%, starting at 0.9 s and taking 0.3 s.
+fly_6.hover.light fades to 100%, starting at 1 s and taking 0.3 s.
+fly_11.hover.light fades to 0%, starting at 1 s and taking 0.9 s.
+fly_14.hover.light fades to 100%, starting at 1.2 s and taking 0.3 s.
+fly_19.hover.light fades to 0%, starting at 1.2 s and taking 0.9 s.
+fly_1.hover.light fades to 100%, starting at 1.3 s and taking 0.3 s.
+fly_6.hover.light fades to 0%, starting at 1.3 s and taking 0.9 s.
+fly_9.hover.light fades to 100%, starting at 1.5 s and taking 0.3 s.
+fly_14.hover.light fades to 0%, starting at 1.5 s and taking 0.9 s.
+fly_1.hover.light fades to 0%, starting at 1.6 s and taking 0.9 s.
+fly_17.hover.light fades to 100%, starting at 1.7 s and taking 0.3 s.
+fly_4.hover.light fades to 100%, starting at 1.8 s and taking 0.3 s.
+fly_9.hover.light fades to 0%, starting at 1.8 s and taking 0.9 s.
+fly_12.hover.light fades to 100%, starting at 2 s and taking 0.3 s.
+fly_17.hover.light fades to 0%, starting at 2 s and taking 0.9 s.
+fly_4.hover.light fades to 0%, starting at 2.1 s and taking 0.9 s.
+fly_7.hover.light fades to 100%, starting at 2.3 s and taking 0.3 s.
+fly_12.hover.light fades to 0%, starting at 2.3 s and taking 0.9 s.
+fly_15.hover.light fades to 100%, starting at 2.5 s and taking 0.3 s.
+fly_2.hover.light fades to 100%, starting at 2.6 s and taking 0.3 s.
+fly_7.hover.light fades to 0%, starting at 2.6 s and taking 0.9 s.
+fly_10.hover.light fades to 100%, starting at 2.8 s and taking 0.3 s.
+fly_15.hover.light fades to 0%, starting at 2.8 s and taking 0.9 s.
+fly_2.hover.light fades to 0%, starting at 2.9 s and taking 0.9 s.
+fly_18.hover.light fades to 100%, starting at 3 s and taking 0.3 s.
+fly_5.hover.light fades to 100%, starting at 3.1 s and taking 0.3 s.
+fly_10.hover.light fades to 0%, starting at 3.1 s and taking 0.9 s.
+fly_13.hover.light fades to 100%, starting at 3.3 s and taking 0.3 s.
+fly_18.hover.light fades to 0%, starting at 3.3 s and taking 0.9 s.
+fly_5.hover.light fades to 0%, starting at 3.4 s and taking 0.9 s.
+fly_13.hover.light fades to 0%, starting at 3.6 s and taking 0.9 s.
+fly_0.hover.light fades to 100%, starting at 3.7 s and taking 0.3 s.
+fly_8.hover.light fades to 100%, starting at 3.9 s and taking 0.3 s.
+fly_0.hover.light fades to 0%, starting at 4 s and taking 0.9 s.
+fly_16.hover.light fades to 100%, starting at 4.1 s and taking 0.3 s.
+fly_3.hover.light fades to 100%, starting at 4.2 s and taking 0.3 s.
+fly_8.hover.light fades to 0%, starting at 4.2 s and taking 0.9 s.
+fly_11.hover.light fades to 100%, starting at 4.4 s and taking 0.3 s.
+fly_16.hover.light fades to 0%, starting at 4.4 s and taking 0.9 s.
+fly_3.hover.light fades to 0%, starting at 4.5 s and taking 0.9 s.
+fly_19.hover.light fades to 100%, starting at 4.6 s and taking 0.3 s.
+fly_6.hover.light fades to 100%, starting at 4.7 s and taking 0.3 s.
+fly_11.hover.light fades to 0%, starting at 4.7 s and taking 0.9 s.
+fly_14.hover.light fades to 100%, starting at 4.9 s and taking 0.3 s.
+fly_19.hover.light fades to 0%, starting at 4.9 s and taking 0.9 s.
+fly_1.hover.light fades to 100%, starting at 5 s and taking 0.3 s.
+fly_6.hover.light fades to 0%, starting at 5 s and taking 0.9 s.
+fly_9.hover.light fades to 100%, starting at 5.2 s and taking 0.3 s.
+fly_14.hover.light fades to 0%, starting at 5.2 s and taking 0.9 s.
+fly_1.hover.light fades to 0%, starting at 5.3 s and taking 0.9 s.
+fly_17.hover.light fades to 100%, starting at 5.4 s and taking 0.3 s.
+fly_4.hover.light fades to 100%, starting at 5.5 s and taking 0.3 s.
+fly_9.hover.light fades to 0%, starting at 5.5 s and taking 0.9 s.
+fly_12.hover.light fades to 100%, starting at 5.7 s and taking 0.3 s.
+fly_17.hover.light fades to 0%, starting at 5.7 s and taking 0.9 s.
+fly_4.hover.light fades to 0%, starting at 5.8 s and taking 0.9 s.
+fly_7.hover.light fades to 100%, starting at 6 s and taking 0.3 s.
+fly_12.hover.light fades to 0%, starting at 6 s and taking 0.9 s.
+fly_15.hover.light fades to 100%, starting at 6.2 s and taking 0.3 s.
+fly_2.hover.light fades to 100%, starting at 6.3 s and taking 0.3 s.
+fly_7.hover.light fades to 0%, starting at 6.3 s and taking 0.9 s.
+fly_10.hover.light fades to 100%, starting at 6.5 s and taking 0.3 s.
+fly_15.hover.light fades to 0%, starting at 6.5 s and taking 0.9 s.
+fly_2.hover.light fades to 0%, starting at 6.6 s and taking 0.9 s.
+fly_18.hover.light fades to 100%, starting at 6.7 s and taking 0.3 s.
+fly_5.hover.light fades to 100%, starting at 6.8 s and taking 0.3 s.
+fly_10.hover.light fades to 0%, starting at 6.8 s and taking 0.9 s.
+fly_13.hover.light fades to 100%, starting at 7 s and taking 0.3 s.
+fly_18.hover.light fades to 0%, starting at 7 s and taking 0.9 s.
+fly_5.hover.light fades to 0%, starting at 7.1 s and taking 0.9 s.
+fly_13.hover.light fades to 0%, starting at 7.3 s and taking 0.9 s.
+fly_0.hover.light fades to 100%, starting at 7.4 s and taking 0.3 s.
+fly_8.hover.light fades to 100%, starting at 7.6 s and taking 0.3 s.
+fly_0.hover.light fades to 0%, starting at 7.7 s and taking 0.9 s.
+fly_16.hover.light fades to 100%, starting at 7.8 s and taking 0.3 s.
+fly_3.hover.light fades to 100%, starting at 7.9 s and taking 0.3 s.
+fly_8.hover.light fades to 0%, starting at 7.9 s and taking 0.9 s.
+fly_11.hover.light fades to 100%, starting at 8.1 s and taking 0.3 s.
+fly_16.hover.light fades to 0%, starting at 8.1 s and taking 0.9 s.
+fly_3.hover.light fades to 0%, starting at 8.2 s and taking 0.9 s.
+fly_19.hover.light fades to 100%, starting at 8.3 s and taking 0.3 s.
+fly_6.hover.light fades to 100%, starting at 8.4 s and taking 0.3 s.
+fly_11.hover.light fades to 0%, starting at 8.4 s and taking 0.9 s.
+fly_14.hover.light fades to 100%, starting at 8.6 s and taking 0.3 s.
+fly_19.hover.light fades to 0%, starting at 8.6 s and taking 0.9 s.
+fly_1.hover.light fades to 100%, starting at 8.7 s and taking 0.3 s.
+fly_6.hover.light fades to 0%, starting at 8.7 s and taking 0.9 s.
+fly_9.hover.light fades to 100%, starting at 8.9 s and taking 0.3 s.
+fly_14.hover.light fades to 0%, starting at 8.9 s and taking 0.9 s.
+fly_1.hover.light fades to 0%, starting at 9 s and taking 0.9 s.
+fly_17.hover.light fades to 100%, starting at 9.1 s and taking 0.3 s.
+fly_4.hover.light fades to 100%, starting at 9.2 s and taking 0.3 s.
+fly_9.hover.light fades to 0%, starting at 9.2 s and taking 0.9 s.
+fly_12.hover.light fades to 100%, starting at 9.4 s and taking 0.3 s.
+fly_17.hover.light fades to 0%, starting at 9.4 s and taking 0.9 s.
+fly_4.hover.light fades to 0%, starting at 9.5 s and taking 0.9 s.
+fly_7.hover.light fades to 100%, starting at 9.7 s and taking 0.3 s.
+fly_12.hover.light fades to 0%, starting at 9.7 s and taking 0.9 s.
+fly_15.hover.light fades to 100%, starting at 9.9 s and taking 0.3 s.
+fly_2.hover.light fades to 100%, starting at 10 s and taking 0.3 s.
+fly_7.hover.light fades to 0%, starting at 10 s and taking 0.9 s.
+fly_10.hover.light fades to 100%, starting at 10.2 s and taking 0.3 s.
+fly_15.hover.light fades to 0%, starting at 10.2 s and taking 0.9 s.
+fly_2.hover.light fades to 0%, starting at 10.3 s and taking 0.9 s.
+fly_18.hover.light fades to 100%, starting at 10.4 s and taking 0.3 s.
+fly_5.hover.light fades to 100%, starting at 10.5 s and taking 0.3 s.
+fly_10.hover.light fades to 0%, starting at 10.5 s and taking 0.9 s.
+fly_13.hover.light fades to 100%, starting at 10.7 s and taking 0.3 s.
+fly_18.hover.light fades to 0%, starting at 10.7 s and taking 0.9 s.
+fly_5.hover.light fades to 0%, starting at 10.8 s and taking 0.9 s.
+fly_13.hover.light fades to 0%, starting at 11 s and taking 0.9 s.
