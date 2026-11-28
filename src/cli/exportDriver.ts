@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "no
 import { dirname, extname, join, relative, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, type Browser, type Route } from "playwright-core";
-import { compileSource } from "../compiler/compileSource";
+import { compileSource, type MotionMode } from "../compiler/compileSource";
 import { planExport } from "../compiler/export/exportContract";
 import {
   EXPORT_ORIGIN,
@@ -39,6 +39,8 @@ export interface ExportSceneOptions {
   readonly source: string;
   /** String and colour `let` values set from outside the source. */
   readonly values?: Readonly<Record<string, string>>;
+  /** `reduced` exports the reduced-motion variant; omitted, the scene as written. */
+  readonly motion?: MotionMode;
   readonly format: CliExportFormat;
   readonly fps: number;
   readonly durationSeconds: number | null;
@@ -128,10 +130,11 @@ export function assertSameFrameCount(pageFrameCount: number, plannedFrameCount: 
 function preflight(
   source: string,
   values: Readonly<Record<string, string>> | undefined,
+  motion: MotionMode | undefined,
   fps: number,
   durationSeconds: number | null,
 ): number {
-  const outcome = compileSource(source, { values });
+  const outcome = compileSource(source, { values, motion });
   if (!outcome.ok || outcome.ir === null) {
     throw new Error(
       outcome.errors
@@ -151,7 +154,7 @@ function defaultPageRoot(): string {
 }
 
 export async function exportScene(opts: ExportSceneOptions): Promise<ExportSceneResult> {
-  const plannedFrameCount = preflight(opts.source, opts.values, opts.fps, opts.durationSeconds);
+  const plannedFrameCount = preflight(opts.source, opts.values, opts.motion, opts.fps, opts.durationSeconds);
 
   const pageRoot = opts.pageRoot ?? defaultPageRoot();
   if (!existsSync(join(pageRoot, "index.html"))) {
@@ -220,6 +223,7 @@ export async function exportScene(opts: ExportSceneOptions): Promise<ExportScene
     const request: CliExportRequest = {
       source: opts.source,
       ...(opts.values === undefined ? {} : { values: opts.values }),
+      ...(opts.motion === undefined ? {} : { motion: opts.motion }),
       format: opts.format,
       fps: opts.fps,
       ...(opts.durationSeconds === null ? {} : { durationSeconds: opts.durationSeconds }),
@@ -272,6 +276,7 @@ export async function runExport(rest: readonly string[]): Promise<number> {
     const result = await exportScene({
       source,
       values: args.values,
+      motion: args.motion,
       format: args.format,
       fps: args.fps,
       durationSeconds: args.durationSeconds,

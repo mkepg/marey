@@ -31,6 +31,7 @@ import {
   resolveFit,
   resolveBoolean,
   resolveEasing,
+  resolveMotion,
   getReqAnimProperty,
   resolveAnimToValue,
   getReqNumber,
@@ -72,6 +73,7 @@ function buildAnimationFromNode(an: ObjectNode): IRAnimation {
     loop:     resolveBoolean(an.props, "loop", contractBooleanDefault("animate", "loop")),
     yoyo:     resolveBoolean(an.props, "yoyo", contractBooleanDefault("animate", "yoyo")),
     handoff:  resolveBoolean(an.props, "handoff", contractBooleanDefault("animate", "handoff")),
+    motion:   resolveMotion(an.props, contractStringDefault("animate", "motion")),
   };
 }
 

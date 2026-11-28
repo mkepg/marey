@@ -1,6 +1,6 @@
 import type { AstValue, NumberValue, PointValue, StringValue, ListValue, ColorValue, BooleanValue, EasingValue, AnimPropertyValue } from "../types";
-import type { IRColor, IRPoint, IRPointList, IRFit, IREasing } from "../sceneIR";
-import { EASING_VALUES as CONTRACT_EASING_VALUES, FIT_VALUES, propertyDefault, derivedDefaultStrategy } from "../languageContract";
+import type { IRColor, IRPoint, IRPointList, IRFit, IREasing, IRMotion } from "../sceneIR";
+import { EASING_VALUES as CONTRACT_EASING_VALUES, FIT_VALUES, MOTION_VALUES, propertyDefault, derivedDefaultStrategy } from "../languageContract";
 import type { ContractDefault } from "../languageContract";
 
 function requireContractDefault(block: string, key: string): ContractDefault {
@@ -152,6 +152,15 @@ export function resolveEasing(
   }
   if (isEasing(fallback)) return fallback;
   throw new Error(`[IR] Invalid easing fallback '${fallback}'.`);
+}
+function isMotion(value: string): value is IRMotion {
+  return (MOTION_VALUES as readonly string[]).includes(value);
+}
+export function resolveMotion(props: Record<string, AstValue>, fallback: string): IRMotion {
+  const v = props["motion"];
+  if (v?.kind === "motion" && isMotion(v.value)) return v.value;
+  if (isMotion(fallback)) return fallback;
+  throw new Error(`[IR] Invalid motion fallback '${fallback}'.`);
 }
 export function getReqAnimProperty(props: Record<string, AstValue>, key: string): string {
   return (props[key] as AnimPropertyValue).value;

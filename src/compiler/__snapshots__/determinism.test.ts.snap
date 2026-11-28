@@ -365,6 +365,7 @@ exports[`compiler determinism > keeps macro, sequence, parallel, and physics IR 
                 "from": null,
                 "handoff": true,
                 "loop": false,
+                "motion": "decorative",
                 "property": "position",
                 "to": {
                   "x": 20,
@@ -491,6 +492,7 @@ exports[`compiler determinism > keeps macro, sequence, parallel, and physics IR 
                 "from": null,
                 "handoff": true,
                 "loop": false,
+                "motion": "decorative",
                 "property": "position",
                 "to": {
                   "x": 20,
@@ -593,6 +595,7 @@ exports[`compiler determinism > keeps macro, sequence, parallel, and physics IR 
                 "from": null,
                 "handoff": false,
                 "loop": false,
+                "motion": "decorative",
                 "property": "rotation",
                 "to": 90,
                 "yoyo": false,
@@ -607,6 +610,7 @@ exports[`compiler determinism > keeps macro, sequence, parallel, and physics IR 
                     "from": null,
                     "handoff": false,
                     "loop": false,
+                    "motion": "decorative",
                     "property": "position",
                     "to": {
                       "x": 130,
@@ -741,6 +745,7 @@ exports[`compiler determinism > keeps macro, sequence, parallel, and physics IR 
                 "from": null,
                 "handoff": false,
                 "loop": false,
+                "motion": "decorative",
                 "property": "rotation",
                 "to": 90,
                 "yoyo": false,
@@ -755,6 +760,7 @@ exports[`compiler determinism > keeps macro, sequence, parallel, and physics IR 
                     "from": null,
                     "handoff": false,
                     "loop": false,
+                    "motion": "decorative",
                     "property": "position",
                     "to": {
                       "x": 130,
@@ -821,6 +827,7 @@ exports[`compiler determinism > keeps macro, sequence, parallel, and physics IR 
                 "from": null,
                 "handoff": true,
                 "loop": false,
+                "motion": "decorative",
                 "property": "position",
                 "to": {
                   "x": 20,
@@ -902,6 +909,7 @@ exports[`compiler determinism > keeps macro, sequence, parallel, and physics IR 
             "from": null,
             "handoff": true,
             "loop": false,
+            "motion": "decorative",
             "property": "position",
             "to": {
               "x": 20,
@@ -963,6 +971,7 @@ exports[`compiler determinism > keeps macro, sequence, parallel, and physics IR 
                 "from": null,
                 "handoff": true,
                 "loop": false,
+                "motion": "decorative",
                 "property": "position",
                 "to": {
                   "x": 20,
@@ -1044,6 +1053,7 @@ exports[`compiler determinism > keeps macro, sequence, parallel, and physics IR 
             "from": null,
             "handoff": true,
             "loop": false,
+            "motion": "decorative",
             "property": "position",
             "to": {
               "x": 20,

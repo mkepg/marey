@@ -1,6 +1,6 @@
 import { Application, CanvasTextMetrics, Container } from "pixi.js";
 import type { ICanvas } from "pixi.js";
-import { compileSource } from "../compileSource";
+import { compileSource, type MotionMode } from "../compileSource";
 import { destroyExportApp } from "./exportApp";
 import { ensureExportFonts } from "./exportFonts";
 import { planExport, type SamplerPlan } from "./exportContract";
@@ -53,6 +53,8 @@ export interface RasterExportOptions {
   readonly source: string;
   /** String and colour `let` values set from outside the source. */
   readonly values?: Readonly<Record<string, string>>;
+  /** `reduced` exports the reduced-motion variant; omitted, the scene as written. */
+  readonly motion?: MotionMode;
   readonly fps: number;
   /** Explicit export bound in seconds. Overrides the scene's own duration. */
   readonly durationSeconds?: number;
@@ -174,7 +176,7 @@ export async function withRasterExport<T>(
   opts: RasterExportOptions,
   use: (prepared: RasterizingExport) => Promise<T>,
 ): Promise<T> {
-  const outcome = compileSource(opts.source, { values: opts.values });
+  const outcome = compileSource(opts.source, { values: opts.values, motion: opts.motion });
   if (!outcome.ok || !outcome.ir) {
     throw new Error(
       `Source did not compile: ${outcome.errors.map((e) => `${e.phase}: ${e.message}`).join(" | ")}`,

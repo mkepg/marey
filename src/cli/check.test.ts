@@ -159,7 +159,8 @@ describe("--reporter", () => {
   it("rejects an unknown reporter", () => {
     expect(parseArgs(["--reporter", "xml", "a.marey"]).error).toBe(
       "Unrecognized reporter 'xml'. Usage: marey check  [--export-ready] [--fps <n>] [--reporter <text|github>]\n" +
-      "             [--set <name=value>]... [--values <file.json>] <file...>"
+      "             [--set <name=value>]... [--values <file.json>] [--motion <full|reduced>]\n" +
+      "             <file...>"
     );
   });
 

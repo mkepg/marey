@@ -98,6 +98,7 @@ function anim(over: Partial<IRAnimation> = {}): IRAnimation {
     loop: false,
     yoyo: false,
     handoff: false,
+    motion: "decorative",
     ...over,
   };
 }

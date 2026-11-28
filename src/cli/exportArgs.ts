@@ -1,6 +1,8 @@
 import type { CliExportFormat } from "../exportPage/protocol";
 import { EXPORT_FPS } from "../compiler/export/exportDefaults";
 import { parseValueArgs } from "./valueArgs";
+import { parseMotionArg } from "./motionArg";
+import type { MotionMode } from "../compiler/compileSource";
 
 export interface ExportArgs {
   readonly file: string;
@@ -10,6 +12,8 @@ export interface ExportArgs {
   readonly out: string;
   /** From `--set` and `--values`; replaces top-level string and colour `let`s. */
   readonly values: Readonly<Record<string, string>>;
+  /** From `--motion`; `reduced` exports the reduced-motion variant. */
+  readonly motion: MotionMode;
   readonly error: string | null;
 }
 
@@ -33,7 +37,7 @@ export const EXPORT_USAGE =
   `marey export <file> --format <${FORMATS.join("|")}>\n` +
   `             [--fps <n>] [--duration <s>] [--out <path>]
 ` +
-  `             [--set <name=value>]... [--values <file.json>]`;
+  `             [--set <name=value>]... [--values <file.json>] [--motion <full|reduced>]`;
 
 /**
  * `logo.marey` -> `logo`: strips the directory and the `.marey` extension,
@@ -80,11 +84,14 @@ export function frameFileName(index: number, frameCount: number): string {
  * has no `--scale`, so a stray one must not be silently read as a file).
  */
 export function parseExportArgs(rawArgv: readonly string[]): ExportArgs {
+  const failed = (error: string): ExportArgs =>
+    ({ file: "", format: FORMATS[0], fps: EXPORT_FPS, durationSeconds: null, out: "", values: {}, motion: "full", error });
   const split = parseValueArgs(rawArgv);
-  if ("error" in split) {
-    return { file: "", format: FORMATS[0], fps: EXPORT_FPS, durationSeconds: null, out: "", values: {}, error: split.error };
-  }
-  const { values, rest: argv } = split;
+  if ("error" in split) return failed(split.error);
+  const motionSplit = parseMotionArg(split.rest);
+  if ("error" in motionSplit) return failed(motionSplit.error);
+  const { values } = split;
+  const { motion, rest: argv } = motionSplit;
   const files: string[] = [];
   let format: CliExportFormat | null = null;
   let fps = EXPORT_FPS;
@@ -183,6 +190,7 @@ export function parseExportArgs(rawArgv: readonly string[]): ExportArgs {
     durationSeconds,
     out: out ?? defaultOutPath(file, resolvedFormat),
     values,
+    motion,
     error,
   };
 }

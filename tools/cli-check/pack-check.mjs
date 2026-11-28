@@ -124,9 +124,10 @@ const NPX_CLI = resolveNpmCli("npx");
  * list from `npm pack --json`, measured and not predicted. 127 through 0.7.0;
  * 129 from Phase 10A, which adds `detMath.d.ts` to `dist/lib/types` and
  * `dist/player/types`; 131 from Phase 10C, which adds `textMetrics.d.ts` to
- * the same two type graphs.
+ * the same two type graphs, and 133 when it adds `derive/reduceMotion.d.ts`
+ * to both.
  */
-const EXPECTED_FILE_COUNT = 131;
+const EXPECTED_FILE_COUNT = 133;
 
 /**
  * Chromium flags for headless WebGL. A literal copy of `EXPORT_LAUNCH_ARGS`

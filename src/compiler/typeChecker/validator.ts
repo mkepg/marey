@@ -6,6 +6,7 @@ import {
   LANGUAGE_CONTRACT,
   LIST_ELEMENT_NOUN_PLURAL,
   listTooLargeCode,
+  MOTION_VALUES,
   PROP_TYPES,
   REQUIRED_PROPS,
 } from "../languageContract";
@@ -995,6 +996,14 @@ export function collectErrors(ast: AstNode): CompilerError[] {
             : KIND_LABEL[effectiveExpected as PropKind] ?? effectiveExpected;
           errors.push({ phase: "TYPE", message: `${label}: property '${key}' expects ${expStr}, but got ${KIND_LABEL[val.kind] ?? val.kind}.`, ...errPos });
         }
+        continue;
+      }
+
+      // `motion` is read as a word by key name, so its kind always matches;
+      // a word that is not a motion value gets the kind diagnostic's wording,
+      // which lists both.
+      if (val.kind === "motion" && !(MOTION_VALUES as readonly string[]).includes(val.value)) {
+        errors.push({ phase: "TYPE", message: `${label}: property '${key}' expects ${KIND_LABEL.motion}, but got '${val.value}'.`, ...errPos });
         continue;
       }
 

@@ -117,6 +117,11 @@ export function releaseEndOf(anim: Pick<IRAnimation, "handoff" | "yoyo" | "loop"
  * left alone.
  *
  * `bounce` shapes only `spring`, and every other curve ignores it.
+ *
+ * `cut` and `hold` are the reduced-motion variant's internal curves (Phase
+ * 10C spec §4.2), never written in source. Neither is reshaped for a release
+ * end: their last ticks do not move, so `finalTickVelocity` hands a body over
+ * at rest with no case of its own.
  */
 export function evaluateEasing(
   t: number,
@@ -124,8 +129,11 @@ export function evaluateEasing(
   release: ReleaseEnd = null,
   bounce: number = DEFAULT_BOUNCE,
 ): number {
+  // Before the clamp to 1 below: `hold` stays at its start even at t = 1.
+  if (easing === "hold") return 0;
   if (t <= 0) return 0;
   if (t >= 1) return 1;
+  if (easing === "cut") return 1;
 
   // Before the release-end swaps, which do not apply: a spring settles at
   // rest and has no moving replacement, so the validator rejects it with

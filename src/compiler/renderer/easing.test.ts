@@ -243,3 +243,28 @@ describe("spring portability", () => {
     expect(names).toEqual(expect.arrayContaining(["detExp", "sinDeg", "cosDeg"]));
   });
 });
+
+describe("the internal easings of the reduced-motion variant", () => {
+  // Linear progress at, near and between the ends, including one tick of a
+  // one-second animation and the release-end probes `finalTickVelocity` uses.
+  const INTERIOR = [1e-9, 1 / 120, 0.25, 0.5, 119 / 120, 1 - 1e-9];
+  const RELEASES_ALL: ReleaseEnd[] = [null, "end", "start"];
+
+  it("cut is 0 at t = 0 and 1 for every t > 0, under every release end", () => {
+    for (const release of RELEASES_ALL) {
+      expect(evaluateEasing(0, "cut", release)).toBe(0);
+      expect(evaluateEasing(-1, "cut", release)).toBe(0);
+      for (const t of INTERIOR) expect(evaluateEasing(t, "cut", release), `t = ${t}`).toBe(1);
+      expect(evaluateEasing(1, "cut", release)).toBe(1);
+      expect(evaluateEasing(2, "cut", release)).toBe(1);
+    }
+  });
+
+  it("hold is 0 everywhere, the end of its curve included, under every release end", () => {
+    for (const release of RELEASES_ALL) {
+      for (const t of [-1, 0, ...INTERIOR, 1, 2]) {
+        expect(evaluateEasing(t, "hold", release), `t = ${t}`).toBe(0);
+      }
+    }
+  });
+});

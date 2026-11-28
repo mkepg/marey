@@ -126,7 +126,7 @@ function checkScene(
   // duration it cannot fail today (every remaining diagnostic depends on a
   // frame rate, which the check leaves out); it is here so that a rule added
   // to that check reaches the gallery too.
-  const exportable = checkOne(sourcePath, source, { files: [], exportReady: true, fps: null, reporter: "text", values: {}, error: null });
+  const exportable = checkOne(sourcePath, source, { files: [], exportReady: true, fps: null, reporter: "text", values: {}, motion: "full", error: null });
   if (!exportable.ok) {
     for (const line of exportable.lines) errors.push(line.replace(/^([^:]+): /, "$1:1: "));
     return null;

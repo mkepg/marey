@@ -1,8 +1,13 @@
 import { lex } from "./lexer";
 import { parse } from "./parser";
 import { typeCheck } from "./typeChecker";
+import { reduceMotion } from "./derive/reduceMotion";
 import type { IRSceneNode } from "./sceneIR";
 import type { AstNode, CompilerError, ObjectNode, Token } from "./types";
+
+/** The motion modes a compile can be asked for; `full` is the default. */
+export const MOTION_MODES = ["full", "reduced"] as const;
+export type MotionMode = (typeof MOTION_MODES)[number];
 
 export interface CompileOptions {
   /**
@@ -12,8 +17,12 @@ export interface CompileOptions {
    * be set; see the language reference, "Values from outside".
    */
   readonly values?: Readonly<Record<string, string>>;
-  /** Accepted and not yet read; the reduced-motion variant reads it. */
-  readonly motion?: "full" | "reduced";
+  /**
+   * `"reduced"` compiles the reduced-motion variant (`reduceMotion`): every
+   * timing as written, with the travel removed from decorative position,
+   * rotation and scale animations. Omitted or `"full"`, the scene as written.
+   */
+  readonly motion?: MotionMode;
 }
 
 export interface CompileOutcome {
@@ -116,7 +125,8 @@ export function compileSource(source: string, options: CompileOptions = {}): Com
     }
 
     for (const s of getAstSymbols(ast)) symbols.add(s);
-    const { errors, ir } = typeCheck(ast);
+    const { errors, ir: written } = typeCheck(ast);
+    const ir = written !== null && options.motion === "reduced" ? reduceMotion(written) : written;
 
     return {
       ok: errors.length === 0 && ir !== null,
