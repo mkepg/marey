@@ -9,7 +9,9 @@ ran: section 1 on `b9a58b9`; the revert checks (sections 1.4, 3.2 and 6.1)
 and the `tools/eval-10c/` scripts on `5eb0d19`; the four checks (section 6.2) on
 `6eb3ad5`; sections 2, 3, 4.1 and 5 on trees from `93bf447` to `c38d4fd`;
 the player check (section 4.2) on `93bf447`; and `check:export`,
-`check:pack` and the site check (sections 6.3 to 6.5) on `c7950ca`. Raw
+`check:pack` and the site check (sections 6.3 to 6.5) on `c7950ca`.
+Sections 4.1, 4.2, 6.2 and 6.4 to 6.6 were then run again after the
+description fix described below, on the commits they name. Raw
 output is in `.visual-check/10c/` (git-ignored; re-run the commands to
 regenerate it).
 
@@ -88,6 +90,36 @@ were committed:
   `domino-run` and `hourglass` at values that belong to physics, not to the
   animation. The window was changed to end one tick before completion and the
   end value to `start + (to - start) * 1`, before `ebcf3e9`.
+
+After this record was first written, a review of the whole branch found
+that the description left out the words of every text in a run or inside a
+group: title-card said none of its 3 texts, toy-box none of its 32 and
+bar-chart-reveal 1 of its 15. The first version of this record listed that
+under "What this does not show". Since `<marey-player>` hands the
+description to a screen reader as the canvas's description, and words
+drawn in an image belong in its text alternative, it was fixed in code
+instead, with the review's smaller findings:
+
+- `be241f6` `fix(compiler): voice the words of every text in the description`.
+  A run of texts lists its members' words; a text inside a group has its own
+  sentence. Spec 5.1 is amended (2026-12-03), and toy-box joins the
+  over-bound list (section 4.1).
+- `97ea6ed` `fix(compiler): say "are each", not "each are", in run sentences`.
+- `dbf01d8` `fix(player): keep playing when the description fails`. A throw
+  in `describeIR` rejected `load()` and the scene never mounted.
+- `d4de51a` `docs: name compared strings among the frames hash's inputs`;
+  `ee2a9d5` `test(eval): stop the revert checks on Ctrl+C, and say how a
+  file is restored`; `5886d5b` `refactor(cli): write the export usage's line
+  break as an escape`; `27e9b71` `test(eval): count texts quoted more
+  often than drawn`.
+
+These change product code, so sections 4.1, 4.2, 6.2 and 6.4 to 6.6 and
+the description bullets of "What this does not show" were run again after
+them, on the commits each section names. Sections 1, 2, 3, 5 and 6.3 measure
+exports, metrics, reduced motion and frame hashes, which none of these
+commits touches (the one export file changed, `src/cli/exportArgs.ts`, has
+its usage text checked byte-identical before and after), and stand as first
+measured; section 5's table is part of `npm test`, which passes.
 
 Each new check was run with the rule it checks broken and went red; the red
 output is in the section that uses it, and `tools/eval-10c/revert-check.mjs`
@@ -545,14 +577,14 @@ $ npx vitest run src/compiler/derive/describe.golden.test.ts --reporter verbose
       Tests  25 passed (25)
 ```
 
-With `describe.test.ts`: 67 passed.
+With `describe.test.ts`: 71 passed. Both run on `5886d5b`.
 
 A golden is a regression pin, not a reference: it is what `describe` wrote.
 Two further readings:
 
 - **The CLI prints the golden.** `node bin/marey.mjs describe <scene>` for
   all 24, compared with `diff --strip-trailing-cr` against its golden: 24
-  compared, 0 differ.
+  compared, 0 differ (re-run on `27e9b71`).
 - **One golden read against its source.** `bakery-sign.txt` (18 lines) against
   `bakery-sign.marey`: 960 by 540, `#2b1b14`, 8 seconds; the colours are the
   `let`s' (`wood` `#6b4226`, `board` `#f1dfb8`, `ink` `#3b2314`); each drop
@@ -561,16 +593,46 @@ Two further readings:
   delays 0, 0.5 and 1 s (`i * 0.5`), back and forth forever (`loop`, `yoyo`).
   Every stated fact matches the source. The loaves' parts, inside the three
   groups, are not described ("What this does not show").
+- **Every text's words are read out, once.**
+  `node tools/eval-10c/text-voiced.mjs` (on `27e9b71`, against `npm run
+  build:package`'s library) compiles each of the 11 gallery scenes with
+  text, describes it, and counts the texts whose content appears in quotes,
+  and the contents quoted more often than there are texts drawing them:
+
+  ```
+  site/gallery/bakery-sign.marey: 2 texts, 0 inside a group, 2 read out; quoted more often than drawn: none
+  site/gallery/easing-race.marey: 16 texts, 0 inside a group, 16 read out; quoted more often than drawn: none
+  site/gallery/orrery.marey: 4 texts, 0 inside a group, 4 read out; quoted more often than drawn: none
+  site/gallery/plinko.marey: 18 texts, 0 inside a group, 18 read out; quoted more often than drawn: none
+  site/gallery/postcard.marey: 2 texts, 0 inside a group, 2 read out; quoted more often than drawn: none
+  site/gallery/set-sail.marey: 2 texts, 0 inside a group, 2 read out; quoted more often than drawn: none
+  site/gallery/spring-cards.marey: 7 texts, 0 inside a group, 7 read out; quoted more often than drawn: none
+  site/gallery/title-card.marey: 3 texts, 3 inside a group, 3 read out; quoted more often than drawn: none
+  site/gallery/toy-box.marey: 32 texts, 6 inside a group, 32 read out; quoted more often than drawn: none
+  src/examples/bar-chart-reveal.marey: 15 texts, 0 inside a group, 15 read out; quoted more often than drawn: none
+  src/examples/logo-reveal.marey: 1 texts, 0 inside a group, 1 read out; quoted more often than drawn: none
+  ```
+
+  102 texts, 9 of them inside a group, all read out. On `96f9d43`, before
+  `be241f6`, the same script (without the last column) gave 17 of 102:
+  easing-race 2 of 16, title-card 0 of 3, toy-box 0 of 32, bar-chart-reveal
+  1 of 15, orrery 1 of 4, plinko 4 of 18, spring-cards 2 of 7. Two of the new sentences:
+  `2 texts, clock0 to clock2, read "0 s" and "2 s", and are all #8d93ab.`
+  (easing-race, which before said only `are all #8d93ab`) and
+  `Text card.title reads "MOTION, WRITTEN" and is #f4efe6.` (title-card,
+  inside the group `card`). The tests that go red when either rule is
+  removed are in `describe.test.ts` (`says the words of every member of a
+  run of texts, in index order` and three beside it).
 
 Lines per golden, re-measured (`awk 'END{print NR}'` on each file):
 
 | Scene | Lines | | Scene | Lines |
 |---|---|---|---|---|
-| bar-chart-reveal | 8 | | sunrise | 54 |
-| ledges | 10 | | plinko | 54 |
-| spring-cards | 11 | | toy-box | 56 |
-| physics-pile | 15 | | **metronome** | **61** |
-| logo-reveal | 17 | | **aurora** | **62** |
+| bar-chart-reveal | 8 | | plinko | 54 |
+| ledges | 10 | | sunrise | 54 |
+| spring-cards | 11 | | **metronome** | **61** |
+| physics-pile | 15 | | **aurora** | **62** |
+| logo-reveal | 17 | | **toy-box** | **62** |
 | bakery-sign | 18 | | **easing-race** | **74** |
 | orrery | 18 | | **day-to-night** | **76** |
 | dusk-hills | 19 | | **lighthouse** | **84** |
@@ -578,36 +640,52 @@ Lines per golden, re-measured (`awk 'END{print NR}'` on each file):
 | forest | 32 | | **domino-run** | **94** |
 | ripple | 32 | | **hourglass** | **116** |
 | set-sail | 35 | | | |
-| title-card | 48 | | | |
+| title-card | 51 | | | |
 
-The eight in bold are over 60 and are exactly the test's `OVER_BOUND` list.
+The nine in bold are over 60 and are exactly the test's `OVER_BOUND` list.
+toy-box joined it with `be241f6`: it was 56 lines, and saying the words of
+the six texts inside its groups (five hand-named letter blocks and the lid's
+`TOYS`) takes it to 62. title-card went from 48 to 51 the same way; the
+five other goldens that changed kept their line count, because a run of
+texts is still one sentence.
 
 ### 4.2 The player's accessibility tree
 
-`node tools/visual-check/player-check.mjs --out .visual-check/10c/player`:
-`83/83 checks passed`, 0 console warnings, in 62 s, run on `93bf447`'s
-source (the three measurement commits after it change no product code). It
+`node tools/visual-check/player-check.mjs --out .visual-check/10c/player-fix`:
+`83/83 checks passed`, 0 console warnings, in 49 s, run on `5886d5b`, after
+the description fix (the first run, on `93bf447`, also passed 83/83). It
 serves the repository from its own server. Requirement 8 reads the
 tree through the DevTools protocol (`Accessibility.getPartialAXTree` and
-`getFullAXTree`):
+`getFullAXTree`); its 15 lines:
 
 ```
-PASS  8 accessibility tree  auto: the canvas is an image named by the first two sentences and described by all that marey describe prints  image "The scene is 800 by 600 pixels with a #1a1b41 background and lasts 9 seconds. 3 rectangles, ledge_0 to ledge_2, are all #6b4a7a."; description of 479 characters
+PASS  8 accessibility tree  auto: the canvas is an image named by the first two sentences and described by all that marey describe prints  image "The scene is 800 by 600 pixels with a #1a1b41 background and lasts 9 seconds. 3 rectangles, ledge_0 to ledge_2, are all #6b4a7a."; description of 479 characters, ..."3 fall under gravity. crate_0 to crate_2 fall under gravity."
 PASS  8 accessibility tree  auto: the hidden element holds what marey describe prints
-PASS  8 accessibility tree  text: ... image "... Text title reads \"Sales by week\" and is #f5e6d3."; description of 475 characters
+PASS  8 accessibility tree  text: the canvas is an image named by the first two sentences and described by all that marey describe prints  image "The scene is 800 by 600 pixels with a #1a1b41 background and lasts 5 seconds. Text title reads \"Sales by week\" and is #f5e6d3."; description of 576 characters, ..."to 100%, starting between 0.9 s and 2.4 s and taking 0.25 s."
+PASS  8 accessibility tree  text: the hidden element holds what marey describe prints
+PASS  8 accessibility tree  blank: the canvas is an image named by the first two sentences and described by all that marey describe prints  image "The scene is 800 by 600 pixels with a #0a0e1a background and lasts 2 seconds. 7 rectangles, bar_0 to bar_6, are all #38bdf8."; description of 215 characters, ..."1, 1), starting between 0.05 s and 0.89 s and taking 0.55 s."
+PASS  8 accessibility tree  blank: the hidden element holds what marey describe prints
 PASS  8 accessibility tree  the hidden element takes 1 x 1 px, all of it clipped, in the canvas's own tree scope  {"width":1,"height":1,"clip":"inset(50%)","sameTree":true}
-PASS  8 accessibility tree  named: the canvas has the author's aria-label and the generated description, and the attribute is as written  image "A chart our author named"; description of 215 characters
-PASS  8 accessibility tree  after a flip to reduce, auto's new canvas is described as the reduced variant  ... description of 411 characters
+PASS  8 accessibility tree  named: the canvas has the author's aria-label and the generated description, and the attribute is as written  image "A chart our author named"; description of 215 characters, ..."1, 1), starting between 0.05 s and 0.89 s and taking 0.55 s."; host aria-label "A chart our author named"
+PASS  8 accessibility tree  named: a changed aria-label is followed, and a removed one gives way to the generated label and is not put back  "Renamed", then "The scene is 800 by 600 pixels with a #0a0e1a background and lasts 2 seconds. 7 rectangles, bar_0 to bar_6, are all #38bdf8."; host aria-label null
+PASS  8 accessibility tree  after a flip to reduce, auto's new canvas is described as the reduced variant  image "The scene is 800 by 600 pixels with a #1a1b41 background and lasts 9 seconds. 3 rectangles, ledge_0 to ledge_2, are all #6b4a7a."; description of 411 characters, ..."3 fall under gravity. crate_0 to crate_2 fall under gravity."
+PASS  8 accessibility tree  and named's new canvas has the author's label and the reduced description  image "A chart our author named"; description of 192 characters, ..."o bar_6 are each scaled to (1, 1) between 0.05 s and 0.89 s."
 PASS  8 accessibility tree  the full tree holds one named image for each canvas, and auto's play button and seek slider  7 images, 7 canvases; buttons Pause; sliders Seek
 PASS  8 accessibility tree  no node but an image carries a sentence of a description (the hidden element is out of the reading order)  63 nodes, 29 ignored; 22 distinct sentences; carried by 0
+PASS  8 accessibility tree  and every canvas is still described by its player's full description, through aria-describedby  auto 411, full 479, reduced 411, unknown 411, text 554, named 192, blank 192
 PASS  8 accessibility tree  a source that does not compile leaves no description and no image  text:PLAYER_COMPILE_FAILED; description ""; no canvas
 ```
+
+The bar chart's description ("text") grew from 475 to 576 characters
+because its two runs of texts now say their words, and the reduced bars
+scene ("named") ends `bar_6 are each scaled to (1, 1) between 0.05 s and
+0.89 s.`, where it ended `bar_6 each are scaled` before `97ea6ed`.
 
 The reference for each description is `marey describe`'s output for the same
 scene and mode, which the check runs itself. Requirement 7 (the `motion`
 attribute) passes too: `motion="full"` draws `0ec0752e` and `motion="reduced"`
 `6ad07258` over 270 ticks, each equal to `marey export`'s `frames` hash for that
-mode, and a flip while playing keeps the tick (150 before, adopted at 150).
+mode, and a flip while playing keeps the tick (146 before, adopted at 146).
 
 ## 5. No existing hash moves
 
@@ -683,6 +761,28 @@ $ npm run build:cli && node bin/marey.mjs check $(git ls-files '*.marey')
 check exit 0; 192 lines, 192 ending ": ok"
 ```
 
+After the description fix the four were run on the tree of each of its
+commits before it was made, and passed every time. On `27e9b71`'s tree
+(the five tests over 2438 are the description's four, the physics and
+reduced-scale assertions of `97ea6ed` inside existing tests, and the
+player's describe-throws test):
+
+```
+$ npm test
+ Test Files  131 passed (131)
+      Tests  2443 passed (2443)
+
+$ npx vitest run --config eval/vitest.config.ts
+ Test Files  3 passed (3)
+      Tests  24 passed (24)
+
+$ npm run build
+✓ built in 2.55s        exit 0
+
+$ npm run build:cli && node bin/marey.mjs check $(git ls-files '*.marey')
+check exit 0; 192 lines, 192 ending ": ok"
+```
+
 ### 6.3 `npm run check:export`
 
 ```
@@ -695,20 +795,23 @@ and the font-refusal case. The variant rows: `values-variant` `frames
 9da7b9b2` (default `69d34960`) and `reduced-variant` `frames 5fc02538`
 (default `2b7c6c18`) in all five formats. Output:
 `.visual-check/10c/check-export.txt`. Run on `c7950ca`; the commit after it
-changes only `eval/reducedMotion.test.ts`.
+changes only `eval/reducedMotion.test.ts`. Not run again after the
+description fix, which changes no export code (see the top).
 
 ### 6.4 `npm run check:pack`
 
 ```
-ok    npm pack --json                               1.2 s  135 files, 936776 B packed, 3088528 B unpacked
+ok    npm pack --json                               1.2 s  135 files, 938010 B packed, 3092127 B unpacked
 ok    tarball file count                            0.0 s  135 files
 check:pack: all passed
 ```
 
-135 is the pin. Every other row (install, `marey --version` 0.7.0, `check`, a
-Lottie export from the installed package, the library import, both consumer
-typechecks, no PixiJS in the library bundle or the player's static closure,
-the player's inline draw in Chromium) is `ok`. `package.json`'s version was
+Run on `5886d5b` (the first run, on `c7950ca`, packed 936776 B; the
+description fix adds 1234 B). 135 is the pin. Every other row (install,
+`marey --version` 0.7.0, `check`, a Lottie export from the installed
+package, the library import, both consumer typechecks, no PixiJS in the
+library bundle or the player's static closure, the player's inline draw in
+Chromium) is `ok`. `package.json`'s version was
 not touched.
 
 ### 6.5 `site-check.mjs`
@@ -717,23 +820,27 @@ Against `npm run build`'s `dist/`, served by `npx vite preview --port 5199
 --strictPort` (the check refuses a development server), stopped afterwards:
 
 ```
-node tools/visual-check/site-check.mjs --out .visual-check/10c/site
+node tools/visual-check/site-check.mjs --out .visual-check/10c/site-fix
 ...
-pages /gallery/bakery-sign/: 1/1 ready, pooled max 1, 0 problem(s), 2.6 s
-budget: largest /learn/ship-it/ 50.6 kB gzipped
+pages /gallery/spring-cards/: 1/1 ready, pooled max 1, 0 problem(s), 1.9 s
+pages /gallery/bakery-sign/: 1/1 ready, pooled max 1, 0 problem(s), 2.1 s
+pages /404.html: 0/0 ready, pooled max 0, 0 problem(s), 0.6 s
+budget: largest /learn/ship-it/ 50.9 kB gzipped
 pool: 1280x900: at most 12 players connected; at most 9 cards on screen, 0 without a player once still
 pool: 1280x2400: at most 12 players connected; at most 18 cards on screen, 6 without a player once still
 shots: 38 screenshots
 site-check: all passed
 ```
 
-All 54 pages report `0 problem(s)`; the run took 13 min 12 s, on `c7950ca`
-(the commit after it changes only `eval/reducedMotion.test.ts`). Output:
-`.visual-check/10c/site-check.txt`.
+Run on `5886d5b`, after the description fix: all 54 pages report
+`0 problem(s)`, in about 11 minutes, and `netstat` showed no listener on 5199
+after the server was stopped. Output: `.visual-check/10c/site-fix.txt`. The
+first run, on `c7950ca`, also passed, with the same largest page at
+50.6 kB gzipped; what the 0.3 kB added since is made of was not measured.
 
 ### 6.6 `player-check.mjs`
 
-Section 4.2: `83/83 checks passed`.
+Section 4.2: `83/83 checks passed`, on `5886d5b`.
 
 ## What this does not show
 
@@ -778,33 +885,28 @@ Section 4.2: `83/83 checks passed`.
   throws a body the reduced trajectory differs, and nothing here judges
   whether that reads well.
 - **Descriptions.**
-  - Eight gallery scenes are over the 60-line bound, by name: aurora 62,
-    metronome 61, easing-race 74, day-to-night 76, lighthouse 84, fireworks
-    88, domino-run 94, hourglass 116 (re-measured, section 4.1; the same as
-    the test's list).
-  - **A text's words are read out less often than the documents say.**
-    `LANGUAGE.md` and spec 5.1 give each top-level object a sentence with a
-    `text`'s content in quotes, and spec 5.1 calls the summary of a
-    hand-written run "harmless". Measured over the 11 gallery scenes with text
-    (`node tools/eval-10c/text-voiced.mjs`, against the built library): a text
-    inside a group is not read out, and neither is a text that is part of a
-    run, generated or hand-named. easing-race reads out 2 of its 16 texts
-    (`2 texts, clock0 to clock2, are all #8d93ab.` stands for "0 s" and "2 s"),
-    orrery 1 of 4, plinko 4 of 18, spring-cards 2 of 7, bar-chart-reveal 1 of
-    15, title-card 0 of 3 (all in groups) and toy-box 0 of 32 (26 in a run, 6
-    in groups). bakery-sign, postcard, set-sail and logo-reveal read out all of
-    theirs. For text the run summary is not harmless: it drops the words.
+  - Nine gallery scenes are over the 60-line bound, by name: metronome 61,
+    aurora 62, toy-box 62, easing-race 74, day-to-night 76, lighthouse 84,
+    fireworks 88, domino-run 94, hourglass 116 (re-measured, section 4.1; the
+    same as the test's list). toy-box is over only because the words of its
+    six texts inside groups now take a sentence each (`be241f6`).
+  - **That every text is read out is measured by content, not by object.**
+    `text-voiced.mjs` counts a text as read out when its content appears in
+    quotes anywhere in the description, and flags a content quoted more often
+    than texts draw it. Two texts with the same words therefore pass if
+    either is said, and a run whose members all read the same says the words
+    once for all of them (`each read "go"`), by design. The tests in
+    `describe.test.ts` pin which sentence carries which words; the script
+    covers the gallery. A long run of texts is one long sentence (toy-box
+    lists its 26 letters, A to Z, in one); how a screen reader paces it was
+    not measured.
   - Group children are not described: bakery-sign's "3 groups, loaf_0 to
-    loaf_2." is all a listener hears of the loaves.
-  - The run wording can be ungrammatical: `marey describe --motion reduced
-    src/examples/bar-chart-reveal.marey` prints `bar_0 to bar_6 each are
-    scaled to (1, 1) between 0.3 s and 1.8 s.`, and the player reads the same
-    wording to a screen reader: section 4.2's reduced description of the bars
-    scene ends `... bar_6 each are scaled to (1, 1) between 0.05 s and 0.89 s.`
+    loaf_2." is all a listener hears of the loaves. The exception is text: a
+    text inside a group has its own sentence.
   - A hold and a cut on the same property of one object contradict each other.
     A circle with a non-looping `yoyo` position animation and then a sequence
     position step is described, reduced, as `r does not move.` followed by `r
-    appears at (300, 200) at 2 s.` (`node tools/eval-10c/hold-cut.mjs`, which holds the scene as a string so it does not join the tracked corpus).
+    appears at (300, 200) at 2 s.` (`node tools/eval-10c/hold-cut.mjs`, which holds the scene as a string so it does not join the tracked corpus; re-run on `27e9b71`, same output).
 - **A hand-off from a one-tick animation keeps its velocity.** Such an
   animation is already a cut in full motion, so the reduced variant hands off
   the same velocity: its whole travel times 120 per second. Measured (third
