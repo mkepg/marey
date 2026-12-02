@@ -15,8 +15,8 @@
  *   printed for each and is reported, not gated;
  * - in the last frame, the headline's ink box, measured from the pixels, is
  *   no wider than `maxWidth` plus the overhang the font's side bearings allow
- *   its first and last glyph, and agrees with the ink width the font file
- *   predicts at the drawn size;
+ *   its first and last glyph, and no wider than the rasteriser's own ink
+ *   extent allows (below);
  * - the size the compiler gives each headline (the IR's `fontSize`, read
  *   through the built library) is the one spec §3.1 predicts:
  *   `fontSize * maxWidth / measuredWidth` when the line is wider than
@@ -26,6 +26,25 @@
  *   HarfBuzz-shaped advance equals their `hmtx` sum (the values files'
  *   wording is not in any tracked scene, so `textMetrics.test.ts` does not
  *   shape it).
+ *
+ * The rasteriser's ink extent. PixiJS draws a `text` into a canvas texture at
+ * an integer origin (`CanvasTextGenerator`), one texel per pixel at
+ * resolution 1, and draws that texture as a quad whose left edge is the
+ * text's position less half its measured width, so at a fractional x in
+ * general, sampled with linear filtering. The script measures the first half
+ * in Chromium, with the same launch arguments as the export: `measureText`'s
+ * `actualBoundingBoxLeft` and `actualBoundingBoxRight` for the line at the
+ * IR's size, which is where the rasteriser puts ink (it extends past the
+ * `glyf` outline, because the rasteriser's glyph bounds are snapped outward to
+ * whole pixels), and it rasterises the line into a canvas at origin 0, as
+ * PixiJS does, and reads the first and last column that holds any ink. Linear
+ * filtering at a sub-pixel offset reads two neighbouring texels for each
+ * pixel, so ink in texture columns `i` to `j` can reach at most `j - i + 2`
+ * screen columns, and exactly `j - i + 1` at a whole-pixel offset. That is the
+ * bound the drawn box is held to. Its lower bound is `floor` of the outline's
+ * ink width (the `glyf` extents): an outline `w` wide covers at least
+ * `floor(w)` columns, and anti-aliasing leaves some ink in every column it
+ * covers.
  *
  * References, each independent of the thing it measures: the side bearings
  * and advances come from `public/fonts/JetBrainsMono-Regular.ttf` (`hmtx`
@@ -44,7 +63,9 @@ import { inflateSync } from "node:zlib";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as hb from "harfbuzzjs";
+import { chromium } from "playwright";
 import { compile } from "../../dist/lib/marey.mjs";
+import { EXPORT_LAUNCH_ARGS } from "../../dist/cli/marey.mjs";
 import { readFontMetrics } from "../text-metrics/readFontMetrics.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -208,6 +229,58 @@ function exportOnce(locale, run) {
 const source = readFileSync(resolve(ROOT, SCENE), "utf8");
 const results = [];
 
+/**
+ * Each headline as Chromium's text rasteriser sees it, at the size the
+ * compiler gives it: its advance width (what PixiJS measures and centres
+ * on), the ink bounds `measureText` reports, and the first and last column a
+ * canvas rasterisation at origin 0 actually inks.
+ */
+async function rasterise(lines) {
+  const browser = await chromium.launch({ args: [...EXPORT_LAUNCH_ARGS] });
+  try {
+    const page = await browser.newPage();
+    return await page.evaluate(async ({ font, lines }) => {
+      const bytes = Uint8Array.from(atob(font), (c) => c.charCodeAt(0));
+      const face = new FontFace("JetBrains Mono", bytes.buffer);
+      await face.load();
+      document.fonts.add(face);
+      return lines.map(({ name, text, size }) => {
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        const font = `${size}px 'JetBrains Mono', monospace`;
+        ctx.font = font;
+        const m = ctx.measureText(text);
+        canvas.width = Math.ceil(m.width) + 4;
+        canvas.height = Math.ceil(size * 1.5);
+        ctx.font = font;
+        ctx.textBaseline = "alphabetic";
+        ctx.fillText(text, 0, Math.ceil(size * 1.1));
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let inkFrom = -1, inkTo = -1;
+        for (let x = 0; x < canvas.width; x++) {
+          for (let y = 0; y < canvas.height; y++) {
+            if (data[(y * canvas.width + x) * 4 + 3] > 0) { if (inkFrom < 0) inkFrom = x; inkTo = x; break; }
+          }
+        }
+        return { name, width: m.width, left: -m.actualBoundingBoxLeft, right: m.actualBoundingBoxRight, inkFrom, inkTo };
+      });
+    }, { font: fontBytes.toString("base64"), lines });
+  } finally {
+    await browser.close();
+  }
+}
+
+const raster = new Map(
+  (await rasterise(LOCALES.map((locale) => {
+    const values = locale.values ? JSON.parse(readFileSync(resolve(ROOT, locale.values), "utf8")) : {};
+    const ir = compile(source, locale.values ? { values } : undefined).ir;
+    return { name: locale.name, text: ir.registry["scene.headline"].props.content, size: ir.registry["scene.headline"].props.fontSize };
+  }))).map((r) => [r.name, r]),
+);
+for (const r of raster.values()) {
+  console.log(`${r.name}  rasteriser: advance ${r.width}, ink bounds ${r.left}..${r.right}, inked columns ${r.inkFrom}..${r.inkTo}`);
+}
+
 for (const locale of LOCALES) {
   const values = locale.values ? JSON.parse(readFileSync(resolve(ROOT, locale.values), "utf8")) : {};
   const title = values.title ?? /let title = "([^"]*)"/.exec(source)[1];
@@ -272,17 +345,18 @@ for (const locale of LOCALES) {
     box.width <= bound,
     `${locale.name}: ink box x ${box.left}..${box.right}, y ${box.top}..${box.bottom}: ${box.width} px wide <= maxWidth ${HEADLINE.maxWidth} + overhang ${overhang} = ${bound}`,
   );
-  // An ink run of width w at an arbitrary sub-pixel offset touches at most
-  // ceil(w) + 1 columns, and the rasteriser's anti-aliasing reaches about one
-  // column further (measured: French's outermost right column carries 7 of
-  // the 182 levels the ink colour is from the board). So the box lies in
-  // [floor(w), ceil(w) + 2]: a box outside it means the drawn size is not the
-  // size the IR carries.
+  const ras = raster.get(locale.name);
+  check(
+    ras.inkFrom >= Math.floor(ras.left) && ras.inkTo <= Math.ceil(ras.right) - 1,
+    `${locale.name}: the rasteriser inks texture columns ${ras.inkFrom}..${ras.inkTo}, inside its reported ink bounds ${ras.left}..${ras.right}`,
+  );
   const low = Math.floor(inkPredicted);
-  const high = Math.ceil(inkPredicted) + 2;
+  const high = ras.inkTo - ras.inkFrom + 2;
+  const x0 = HEADLINE.x - ras.width / 2;
   check(
     box.width >= low && box.width <= high,
-    `${locale.name}: ink width ${box.width} px against the font's ${inkPredicted.toFixed(3)} px at ${irSize.toFixed(4)} (allowed ${low}..${high})`,
+    `${locale.name}: ink width ${box.width} px; outline ink ${inkPredicted.toFixed(3)} px, texture inked columns ${ras.inkFrom}..${ras.inkTo}, ` +
+      `texture left edge at x ${x0.toFixed(4)}: allowed ${low}..${high} (${high - box.width} under the upper bound)`,
   );
   results.push({ locale: locale.name, sha256: runs[0].sha256, pixelSha, framesHash: runs[0].framesHash, frames: runs[0].frames });
 }
