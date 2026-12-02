@@ -209,6 +209,18 @@ Under the rule fixed before the round, no primitive is built and the language
 is unchanged. Design: `docs/specs/2026-11-27-marey-phase-10b-layout-design.md`;
 plan: `docs/plans/2026-11-27-phase-10b-1-layout-measurement.md`.
 
+**10C — derived artifacts is merged into `main` (`MERGE_SHA`); evidence in
+`eval/RESULTS-PHASE-10C.md`.** It is the third of the four 10A–10D sub-phases. One
+source yields variants as compile options: string and colour values for
+top-level `let`s (`--set`, `--values`), `text`'s `maxWidth`, a reduced-motion
+variant (`motion` on `animate`, `--motion reduced`) and `marey describe`, with
+`<marey-player motion>` and an accessible name and description in the player.
+Its new diagnostics are `VALUE_UNKNOWN`, `VALUE_NOT_SETTABLE`, `VALUE_KIND`,
+`VALUE_FILE` and `TYPE_TEXT_UNMEASURABLE`. Design:
+`docs/specs/2026-11-27-marey-phase-10c-derived-artifacts-design.md`; plan:
+`docs/plans/2026-11-27-phase-10c-derived-artifacts.md`.
+`roadmap-and-process.md`'s Phase 10C bullet carries the same status.
+
 **9A — the embeddable player is merged into `main`** (fast-forward,
 2026-11-06). It adds `<marey-player>`, a custom element
 shipped as `marey-lang/player`: it plays a `.marey` scene from a `src` or an

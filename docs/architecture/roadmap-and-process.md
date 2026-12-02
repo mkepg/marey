@@ -387,6 +387,20 @@ explicitly rather than quietly deviating.
     language is unchanged. Design:
     `docs/specs/2026-11-27-marey-phase-10b-layout-design.md`. Plan:
     `docs/plans/2026-11-27-phase-10b-1-layout-measurement.md`.
+- **Phase 10C — derived artifacts** (roadmap §13; the third of 10A–10D).
+  - **Status: merged into `main` (`MERGE_SHA`); evidence in
+    `eval/RESULTS-PHASE-10C.md`.** One source now yields derived variants
+    through `CompileOptions`: string and colour values for top-level `let`s
+    (`--set`, `--values`, errors `VALUE_UNKNOWN`, `VALUE_NOT_SETTABLE`,
+    `VALUE_KIND`, `VALUE_FILE`), `text`'s `maxWidth` measured from a table
+    derived from the shipped font (`TYPE_TEXT_UNMEASURABLE`), a reduced-motion
+    variant marked by `motion: essential | decorative` on `animate` (`--motion
+    reduced`), and `marey describe`, a description generated from the IR. The
+    player gains `motion` and an accessible name and description. The Bakery
+    Sign gallery scene and `docs/LANGUAGE.md`'s "Values from outside" are its
+    documentation. Design:
+    `docs/specs/2026-11-27-marey-phase-10c-derived-artifacts-design.md`. Plan:
+    `docs/plans/2026-11-27-phase-10c-derived-artifacts.md`.
 
 ## Reference docs
 

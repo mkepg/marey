@@ -58,6 +58,35 @@ scene {
 }
 ```
 
+## Text that fits
+
+A `text` is as wide as its words, so a longer wording than the one you drew the
+scene for can run past the edge of a card. `maxWidth` is the width in pixels
+that a `text` may not exceed. When the words fit at their `fontSize`, nothing
+changes. When they do not, the text is drawn smaller, at the largest size that
+fits inside `maxWidth`. It never grows. Both cards below have `maxWidth: 300`:
+
+```marey
+scene {
+  size: (960, 540)
+  background: #1d2c48
+
+  rectangle cardA { position: (260, 270), size: (320, 160), color: #2f8a94 }
+  rectangle cardB { position: (700, 270), size: (320, 160), color: #2f8a94 }
+  text short { position: (260, 270), content: "Short", fontSize: 40, maxWidth: 300, color: #fbf3e4 }
+  text long  { position: (700, 270), content: "A much longer title", fontSize: 40, maxWidth: 300, color: #fbf3e4 }
+}
+```
+
+The font is drawn with the same width for every character, 0.6 of its size, so
+the compiler can work the width out without drawing anything. At 40 pixels
+"Short" is 120 wide and is left alone. "A much longer title" is 19 characters,
+456 wide, so it is drawn at 40 times 300 divided by 456, about 26.3, which makes it
+exactly 300 wide. A character the font has no
+glyph for cannot be measured, so a `text` with `maxWidth` that contains one is
+an error. [Variants](/guides/variants/) shows what this is for: one scene with
+its words in several languages.
+
 ## Colours
 
 A colour is a hex code or a name. The hex code is `#` and six digits, two each
@@ -497,6 +526,9 @@ scene {
 - A `polygon` is filled and needs `points`, at least three. A `line` needs
   `points`, at least two, and a `thickness`. A `text` needs `content`, and its
   `fontSize` defaults to 16. ([Shapes](/reference/language/#shapes))
+- A `text` with `maxWidth` is drawn smaller when its words are wider than that,
+  at `fontSize` times `maxWidth` divided by the width, and is never enlarged.
+  ([Shapes](/reference/language/#shapes))
 - A colour is `#` and three or six hex digits, or one of nine names; a shape
   without `color` is white. ([Scene model](/reference/language/#scene-model))
 - `alpha` runs from 0 to 1 and defaults to 1; a value outside that range does

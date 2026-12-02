@@ -1,8 +1,8 @@
 {
   "learn": [
     { "slug": "first-scene", "vocabulary": ["scene", "size", "background", "duration", "circle", "rectangle", "position", "radius", "color", "animate", "property", "to"] },
-    { "slug": "shapes", "vocabulary": ["polygon", "line", "text", "points", "thickness", "content", "fontSize", "alpha", "rotation", "origin", "layer", "fit", "contain", "cover", "fill", "none"] },
-    { "slug": "animate", "vocabulary": ["easing", "linear", "easeIn", "easeOut", "easeInOut", "spring", "from", "scale"] },
+    { "slug": "shapes", "vocabulary": ["polygon", "line", "text", "points", "thickness", "content", "fontSize", "maxWidth", "alpha", "rotation", "origin", "layer", "fit", "contain", "cover", "fill", "none"] },
+    { "slug": "animate", "vocabulary": ["easing", "linear", "easeIn", "easeOut", "easeInOut", "spring", "from", "scale", "motion", "essential", "decorative"] },
     { "slug": "timing", "vocabulary": ["loop", "yoyo", "delay", "true", "false"] },
     { "slug": "groups", "vocabulary": ["group"] },
     { "slug": "sequence", "vocabulary": ["sequence", "parallel"] },
@@ -15,7 +15,7 @@
     { "slug": "handoff", "vocabulary": ["handoff"] },
     { "slug": "ship-it", "vocabulary": [] }
   ],
-  "guides": ["install", "export", "embed", "ci", "lottie", "errors"],
+  "guides": ["install", "export", "variants", "embed", "ci", "lottie", "errors"],
   "reference": ["language", "properties", "determinism"],
-  "gallery": ["lighthouse", "dusk-hills", "ledges", "fireworks", "aurora", "hourglass", "orrery", "forest", "day-to-night", "plinko", "domino-run", "ripple", "title-card", "toy-box", "metronome", "postcard", "easing-race", "set-sail", "sunrise", "logo-reveal", "bar-chart-reveal", "physics-pile", "spring-cards"]
+  "gallery": ["lighthouse", "dusk-hills", "ledges", "fireworks", "aurora", "hourglass", "orrery", "forest", "day-to-night", "plinko", "domino-run", "ripple", "title-card", "toy-box", "metronome", "postcard", "easing-race", "set-sail", "sunrise", "logo-reveal", "bar-chart-reveal", "physics-pile", "spring-cards", "bakery-sign"]
 }

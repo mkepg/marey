@@ -74,6 +74,7 @@ a command named `marey`.
 ```bash
 npx marey-lang check scene.marey
 npx marey-lang export scene.marey --format mp4
+npx marey-lang describe scene.marey
 ```
 
 `check` compiles and type-checks one or more files and prints `ok` or the
@@ -117,6 +118,25 @@ comparing the two lines is the determinism check. MP4 is the one format whose
 bytes differ between runs: its `frames` hash matches, and the difference is
 inside the browser's H.264 encoder.
 
+**Variants.** `check`, `export` and `describe` take three options that make a
+variant of one source (on `main`, not in 0.7.0):
+
+- `--set NAME=VALUE` and `--values FILE.json` give a new value to a top-level
+  `let` whose value is a single string or colour, so one scene can be exported
+  in several languages. They are applied in the order written, and a later one
+  wins for a name. A `text` with `maxWidth` is drawn smaller when its words are
+  wider, so the longest translation still fits.
+- `--motion reduced` compiles the reduced-motion variant: every timing kept, with
+  the travel removed from each decorative `position`, `rotation` and `scale`
+  animation.
+- `describe` prints a plain-English description of the compiled scene.
+
+```bash
+npx marey-lang export site/gallery/bakery-sign.marey --format apng --values site/gallery/bakery-sign.de.json
+npx marey-lang export site/gallery/bakery-sign.marey --format apng --motion reduced
+npx marey-lang describe --values site/gallery/bakery-sign.de.json site/gallery/bakery-sign.marey
+```
+
 `export` renders in headless Chromium, with the same pipeline the app's export
 button uses. `check` needs no browser. Install the pinned browser once before
 the first export:
@@ -143,7 +163,9 @@ if (!result.ok) {
 ```
 
 `ir` is the Scene IR, the compiler's typed output, and its types are exported
-too. It is the same structure every exporter consumes.
+too. It is the same structure every exporter consumes. `compile(source,
+{ values, motion })` takes the options the variant flags build, and the package
+exports `describe(source, options)`, which returns `{ text }` or `{ errors }`.
 
 ## Check scenes in CI
 
@@ -256,6 +278,7 @@ element is connected is not observed.
 | `autoplay` | Start playing once the scene is ready, unless the reader prefers reduced motion. |
 | `loop` | A bounded scene restarts from tick 0 when it reaches its end. No effect on an indefinite scene. |
 | `controls` | Show the control bar: play and pause, a seek range, the time, and an "Open in playground" link (omitted when the source is too long to share). |
+| `motion` | `auto` (the default), `full` or `reduced`. `auto` follows `prefers-reduced-motion`, including a change while the page is open; the other two fix the variant. Matched exactly: any other value is `auto`. On `main`, not in 0.7.0. |
 
 The element has no `muted` or other `<video>` attributes, since Marey has no
 audio. It offers `play()`, `pause()`, `restart()`, a read-write `currentTime`
@@ -265,7 +288,14 @@ in seconds, and read-only `duration`, `paused` and `errors`.
 playing, it shows its poster frame: the last tick of a bounded scene, tick 0 of
 an indefinite one. When the reader's system asks for reduced motion
 (`prefers-reduced-motion: reduce`), `autoplay` is ignored and the poster frame
-stays up until the reader presses play.
+stays up until the reader presses play, in every `motion` mode.
+
+**Name and description.** The canvas has `role="img"`, an accessible name made
+of the first two sentences of the scene's description, and the whole description
+attached with `aria-describedby` to a visually hidden element in the player. An
+`aria-label` on the `<marey-player>` replaces the name. `aria-labelledby` and
+`aria-describedby` on the element are not passed on, because an id cannot be
+looked up across the shadow root.
 
 **Events and errors.** The element fires `ready` (once per load, with
 `detail.width`, `detail.height` and `detail.duration`), `ended` (a bounded
@@ -391,9 +421,9 @@ is not in CI: it needs a real browser and a person to read the captures.
 ## Status
 
 Version 0.7.0: `check --reporter github`, the GitHub Action and fitted Lottie
-keyframes need it. The player first shipped in 0.6.0. The CLI has two
-commands, `check` and `export`, and every
-format above is implemented. Below 1.0, a minor release may change the
+keyframes need it. The player first shipped in 0.6.0. The CLI has three
+commands, `check`, `export` and (on `main`, not yet published) `describe`, and
+every format above is implemented. Below 1.0, a minor release may change the
 language and the Scene IR, and work past the roadmap's finish line may. Breaking
 syntax changes are weighed on which language is better to live with.
 

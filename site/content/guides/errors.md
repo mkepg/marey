@@ -1,12 +1,12 @@
 ---
 title: Reading errors
-description: How the Marey compiler's diagnostics read, where they appear, and sixteen common mistakes, each with the compiler's own message and the fix.
+description: How the Marey compiler's diagnostics read, where they appear, and seventeen common mistakes, each with the compiler's own message and the fix, then the errors a value from outside can cause.
 ---
 
 Marey is strict: a scene that is wrong in a way the compiler can see does not
 run at all, rather than running and doing something you did not ask for. That
 makes the error messages part of the language. This guide shows how to read
-them, then walks through sixteen common mistakes. Every message on this page is
+them, then walks through seventeen common mistakes. Every message on this page is
 the compiler's own, produced when this page was built, and every fix runs.
 
 ## How a diagnostic reads
@@ -71,8 +71,9 @@ scene {
 }
 ```
 
-The rest of this page is eleven more mistakes like this one, each with its
-message and its fix, then four that have no code.
+The rest of this page is twelve more mistakes like this one, each with its
+message and its fix, then four that have no code, then the errors that
+[a value from outside](/guides/variants/) can cause.
 
 ## Animation
 
@@ -456,6 +457,48 @@ A scene with no `duration` plays forever, and so cannot be exported without
 a length given on the command line ([Export](/guides/export/#options)).
 ([Scene model](/reference/language/#scene-model))
 
+### A text the font cannot measure
+
+```marey error=TYPE_TEXT_UNMEASURABLE
+scene {
+  size: (960, 540)
+  background: #101433
+  duration: 2
+
+  text city {
+    position: (480, 270)
+    content: "東京"
+    fontSize: 48
+    maxWidth: 300
+    color: #38bdf8
+  }
+}
+```
+
+`maxWidth` shrinks a text to fit by measuring it, and the compiler measures
+with the font every `text` is drawn in, JetBrains Mono. A character that font
+has no glyph for has no width to measure, so the message names it. Without
+`maxWidth` nothing is measured, and the same text compiles. Either remove
+`maxWidth`, or write the text in characters the font has:
+
+```marey
+scene {
+  size: (960, 540)
+  background: #101433
+  duration: 2
+
+  text city {
+    position: (480, 270)
+    content: "Tokyo"
+    fontSize: 48
+    maxWidth: 300
+    color: #38bdf8
+  }
+}
+```
+
+([Shapes](/reference/language/#shapes))
+
 ## Physics
 
 ### Two physics blocks on one object
@@ -817,3 +860,43 @@ scene {
 ```
 
 Every property's range is in the [property reference](/reference/properties/).
+
+## Errors from values
+
+These come from `--set`, `--values` or the library's `values` option, so the
+page cannot compile them for you, and the messages below were printed by
+`marey check` for the scene in [Variants](/guides/variants/), saved as
+`sign.marey`. They belong to the phase `VALUE`, and each exits with 1.
+
+A name that no top-level `let` has is `[VALUE_UNKNOWN]`. It has no position,
+and it lists the names that can be set:
+
+```text
+sign.marey: [VALUE_UNKNOWN] No top-level 'let' is named 'nope'. Settable names: title, accent.
+```
+
+A `let` that is a number, a boolean, a point, a list, or worked out from
+another `let` is `[VALUE_NOT_SETTABLE]`, at the `let`. Set the `let` it comes
+from. A number cannot be set at all, so it stays in the source:
+
+```text
+sign.marey:3:1: [VALUE_NOT_SETTABLE] 'headSize' cannot be set from outside: a number, boolean, point or list can change how many objects the scene has or what they are named, so only a single string or colour literal can be set.
+```
+
+A colour given a value that is not a colour is `[VALUE_KIND]`. Write a hex
+colour or one of the nine names. A string takes any value, so it never gets
+this:
+
+```text
+sign.marey:2:1: [VALUE_KIND] 'accent' is a colour, so it takes a hex colour (#rgb or #rrggbb) or a named colour, but was given "Fresh".
+```
+
+A `--values` file that cannot be read, is not JSON, or is not one object whose
+values are all strings is `[VALUE_FILE]`, from the command line before
+anything compiles:
+
+```text
+[VALUE_FILE] 'bad.json': the value of 'title' must be a string.
+```
+
+([Values from outside](/reference/language/#values-from-outside))

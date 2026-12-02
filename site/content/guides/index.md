@@ -1,6 +1,6 @@
 ---
 title: Guides
-description: Task guides for Marey. Install and check scenes, export every format, embed the player, check scenes in CI, edit an export in a Lottie editor, and read the compiler's errors.
+description: Task guides for Marey. Install and check scenes, export every format, make variants of one scene, embed the player, check scenes in CI, edit an export in a Lottie editor, and read the compiler's errors.
 ---
 
 The guides cover tasks rather than the language: getting a scene out of the
@@ -13,6 +13,9 @@ itself is taught in [the course](/learn/), and stated in full in
   JavaScript function.
 - [Export](/guides/export/): every format `marey export` writes, its options,
   what the frames hash proves, and the playground's Export menu.
+- [Variants](/guides/variants/): set a title or a colour from outside the
+  source, keep a longer translation inside its box with `maxWidth`, export a
+  version with less motion, and print a description of a scene in words.
 - [Embed a scene](/guides/embed/): the `<marey-player>` element, its
   attributes, events, error codes and JavaScript API, styling, sizing and
   the WebGL context budget.
@@ -23,7 +26,7 @@ itself is taught in [the course](/learn/), and stated in full in
   file holds, its fitted keyframes, what is baked into it, and how to retime a
   motion.
 - [Reading errors](/guides/errors/): how the compiler's messages read, and
-  sixteen common mistakes with their fixes.
+  seventeen common mistakes with their fixes.
 
 [Lesson 14](/learn/ship-it/) is a shorter tour of the first four, with one
 example of each.

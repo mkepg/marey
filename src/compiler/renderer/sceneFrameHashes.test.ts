@@ -179,6 +179,7 @@ const BASELINE: Readonly<Record<string, string>> = {
   "../../../eval/scenes/timeline-ticks.marey": "text",
   "../../../examples/starter/hello.marey": "6166ea56",
   "../../../site/gallery/aurora.marey": "fc3c6e30",
+  "../../../site/gallery/bakery-sign.marey": "text",
   "../../../site/gallery/day-to-night.marey": "e593bfb3",
   "../../../site/gallery/domino-run.marey": "b77f71d6",
   "../../../site/gallery/easing-race.marey": "text",
