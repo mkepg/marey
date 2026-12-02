@@ -14,10 +14,17 @@
  * Usage, from the repository root with a capital drive letter on Windows:
  *   node tools/eval-10c/revert-check.mjs [group] [code-prefix]
  *
- * A file is only mutated when `git diff --quiet` says it has no uncommitted
- * change, and it is restored in a `finally`, on SIGINT and SIGTERM, and on an
- * uncaught error, so an interrupted run leaves the tree as it found it. The
+ * Every file the chosen mutations touch must have no uncommitted change
+ * (`git diff --quiet`) before the run starts, or nothing runs. Each mutated
+ * file is restored in a `finally`, on SIGINT and SIGTERM, and on an uncaught
+ * error. A process killed outright (Windows' TerminateProcess, SIGKILL) runs
+ * none of those; since only clean tracked files are mutated, `git checkout --
+ * <file>` then restores the one named in the last "mutating" line. The
  * script writes nothing else: its output goes to stdout.
+ *
+ * vitest finds no tests when the working directory's drive letter is lower
+ * case (docs/engineering-lessons.md, section 6), as Git Bash's `/c/...` gives
+ * it, so child processes run with the drive letter upper-cased.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
@@ -84,13 +91,14 @@ process.on("uncaughtException", (e) => {
   process.exit(1);
 });
 
+const CWD = process.cwd().replace(/^[a-z]:/, (d) => d.toUpperCase());
 const run = ([cmd, args]) => {
-  const r = spawnSync(cmd, args, { encoding: "utf8", maxBuffer: 256 << 20 });
+  const r = spawnSync(cmd, args, { cwd: CWD, encoding: "utf8", maxBuffer: 256 << 20 });
   return { status: r.status, out: (r.stdout ?? "") + (r.stderr ?? "") };
 };
 const buildPackage = () => {
   const npm = process.platform === "win32" ? "npm.cmd" : "npm";
-  const r = spawnSync(npm, ["run", "build:package"], { encoding: "utf8", shell: process.platform === "win32" });
+  const r = spawnSync(npm, ["run", "build:package"], { cwd: CWD, encoding: "utf8", shell: process.platform === "win32" });
   if (r.status !== 0) throw new Error(`build:package failed:\n${r.stdout}${r.stderr}`);
 };
 
@@ -110,6 +118,11 @@ function summary(group, { status, out }) {
 const [groupArg, codeArg] = process.argv.slice(2);
 const chosen = MUTATIONS.filter((m) => (!groupArg || m.group === groupArg) && (!codeArg || m.code.startsWith(codeArg)));
 const groups = [...new Set(chosen.map((m) => m.group))];
+const dirty = [...new Set(chosen.map((m) => m.file))].filter((f) => spawnSync("git", ["diff", "--quiet", "--", f]).status !== 0);
+if (dirty.length > 0) {
+  console.error(`uncommitted changes in ${dirty.join(", ")}; nothing was run`);
+  process.exit(2);
+}
 let rebuilt = false;
 
 try {
@@ -128,6 +141,8 @@ try {
         continue;
       }
       pending.set(m.file, original);
+      console.log(`
+mutating ${m.file}`);
       try {
         writeFileSync(m.file, original.replace(m.from, m.to));
         if (group === "locale") { buildPackage(); rebuilt = true; }
