@@ -48,6 +48,9 @@
  * and asserts only what holds: at frame times the Lottie position is the
  * runtime's, and the reduced variant reached it (only start or end values).
  *
+ * A third measures the one case where the reduced variant still hands a body
+ * a velocity: a hand-off from an animation one tick long.
+ *
  * Run: npx vitest run --config eval/vitest.config.ts eval/reducedMotion.test.ts --disable-console-intercept
  */
 import { describe, expect, it } from "vitest";
@@ -423,5 +426,59 @@ describe("the fitted Lottie of a reduced variant at a cut", () => {
         rows.join("\n") +
         `\nworst over every tick of ${frames.length} frames: ${worstLive.toFixed(3)} px from the runtime, ${worstIntermediate.toFixed(3)} px from the nearer of 30 and 170`,
     );
+  });
+});
+
+describe("a hand-off from a one-tick animation in the reduced variant", () => {
+  // A hand-off passes on the velocity of the animation's last tick. Under
+  // `cut` that tick does not move once the animation is two or more ticks
+  // long, so the body starts at rest. A one-tick animation is already a cut
+  // in full motion, its one tick is the whole move, and the reduced variant
+  // hands off the same velocity: travel times 120 per second. This measures
+  // it, and fails if that changes, so the record can be corrected.
+  const scene = (ticks: number) => `scene {
+  size: (400, 300)
+  circle c {
+    position: (100, 100)
+    radius: 10
+    sequence {
+      animate { property: position, to: (200, 100), duration: ${ticks} / 120, easing: easeOut, handoff: true }
+      physics { gravity: (0, 0), duration: 1 }
+    }
+  }
+}`;
+  const handOff = (ticks: number, motion: "full" | "reduced") => {
+    const ir = compileSource(scene(ticks), { motion }).ir!;
+    const root = new Container();
+    for (const node of ir.children) root.addChild(buildNode(node));
+    const world = createWorldForScene(ir);
+    const calls: Array<{ tick: number; vx: number; vy: number }> = [];
+    let tick = 0;
+    const setVelocity = world.setVelocity.bind(world);
+    world.setVelocity = (id, vx, vy) => {
+      calls.push({ tick, vx, vy });
+      setVelocity(id, vx, vy);
+    };
+    const runtime = new SceneRuntime(world, root);
+    for (tick = 1; tick <= 120; tick++) {
+      runtime.advanceOneTick();
+      runtime.paintExactTick();
+    }
+    return calls;
+  };
+
+  it("keeps full motion's velocity at one tick, and is at rest from two", () => {
+    const rows: string[] = [];
+    for (const ticks of [1, 2, 60]) {
+      const full = handOff(ticks, "full");
+      const reduced = handOff(ticks, "reduced");
+      rows.push(`${ticks} tick(s), 100 px: full ${JSON.stringify(full)}, reduced ${JSON.stringify(reduced)}`);
+      expect(reduced).toHaveLength(1);
+      expect(reduced[0].tick).toBe(full[0].tick);
+      if (ticks === 1) expect(reduced).toEqual(full);
+      else expect(reduced[0]).toMatchObject({ vx: 0, vy: 0 });
+    }
+    console.log(`hand-off velocity (px/s):\n${rows.join("\n")}`);
+    expect(handOff(1, "reduced")[0].vx).toBe(12000);
   });
 });
