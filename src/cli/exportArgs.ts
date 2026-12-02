@@ -35,8 +35,7 @@ const FORMATS = ["png", "apng", "webm", "mp4", "lottie"] as const satisfies read
  */
 export const EXPORT_USAGE =
   `marey export <file> --format <${FORMATS.join("|")}>\n` +
-  `             [--fps <n>] [--duration <s>] [--out <path>]
-` +
+  `             [--fps <n>] [--duration <s>] [--out <path>]\n` +
   `             [--set <name=value>]... [--values <file.json>] [--motion <full|reduced>]`;
 
 /**
