@@ -10,6 +10,7 @@ import {
   FRAME_PATH,
   type CliExportFormat,
   type CliExportRequest,
+  type CliHeaderCounts,
 } from "../exportPage/protocol";
 import { parseExportArgs, frameFileName } from "./exportArgs";
 import { FrameAssembler } from "./frameAssembler";
@@ -44,6 +45,8 @@ export interface ExportSceneOptions {
   readonly format: CliExportFormat;
   readonly fps: number;
   readonly durationSeconds: number | null;
+  /** `c` only, and required there: the header's scene identifier (`cIdentifier` of the output path). */
+  readonly identifier?: string;
   /** Directory holding the built export page. Defaults to ../export-page next to the CLI bundle. */
   readonly pageRoot?: string;
   /** Called with each lossless frame, in index order. For checks, not a CLI flag. */
@@ -62,6 +65,8 @@ export interface ExportSceneResult {
   readonly file: Uint8Array | null;
   /** png: every frame, in index order. */
   readonly frames: Uint8Array[] | null;
+  /** c: what the header holds. Null for every other format. */
+  readonly counts: CliHeaderCounts | null;
 }
 
 const CONTENT_TYPES: Readonly<Record<string, string>> = {
@@ -154,6 +159,9 @@ function defaultPageRoot(): string {
 }
 
 export async function exportScene(opts: ExportSceneOptions): Promise<ExportSceneResult> {
+  if (opts.format === "c" && opts.identifier === undefined) {
+    throw new Error("[export] A C header needs a scene identifier.");
+  }
   const plannedFrameCount = preflight(opts.source, opts.values, opts.motion, opts.fps, opts.durationSeconds);
 
   const pageRoot = opts.pageRoot ?? defaultPageRoot();
@@ -227,6 +235,7 @@ export async function exportScene(opts: ExportSceneOptions): Promise<ExportScene
       format: opts.format,
       fps: opts.fps,
       ...(opts.durationSeconds === null ? {} : { durationSeconds: opts.durationSeconds }),
+      ...(opts.format === "c" ? { identifier: opts.identifier } : {}),
     };
     const result = await page.evaluate((r) => window.__mareyCliExport!(r), request);
 
@@ -254,6 +263,7 @@ export async function exportScene(opts: ExportSceneOptions): Promise<ExportScene
       hash: result.hash,
       file,
       frames: opts.format === "png" ? frames : null,
+      counts: opts.format === "c" ? (result.counts ?? null) : null,
     };
   } finally {
     await browser.close();
@@ -280,6 +290,7 @@ export async function runExport(rest: readonly string[]): Promise<number> {
       format: args.format,
       fps: args.fps,
       durationSeconds: args.durationSeconds,
+      ...(args.identifier === null ? {} : { identifier: args.identifier }),
     });
 
     const sha = createHash("sha256");
@@ -308,6 +319,7 @@ export async function runExport(rest: readonly string[]): Promise<number> {
         bytes,
         sha256: sha.digest("hex"),
         hash: result.hash,
+        ...(result.counts === null ? {} : { counts: result.counts }),
       }),
     );
     return 0;

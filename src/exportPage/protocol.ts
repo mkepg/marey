@@ -23,7 +23,7 @@ export const EXPORT_ORIGIN = "https://marey.export";
  */
 export const FRAME_PATH = "/frame/";
 
-export type CliExportFormat = "png" | "apng" | "webm" | "mp4" | "lottie";
+export type CliExportFormat = "png" | "apng" | "webm" | "mp4" | "lottie" | "c";
 
 export interface CliExportRequest {
   readonly source: string;
@@ -33,6 +33,24 @@ export interface CliExportRequest {
   readonly format: CliExportFormat;
   readonly fps: number;
   readonly durationSeconds?: number;
+  /**
+   * c only, and required there: the header's scene identifier, which the CLI
+   * derives from the output file's name (`cIdentifier`). The page never
+   * sees that name.
+   */
+  readonly identifier?: string;
+}
+
+/**
+ * c only: what the header holds (`CHeaderCounts` in `cHeader.ts`, spelled
+ * out because this module imports nothing). The CLI prints these.
+ */
+export interface CliHeaderCounts {
+  readonly objects: number;
+  readonly animations: number;
+  readonly steps: number;
+  readonly tracks: number;
+  readonly bakedFrames: number;
 }
 
 export type CliExportResult =
@@ -46,8 +64,10 @@ export type CliExportResult =
       readonly hash: string;
       /** apng, webm, and mp4 when it goes through WebCodecs: the whole file. */
       readonly fileBase64: string | null;
-      /** lottie: JSON.stringify(doc), the exact string the button downloads. */
+      /** lottie: JSON.stringify(doc), the exact string the button downloads. c: the header. */
       readonly text: string | null;
+      /** c: what the header holds. Absent for every other format. */
+      readonly counts?: CliHeaderCounts;
     }
   | { readonly ok: false; readonly message: string };
 

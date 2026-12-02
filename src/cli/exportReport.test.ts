@@ -9,6 +9,13 @@ describe("summaryLine", () => {
   it("appends the ffmpeg version when there is one", () => {
     expect(summaryLine({ ...base, ffmpeg: "7.1" })).toMatch(/  frames 26cca4e9  ffmpeg 7\.1$/);
   });
+  it("appends a C header's object, animation, step, track and baked-frame counts", () => {
+    const counts = { objects: 12, animations: 30, steps: 4, tracks: 2, bakedFrames: 480 };
+    expect(summaryLine({ ...base, out: "logo.h", counts })).toBe(
+      `wrote logo.h  240 frames @ 30 fps  1600x1200  123456 B  sha256 ${"ab".repeat(32)}  frames 26cca4e9` +
+        "  objects 12  animations 30  steps 4  tracks 2  baked frames 480",
+    );
+  });
 });
 
 describe("mapLaunchError", () => {

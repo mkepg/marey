@@ -3,6 +3,7 @@ import { EXPORT_FPS } from "../compiler/export/exportDefaults";
 import { parseValueArgs } from "./valueArgs";
 import { parseMotionArg } from "./motionArg";
 import type { MotionMode } from "../compiler/compileSource";
+import { cIdentifier } from "../compiler/export/cHeader";
 
 export interface ExportArgs {
   readonly file: string;
@@ -14,15 +15,17 @@ export interface ExportArgs {
   readonly values: Readonly<Record<string, string>>;
   /** From `--motion`; `reduced` exports the reduced-motion variant. */
   readonly motion: MotionMode;
+  /** `--format c` only: the header's scene identifier, from `out`'s file name (`cIdentifier`). */
+  readonly identifier: string | null;
   readonly error: string | null;
 }
 
 /**
  * The one array the usage text, the unknown-format diagnostic and
- * `parseExportArgs` all read from, so the five formats never drift apart
+ * `parseExportArgs` all read from, so the formats never drift apart
  * into three separate hand-typed lists (engineering-lessons §5).
  */
-const FORMATS = ["png", "apng", "webm", "mp4", "lottie"] as const satisfies readonly CliExportFormat[];
+const FORMATS = ["png", "apng", "webm", "mp4", "lottie", "c"] as const satisfies readonly CliExportFormat[];
 
 /**
  * `main.ts`'s overall usage text composes this rather than retyping the
@@ -56,6 +59,7 @@ const EXTENSION_BY_FORMAT: Record<Exclude<CliExportFormat, "png">, string> = {
   webm: "webm",
   mp4: "mp4",
   lottie: "json",
+  c: "h",
 };
 
 /** Matches the button's file names (spec §3), in the working directory. */
@@ -84,7 +88,7 @@ export function frameFileName(index: number, frameCount: number): string {
  */
 export function parseExportArgs(rawArgv: readonly string[]): ExportArgs {
   const failed = (error: string): ExportArgs =>
-    ({ file: "", format: FORMATS[0], fps: EXPORT_FPS, durationSeconds: null, out: "", values: {}, motion: "full", error });
+    ({ file: "", format: FORMATS[0], fps: EXPORT_FPS, durationSeconds: null, out: "", values: {}, motion: "full", identifier: null, error });
   const split = parseValueArgs(rawArgv);
   if ("error" in split) return failed(split.error);
   const motionSplit = parseMotionArg(split.rest);
@@ -181,15 +185,17 @@ export function parseExportArgs(rawArgv: readonly string[]): ExportArgs {
 
   const file = files[0] ?? "";
   const resolvedFormat = format ?? FORMATS[0];
+  const resolvedOut = out ?? defaultOutPath(file, resolvedFormat);
 
   return {
     file,
     format: resolvedFormat,
     fps,
     durationSeconds,
-    out: out ?? defaultOutPath(file, resolvedFormat),
+    out: resolvedOut,
     values,
     motion,
+    identifier: resolvedFormat === "c" ? cIdentifier(resolvedOut) : null,
     error,
   };
 }

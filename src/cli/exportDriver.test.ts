@@ -2,7 +2,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { chromium } from "playwright-core";
+import { chromium, type Browser } from "playwright-core";
 import { routeAction, assertSameFrameCount, exportScene, runExport, EXPORT_LAUNCH_ARGS } from "./exportDriver";
 
 afterEach(() => vi.restoreAllMocks());
@@ -125,6 +125,56 @@ describe("exportScene before the browser", () => {
       exportScene({ source: BOUNDED, format: "png", fps: 30, durationSeconds: null, pageRoot: builtPageRoot() }),
     ).rejects.toThrow(/^\[EXPORT_BROWSER_MISSING\] .*playwright-core@1\.62\.1/);
     expect(launch).toHaveBeenCalledWith({ args: [...EXPORT_LAUNCH_ARGS] });
+  });
+});
+
+describe("exportScene with --format c", () => {
+  /** A browser whose page records the request and answers with `result`. */
+  function fakeBrowser(result: unknown): { requests: unknown[]; browser: unknown } {
+    const requests: unknown[] = [];
+    const page = {
+      route: async () => {},
+      goto: async () => {},
+      waitForFunction: async () => {},
+      evaluate: async (_fn: unknown, request: unknown) => {
+        requests.push(request);
+        return result;
+      },
+    };
+    return { requests, browser: { newPage: async () => page, close: async () => {} } };
+  }
+
+  const counts = { objects: 1, animations: 0, steps: 0, tracks: 0, bakedFrames: 0 };
+  const pageResult = {
+    ok: true, fps: 30, frameCount: 30, width: 80, height: 60, hash: "0badf00d",
+    fileBase64: null, text: "/* é */\n", counts,
+  };
+
+  it("sends the identifier to the page, and returns the header as UTF-8 with its counts", async () => {
+    const fake = fakeBrowser(pageResult);
+    vi.spyOn(chromium, "launch").mockResolvedValue(fake.browser as Browser);
+    const result = await exportScene({
+      source: BOUNDED, format: "c", fps: 30, durationSeconds: null, identifier: "logo", pageRoot: builtPageRoot(),
+    });
+    expect(fake.requests).toEqual([{ source: BOUNDED, format: "c", fps: 30, identifier: "logo" }]);
+    expect(Buffer.from(result.file!).toString("utf8")).toBe("/* é */\n");
+    expect(result.counts).toEqual(counts);
+  });
+
+  it("refuses --format c without an identifier, before launching a browser", async () => {
+    const launch = vi.spyOn(chromium, "launch").mockRejectedValue(new Error("launched"));
+    await expect(
+      exportScene({ source: BOUNDED, format: "c", fps: 30, durationSeconds: null, pageRoot: builtPageRoot() }),
+    ).rejects.toThrow("[export] A C header needs a scene identifier.");
+    expect(launch).not.toHaveBeenCalled();
+  });
+
+  it("reports no counts for the other formats", async () => {
+    const fake = fakeBrowser({ ...pageResult, text: "{}", counts: undefined });
+    vi.spyOn(chromium, "launch").mockResolvedValue(fake.browser as Browser);
+    const result = await exportScene({ source: BOUNDED, format: "lottie", fps: 30, durationSeconds: null, pageRoot: builtPageRoot() });
+    expect(fake.requests).toEqual([{ source: BOUNDED, format: "lottie", fps: 30 }]);
+    expect(result.counts).toBeNull();
   });
 });
 

@@ -2,6 +2,7 @@ import { runPngExport } from "../compiler/export/pngPipeline";
 import { runApngExport } from "../compiler/export/apngPipeline";
 import { runVideoExport } from "../compiler/export/videoPipeline";
 import { runLottieExport } from "../compiler/export/lottiePipeline";
+import { runCExport } from "../compiler/export/cPipeline";
 import { hashFrames } from "../compiler/export/frameHash";
 import {
   EXPORT_ORIGIN,
@@ -82,7 +83,8 @@ async function postFrame(index: number, png: Uint8Array): Promise<void> {
  * `planExport` accepts `fps` unchanged and the sampler returns one snapshot
  * per planned frame. Width and height are always read from what was produced,
  * with no pipeline signature changed for them: the PNG result, the video's
- * coded size, the APNG's IHDR, the Lottie document's `w`/`h`.
+ * coded size, the APNG's IHDR, the Lottie document's `w`/`h`, the C
+ * export's own report.
  */
 async function exportFormat(request: CliExportRequest): Promise<CliExportResult> {
   const { source, values, motion, fps, durationSeconds } = request;
@@ -150,6 +152,32 @@ async function exportFormat(request: CliExportRequest): Promise<CliExportResult>
         hash,
         fileBase64: null,
         text: JSON.stringify(doc),
+      };
+    }
+    case "c": {
+      if (request.identifier === undefined) {
+        throw new Error("[export] A C header needs the scene identifier the CLI derives from the output file's name.");
+      }
+      const header = await runCExport({
+        source,
+        values,
+        motion,
+        fps,
+        durationSeconds,
+        identifier: request.identifier,
+        observer,
+      });
+      const { hash } = sampled.read();
+      return {
+        ok: true,
+        fps: header.fps,
+        frameCount: header.frameCount,
+        width: header.width,
+        height: header.height,
+        hash,
+        fileBase64: null,
+        text: header.text,
+        counts: header.counts,
       };
     }
     default: {

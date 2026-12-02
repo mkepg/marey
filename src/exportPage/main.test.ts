@@ -3,6 +3,7 @@ import { runPngExport } from "../compiler/export/pngPipeline";
 import { runApngExport } from "../compiler/export/apngPipeline";
 import { runVideoExport } from "../compiler/export/videoPipeline";
 import { runLottieExport } from "../compiler/export/lottiePipeline";
+import { runCExport, type CExport } from "../compiler/export/cPipeline";
 import type { LottieDoc } from "../compiler/export/lottieEncode";
 import type { VideoPlan } from "../compiler/export/videoContract";
 import type { FrameSnapshot } from "../compiler/renderer/frameSampler";
@@ -23,6 +24,7 @@ vi.mock("../compiler/export/pngPipeline", () => ({ runPngExport: vi.fn() }));
 vi.mock("../compiler/export/apngPipeline", () => ({ runApngExport: vi.fn() }));
 vi.mock("../compiler/export/videoPipeline", () => ({ runVideoExport: vi.fn() }));
 vi.mock("../compiler/export/lottiePipeline", () => ({ runLottieExport: vi.fn() }));
+vi.mock("../compiler/export/cPipeline", () => ({ runCExport: vi.fn() }));
 
 const FRAMES = [0, 1, 2].map((index) => ({ index, tick: index * 4, objects: [] })) as unknown as FrameSnapshot[];
 const HASH = hashFrames(FRAMES);
@@ -42,6 +44,7 @@ afterEach(() => {
   vi.mocked(runApngExport).mockReset();
   vi.mocked(runVideoExport).mockReset();
   vi.mocked(runLottieExport).mockReset();
+  vi.mocked(runCExport).mockReset();
   fetchMock.mockReset();
 });
 
@@ -196,6 +199,50 @@ describe("the export page's window.__mareyCliExport", () => {
     });
   });
 
+  describe("c", () => {
+    const header: CExport = {
+      text: "/* header */\n",
+      counts: { objects: 7, animations: 10, steps: 3, tracks: 2, bakedFrames: 6 },
+      fps: 24,
+      frameCount: 3,
+      width: 320,
+      height: 240,
+    };
+
+    it("returns the header's text and counts, and passes the identifier through", async () => {
+      vi.mocked(runCExport).mockImplementation(async (opts) => {
+        opts.observer?.onSampled?.(FRAMES);
+        return header;
+      });
+      const result = await cliExport({ ...request("c"), identifier: "bar_chart" });
+      expect(result).toEqual({
+        ok: true,
+        fps: 24,
+        frameCount: 3,
+        width: 320,
+        height: 240,
+        hash: HASH,
+        fileBase64: null,
+        text: "/* header */\n",
+        counts: { objects: 7, animations: 10, steps: 3, tracks: 2, bakedFrames: 6 },
+      });
+      expect(vi.mocked(runCExport).mock.calls[0][0]).toMatchObject({
+        source: "scene {}",
+        fps: 30,
+        durationSeconds: 1,
+        identifier: "bar_chart",
+      });
+    });
+
+    it("refuses a request that names no identifier", async () => {
+      expect(await cliExport(request("c"))).toEqual({
+        ok: false,
+        message: "[export] A C header needs the scene identifier the CLI derives from the output file's name.",
+      });
+      expect(runCExport).not.toHaveBeenCalled();
+    });
+  });
+
   describe("failures", () => {
     it("returns a pipeline's error message verbatim", async () => {
       const message = "[EXPORT_UNSUPPORTED_FPS] Frame rate 7 is not supported.";
@@ -208,7 +255,7 @@ describe("the export page's window.__mareyCliExport", () => {
       expect(await cliExport(request("apng"))).toEqual({ ok: false, message: "plain string" });
     });
 
-    it.each(["png", "apng", "webm", "mp4", "lottie"])(
+    it.each(["png", "apng", "webm", "mp4", "lottie", "c"])(
       "%s: refuses when the pipeline returns without reporting its sampled frames",
       async (format) => {
         vi.mocked(runPngExport).mockResolvedValue({ fps: 30, frameCount: 3, width: 640, height: 360 });
@@ -218,7 +265,15 @@ describe("the export page's window.__mareyCliExport", () => {
           return new Uint8Array(1);
         });
         vi.mocked(runLottieExport).mockResolvedValue({ fr: 30, w: 800, h: 600 } as unknown as LottieDoc);
-        expect(await cliExport(request(format))).toEqual({
+        vi.mocked(runCExport).mockResolvedValue({
+          text: "",
+          counts: { objects: 0, animations: 0, steps: 0, tracks: 0, bakedFrames: 0 },
+          fps: 30,
+          frameCount: 3,
+          width: 800,
+          height: 600,
+        });
+        expect(await cliExport({ ...request(format), identifier: "s" })).toEqual({
           ok: false,
           message: "[export] The pipeline returned without reporting its sampled frames.",
         });

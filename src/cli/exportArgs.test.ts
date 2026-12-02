@@ -16,7 +16,7 @@ describe("parseExportArgs", () => {
   it("rejects an unknown format, naming the real ones", () => {
     const e = parseExportArgs(["a.marey", "--format", "gif"]).error!;
     expect(e).toContain("'gif'");
-    for (const f of ["png", "apng", "webm", "mp4", "lottie"]) expect(e).toContain(f);
+    for (const f of ["png", "apng", "webm", "mp4", "lottie", "c"]) expect(e).toContain(f);
   });
   it("rejects a --scale flag rather than reading it as a file (spec §3: no --scale)", () => {
     expect(parseExportArgs(["a.marey", "--format", "mp4", "--scale", "1"]).error).toContain("Unrecognized option '--scale'");
@@ -37,6 +37,15 @@ describe("defaultOutPath", () => {
     expect(defaultOutPath("dir/logo.marey", "apng")).toBe("logo.png");
     expect(defaultOutPath("dir/logo.marey", "lottie")).toBe("logo.json");
     expect(defaultOutPath("dir/logo.marey", "png")).toBe("logo-frames");
+    expect(defaultOutPath("dir/logo.marey", "c")).toBe("logo.h");
+  });
+});
+
+describe("the C header's identifier", () => {
+  it("comes from the output file's name, for --format c only", () => {
+    expect(parseExportArgs(["dir/bar-chart.marey", "--format", "c"])).toMatchObject({ out: "bar-chart.h", identifier: "bar_chart", error: null });
+    expect(parseExportArgs(["a.marey", "--format", "c", "--out", "build/3d scene.h"]).identifier).toBe("scene_3d_scene");
+    expect(parseExportArgs(["a.marey", "--format", "lottie"]).identifier).toBeNull();
   });
 });
 
