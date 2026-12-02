@@ -1,0 +1,150 @@
+/**
+ * Delete-and-run checks for Phase 10C (eval/RESULTS-PHASE-10C.md): each entry
+ * breaks one rule in one tracked file, runs the check that should catch it,
+ * prints the red summary, and puts the file back byte for byte.
+ *
+ * Groups:
+ *   diagnostics  every new diagnostic and error (sections 6.1); runs the five
+ *                covering test files.
+ *   reduced      eval/reducedMotion.test.ts's rules (sections 3.2 and "What
+ *                this does not show").
+ *   locale       tools/cli-check/locale-check.mjs (section 1.4); rebuilds the
+ *                package before each run and once more after the last restore.
+ *
+ * Usage, from the repository root with a capital drive letter on Windows:
+ *   node tools/eval-10c/revert-check.mjs [group] [code-prefix]
+ *
+ * A file is only mutated when `git diff --quiet` says it has no uncommitted
+ * change, and it is restored in a `finally`, on SIGINT and SIGTERM, and on an
+ * uncaught error, so an interrupted run leaves the tree as it found it. The
+ * script writes nothing else: its output goes to stdout.
+ */
+import { readFileSync, writeFileSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+
+const DIAGNOSTIC_TESTS = [
+  "src/compiler/values.test.ts",
+  "src/cli/valueArgs.test.ts",
+  "src/cli/check.test.ts",
+  "src/compiler/typeChecker/maxWidth.test.ts",
+  "src/compiler/derive/reduceMotion.test.ts",
+];
+const vitest = (...args) => [process.execPath, ["node_modules/vitest/vitest.mjs", "run", ...args]];
+const RUN = {
+  diagnostics: vitest(...DIAGNOSTIC_TESTS),
+  reduced: vitest("--config", "eval/vitest.config.ts", "eval/reducedMotion.test.ts"),
+  locale: [process.execPath, ["tools/cli-check/locale-check.mjs"]],
+};
+
+const ORIGINAL_EASINGS = 'export const EASING_VALUES = ["linear", "easeIn", "easeOut", "easeInOut", "spring"] as const;';
+const REDUCED_EASING = 'easing: anim.loop || anim.yoyo ? "hold" : "cut" });';
+
+const MUTATIONS = [
+  // diagnostics
+  { group: "diagnostics", code: "VALUE_UNKNOWN", file: "src/compiler/parser/parseBinding.ts", from: "    if (known === undefined) {", to: "    if (known === undefined) { if (false)" },
+  { group: "diagnostics", code: "VALUE_NOT_SETTABLE", file: "src/compiler/parser/parseBinding.ts", from: '      pushValueError(state, "VALUE_NOT_SETTABLE",', to: '      if (false) pushValueError(state, "VALUE_NOT_SETTABLE",' },
+  { group: "diagnostics", code: "VALUE_KIND", file: "src/compiler/parser/parseBinding.ts", from: '        pushValueError(\n          state,\n          "VALUE_KIND",', to: '        if (false) pushValueError(\n          state,\n          "VALUE_KIND",' },
+  { group: "diagnostics", code: "VALUE_FILE (unreadable)", file: "src/cli/valueArgs.ts", from: "return { error: `[VALUE_FILE] Cannot read", to: "return { values: {}, x: `[VALUE_FILE] Cannot read" },
+  { group: "diagnostics", code: "VALUE_FILE (not JSON)", file: "src/cli/valueArgs.ts", from: "return { error: `[VALUE_FILE] '${file}' is not valid JSON.", to: "return { values: {}, x: `[VALUE_FILE] '${file}' is not valid JSON." },
+  { group: "diagnostics", code: "VALUE_FILE (not an object)", file: "src/cli/valueArgs.ts", from: "return { error: `[VALUE_FILE] '${file}' must hold one JSON object", to: "return { values: {}, x: `[VALUE_FILE] '${file}' must hold one JSON object" },
+  { group: "diagnostics", code: "VALUE_FILE (not a string)", file: "src/cli/valueArgs.ts", from: "return { error: `[VALUE_FILE] '${file}': the value of", to: "return { values: {}, x: `[VALUE_FILE] '${file}': the value of" },
+  { group: "diagnostics", code: "TYPE_TEXT_UNMEASURABLE", file: "src/compiler/typeChecker/validator.ts", from: '        if ("missing" in measured) {', to: '        if (false && "missing" in measured) {' },
+  { group: "diagnostics", code: "motion enum diagnostic", file: "src/compiler/typeChecker/validator.ts", from: '      if (val.kind === "motion" && !(MOTION_VALUES', to: '      if (false && val.kind === "motion" && !(MOTION_VALUES' },
+  { group: "diagnostics", code: "easing: cut is unknown in source", file: "src/compiler/languageContract.ts", from: ORIGINAL_EASINGS, to: ORIGINAL_EASINGS.replace('"spring"]', '"spring", "cut", "hold"]') },
+  // reduced
+  { group: "reduced", code: "cut row", file: "src/compiler/derive/reduceMotion.ts", from: REDUCED_EASING, to: 'easing: anim.loop || anim.yoyo ? "hold" : anim.easing });' },
+  { group: "reduced", code: "hold row", file: "src/compiler/derive/reduceMotion.ts", from: REDUCED_EASING, to: 'easing: anim.loop || anim.yoyo ? anim.easing : "cut" });' },
+  { group: "reduced", code: "alpha and colour reduced", file: "src/compiler/derive/reduceMotion.ts", from: 'new Set(["position", "rotation", "scale"])', to: 'new Set(["position", "rotation", "scale", "alpha", "color"])' },
+  { group: "reduced", code: "duration halved", file: "src/compiler/derive/reduceMotion.ts", from: REDUCED_EASING, to: 'easing: anim.loop || anim.yoyo ? "hold" : "cut", duration: anim.duration / 2 });' },
+  { group: "reduced", code: "reduceMotion not applied", file: "src/compiler/compileSource.ts", from: 'options.motion === "reduced" ? reduceMotion(written) : written;', to: 'options.motion === "reduced" ? written : written;' },
+  { group: "reduced", code: "a baseline table entry changed", file: "src/compiler/renderer/sceneFrameHashes.test.ts", from: '"../../../docs/media/bars-reveal.marey": "43daf7ed",', to: '"../../../docs/media/bars-reveal.marey": "43daf7ee",' },
+  { group: "reduced", code: "one tick: cut read as 1 at t = 0", file: "src/compiler/renderer/easing.ts", from: '  if (easing === "hold") return 0;', to: '  if (easing === "hold") return 0; if (easing === "cut") return 1;' },
+  // locale
+  { group: "locale", code: "the shrink removed", file: "src/compiler/typeChecker/builder.ts", from: "  return (fontSize * maxWidth) / measured.width;", to: "  return fontSize;" },
+  { group: "locale", code: "the fit test removed", file: "src/compiler/typeChecker/builder.ts", from: '  if (!("width" in measured) || measured.width <= maxWidth) return fontSize;', to: '  if (!("width" in measured)) return fontSize;' },
+  { group: "locale", code: "values dropped in the export page", file: "src/compiler/export/rasterExport.ts", from: "compileSource(opts.source, { values: opts.values, motion: opts.motion })", to: "compileSource(opts.source, { motion: opts.motion })" },
+  { group: "locale", code: "text drawn 1% larger than the IR says", file: "src/compiler/renderer/builder.ts", from: "        fontSize: props.fontSize,", to: "        fontSize: props.fontSize * 1.01," },
+];
+
+/** Files currently mutated, with their original text, for every exit path to restore. */
+const pending = new Map();
+function restoreAll() {
+  for (const [file, text] of pending) writeFileSync(file, text);
+  pending.clear();
+}
+for (const signal of ["SIGINT", "SIGTERM"]) {
+  process.on(signal, () => {
+    restoreAll();
+    process.exit(130);
+  });
+}
+process.on("uncaughtException", (e) => {
+  restoreAll();
+  console.error(e);
+  process.exit(1);
+});
+
+const run = ([cmd, args]) => {
+  const r = spawnSync(cmd, args, { encoding: "utf8", maxBuffer: 256 << 20 });
+  return { status: r.status, out: (r.stdout ?? "") + (r.stderr ?? "") };
+};
+const buildPackage = () => {
+  const npm = process.platform === "win32" ? "npm.cmd" : "npm";
+  const r = spawnSync(npm, ["run", "build:package"], { encoding: "utf8", shell: process.platform === "win32" });
+  if (r.status !== 0) throw new Error(`build:package failed:\n${r.stdout}${r.stderr}`);
+};
+
+function summary(group, { status, out }) {
+  const lines = [];
+  if (group === "locale") {
+    for (const l of out.split(/\r?\n/)) if (/^FAIL|^locale-check:/.test(l)) lines.push(l);
+  } else {
+    const tests = /Tests\s+(.*)/.exec(out)?.[1]?.trim();
+    if (tests) lines.push(`Tests ${tests}`);
+    for (const m of out.matchAll(/^\s*(?:×|FAIL)\s+(.*)$/gm)) lines.push(m[1].trim());
+    for (const m of out.matchAll(/^(AssertionError: .*|\+\s+".*|\+\s+scene\..*)$/gm)) lines.push(m[1].slice(0, 240));
+  }
+  return { status, lines: [...new Set(lines)].slice(0, 16) };
+}
+
+const [groupArg, codeArg] = process.argv.slice(2);
+const chosen = MUTATIONS.filter((m) => (!groupArg || m.group === groupArg) && (!codeArg || m.code.startsWith(codeArg)));
+const groups = [...new Set(chosen.map((m) => m.group))];
+let rebuilt = false;
+
+try {
+  for (const group of groups) {
+    if (group === "locale") buildPackage();
+    const base = summary(group, run(RUN[group]));
+    console.log(`\n=== ${group}: unbroken, exit ${base.status}${base.lines.length ? `; ${base.lines.at(-1)}` : ""}`);
+    for (const m of chosen.filter((x) => x.group === group)) {
+      if (spawnSync("git", ["diff", "--quiet", "--", m.file]).status !== 0) {
+        throw new Error(`${m.file} has uncommitted changes; refusing to mutate it`);
+      }
+      const original = readFileSync(m.file, "utf8");
+      const count = original.split(m.from).length - 1;
+      if (count !== 1) {
+        console.log(`\n${m.code}: anchor found ${count} times in ${m.file}; not run`);
+        continue;
+      }
+      pending.set(m.file, original);
+      try {
+        writeFileSync(m.file, original.replace(m.from, m.to));
+        if (group === "locale") { buildPackage(); rebuilt = true; }
+        const s = summary(group, run(RUN[group]));
+        console.log(`\n${m.code}  (${m.file})  exit ${s.status}`);
+        for (const l of s.lines) console.log(`  ${l}`);
+      } finally {
+        restoreAll();
+      }
+      const after = execFileSync("git", ["diff", "--stat", "--", m.file], { encoding: "utf8" }).trim();
+      console.log(`  restored: git diff --stat ${after === "" ? "empty" : after}`);
+    }
+    if (group === "locale") { buildPackage(); rebuilt = false; }
+    const again = summary(group, run(RUN[group]));
+    console.log(`=== ${group}: after every restore, exit ${again.status}${again.lines.length ? `; ${again.lines.at(-1)}` : ""}`);
+  }
+} finally {
+  restoreAll();
+  if (rebuilt) buildPackage();
+}
