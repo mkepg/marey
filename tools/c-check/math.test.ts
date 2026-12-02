@@ -368,10 +368,13 @@ describe.skipIf(!found.cc)("marey_math.c against the reference", () => {
     expect(Array.from(got, hex)).toEqual(want.map(hex));
   });
 
-  it("references no external symbol outside the core's allowlist", () => {
+  it("references no external symbol outside the core's allowlist", (ctx) => {
+    // findNm throws under MAREY_REQUIRE_CC=1; otherwise a missing nm marks
+    // this test skipped in the report, never passed.
     const tool = findNm(found.cc as string);
-    if (!tool.nm) {
+    if (tool.nm === null) {
       process.stderr.write(`[c-check] marey_math symbol check skipped: ${tool.reason}\n`);
+      ctx.skip(tool.reason);
       return;
     }
     const symbols = undefinedSymbols(tool.nm, object);
@@ -390,5 +393,26 @@ describe.skipIf(!found.cc)("marey_math.c against the reference", () => {
       expect(included.length).toBeGreaterThan(0);
       expect(included.filter((h) => !allowed.has(h))).toEqual([]);
     }
+  });
+
+  it("refuses to compile where doubles are evaluated in x87 extended precision", (ctx) => {
+    // gcc on x86 selects x87 arithmetic with -mfpmath=387, which sets
+    // FLT_EVAL_METHOD to 2. Other compilers and targets have no such switch,
+    // so the check runs only for gcc on x86.
+    const cc = found.cc as string;
+    const isGcc = /Free Software Foundation/.test(runExe(cc, ["--version"]));
+    const isX86 = process.arch === "x64" || process.arch === "ia32";
+    if (!isGcc || !isX86) {
+      ctx.skip("needs gcc on an x86 host");
+      return;
+    }
+    const build = () =>
+      compileC(cc, {
+        sources: [join(RUNTIME_C_DIR, "marey_math.c")],
+        output: join(dir, "x87.o"),
+        objectOnly: true,
+        extraFlags: ["-mfpmath=387"],
+      });
+    expect(build).toThrow("Marey's runtime needs FLT_EVAL_METHOD == 0");
   });
 });

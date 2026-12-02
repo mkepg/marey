@@ -11,7 +11,7 @@ export function makeBuildDir(label: string): string;
 export function removeBuildDir(dir: string): void;
 export function compileC(
   cc: string,
-  options: { sources: string[]; output: string; includes?: string[]; objectOnly?: boolean },
+  options: { sources: string[]; output: string; includes?: string[]; objectOnly?: boolean; extraFlags?: string[] },
 ): string;
 export function runExe(exe: string, args?: string[]): string;
 export function findNm(

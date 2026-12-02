@@ -78,16 +78,19 @@ export function removeBuildDir(dir) {
 /**
  * Compiles and links `sources` into `output` with `C_FLAGS`, `-I` for each of
  * `includes` (and always `runtime/c/`), and `-lm`. With `objectOnly`, it
- * compiles one source to an object file (`-c`) and links nothing. Throws with
- * the compiler's output when it fails, which includes any warning, since
+ * compiles one source to an object file (`-c`) and links nothing.
+ * `extraFlags` follow `C_FLAGS`; they are for tests that show a build the
+ * runtime refuses, never for building the runtime. Throws with the
+ * compiler's output when it fails, which includes any warning, since
  * `-Werror` is set.
  */
-export function compileC(cc, { sources, output, includes = [], objectOnly = false }) {
+export function compileC(cc, { sources, output, includes = [], objectOnly = false, extraFlags = [] }) {
   if (objectOnly && sources.length !== 1) {
     throw new Error("compileC: objectOnly compiles exactly one source");
   }
   const args = [
     ...C_FLAGS,
+    ...extraFlags,
     "-I", RUNTIME_C_DIR,
     ...includes.flatMap((dir) => ["-I", dir]),
     ...(objectOnly ? ["-c"] : []),
