@@ -347,6 +347,8 @@ suite("describe: runs collapse every sentence kind", () => {
   it("collapses reduced-motion cut and hold sentences", () => {
     const cut = text(run(2, () => `animate { property: position, to: (7, 8), duration: 2, delay: 1 }`), { motion: "reduced" });
     expect(cut.slice(2)).toEqual(["t_0 to t_1 appear at (7, 8) at 1 s."]);
+    const scaled = text(run(2, (i) => `animate { property: scale, to: (2, 2), duration: 2, delay: ${i} }`), { motion: "reduced" });
+    expect(scaled.slice(2)).toEqual(["t_0 to t_1 are each scaled to (2, 2) between 0 s and 1 s."]);
     const hold = text(run(3, () => `animate { property: position, to: (7, 8), duration: 2, loop: true }`), { motion: "reduced" });
     expect(hold.slice(2)).toEqual(["t_0 to t_2 do not move."]);
   });
@@ -357,7 +359,9 @@ suite("describe: runs collapse every sentence kind", () => {
     const fixed = text(run(3, () => `physics { lockPosition: true }`));
     expect(fixed.slice(2)).toEqual(["t_0 to t_2 are fixed in place."]);
     const moving = text(run(2, (i) => `physics { gravity: (0, 0), velocity: (${i + 1}, 0), duration: indefinitely }`));
-    expect(moving.slice(2)).toEqual(["t_0 to t_1 each are set moving at their own velocity."]);
+    expect(moving.slice(2)).toEqual(["t_0 to t_1 are each set moving at their own velocity."]);
+    const pulled = text(run(2, (i) => `physics { gravity: (${i + 1}, 0), duration: indefinitely }`));
+    expect(pulled.slice(2)).toEqual(["t_0 to t_1 are each pulled by gravity of their own gravity."]);
   });
 
   it("collapses across the members of an outer run, naming the inner objects", () => {

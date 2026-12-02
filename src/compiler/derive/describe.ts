@@ -282,6 +282,16 @@ function summarise(members: ReadonlyArray<Item>): { say: Say; differs: () => boo
   return { say, differs: () => each };
 }
 
+/**
+ * `each`, for members whose values differ, in its grammatical place: after a
+ * leading "are" (`are each scaled`, `are each set moving`, never `each are`),
+ * and before any other verb (`each fall`).
+ */
+function eachAfterAre(predicate: string, each: boolean): string {
+  if (!each) return predicate;
+  return predicate.startsWith("are ") ? `are each ${predicate.slice(4)}` : `each ${predicate}`;
+}
+
 const TRAVEL = new Set(["position", "rotation", "scale"]);
 
 function delayTicks(a: IRAnimation): number {
@@ -328,7 +338,7 @@ function animationItem(name: string, chain: string | null, a: IRAnimation, start
         const at = say("at");
         if (a.property === "position") return `${subj} ${e}${plur ? "appear" : "appears"} at ${to} ${at}.`;
         if (a.property === "rotation") return `${subj} ${e}${plur ? "turn" : "turns"} to ${to} ${at}.`;
-        return `${subj} ${e}${plur ? "are" : "is"} scaled to ${to} ${at}.`;
+        return `${subj} ${eachAfterAre(`${plur ? "are" : "is"} scaled`, each)} to ${to} ${at}.`;
       },
     };
   }
@@ -383,7 +393,7 @@ function physicsItem(name: string, chain: string | null, p: IRPhysics, start: nu
       if (pulled) parts.push(`${be} pulled by gravity of ${say("gravity")}`);
       if (moving) parts.push(`${be} set moving at ${say("velocity")}`);
       if (plain) parts.push(plur ? "take part in the physics simulation" : "takes part in the physics simulation");
-      return `${subj} ${each ? "each " : ""}${parts.join(" and ")}${start !== null ? say("start") : ""}${finite ? say("dur") : ""}.`;
+      return `${subj} ${eachAfterAre(parts.join(" and "), each)}${start !== null ? say("start") : ""}${finite ? say("dur") : ""}.`;
     },
   };
 }
