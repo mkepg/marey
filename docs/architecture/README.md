@@ -209,7 +209,7 @@ Under the rule fixed before the round, no primitive is built and the language
 is unchanged. Design: `docs/specs/2026-11-27-marey-phase-10b-layout-design.md`;
 plan: `docs/plans/2026-11-27-phase-10b-1-layout-measurement.md`.
 
-**10C — derived artifacts is merged into `main` (`MERGE_SHA`); evidence in
+**10C — derived artifacts is merged into `main` (`d9aba3a`); evidence in
 `eval/RESULTS-PHASE-10C.md`.** It is the third of the four 10A–10D sub-phases. One
 source yields variants as compile options: string and colour values for
 top-level `let`s (`--set`, `--values`), `text`'s `maxWidth`, a reduced-motion

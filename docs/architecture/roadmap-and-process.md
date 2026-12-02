@@ -388,7 +388,7 @@ explicitly rather than quietly deviating.
     `docs/specs/2026-11-27-marey-phase-10b-layout-design.md`. Plan:
     `docs/plans/2026-11-27-phase-10b-1-layout-measurement.md`.
 - **Phase 10C — derived artifacts** (roadmap §13; the third of 10A–10D).
-  - **Status: merged into `main` (`MERGE_SHA`); evidence in
+  - **Status: merged into `main` (`d9aba3a`); evidence in
     `eval/RESULTS-PHASE-10C.md`.** One source now yields derived variants
     through `CompileOptions`: string and colour values for top-level `let`s
     (`--set`, `--values`, errors `VALUE_UNKNOWN`, `VALUE_NOT_SETTABLE`,
