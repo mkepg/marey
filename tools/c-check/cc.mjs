@@ -14,9 +14,9 @@
  * into the repository.
  */
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { basename, delimiter, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** The runtime's flags, exactly (spec §3.1). Nothing is added to them. */
@@ -77,17 +77,23 @@ export function removeBuildDir(dir) {
 
 /**
  * Compiles and links `sources` into `output` with `C_FLAGS`, `-I` for each of
- * `includes` (and always `runtime/c/`), and `-lm`. Throws with the compiler's
- * output when it fails, which includes any warning, since `-Werror` is set.
+ * `includes` (and always `runtime/c/`), and `-lm`. With `objectOnly`, it
+ * compiles one source to an object file (`-c`) and links nothing. Throws with
+ * the compiler's output when it fails, which includes any warning, since
+ * `-Werror` is set.
  */
-export function compileC(cc, { sources, output, includes = [] }) {
+export function compileC(cc, { sources, output, includes = [], objectOnly = false }) {
+  if (objectOnly && sources.length !== 1) {
+    throw new Error("compileC: objectOnly compiles exactly one source");
+  }
   const args = [
     ...C_FLAGS,
     "-I", RUNTIME_C_DIR,
     ...includes.flatMap((dir) => ["-I", dir]),
+    ...(objectOnly ? ["-c"] : []),
     ...sources,
     "-o", output,
-    "-lm",
+    ...(objectOnly ? [] : ["-lm"]),
   ];
   const r = spawnSync(cc, args, { encoding: "utf8", windowsHide: true });
   if (r.error) throw r.error;
@@ -109,4 +115,72 @@ export function runExe(exe, args = []) {
     throw new Error(`${exe} exited ${r.status}\n${r.stderr}`);
   }
   return r.stdout;
+}
+
+/**
+ * The only external symbols the runtime core may reference (spec §3.1).
+ *
+ * From libm, the five functions that are exact or correctly rounded under
+ * IEEE-754 and C99 Annex F, so none brings an approximation in.
+ *
+ * From libc, four `<string.h>` functions. `<string.h>` is one of the core's
+ * allowed headers, and these four do no floating-point arithmetic and
+ * allocate nothing. A compiler also emits calls to `memcpy` and `memset` on
+ * its own, for a struct copy or a zeroed initialiser, so a core unit can
+ * reference them without naming them. Anything else, including the
+ * compiler's support routines (a stack probe, a stack protector), fails the
+ * check until it is added here with its reason.
+ */
+export const CORE_LIBM_SYMBOLS = Object.freeze(["sqrt", "fmod", "floor", "trunc", "fabs"]);
+export const CORE_LIBC_SYMBOLS = Object.freeze(["memcpy", "memset", "memmove", "memcmp"]);
+
+/** The directory `cmd` runs from: its own when it is a path, else the first match on `PATH`. */
+function commandDir(cmd, env) {
+  if (/[\\/]/.test(cmd)) return dirname(cmd);
+  const names = process.platform === "win32" && !/\.exe$/i.test(cmd) ? [cmd, `${cmd}.exe`] : [cmd];
+  for (const dir of (env.PATH ?? env.Path ?? "").split(delimiter)) {
+    if (!dir) continue;
+    if (names.some((n) => existsSync(join(dir, n)))) return dir;
+  }
+  return null;
+}
+
+/**
+ * Finds an `nm` that matches the compiler: beside it first (with the
+ * compiler's target prefix, as in `x86_64-w64-mingw32-nm`, then plain `nm`
+ * and `llvm-nm`), then `nm` and `llvm-nm` on `PATH`.
+ *
+ * Returns `{ nm }`, or `{ nm: null, reason }`, or throws under
+ * `MAREY_REQUIRE_CC=1`, as `resolveCompiler` does.
+ */
+export function findNm(cc, env = process.env) {
+  const candidates = [];
+  const dir = commandDir(cc, env);
+  if (dir) {
+    const base = basename(cc).replace(/\.exe$/i, "");
+    const prefix = /^(.*-)?(?:gcc|cc|clang)(?:-[\d.]+)?$/.exec(base)?.[1] ?? "";
+    for (const n of [`${prefix}nm`, "nm", "llvm-nm"]) candidates.push(join(dir, exeName(n)));
+  }
+  candidates.push("nm", "llvm-nm");
+  for (const nm of new Set(candidates)) {
+    if (/[\\/]/.test(nm) && !existsSync(nm)) continue;
+    if (runs(nm, env)) return { nm, reason: null };
+  }
+  const reason = `no nm found beside ${cc} or on PATH`;
+  if (env.MAREY_REQUIRE_CC === "1") throw new Error(`MAREY_REQUIRE_CC=1, but ${reason}`);
+  return { nm: null, reason };
+}
+
+/**
+ * The undefined symbols of `objectFile`, as `nm -u` lists them, sorted. A
+ * Mach-O object's leading underscore is removed, so names read as in C.
+ */
+export function undefinedSymbols(nm, objectFile) {
+  const out = runExe(nm, ["-u", objectFile]);
+  const names = out
+    .split(/\r?\n/)
+    .map((line) => line.trim().split(/\s+/).pop() ?? "")
+    .filter((name) => name !== "")
+    .map((name) => (process.platform === "darwin" ? name.replace(/^_/, "") : name));
+  return [...new Set(names)].sort();
 }
