@@ -1027,6 +1027,31 @@ async function checkAccessibility(browser) {
       /^(Play|Pause)$/.test(tree.buttons.join()) && tree.sliders.join() === "Seek",
     `${tree.images.length} images, ${canvases} canvases; buttons ${tree.buttons.join()}; sliders ${tree.sliders.join()}`);
 
+  // The description reaches assistive technology once, as each image's
+  // description, and never again as text in the reading order. Of every node
+  // in the full tree, those assistive technology is given (not ignored) are
+  // searched for any but an image whose name or value holds one of its sentences.
+  const descriptions = await page.evaluate(() =>
+    Object.fromEntries([...document.querySelectorAll("marey-player")].map((el) => [el.id, el.shadowRoot.querySelector("#description").textContent])),
+  );
+  const sentences = [...new Set(Object.values(descriptions).flatMap((d) => d.split("\n")).filter((s) => s !== ""))];
+  const carriers = nodes.filter((n) => !n.ignored && n.role?.value !== "image").filter((n) => {
+    const text = `${n.name?.value ?? ""}\n${n.value?.value ?? ""}`;
+    return sentences.some((s) => text.includes(s));
+  });
+  seen.tree.carriers = carriers.map((n) => ({ role: n.role?.value, name: (n.name?.value ?? "").slice(0, 80) }));
+  record(req, "no node but an image carries a sentence of a description (the hidden element is out of the reading order)",
+    sentences.length > 0 && carriers.length === 0,
+    `${nodes.length} nodes, ${nodes.filter((n) => n.ignored).length} ignored; ${sentences.length} distinct sentences; ` +
+      `carried by ${carriers.length}${carriers.length ? `: ${JSON.stringify(seen.tree.carriers.slice(0, 3))}` : ""}`);
+  const described = {};
+  // A player out of view (`far`) holds no canvas to describe.
+  for (const id of Object.keys(descriptions)) if ((await canvasCount(page, id)) > 0) described[id] = await axCanvas(cdp, id);
+  seen.tree.described = Object.fromEntries(Object.entries(described).map(([id, ax]) => [id, ax?.description.length ?? null]));
+  record(req, "and every canvas is still described by its player's full description, through aria-describedby",
+    Object.keys(described).length === canvases && Object.entries(described).every(([id, ax]) => ax !== null && descriptions[id] !== "" && ax.description === descriptions[id].split("\n").join(" ")),
+    Object.entries(seen.tree.described).map(([id, n]) => `${id} ${n}`).join(", "));
+
   // A source that does not compile.
   await page.evaluate(() => {
     document.getElementById("text").src = "/broken.marey";

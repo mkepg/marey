@@ -46,7 +46,10 @@ export class MareyPlayerElement extends HTMLElement {
   private readonly stage: HTMLDivElement;
   /**
    * Visually hidden, and in this shadow root with the canvas because
-   * `aria-describedby` resolves ids only within its own tree.
+   * `aria-describedby` resolves ids only within its own tree. Hidden from
+   * assistive technology too, or a screen reader would read it again as a
+   * paragraph after the image; a description computed through
+   * `aria-describedby` still includes hidden content it references.
    */
   private readonly descriptionEl: HTMLParagraphElement;
   private readonly diagnostics: HTMLDivElement;
@@ -72,6 +75,7 @@ export class MareyPlayerElement extends HTMLElement {
     this.descriptionEl = document.createElement("p");
     this.descriptionEl.id = "description";
     this.descriptionEl.className = "description";
+    this.descriptionEl.setAttribute("aria-hidden", "true");
     this.diagnostics = document.createElement("div");
     this.diagnostics.className = "diagnostics";
     this.diagnostics.setAttribute("role", "alert");
