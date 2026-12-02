@@ -1,6 +1,19 @@
 import { describe, it, expect, vi } from "vitest";
 import { compile } from "../package";
 import { describeIR } from "../compiler/derive/describe";
+
+/** Set by a test to make the controller's `describeIR` throw; the real one otherwise. */
+const describeFault = vi.hoisted(() => ({ throwing: false }));
+vi.mock("../compiler/derive/describe", async (importOriginal) => {
+  const real = await importOriginal<typeof import("../compiler/derive/describe")>();
+  return {
+    ...real,
+    describeIR: (ir: Parameters<typeof real.describeIR>[0]) => {
+      if (describeFault.throwing) throw new Error("describe failed");
+      return real.describeIR(ir);
+    },
+  };
+});
 import type { MotionMode } from "../compiler/compileSource";
 import { tickToTime } from "../compiler/sceneIR";
 import type { IRSceneNode } from "../compiler/sceneIR";
@@ -1223,6 +1236,25 @@ describe("PlayerController: the description", () => {
     await u.controller.load(text(MOVING));
     await u.controller.load(async () => { throw new PlayerError("PLAYER_FETCH_FAILED", "404"); });
     expect(u.events.description.mock.calls.at(-1)).toEqual([null]);
+  });
+
+  it("a description that throws leaves none, and the scene still loads, mounts and changes mode", async () => {
+    describeFault.throwing = true;
+    try {
+      const t = setup();
+      await t.controller.load(text(MOVING));
+      await t.controller.attach(t.mountFn);
+      expect(t.events.description.mock.calls).toEqual([[null], [null]]);
+      expect(t.events.error).not.toHaveBeenCalled();
+      expect(t.events.ready).toHaveBeenCalledTimes(1);
+      expect(t.variants).toEqual(["full"]);
+      t.mode.motion = "reduced";
+      await t.controller.refreshMotion();
+      expect(t.variants).toEqual(["full", "reduced"]);
+      expect(t.events.description.mock.calls.at(-1)).toEqual([null]);
+    } finally {
+      describeFault.throwing = false;
+    }
   });
 
   it("a superseded load reports none", async () => {

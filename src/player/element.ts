@@ -86,7 +86,7 @@ export class MareyPlayerElement extends HTMLElement {
       autoplay: () => this.autoplay,
       loop: () => this.loop,
       // Read at load time, so a changed preference applies to the next load.
-      reducedMotion: () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      reducedMotion: () => this.reducedQuery.matches,
       motion: () => resolveMotion(this.motion, this.reducedQuery.matches),
       onDescription: (description) => {
         this.descriptionEl.textContent = description;

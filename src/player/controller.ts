@@ -328,8 +328,21 @@ export class PlayerController {
     }
     this.motion = motion;
     this._ir = out.ir;
-    this.options.onDescription(describeIR(out.ir));
+    this.options.onDescription(this.describeOrNull(out.ir));
     return out.ir;
+  }
+
+  /**
+   * The description is an aid beside the scene, so a fault in it leaves the
+   * scene without one (as a failed load does) rather than stopping it
+   * mounting.
+   */
+  private describeOrNull(ir: IRSceneNode): string | null {
+    try {
+      return describeIR(ir);
+    } catch {
+      return null;
+    }
   }
 
   /** Stores where the mount is, if there is one, for the next mount to start from, and destroys it. */
