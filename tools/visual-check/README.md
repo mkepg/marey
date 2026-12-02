@@ -794,7 +794,8 @@ edit. Look at the two screenshots. The recorded run is in
 ## Checking the player
 
 `player-check.mjs` measures the embeddable `<marey-player>` (Phase 9A, spec
-§6 criteria 2 to 6, and the host-font case found after it) against the built `dist/player/`. It reads frames through
+§6 criteria 2 to 6, the host-font case found after it, and Phase 10C's motion
+mode and description) against the built `dist/player/`. It reads frames through
 the element's test hook, `el[Symbol.for("marey.player.debug")].liveFramesHash(ticks)`,
 which seeks the live playback and hashes the tree on screen the way
 `sampleFrames` does. That makes the result comparable with the `frames` hash
@@ -838,6 +839,25 @@ which seeks the live playback and hashes the tree on screen the way
    player registered its face under a family of its own, both failed: the
    scene was refused with `PLAYER_FONT_UNAVAILABLE`, and the page's text drew
    in the player's file.
+7. **Motion mode** (`player/motion.html`, Phase 10C spec §4.3):
+   `motion="full"` draws the frames `marey export` prints and
+   `motion="reduced"` those of `--motion reduced`. The emulated
+   `prefers-reduced-motion` then flips mid-playback. Two of the page's own
+   listeners, one created before every player's and one after, read the
+   playhead in the task of the change, and the page reads it again when the
+   player names the new canvas, before its first frame: all three must be the
+   same tick, playing. The flip must fetch nothing and fire no second `ready`.
+   A flip back while paused must stand on the same tick, its frame hash going
+   from the reduced variant's to the full variant's. The `motion` attribute is
+   then changed with a seek pending, three times in one task, and with a load
+   in flight; an unknown value, a player out of view, the count of preference
+   listeners across a removal and a return, and the autoplay gate follow.
+8. **Accessibility tree** (the same page, spec §5.2): the node Chromium
+   exposes for each canvas, over the DevTools protocol, must be an image named
+   by the first two sentences `marey describe` prints and described by all of
+   them. An author's `aria-label` must win and stay as written, a flip must
+   give the new canvas the reduced variant's description, and a source that
+   does not compile must leave neither a description nor an image.
 
 ```bash
 node tools/visual-check/player-check.mjs --out .visual-check/phase9a/player
@@ -846,7 +866,7 @@ node tools/visual-check/player-check.mjs --out .visual-check/phase9a/player
 | Flag | Meaning |
 |---|---|
 | `--out <dir>` | Where `report.json` and the screenshots go (default `.visual-check/phase9a/player`) |
-| `--only <list>` | A comma-separated subset of `agreement`, `currentTime`, `reducedMotion`, `errors`, `fontHost`, `many` |
+| `--only <list>` | A comma-separated subset of `agreement`, `currentTime`, `reducedMotion`, `errors`, `fontHost`, `motion`, `accessibility`, `many` |
 | `--headed` | Show the browser window |
 
 It needs no dev server. It runs `npm run build:player` (and

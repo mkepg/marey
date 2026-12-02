@@ -1,8 +1,14 @@
 import { describe, it, expect, vi } from "vitest";
+import { compile } from "../package";
+import { describeIR } from "../compiler/derive/describe";
+import type { MotionMode } from "../compiler/compileSource";
 import { tickToTime } from "../compiler/sceneIR";
+import type { IRSceneNode } from "../compiler/sceneIR";
 import {
   PlayerController,
   PlayerError,
+  parseMotion,
+  resolveMotion,
   type ControllerOptions,
   type MountFn,
   type PlayerMount,
@@ -12,6 +18,9 @@ import {
 const BOUNDED = `scene { size: (400, 300) duration: 2 circle c { position: (1, 2), radius: 3 } }`;
 const INDEFINITE = `scene { size: (400, 300) circle c { position: (1, 2), radius: 3 } }`;
 const OTHER_SIZE = `scene { size: (640, 360) duration: 2 circle c { position: (1, 2), radius: 3 } }`;
+const MOVE = `circle c { position: (1, 2), radius: 3, animate { property: position, to: (9, 9), duration: 1 } }`;
+const MOVING = `scene { size: (400, 300) duration: 2 ${MOVE} }`;
+const MOVING_INDEFINITE = `scene { size: (400, 300) ${MOVE} }`;
 
 /**
  * Records calls and lets a test push states, imitating the renderer's playback.
@@ -65,8 +74,11 @@ class FakeMount implements PlayerMount {
   }
 }
 
-function setup(opts: { autoplay?: boolean; loop?: boolean; reducedMotion?: boolean } = {}) {
+function setup(opts: { autoplay?: boolean; loop?: boolean; reducedMotion?: boolean; motion?: MotionMode } = {}) {
+  /** What `motion()` answers; a test flips it and calls `refreshMotion()`. */
+  const mode: { motion: MotionMode } = { motion: opts.motion ?? "full" };
   const events = {
+    description: vi.fn(),
     ready: vi.fn(),
     error: vi.fn(),
     ended: vi.fn(),
@@ -77,6 +89,8 @@ function setup(opts: { autoplay?: boolean; loop?: boolean; reducedMotion?: boole
     autoplay: () => opts.autoplay ?? true,
     loop: () => opts.loop ?? false,
     reducedMotion: () => opts.reducedMotion ?? false,
+    motion: () => mode.motion,
+    onDescription: events.description,
     onReady: events.ready,
     onError: events.error,
     onEnded: events.ended,
@@ -85,8 +99,11 @@ function setup(opts: { autoplay?: boolean; loop?: boolean; reducedMotion?: boole
   };
   const starts: Array<{ tick: number; playing: boolean }> = [];
   const mounts: FakeMount[] = [];
+  /** The variant each mount was given. */
+  const variants: MotionMode[] = [];
   const mountFn: MountFn = async (ir, start) => {
     starts.push(start);
+    variants.push(variantOf(ir));
     const m = new FakeMount({
       tick: start.tick,
       playing: start.playing,
@@ -96,7 +113,18 @@ function setup(opts: { autoplay?: boolean; loop?: boolean; reducedMotion?: boole
     mounts.push(m);
     return m;
   };
-  return { controller: new PlayerController(options), events, starts, mounts, mountFn };
+  return { controller: new PlayerController(options), events, starts, mounts, mountFn, mode, variants };
+}
+
+/** Read from the easing of the scene's one animation, which the reduced variant turns into a cut. */
+function variantOf(ir: IRSceneNode): MotionMode {
+  return ir.children[0].props.animations[0]?.easing === "cut" ? "reduced" : "full";
+}
+
+function descriptionOf(source: string, motion: MotionMode): string {
+  const out = compile(source, { motion });
+  if (out.ir === null) throw new Error("the test's source does not compile");
+  return describeIR(out.ir);
 }
 
 const text = (s: string) => async () => s;
@@ -658,5 +686,552 @@ describe("PlayerController: errors", () => {
     await u.controller.attach(async () => { throw new PlayerError("PLAYER_FONT_UNAVAILABLE", "no font"); });
     expect(u.events.error.mock.calls[0][0]).toBe("PLAYER_FONT_UNAVAILABLE");
     expect(u.events.ready).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("parseMotion and resolveMotion", () => {
+  it("keeps the three known values", () => {
+    for (const v of ["auto", "full", "reduced"]) expect(parseMotion(v)).toBe(v);
+  });
+
+  it("an unknown value, or none, behaves as auto", () => {
+    for (const v of [null, "", "banana", "constructor"]) expect(parseMotion(v)).toBe("auto");
+  });
+
+  it("auto follows the viewer's preference; full and reduced do not", () => {
+    expect([true, false].map((p) => resolveMotion("auto", p))).toEqual(["reduced", "full"]);
+    expect([true, false].map((p) => resolveMotion("full", p))).toEqual(["full", "full"]);
+    expect([true, false].map((p) => resolveMotion("reduced", p))).toEqual(["reduced", "reduced"]);
+  });
+});
+
+describe("PlayerController: the motion mode", () => {
+  it("compiles the variant the mode names", async () => {
+    for (const motion of ["full", "reduced"] as const) {
+      const t = setup({ motion });
+      await t.controller.load(text(MOVING));
+      await t.controller.attach(t.mountFn);
+      expect(t.variants).toEqual([motion]);
+    }
+  });
+
+  it("the mode does not decide whether the scene autoplays", async () => {
+    const reduced = setup({ motion: "reduced" });
+    await reduced.controller.load(text(MOVING));
+    expect(reduced.controller.paused).toBe(false);
+    const full = setup({ motion: "full", reducedMotion: true });
+    await full.controller.load(text(MOVING));
+    expect(full.controller.paused).toBe(true);
+  });
+
+  it("a flip while playing remounts the other variant on the same tick, playing", async () => {
+    const t = setup();
+    await t.controller.load(text(MOVING));
+    await t.controller.attach(t.mountFn);
+    t.mounts[0].push({ tick: 90, reachedTick: 90, playing: true });
+    t.mode.motion = "reduced";
+    await t.controller.refreshMotion();
+    expect(t.variants).toEqual(["full", "reduced"]);
+    expect(t.starts[1]).toEqual({ tick: 90, playing: true });
+    expect(t.mounts[0].destroyed).toBe(1);
+    expect(t.controller.mounted).toBe(t.mounts[1]);
+    expect(t.mounts[1].calls).toEqual([]);
+    expect(t.controller.currentTime).toBe(tickToTime(90));
+    expect(t.controller.paused).toBe(false);
+  });
+
+  it("a flip while paused stays paused on the same tick", async () => {
+    const t = setup();
+    await t.controller.load(text(MOVING));
+    await t.controller.attach(t.mountFn);
+    t.mounts[0].push({ tick: 90, reachedTick: 90, playing: true });
+    t.controller.pause();
+    t.mode.motion = "reduced";
+    await t.controller.refreshMotion();
+    expect(t.starts[1]).toEqual({ tick: 90, playing: false });
+    expect(t.controller.paused).toBe(true);
+  });
+
+  it("a flip back returns to the first variant on the tick reached by then", async () => {
+    const t = setup();
+    await t.controller.load(text(MOVING));
+    await t.controller.attach(t.mountFn);
+    t.mounts[0].push({ tick: 90, reachedTick: 90 });
+    t.mode.motion = "reduced";
+    await t.controller.refreshMotion();
+    t.mounts[1].push({ tick: 100, reachedTick: 100 });
+    t.mode.motion = "full";
+    await t.controller.refreshMotion();
+    expect(t.variants).toEqual(["full", "reduced", "full"]);
+    expect(t.starts[2]).toEqual({ tick: 100, playing: true });
+  });
+
+  it("the state shown while the remount is pending is the playhead's", async () => {
+    const t = setup();
+    await t.controller.load(text(MOVING));
+    await t.controller.attach(t.mountFn);
+    t.mounts[0].push({ tick: 90, reachedTick: 90 });
+    t.mode.motion = "reduced";
+    const flipping = t.controller.refreshMotion();
+    expect(t.controller.mounted).toBeNull();
+    expect(t.controller.currentTime).toBe(tickToTime(90));
+    expect(t.controller.paused).toBe(false);
+    expect(t.events.state.mock.calls.at(-1)![0]).toMatchObject({ tick: 90, playing: true });
+    await flipping;
+  });
+
+  it("does not load again, and reports neither ready, nor ended, nor error", async () => {
+    const t = setup();
+    const loader = vi.fn(text(MOVING));
+    await t.controller.load(loader);
+    await t.controller.attach(t.mountFn);
+    t.mounts[0].push({ tick: 240, reachedTick: 240, playing: false });
+    expect(t.events.ended).toHaveBeenCalledTimes(1);
+    t.mode.motion = "reduced";
+    await t.controller.refreshMotion();
+    expect(t.variants).toEqual(["full", "reduced"]);
+    expect(loader).toHaveBeenCalledTimes(1);
+    expect(t.events.ready).toHaveBeenCalledTimes(1);
+    expect(t.events.ended).toHaveBeenCalledTimes(1);
+    expect(t.events.error).not.toHaveBeenCalled();
+    expect(t.controller.source).toBe(MOVING);
+  });
+
+  it("a refresh that changes no mode remounts nothing", async () => {
+    const t = setup();
+    await t.controller.load(text(MOVING));
+    await t.controller.attach(t.mountFn);
+    await t.controller.refreshMotion();
+    expect(t.mounts).toHaveLength(1);
+    expect(t.mounts[0].destroyed).toBe(0);
+  });
+
+  it("the old mount's states are not heard once the remount is pending", async () => {
+    const t = setup();
+    await t.controller.load(text(MOVING));
+    await t.controller.attach(t.mountFn);
+    t.mode.motion = "reduced";
+    const flipping = t.controller.refreshMotion();
+    t.mounts[0].push({ tick: 240, playing: false });
+    expect(t.controller.currentTime).toBe(0);
+    await flipping;
+    expect(t.events.ended).not.toHaveBeenCalled();
+    expect(t.starts[1]).toEqual({ tick: 0, playing: true });
+  });
+
+  it("an indefinite scene keeps its tick through a flip", async () => {
+    const t = setup();
+    await t.controller.load(text(MOVING_INDEFINITE));
+    await t.controller.attach(t.mountFn);
+    t.mounts[0].push({ tick: 500, reachedTick: 700, playing: true });
+    t.mode.motion = "reduced";
+    await t.controller.refreshMotion();
+    expect(t.starts[1]).toEqual({ tick: 500, playing: true });
+    expect(t.controller.currentTime).toBe(tickToTime(500));
+  });
+
+  it("a seek made while an indefinite scene's remount is pending clamps to where that mount starts", async () => {
+    const t = setup();
+    await t.controller.load(text(MOVING_INDEFINITE));
+    await t.controller.attach(t.mountFn);
+    t.mounts[0].push({ tick: 500, reachedTick: 700, playing: true });
+    t.mode.motion = "reduced";
+    const flipping = t.controller.refreshMotion();
+    // The new mount has only reached tick 500: the playback would clamp a seek
+    // past it there, and a resume waiting for tick 600 would never fire.
+    t.controller.currentTime = tickToTime(600);
+    expect(t.controller.currentTime).toBe(tickToTime(500));
+    await flipping;
+    expect(t.mounts[1].calls).toEqual([]);
+    expect(t.controller.paused).toBe(false);
+  });
+});
+
+describe("PlayerController: a mode change while something is in flight", () => {
+  it("while a load is in flight: the load compiles in the new mode, once", async () => {
+    const t = setup();
+    const slow = deferred<string>();
+    const loading = t.controller.load(() => slow.promise);
+    await t.controller.attach(t.mountFn);
+    t.mode.motion = "reduced";
+    await t.controller.refreshMotion();
+    expect(t.mounts).toHaveLength(0);
+    expect(t.controller.errors).toEqual([]);
+    slow.resolve(MOVING);
+    await loading;
+    expect(t.variants).toEqual(["reduced"]);
+    expect(t.events.ready).toHaveBeenCalledTimes(1);
+  });
+
+  it("while a reload is in flight: the scene being replaced does not come back", async () => {
+    const t = setup();
+    await t.controller.load(text(MOVING));
+    await t.controller.attach(t.mountFn);
+    const slow = deferred<string>();
+    const loading = t.controller.load(() => slow.promise);
+    t.mode.motion = "reduced";
+    await t.controller.refreshMotion();
+    expect(t.mounts).toHaveLength(1);
+    expect(t.controller.mounted).toBeNull();
+    slow.resolve(MOVING_INDEFINITE);
+    await loading;
+    expect(t.variants).toEqual(["full", "reduced"]);
+    expect(t.controller.source).toBe(MOVING_INDEFINITE);
+  });
+
+  it("while a mount is pending: the stale variant is destroyed and the new one is adopted", async () => {
+    const t = await pendingMount({}, MOVING);
+    t.mode.motion = "reduced";
+    const flipping = t.controller.refreshMotion();
+    await t.resolve();
+    await flipping;
+    expect(t.variants).toEqual(["full", "reduced"]);
+    expect(t.mounts[0].destroyed).toBe(1);
+    expect(t.mounts[1].destroyed).toBe(0);
+    expect(t.controller.mounted).toBe(t.mounts[1]);
+    expect(t.events.mounted).toHaveBeenCalledTimes(1);
+  });
+
+  it("while a mount is pending: a stale mount that fails reports nothing", async () => {
+    const t = setup();
+    const gate = deferred<void>();
+    let first = true;
+    const mountFn: MountFn = async (ir, start) => {
+      if (first) {
+        first = false;
+        await gate.promise;
+        throw new Error("context lost");
+      }
+      return t.mountFn(ir, start);
+    };
+    await t.controller.load(text(MOVING));
+    const attaching = t.controller.attach(mountFn);
+    t.mode.motion = "reduced";
+    await t.controller.refreshMotion();
+    gate.resolve();
+    await attaching;
+    expect(t.events.error).not.toHaveBeenCalled();
+    expect(t.variants).toEqual(["reduced"]);
+  });
+
+  it("while a mount is pending: what the reader asked for in that window holds", async () => {
+    const t = await pendingMount({}, MOVING);
+    t.controller.currentTime = 1;
+    t.controller.pause();
+    t.mode.motion = "reduced";
+    const flipping = t.controller.refreshMotion();
+    await t.resolve();
+    await flipping;
+    expect(t.starts[1]).toEqual({ tick: 120, playing: false });
+    expect(t.controller.currentTime).toBe(1);
+    expect(t.controller.paused).toBe(true);
+  });
+
+  it("while a seek is pending on a playing scene: lands on the target, playing", async () => {
+    const t = setup();
+    await t.controller.load(text(MOVING));
+    await t.controller.attach(t.mountFn);
+    t.mounts[0].push({ tick: 90, reachedTick: 90 });
+    t.controller.currentTime = 1;
+    t.mode.motion = "reduced";
+    await t.controller.refreshMotion();
+    expect(t.starts[1]).toEqual({ tick: 120, playing: true });
+    expect(t.mounts[1].calls).toEqual([]);
+    expect(t.controller.currentTime).toBe(1);
+    expect(t.controller.paused).toBe(false);
+  });
+
+  it("while a seek is pending on a paused scene: lands on the target, paused", async () => {
+    const t = setup({ autoplay: false });
+    await t.controller.load(text(MOVING));
+    await t.controller.attach(t.mountFn);
+    t.controller.currentTime = 1;
+    t.mode.motion = "reduced";
+    await t.controller.refreshMotion();
+    expect(t.starts[1]).toEqual({ tick: 120, playing: false });
+    expect(t.controller.paused).toBe(true);
+  });
+
+  it("while a seek with a play() armed behind it is pending: lands on the target, playing", async () => {
+    const t = setup({ autoplay: false });
+    await t.controller.load(text(MOVING));
+    await t.controller.attach(t.mountFn);
+    t.controller.currentTime = 1;
+    t.controller.play();
+    expect(t.mounts[0].getState().playing).toBe(false);
+    t.mode.motion = "reduced";
+    const flipping = t.controller.refreshMotion();
+    expect(t.controller.currentTime).toBe(1);
+    expect(t.controller.paused).toBe(false);
+    await flipping;
+    expect(t.starts[1]).toEqual({ tick: 120, playing: true });
+  });
+
+  it("leaving view while a seek is pending reports the target and the armed play()", async () => {
+    const t = setup({ autoplay: false });
+    await t.controller.load(text(MOVING));
+    await t.controller.attach(t.mountFn);
+    t.controller.currentTime = 1;
+    t.controller.play();
+    t.controller.detach();
+    expect(t.events.state.mock.calls.at(-1)![0]).toMatchObject({ tick: 120, playing: true });
+    expect(t.controller.currentTime).toBe(1);
+  });
+
+  // The old mount still reports playing until it performs the seek. Taken as
+  // the play state, it would start the new mount on the end tick, playing,
+  // which the playback and reconcile() turn into a replay from tick 0.
+  it("while a seek to the end is pending: rests on the end, as the seek would have", async () => {
+    const t = setup();
+    await t.controller.load(text(MOVING));
+    await t.controller.attach(t.mountFn);
+    t.mounts[0].push({ tick: 90, reachedTick: 90 });
+    t.controller.currentTime = 99;
+    t.mode.motion = "reduced";
+    await t.controller.refreshMotion();
+    expect(t.starts[1]).toEqual({ tick: 240, playing: false });
+    expect(t.controller.paused).toBe(true);
+  });
+
+  it("with loop, while a seek to the end is pending: starts over, as the seek would have", async () => {
+    const t = setup({ loop: true });
+    await t.controller.load(text(MOVING));
+    await t.controller.attach(t.mountFn);
+    t.mounts[0].push({ tick: 90, reachedTick: 90 });
+    t.controller.currentTime = 99;
+    t.mode.motion = "reduced";
+    await t.controller.refreshMotion();
+    expect(t.starts[1]).toEqual({ tick: 0, playing: true });
+  });
+
+  it("with loop, while a seek short of the end is pending: lands on the target", async () => {
+    const t = setup({ loop: true });
+    await t.controller.load(text(MOVING));
+    await t.controller.attach(t.mountFn);
+    t.mounts[0].push({ tick: 90, reachedTick: 90 });
+    t.controller.currentTime = 1;
+    t.mode.motion = "reduced";
+    await t.controller.refreshMotion();
+    expect(t.starts[1]).toEqual({ tick: 120, playing: true });
+  });
+
+  it("with loop, a paused scene with a seek to the end pending rests on the end", async () => {
+    const t = setup({ loop: true, autoplay: false });
+    await t.controller.load(text(MOVING));
+    await t.controller.attach(t.mountFn);
+    t.mounts[0].push({ tick: 90 });
+    t.controller.currentTime = 99;
+    t.mode.motion = "reduced";
+    await t.controller.refreshMotion();
+    expect(t.starts[1]).toEqual({ tick: 240, playing: false });
+  });
+
+  it("leaving view while a seek to the end is pending keeps the end too", async () => {
+    const t = setup();
+    await t.controller.load(text(MOVING));
+    await t.controller.attach(t.mountFn);
+    t.mounts[0].push({ tick: 90, reachedTick: 90 });
+    t.controller.currentTime = 99;
+    t.controller.detach();
+    await t.controller.attach(t.mountFn);
+    expect(t.starts[1]).toEqual({ tick: 240, playing: false });
+  });
+
+  it("while out of view: mounts nothing, and returns in the new mode on its playhead", async () => {
+    const t = setup();
+    await t.controller.load(text(MOVING));
+    await t.controller.attach(t.mountFn);
+    t.mounts[0].push({ tick: 90, reachedTick: 90, playing: true });
+    t.controller.detach();
+    t.mode.motion = "reduced";
+    await t.controller.refreshMotion();
+    expect(t.mounts).toHaveLength(1);
+    await t.controller.attach(t.mountFn);
+    expect(t.variants).toEqual(["full", "reduced"]);
+    expect(t.starts[1]).toEqual({ tick: 90, playing: true });
+  });
+
+  it("leaving view while the remount is pending: the remount is destroyed, the playhead kept", async () => {
+    const t = setup();
+    await t.controller.load(text(MOVING));
+    await t.controller.attach(t.mountFn);
+    t.mounts[0].push({ tick: 90, reachedTick: 90, playing: true });
+    t.mode.motion = "reduced";
+    const flipping = t.controller.refreshMotion();
+    t.controller.detach();
+    await flipping;
+    expect(t.mounts[1].destroyed).toBe(1);
+    expect(t.controller.mounted).toBeNull();
+    await t.controller.attach(t.mountFn);
+    expect(t.starts[2]).toEqual({ tick: 90, playing: true });
+    expect(t.variants[2]).toBe("reduced");
+  });
+
+  it("an indefinite scene leaving view while its remount is pending restarts from tick 0", async () => {
+    const t = setup();
+    await t.controller.load(text(MOVING_INDEFINITE));
+    await t.controller.attach(t.mountFn);
+    t.mounts[0].push({ tick: 500, reachedTick: 500, playing: true });
+    t.mode.motion = "reduced";
+    const flipping = t.controller.refreshMotion();
+    t.controller.detach();
+    await flipping;
+    expect(t.controller.currentTime).toBe(0);
+    expect(t.events.state.mock.calls.at(-1)![0]).toMatchObject({ tick: 0, reachedTick: 0 });
+    await t.controller.attach(t.mountFn);
+    expect(t.starts[2]).toEqual({ tick: 0, playing: true });
+  });
+
+  it("two flips in quick succession: only the last variant is adopted, on the same tick", async () => {
+    const t = setup();
+    await t.controller.load(text(MOVING));
+    await t.controller.attach(t.mountFn);
+    t.mounts[0].push({ tick: 90, reachedTick: 90, playing: true });
+    t.mode.motion = "reduced";
+    const a = t.controller.refreshMotion();
+    t.mode.motion = "full";
+    const b = t.controller.refreshMotion();
+    await Promise.all([a, b]);
+    expect(t.variants).toEqual(["full", "reduced", "full"]);
+    expect(t.starts[2]).toEqual({ tick: 90, playing: true });
+    expect(t.mounts.map((m) => m.destroyed)).toEqual([1, 1, 0]);
+    expect(t.controller.mounted).toBe(t.mounts[2]);
+  });
+
+  it("two flips whose remounts resolve out of order: the last one still wins", async () => {
+    const t = setup();
+    const gates = [deferred<void>(), deferred<void>(), deferred<void>()];
+    let n = 0;
+    const asked: MotionMode[] = [];
+    const gated: MountFn = async (ir, start) => {
+      asked.push(variantOf(ir));
+      await gates[n++].promise;
+      return t.mountFn(ir, start);
+    };
+    await t.controller.load(text(MOVING));
+    const first = t.controller.attach(gated);
+    t.mode.motion = "reduced";
+    const a = t.controller.refreshMotion();
+    t.mode.motion = "full";
+    const b = t.controller.refreshMotion();
+    expect(asked).toEqual(["full", "reduced", "full"]);
+    gates[2].resolve();
+    await b;
+    gates[1].resolve();
+    gates[0].resolve();
+    await Promise.all([first, a]);
+    // In order of resolution: the last attempt, then the two stale ones.
+    expect(t.mounts.map((m) => m.destroyed)).toEqual([0, 1, 1]);
+    expect(t.controller.mounted).toBe(t.mounts[0]);
+  });
+
+  it("from inside onReady: the new variant is the one adopted", async () => {
+    const t = setup();
+    await t.controller.attach(t.mountFn);
+    let flipping: Promise<void> | null = null;
+    t.events.ready.mockImplementationOnce(() => {
+      t.mode.motion = "reduced";
+      flipping = t.controller.refreshMotion();
+    });
+    await t.controller.load(text(MOVING));
+    await flipping;
+    expect(new Set(t.variants)).toEqual(new Set(["reduced"]));
+    expect(t.mounts.filter((m) => m.destroyed === 0)).toEqual([t.controller.mounted]);
+    expect(t.controller.paused).toBe(false);
+  });
+
+  it("leaving view while a load is in flight reports no state", async () => {
+    const t = setup();
+    await t.controller.load(text(MOVING_INDEFINITE));
+    await t.controller.attach(t.mountFn);
+    t.mounts[0].push({ tick: 500, reachedTick: 500, playing: true });
+    t.mode.motion = "reduced";
+    await t.controller.refreshMotion();
+    const slow = deferred<string>();
+    const loading = t.controller.load(() => slow.promise);
+    const states = t.events.state.mock.calls.length;
+    t.controller.detach();
+    expect(t.events.state.mock.calls.length).toBe(states);
+    slow.resolve(MOVING);
+    await loading;
+  });
+
+  it("a failed compile stays failed, and nothing mounts", async () => {
+    const t = setup();
+    await t.controller.load(text("banana"));
+    await t.controller.attach(t.mountFn);
+    const errors = t.controller.errors;
+    expect(errors.length).toBeGreaterThan(0);
+    t.mode.motion = "reduced";
+    await t.controller.refreshMotion();
+    expect(t.events.error).toHaveBeenCalledTimes(1);
+    expect(t.controller.errors).toBe(errors);
+    expect(t.mounts).toHaveLength(0);
+  });
+
+  it("a failed fetch stays failed, and nothing compiles", async () => {
+    const t = setup();
+    await t.controller.load(async () => { throw new PlayerError("PLAYER_FETCH_FAILED", "404"); });
+    await t.controller.attach(t.mountFn);
+    t.mode.motion = "reduced";
+    await t.controller.refreshMotion();
+    expect(t.controller.errors).toEqual([]);
+    expect(t.mounts).toHaveLength(0);
+  });
+});
+
+describe("PlayerController: the description", () => {
+  it("is the compiled variant's, reported before ready", async () => {
+    for (const motion of ["full", "reduced"] as const) {
+      const t = setup({ motion });
+      await t.controller.load(text(MOVING));
+      expect(t.events.description.mock.calls).toEqual([[null], [descriptionOf(MOVING, motion)]]);
+      expect(t.events.description.mock.invocationCallOrder[1]).toBeLessThan(t.events.ready.mock.invocationCallOrder[0]);
+    }
+    expect(descriptionOf(MOVING, "full")).not.toBe(descriptionOf(MOVING, "reduced"));
+  });
+
+  it("changes with the mode, mounted or not", async () => {
+    const t = setup();
+    await t.controller.load(text(MOVING));
+    t.mode.motion = "reduced";
+    await t.controller.refreshMotion();
+    expect(t.events.description.mock.calls.at(-1)).toEqual([descriptionOf(MOVING, "reduced")]);
+    await t.controller.attach(t.mountFn);
+    t.mode.motion = "full";
+    await t.controller.refreshMotion();
+    expect(t.events.description.mock.calls.at(-1)).toEqual([descriptionOf(MOVING, "full")]);
+  });
+
+  it("is withdrawn when a load starts, before its source arrives", async () => {
+    const t = setup();
+    await t.controller.load(text(MOVING));
+    const slow = deferred<string>();
+    const loading = t.controller.load(() => slow.promise);
+    expect(t.events.description.mock.calls.at(-1)).toEqual([null]);
+    slow.resolve(MOVING);
+    await loading;
+  });
+
+  it("a failed compile or fetch leaves none", async () => {
+    const t = setup();
+    await t.controller.load(text(MOVING));
+    await t.controller.load(text("banana"));
+    expect(t.events.description.mock.calls.at(-1)).toEqual([null]);
+
+    const u = setup();
+    await u.controller.load(text(MOVING));
+    await u.controller.load(async () => { throw new PlayerError("PLAYER_FETCH_FAILED", "404"); });
+    expect(u.events.description.mock.calls.at(-1)).toEqual([null]);
+  });
+
+  it("a superseded load reports none", async () => {
+    const t = setup();
+    const first = deferred<string>();
+    const a = t.controller.load(() => first.promise);
+    await t.controller.load(text(OTHER_SIZE));
+    first.resolve(MOVING);
+    await a;
+    expect(t.events.description.mock.calls.at(-1)).toEqual([descriptionOf(OTHER_SIZE, "full")]);
   });
 });
