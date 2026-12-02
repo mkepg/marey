@@ -34,9 +34,9 @@
  * general, sampled with linear filtering. The script measures the first half
  * in Chromium, with the same launch arguments as the export: `measureText`'s
  * `actualBoundingBoxLeft` and `actualBoundingBoxRight` for the line at the
- * IR's size, which is where the rasteriser puts ink (it extends past the
- * `glyf` outline, because the rasteriser's glyph bounds are snapped outward to
- * whole pixels), and it rasterises the line into a canvas at origin 0, as
+ * IR's size, which is where the rasteriser says it puts ink (measured past the
+ * `glyf` outline: French's reaches 543.40 where the outline ends at 542.88),
+ * and it rasterises the line into a canvas at origin 0, as
  * PixiJS does, and reads the first and last column that holds any ink. Linear
  * filtering at a sub-pixel offset reads two neighbouring texels for each
  * pixel, so ink in texture columns `i` to `j` can reach at most `j - i + 2`
