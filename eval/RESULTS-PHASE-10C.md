@@ -1,9 +1,16 @@
 # Phase 10C results: derived artifacts
 
-Measured on 2026-12-02 on branch `phase-10c`, at `c38d4fd` plus the commit
-carrying this file. Every number below was produced by the command beside it
-on that tree, re-run for this document; none is quoted from an earlier record.
-Raw output is in `.visual-check/10c/` (git-ignored; re-run the commands to
+Measured on 2026-12-02 and 2026-12-03 on branch `phase-10c`. Every number
+below was produced by the command beside it, re-run for this document; none
+is quoted from an earlier record. The product code (`src/`, `site/`,
+`public/`) is the same at every commit from `93bf447` to `6eb3ad5`: the
+commits after `93bf447` add measurement code only. Where each command
+ran: section 1 on `b9a58b9`; the revert checks (sections 1.4, 3.2 and 6.1)
+and the `tools/eval-10c/` scripts on `5eb0d19`; the four checks (section 6.2) on
+`6eb3ad5`; sections 2, 3, 4.1 and 5 on trees from `93bf447` to `c38d4fd`;
+the player check (section 4.2) on `93bf447`; and `check:export`,
+`check:pack` and the site check (sections 6.3 to 6.5) on `c7950ca`. Raw
+output is in `.visual-check/10c/` (git-ignored; re-run the commands to
 regenerate it).
 
 Design: `docs/specs/2026-11-27-marey-phase-10c-derived-artifacts-design.md`
@@ -20,8 +27,10 @@ serving `npm run build`'s `dist/`. The server was stopped afterwards, and
 `netstat` showed no listener on 5199. `marey export`, `player-check.mjs` and
 `check:pack` start their own browsers and servers and use no dev server.
 
-Three commits were added while gathering this evidence, each because a
-section 7 item had no command that measured it:
+Seven commits were added while gathering this evidence, each because a
+section 7 item had no command that measured it, a check had been fitted to
+the number it checked, or a measurement rested on a script that was not
+committed:
 
 - `ebcf3e9` `test(eval): check the reduced-motion variant of every tracked scene`.
   Item 3 asks for every tracked scene with a decorative position, rotation or
@@ -38,10 +47,54 @@ section 7 item had no command that measured it:
   "What this does not show" states that a one-tick hand-off keeps its
   velocity in the reduced variant. Nothing measured that. A third test in
   `eval/reducedMotion.test.ts` does.
+- `6358e36` `test(cli-check): bound the ink box by the rasteriser's measured ink`.
+  The ink-width bound in `c7950ca` was fitted to the French line, the one that
+  had failed its first version (below). It is replaced by a bound derived
+  from a measurement of the rasteriser and of how PixiJS places a text
+  texture (section 1.3). No bound became wider.
+- `b9a58b9` `test(eval): commit the 10C measurement scripts`. The revert
+  checks, the text-scene hashes and three counts in "What this does not show"
+  came from scripts kept only in the git-ignored output directory. They are
+  now in `tools/eval-10c/`, and every number they give was re-run from there.
+- `5eb0d19` `test(eval): refuse a dirty tree and run vitest from an upper-case drive`.
+  The first full run of `revert-check.mjs`, started from a Git Bash path
+  (`/c/...`), found no tests in its unbroken baseline (the lower-case drive
+  trap of `docs/engineering-lessons.md` section 6); stopping it then killed
+  the process before its restore ran, and one mutated line in
+  `src/cli/valueArgs.ts` was put back with `git checkout`. The script now
+  upper-cases the drive for its child processes, refuses to start if a file
+  it would mutate has uncommitted changes, and prints each file before
+  mutating it.
+- `6eb3ad5` `test(cli-check): state what the rasteriser's ink bounds were measured to show`.
+  A comment in `locale-check.mjs` gave a reason for the rasteriser's ink
+  reaching past the outline that was not measured; it now states only what
+  was measured. This commit was made before the four checks were run on its
+  tree; they were run straight after and pass (section 6.2).
 
-Each new check was run with the rule it checks broken, and went red; the red
-output is in the section that uses it. One threshold was set and then
-changed before the commit, and it is stated in section 1.3.
+Two checks had their rule changed after a first run failed and before they
+were committed:
+
+- **The ink-width bound** (section 1.3). The first version of
+  `locale-check.mjs` required the headline's ink box to be within 2 px of the
+  outline's ink width. French measured 541 px against 538.464 and failed. The
+  bound committed in `c7950ca`, `[floor(w), ceil(w) + 2]`, was chosen after
+  reading that French frame, so French sat on it with no margin and the
+  "+2" was not derived from anything. `6358e36` replaces it with a bound
+  derived from the measured rasteriser ink and the texture's placement, which
+  is the same or narrower for all three lines.
+- **The reduced-motion check's window** (section 3). The first version of
+  `eval/reducedMotion.test.ts` sampled each animation's completion tick and
+  took the end value from the full variant's paint there. It failed on
+  `domino-run` and `hourglass` at values that belong to physics, not to the
+  animation. The window was changed to end one tick before completion and the
+  end value to `start + (to - start) * 1`, before `ebcf3e9`.
+
+Each new check was run with the rule it checks broken and went red; the red
+output is in the section that uses it, and `tools/eval-10c/revert-check.mjs`
+re-runs every one. The exception is `locale-check.mjs`'s repeat check (each
+language exported twice must be byte-identical): it compares an export with
+itself, no rule of the language can be removed to make the two runs differ,
+and it was not run red.
 
 ## 1. Locale variants
 
@@ -60,7 +113,7 @@ node tools/cli-check/locale-check.mjs
 It runs `marey export site/gallery/bakery-sign.marey --format png --fps 30
 --duration 2 --out <dir> [--values <file>]` twice per language (60 frames; the
 sign is in place from 1.2 s), and measures the last frame. Output:
-`.visual-check/10c/locale-check.txt`. It ended `locale-check: all passed`, exit
+`.visual-check/10c/locale-check-fix1.txt`. It ended `locale-check: all passed`, exit
 0.
 
 ### 1.1 Three distinct exports, each repeatable
@@ -129,40 +182,73 @@ glyph's x extent from `glyf`, giving the right side bearing as `advance - lsb
 | de | 45 (`J`) | 80 (`t`) | 0 | x 171..786, 616 | 620 | 615.032 |
 
 All three bearings are positive, so no glyph overhangs its advance box and the
-bound is `maxWidth` itself; the German ink, 616 px, is under it. The predicted
-ink width is `(shaped advance - first lsb - last rsb) * size / 1000`, and the
-measured box must lie in `[floor(w), ceil(w) + 2]`: a run of width `w` at a
-sub-pixel offset touches at most `ceil(w) + 1` columns, and the rasteriser's
-anti-aliasing reaches about one column further.
+bound is `maxWidth` itself; the German ink, 616 px, is under it.
 
-**That interval was set after a first run failed.** The first version of the
-script required the box within 2 px of `w`. French measured 541 against
-538.464, 2.536 px over, and failed. Reading the edge columns of the French
-frame (the board's red channel minus the pixel's, out of 182 for full ink)
-gave 53 and 145 on the left and 166, 70 and 7 on the right: a last column at
-4 % coverage past the glyph's geometric edge. The interval above follows
-from that and was fixed before the script was committed; it turned the French
-line from a failure into a pass, and nothing else changed. It still separates
-sizes half a percent apart: a German headline drawn at 40 px instead of
-39.7436 would ink about 619 px, outside `615..618`.
+**The box against the drawn size.** Section 1.2 shows the IR carries the
+predicted size; this checks that the pixels were drawn at it. The drawing
+path is two steps, both read from PixiJS 8.16.0's source: `CanvasTextGenerator`
+rasterises the line into a canvas texture at an integer origin, one texel per
+pixel at the PNG export's resolution 1, and the texture is drawn as a quad
+whose left edge is the text's position less half its measured width
+(`Text`'s bounds use the canvas `measureText` width, not rounded), sampled
+with linear filtering. The script measures the first step in the same
+Chromium, launched with the export's arguments: it rasterises each headline
+at the IR's size in a canvas at origin 0 and reads the first and last column
+that holds any ink. For the second, linear filtering reads the two texels
+nearest each pixel's centre, so ink in texture columns `i` to `j` reaches at
+most `j - i + 2` screen columns when the texture sits at a fractional x, and
+exactly `j - i + 1` at a whole-pixel x. The bound is `j - i + 2`; the lower
+bound is `floor` of the outline's ink width.
+
+| Language | Outline ink (`glyf`, px) | Rasteriser's ink bounds (`measureText`) | Texture columns inked | Texture's left edge on screen | Ink box | Allowed | Margin |
+|---|---|---|---|---|---|---|---|
+| en | 568.800 | 4 .. 574.20 | 4..573 (570) | x 192.0001 | 570 | 568..571 | 1 |
+| fr | 538.464 | 4 .. 543.40 | 4..543 (540) | x 206.4001 | 541 | 538..541 | 0 |
+| de | 615.032 | 1 .. 617.10 | 1..616 (616) | x 170.0281 | 616 | 615..617 | 1 |
+
+What the measurement shows about each box:
+
+- The rasteriser inks past the outline. French's last inked texture column
+  is 543 while the `n`'s outline ends at 542.88, and `measureText` reports
+  ink to 543.40. That column is why French's box is one wider than the
+  outline alone gives.
+- French's texture sits at x 206.4, a fractional position, and its box is
+  `j - i + 2` = 541: the one extra column the bound allows for linear
+  filtering. French meets the bound with no margin, as the mechanism
+  predicts for a texture at a fractional x whose last texel holds ink; the
+  bound was not chosen to admit it.
+- English sits at x 192.0001 and its box is `j - i + 1` = 570.
+- German sits at x 170.0281 and its box is also `j - i + 1` = 616. Here the
+  measurement is narrower than a plain linear-filter model of the second step
+  predicts: weighting the last inked texel by 0.028 would leave a trace of
+  ink in column 787, and the frame has none there (the box ends at 786). Either the texture's x is
+  not exactly what `measureText`'s width gives, or the filter's weights are
+  coarser than that. The bound is an upper bound and holds either way, but
+  this record does not claim to predict German's last column.
+
+The bound replaces `[floor(w), ceil(w) + 2]`, which `c7950ca` committed after
+French failed a first version (opening block). For English and French the
+new upper bound is the same, 571 and 541; for German it is one column
+narrower, 617 against 618. Output: `.visual-check/10c/locale-check-fix1.txt`.
 
 ### 1.4 Each check fails when its rule is broken
 
-Each mutation was made in the source, the package rebuilt
-(`npm run build:package`), the script run, and the file restored
-(`git diff --stat` empty afterwards; the package rebuilt again).
+`node tools/eval-10c/revert-check.mjs locale` makes each mutation in the
+source, rebuilds the package (`npm run build:package`), runs the script, and
+restores the file (`git diff --stat` empty afterwards; the package rebuilt
+again). Output: `.visual-check/10c/revert-all.txt`.
 
 The shrink removed (`builder.ts`, `effectiveTextFontSize` returns `fontSize`):
 
 ```
 FAIL  de: "Jeden Morgen frisches Brot" is 26 code points, 15600 units, 748.8 px at 48; predicted size 39.743589743589745, IR fontSize 48
 FAIL  de: ink box x 150..810, y 193..240: 661 px wide <= maxWidth 620 + overhang 0 = 620
-FAIL  de: ink width 661 px against the font's 742.800 px at 48.0000 (allowed 742..745)
+FAIL  de: ink width 661 px; outline ink 742.800 px, texture inked columns 1..745, texture left edge at x 105.6002: allowed 742..746 (85 under the upper bound)
 locale-check: 3 failed
 ```
 
 (The box reads 661 because the search band ends at the board's edge; the text
-runs past it.)
+runs past it, so here it fails the lower bound.)
 
 The fit test removed, so every text is scaled to `maxWidth`:
 
@@ -179,10 +265,22 @@ Values dropped in the export page (`rasterExport.ts` compiles without
 `values`), so every language renders the English source:
 
 ```
-FAIL  fr: ink width 570 px against the font's 538.464 px at 48.0000 (allowed 538..541)
-FAIL  de: ink width 570 px against the font's 615.032 px at 39.7436 (allowed 615..618)
+FAIL  fr: ink width 570 px; outline ink 538.464 px, texture inked columns 4..543, texture left edge at x 206.4001: allowed 538..541 (-29 under the upper bound)
+FAIL  de: ink width 570 px; outline ink 615.032 px, texture inked columns 1..616, texture left edge at x 170.0281: allowed 615..617 (47 under the upper bound)
 FAIL  three distinct PNG exports: en 70df6ed24be95bf5, fr 70df6ed24be95bf5, de 70df6ed24be95bf5
 FAIL  three distinct decoded last frames: en f5e1bc86b669926e, fr f5e1bc86b669926e, de f5e1bc86b669926e
+locale-check: 4 failed
+```
+
+The text drawn 1 % larger than the IR says (`renderer/builder.ts`, the
+`Text` style's `fontSize` times 1.01), with the IR untouched, so only the
+pixels can tell:
+
+```
+FAIL  en: ink width 577 px; outline ink 568.800 px, texture inked columns 4..573, texture left edge at x 192.0001: allowed 568..571 (-6 under the upper bound)
+FAIL  fr: ink width 546 px; outline ink 538.464 px, texture inked columns 4..543, texture left edge at x 206.4001: allowed 538..541 (-5 under the upper bound)
+FAIL  de: ink box x 167..790, y 196..235: 624 px wide <= maxWidth 620 + overhang 0 = 620
+FAIL  de: ink width 624 px; outline ink 615.032 px, texture inked columns 1..616, texture left edge at x 170.0281: allowed 615..617 (-7 under the upper bound)
 locale-check: 4 failed
 ```
 
@@ -326,8 +424,8 @@ scenes (the test asserts it). For a text scene it is the `frames` hash
 node bin/marey.mjs export <scene> --format lottie --fps 30 --duration 4 --motion <full|reduced> --out <file>
 ```
 
-for the 24 text scenes (`.visual-check/10c/cli-hash.sh`, output
-`cli-hash.txt`). For 22 of them both hashes equal the Node stand-in's. The
+for the 24 text scenes (`node tools/eval-10c/text-scene-hashes.mjs`, output
+`.visual-check/10c/text-scene-hashes.txt`). For 22 of them both hashes equal the Node stand-in's. The
 two that differ have text that is a physics body: `toy-box` (both variants)
 and `plinko` (the full variant only). There the stand-in's collider is not the
 drawn text's, so the table records the export's hash and gives the stand-in's
@@ -416,9 +514,9 @@ Two things in the table:
 
 ### 3.2 Each clause fails when its rule is broken
 
-Each mutation was made in `src/compiler/derive/reduceMotion.ts` (or, for the
-last, `compileSource.ts`), the test run, and the file restored (`git diff
---stat` empty).
+`node tools/eval-10c/revert-check.mjs reduced` makes each mutation, runs
+`eval/reducedMotion.test.ts`, and restores the file (`git diff --stat`
+empty). Output: `.visual-check/10c/revert-all.txt`.
 
 | Rule broken | Scenes failing | First lines of the red output |
 |---|---|---|
@@ -427,6 +525,7 @@ last, `compileSource.ts`), the test run, and the file restored (`git diff
 | `alpha` and `color` reduced too | 27 of 63 | `scene.star_0 at tick 1: alpha 0.85 colour 15659775, full motion alpha 0.8499027777777778 colour 15659775` (`site/gallery/aurora`) |
 | A cut animation's duration halved | 46 of 63 | `scene.bar_0\|scale\|0: completes at tick 39, full motion 72` (`docs/media/bars-reveal`) |
 | `compileSource` does not apply `reduceMotion` | 63 of 63, and the Lottie test | `runtime x at frame 1: expected [ 30, 170 ] to include 31.244444444444444` |
+| One entry of `sceneFrameHashes.test.ts`'s table changed (`43daf7ed` to `43daf7ee`) | the baseline comparison | `"docs/media/bars-reveal.marey: full 43daf7ed, table 43daf7ee"` |
 
 ## 4. Description
 
@@ -544,8 +643,8 @@ the push, or the error return turned into a success for `VALUE_FILE`), the
 five covering files run (`values.test.ts`, `valueArgs.test.ts`,
 `check.test.ts`, `maxWidth.test.ts`, `reduceMotion.test.ts`; 100 tests), and
 the file restored byte for byte, with `git diff --stat` empty after each. The
-script is `.visual-check/10c/revert.mjs`; output
-`revert-outputs.txt` and `revert-value-kind.txt`. 100 passed before and after.
+script is `node tools/eval-10c/revert-check.mjs diagnostics`; output
+`.visual-check/10c/revert-all.txt`. 100 passed before and after.
 
 | Code | Disabled in | Red |
 |---|---|---|
@@ -562,9 +661,11 @@ script is `.visual-check/10c/revert.mjs`; output
 
 ### 6.2 The four `AGENTS.md` checks
 
-Run on `c38d4fd`, after the last measurement commit. The eval suite's 24
-tests include the three of `eval/reducedMotion.test.ts`, and its printed
-table is the same as section 3's, line for line:
+Run on `6eb3ad5`, the last measurement commit, and on the trees of the
+other commits listed at the top before each was made (`6eb3ad5`'s were run
+after it, as stated there). The eval suite's 24 tests include the three of
+`eval/reducedMotion.test.ts`; run again with `--disable-console-intercept`
+on `6eb3ad5`, its printed table is the same as section 3's, line for line:
 
 ```
 $ npm test
@@ -576,7 +677,7 @@ $ npx vitest run --config eval/vitest.config.ts
       Tests  24 passed (24)
 
 $ npm run build
-✓ built in 4.18s        exit 0
+✓ built in 2.33s        exit 0
 
 $ npm run build:cli && node bin/marey.mjs check $(git ls-files '*.marey')
 check exit 0; 192 lines, 192 ending ": ok"
@@ -685,7 +786,7 @@ Section 4.2: `83/83 checks passed`.
     `LANGUAGE.md` and spec 5.1 give each top-level object a sentence with a
     `text`'s content in quotes, and spec 5.1 calls the summary of a
     hand-written run "harmless". Measured over the 11 gallery scenes with text
-    (`.visual-check/10c/text-voiced.mjs` against the built library): a text
+    (`node tools/eval-10c/text-voiced.mjs`, against the built library): a text
     inside a group is not read out, and neither is a text that is part of a
     run, generated or hand-named. easing-race reads out 2 of its 16 texts
     (`2 texts, clock0 to clock2, are all #8d93ab.` stands for "0 s" and "2 s"),
@@ -703,7 +804,7 @@ Section 4.2: `83/83 checks passed`.
   - A hold and a cut on the same property of one object contradict each other.
     A circle with a non-looping `yoyo` position animation and then a sequence
     position step is described, reduced, as `r does not move.` followed by `r
-    appears at (300, 200) at 2 s.` (`.visual-check/10c/holdcut.marey`).
+    appears at (300, 200) at 2 s.` (`node tools/eval-10c/hold-cut.mjs`, which holds the scene as a string so it does not join the tracked corpus).
 - **A hand-off from a one-tick animation keeps its velocity.** Such an
   animation is already a cut in full motion, so the reduced variant hands off
   the same velocity: its whole travel times 120 per second. Measured (third
@@ -722,7 +823,7 @@ Section 4.2: `83/83 checks passed`.
   +0 } ] to deeply equal [ { tick: 2, vx: 12000, vy: +0 } ]`. Both restored.
   No tracked scene has a hand-off that short: the 31 hand-off animations in
   the 192 tracked scenes are 0.55 s or longer
-  (`.visual-check/10c/short-handoff.mjs`).
+  (`node tools/eval-10c/short-handoff.mjs`).
 - **The player.** When the motion mode flips on an indefinite or endless
   scene, the new variant replays from tick 0 to the playhead on the main
   thread, so the flip costs more the longer the scene has played; that cost
