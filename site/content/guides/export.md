@@ -11,7 +11,7 @@ covers both, and what the hashes an export prints can prove.
 The commands below need the package installed, as
 [Install and check](/guides/install/) shows. Every option on this page is the
 same in 0.6.0 and in 0.7.0, except `--set`, `--values` and `--motion`, which
-are on `main` and not in a published version. The one difference between
+need `marey-lang` 0.8.0 or later. The one difference between
 0.6.0 and 0.7.0 is inside the Lottie file, which
 [the Lottie guide](/guides/lottie/) describes.
 

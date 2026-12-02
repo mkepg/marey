@@ -108,7 +108,7 @@ type MotionValue = (typeof MOTION_VALUES)[number];
 /** Keyed by `MotionValue`, so a word added to `MOTION_VALUES` needs its description here. */
 const MOTION_DESCRIPTIONS: Record<MotionValue, string> = {
   essential: "The animation carries something the scene needs to say, such as a bar filling to show a value. The reduced-motion variant plays it as written.",
-  decorative: "The animation only adds movement, and is the default. The reduced-motion variant keeps its timing and cuts a `position`, `rotation` or `scale` animation from its start to its end.",
+  decorative: "The animation only adds movement, and is the default. The reduced-motion variant keeps its timing and removes the travel from a `position`, `rotation` or `scale` animation.",
 };
 
 const MOTION_DOCS: Record<string, string> = Object.fromEntries(

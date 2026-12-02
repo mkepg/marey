@@ -22,8 +22,8 @@ so a later release cannot change your page under you. To move to a newer
 version, change the number: `npm view marey-lang version` prints the newest.
 The player first shipped in 0.6.0; the attributes, events and methods below
 are the same in 0.6.0 and 0.7.0, except the `motion` attribute and the
-canvas's accessible name and description, which are on `main` and not yet in
-a published version.
+canvas's accessible name and description, which need `marey-lang` 0.8.0 or
+later.
 
 In a project with a bundler, install the package:
 

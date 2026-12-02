@@ -397,6 +397,11 @@ after another instead.
 
 ## What an animation is for: motion
 
+:::note
+`motion` needs `marey-lang` 0.8.0 or later. Version 0.7.0, the one the rest of
+this site documents, does not have it and rejects the property.
+:::
+
 Some movement is the point of a scene, and some is only decoration. `motion`
 says which. `motion: essential` marks an animation that carries something the
 scene needs, such as a bar filling to show a value. `motion: decorative`, the
@@ -404,7 +409,8 @@ default, marks one that only adds movement. It changes nothing in the scene you
 write. It matters to someone who has asked their system for less motion: the
 reduced-motion variant of a scene keeps every start, end and `duration`, and
 removes the travel from each decorative animation of `position`, `rotation` or
-`scale`. Such an animation holds its start and cuts to its end. Fades, colour
+`scale`. An animation that runs once holds its start and cuts to its end, and a
+looping one holds its start. Fades, colour
 changes and essential animations play as written. Here the ball is decorative
 and the bar is essential:
 
@@ -683,6 +689,6 @@ lane while the square still crosses at its own pace.
 - Every `animate` block on a shape starts when the scene starts, and they run
   at the same time. ([Animation](/reference/language/#animation))
 - `motion` is `decorative` by default or `essential`. The reduced-motion
-  variant keeps every timing and cuts a decorative `position`, `rotation` or
-  `scale` animation from its start to its end.
+  variant keeps every timing and removes the travel from a decorative
+  `position`, `rotation` or `scale` animation.
   ([Reduced motion](/reference/language/#motion-and-the-reduced-motion-variant))

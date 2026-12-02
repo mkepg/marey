@@ -60,6 +60,11 @@ scene {
 
 ## Text that fits
 
+:::note
+`maxWidth` needs `marey-lang` 0.8.0 or later. Version 0.7.0, the one the rest of
+this site documents, does not have it and rejects the property.
+:::
+
 A `text` is as wide as its words, so a longer wording than the one you drew the
 scene for can run past the edge of a card. `maxWidth` is the width in pixels
 that a `text` may not exceed. When the words fit at their `fontSize`, nothing

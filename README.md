@@ -119,7 +119,7 @@ bytes differ between runs: its `frames` hash matches, and the difference is
 inside the browser's H.264 encoder.
 
 **Variants.** `check`, `export` and `describe` take three options that make a
-variant of one source (on `main`, not in 0.7.0):
+variant of one source (they need `marey-lang` 0.8.0 or later):
 
 - `--set NAME=VALUE` and `--values FILE.json` give a new value to a top-level
   `let` whose value is a single string or colour, so one scene can be exported
@@ -278,7 +278,7 @@ element is connected is not observed.
 | `autoplay` | Start playing once the scene is ready, unless the reader prefers reduced motion. |
 | `loop` | A bounded scene restarts from tick 0 when it reaches its end. No effect on an indefinite scene. |
 | `controls` | Show the control bar: play and pause, a seek range, the time, and an "Open in playground" link (omitted when the source is too long to share). |
-| `motion` | `auto` (the default), `full` or `reduced`. `auto` follows `prefers-reduced-motion`, including a change while the page is open; the other two fix the variant. Matched exactly: any other value is `auto`. On `main`, not in 0.7.0. |
+| `motion` | `auto` (the default), `full` or `reduced`. `auto` follows `prefers-reduced-motion`, including a change while the page is open; the other two fix the variant. Matched exactly: any other value is `auto`. Needs `marey-lang` 0.8.0 or later. |
 
 The element has no `muted` or other `<video>` attributes, since Marey has no
 audio. It offers `play()`, `pause()`, `restart()`, a read-write `currentTime`
@@ -422,7 +422,7 @@ is not in CI: it needs a real browser and a person to read the captures.
 
 Version 0.7.0: `check --reporter github`, the GitHub Action and fitted Lottie
 keyframes need it. The player first shipped in 0.6.0. The CLI has three
-commands, `check`, `export` and (on `main`, not yet published) `describe`, and
+commands, `check`, `export` and `describe` (0.8.0 or later), and
 every format above is implemented. Below 1.0, a minor release may change the
 language and the Scene IR, and work past the roadmap's finish line may. Breaking
 syntax changes are weighed on which language is better to live with.

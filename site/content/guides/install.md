@@ -10,11 +10,10 @@ guide installs the package and covers `marey check` and the library.
 [Export](/guides/export/) covers `marey export`.
 
 :::note
-This site documents the language and tools on Marey's `main` branch. The
-latest published version is 0.7.0. Everything on this page also works on 0.6.0,
-except `--reporter`, which needs 0.7.0 or later; the section on it says so.
-`--set`, `--values`, `--motion` and `marey describe` are on `main` and not in
-0.7.0; [Variants](/guides/variants/) covers them. The commands below install
+This site documents version 0.7.0. Everything on this page also works on
+0.6.0, except `--reporter`, which needs 0.7.0 or later; the section on it says
+so. `--set`, `--values`, `--motion` and `marey describe` need `marey-lang` 0.8.0
+or later; [Variants](/guides/variants/) covers them. The commands below install
 the newest version npm has.
 :::
 

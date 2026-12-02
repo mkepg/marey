@@ -12,8 +12,8 @@ so each is as deterministic as the compile itself, and an export of any of them
 prints the hashes that [Export](/guides/export/) explains.
 
 :::note
-Everything on this page is on Marey's `main` branch and is not in `marey-lang`
-0.7.0, the latest published version. It needs the next release. The commands
+Everything on this page needs `marey-lang` 0.8.0 or later. Version 0.7.0, the
+one the rest of this site documents, does not have it. The commands
 below are written for a checkout of the repository, where `site/gallery/` holds
 the Bakery Sign scene they use; the package's own scenes work the same way.
 :::
@@ -114,8 +114,8 @@ npx marey check --set headSize=60 --set accent=Fresh sign.marey
 ```
 
 ```text
-sign.marey:3:1: [VALUE_NOT_SETTABLE] 'headSize' cannot be set from outside: a number, boolean, point or list can change how many objects the scene has or what they are named, so only a single string or colour literal can be set.
 sign.marey:2:1: [VALUE_KIND] 'accent' is a colour, so it takes a hex colour (#rgb or #rrggbb) or a named colour, but was given "Fresh".
+sign.marey:3:1: [VALUE_NOT_SETTABLE] 'headSize' cannot be set from outside: a number, boolean, point or list can change how many objects the scene has or what they are named, so only a single string or colour literal can be set.
 ```
 
 A `--values` file that is not one object of strings stops the command before
@@ -255,8 +255,9 @@ ball appears at (860, 270) at 1 s.
 
 `marey export --motion reduced` writes the same file types, in every format. It
 is a different scene to Marey, so it has its own `frames` hash. For the Bakery
-Sign, whose sign drops in over 1.2 seconds, the reduced variant has
-`frames c54dff7f` where the full one has `frames aac5b170`. The frames hash is how
+Sign, whose sign drops in over 1.2 seconds, exported for 2 seconds at 30 frames
+a second as above, the reduced variant has `frames c54dff7f` where the full
+one has `frames aac5b170`. The frames hash is how
 a reviewer who approved the reduced version can check later that they are
 looking at the same one.
 

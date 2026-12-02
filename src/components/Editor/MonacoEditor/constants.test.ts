@@ -32,7 +32,8 @@ describe("Marey editor guidance", () => {
 
   it("has a hover for each motion word, naming what the reduced variant does", () => {
     for (const word of MOTION_VALUES) expect(VALUE_DOCS[word], word).toContain(`motion: ${word}`);
-    expect(VALUE_DOCS["decorative"]).toContain("cuts");
+    expect(VALUE_DOCS["decorative"]).toContain("removes the travel");
+    expect(VALUE_DOCS["decorative"]).not.toContain("cuts");
   });
 
   it("describes from as held through the delay", () => {
