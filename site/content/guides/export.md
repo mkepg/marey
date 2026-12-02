@@ -119,8 +119,9 @@ The two hashes answer different questions.
   every object's position, rotation, scale, alpha and colour, physics bodies
   included. The same hash means the same motion.
 
-The `frames` hash depends on the scene, `--fps`, `--duration`, `--motion` and
-any colour values, and not on the format. A different wording of a `text`
+The `frames` hash depends on the scene, `--fps`, `--duration`, `--motion`,
+any colour values and any string value an `if` compares, since a comparison
+can move an object, and not on the format. A different wording of a `text`
 does not change it, because the hash covers positions, rotations, scales,
 alpha and colours, not what a text says, so one scene exported in two languages
 has two different `sha256` values and one `frames` hash.

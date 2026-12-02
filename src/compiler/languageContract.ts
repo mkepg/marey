@@ -65,8 +65,8 @@ export type DerivedDefaultStrategy = "polygonMinPoint";
  *
  * Declared here rather than left implicit so `languageContract.test.ts`'s gap
  * check keeps enumerating structurally: every optional property still has a
- * documented fallback, and this is a third kind of one rather than an
- * exception to the rule.
+ * documented fallback, and these four are kinds of fallback rather than
+ * exceptions to the rule.
  */
 export type AbsentMeaning = "indefinite" | "physicsGravity" | "currentValue" | "unlimited";
 
