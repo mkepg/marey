@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { languages } from "monaco-editor";
-import { EASING_VALUES } from "../../../compiler/languageContract";
+import { EASING_VALUES, MOTION_VALUES } from "../../../compiler/languageContract";
 import { registerLanguage } from "./language";
 
 type Provider = languages.CompletionItemProvider;
@@ -72,6 +72,12 @@ describe("completion for the animate block", () => {
   it("offers every easing in the contract, spring included, after 'easing:'", () => {
     const labels = labelsAt("scene {\n  circle c {\n    animate {\n      easing: ");
     for (const easing of EASING_VALUES) expect(labels).toContain(easing);
+  });
+
+  it("offers both motion words after 'motion:', and offers motion as an animate property", () => {
+    const values = labelsAt("scene {\n  circle c {\n    animate {\n      motion: ");
+    for (const word of MOTION_VALUES) expect(values).toContain(word);
+    expect(labelsAt("scene {\n  circle c {\n    animate {\n      ")).toContain("motion");
   });
 
   it("offers from and bounce as animate properties", () => {
