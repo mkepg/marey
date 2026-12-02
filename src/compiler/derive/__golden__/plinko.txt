@@ -10,7 +10,7 @@ Polygon backing is #1c2358.
 2 rectangles, neck_0 to neck_1, are all #e8b44a.
 2 rectangles, rail_0 to rail_1, are all #e8b44a.
 2 rectangles, wall_0 to wall_1, are all #e8b44a.
-9 texts, score_0 to score_8, are all #f3e9d2.
+9 texts, score_0 to score_8, read "10", "25", "50", "100", "500", "100", "50", "25" and "10", and are all #f3e9d2.
 8 rectangles, divider_0 to divider_7, are all #f3e9d2.
 8 circles, cap_0 to cap_7, are all #f3e9d2.
 10 rectangles, slat_0 to slat_9, are all #c23b55.
@@ -21,7 +21,7 @@ Rectangle paddle is #ff6b6b.
 2 rectangles, sign_0 to sign_1, are all #2a1630.
 2 rectangles, signIn_0 to signIn_1, are all #c23b55.
 20 circles, signBulb_0_0 to signBulb_9_1, are all #ffe9a8.
-6 texts, title_0 to title_5, are all #f3e9d2.
+6 texts, title_0 to title_5, read "P", "L", "I", "N", "K" and "O", and are all #f3e9d2.
 Text prizeA reads "TOP" and is #f3e9d2.
 Text prizeB reads "PRIZE" and is #f3e9d2.
 Text prizeC reads "500" and is #ffe9a8.

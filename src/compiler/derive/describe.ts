@@ -3,8 +3,9 @@
  * spec §5.1). It states what the source says, not what a scene means.
  *
  * Output is one sentence per line: the scene, then each top-level object in
- * source order (a run of `stem_<n>` objects of one kind is one sentence), then
- * each animation in start-time order, then each physics participant.
+ * source order (a run of `stem_<n>` objects of one kind is one sentence), each
+ * followed by the texts inside it, then each animation in start-time order,
+ * then each physics participant. Every text's words are said exactly once.
  *
  * Imports only IR types, `secondsToTicks` and the colour table, so the player
  * can bundle it: no DOM, no Node.
@@ -123,30 +124,77 @@ function runStarts(nodes: ReadonlyArray<IRObjectNode>): number[] {
   return keys.map((k) => (k !== null && (count.get(k) ?? 0) >= 2 ? first.get(k)! : -1));
 }
 
+const wordsOf = (node: IRObjectNode): string => (node.props.kind === "text" ? node.props.content : "");
+
+/** `"a", "b" and "c"`. */
+function quoted(words: ReadonlyArray<string>): string {
+  const q = words.map((w) => JSON.stringify(w));
+  return q.length === 1 ? q[0] : `${q.slice(0, -1).join(", ")} and ${q[q.length - 1]}`;
+}
+
+/**
+ * The sentence for one text, or for the texts of a run, which says every
+ * member's words in index order (the order of the extent it names), or once
+ * when they are all the same. A run of shapes is summarised by its colour, but
+ * a text's words are what it shows, so they are never summarised away (spec
+ * §5.1, amended 2026-12-03).
+ */
+function textSentence(texts: ReadonlyArray<IRObjectNode>): string {
+  const sorted = [...texts].sort((a, b) => byIndex(nameOf(a), nameOf(b)));
+  const first = sorted[0];
+  if (sorted.length === 1) return `Text ${nameOf(first)} reads ${JSON.stringify(wordsOf(first))} and is ${colour(colourOf(first)!)}.`;
+  const words = sorted.map(wordsOf);
+  const said = new Set(words).size === 1 ? `each read ${quoted([words[0]])} and` : `read ${quoted(words)}, and`;
+  const colours = new Set(sorted.map((n) => colourOf(n)));
+  const look = colours.size === 1 ? `are all ${colour(colourOf(first)!)}` : "are in different colours";
+  return `${sorted.length} texts, ${extent(sorted.map(nameOf))}, ${said} ${look}.`;
+}
+
+/**
+ * Every `text` below `node`, keyed by its run-aware path the way `collect`
+ * keys it, so the texts at one place in each member of a run share a key.
+ */
+function textsBelow(node: IRObjectNode, key: string, found: Map<string, IRObjectNode[]>): void {
+  const starts = runStarts(node.children);
+  node.children.forEach((c, i) => {
+    const k = `${key}/${starts[i] >= 0 ? `run:${runStem(c)}` : localName(c)}`;
+    if (c.props.kind === "text") {
+      const at = found.get(k);
+      if (at) at.push(c);
+      else found.set(k, [c]);
+    }
+    textsBelow(c, k, found);
+  });
+}
+
 function describeObjects(nodes: ReadonlyArray<IRObjectNode>): string[] {
   const out: string[] = [];
   const starts = runStarts(nodes);
   nodes.forEach((node, i) => {
     if (starts[i] >= 0 && starts[i] !== i) return; // said with the run's first member
-    if (starts[i] === i) {
-      const run = nodes.filter((_, j) => starts[j] === i);
-      const head = `${run.length} ${KIND_PLURAL[node.props.kind]}, ${extent(run.map(nameOf))}`;
-      const colours = new Set(run.map((n) => colourOf(n)));
+    const members = starts[i] === i ? nodes.filter((_, j) => starts[j] === i) : [node];
+    if (node.props.kind === "text") {
+      out.push(textSentence(members));
+    } else if (starts[i] === i) {
+      const head = `${members.length} ${KIND_PLURAL[node.props.kind]}, ${extent(members.map(nameOf))}`;
+      const colours = new Set(members.map((n) => colourOf(n)));
       if (node.props.kind === "group") out.push(`${head}.`);
       else if (colours.size === 1) out.push(`${head}, are all ${colour(colourOf(node)!)}.`);
       else out.push(`${head}, are in different colours.`);
-      return;
-    }
-    const p = node.props;
-    const name = nameOf(node);
-    const kind = p.kind[0].toUpperCase() + p.kind.slice(1);
-    if (p.kind === "group") {
-      out.push(`Group ${name} holds ${plural(countDescendants(node), "object", "objects")}.`);
-    } else if (p.kind === "text") {
-      out.push(`Text ${name} reads ${JSON.stringify(p.content)} and is ${colour(p.color)}.`);
     } else {
-      out.push(`${kind} ${name} is ${colour(p.color)}.`);
+      const p = node.props;
+      const name = nameOf(node);
+      if (p.kind === "group") {
+        out.push(`Group ${name} holds ${plural(countDescendants(node), "object", "objects")}.`);
+      } else {
+        out.push(`${p.kind[0].toUpperCase() + p.kind.slice(1)} ${name} is ${colour(p.color)}.`);
+      }
     }
+    // The texts inside, after the sentence of the object or run holding them.
+    const below = new Map<string, IRObjectNode[]>();
+    const key = starts[i] === i ? `/run:${runStem(node)}` : `/${localName(node)}`;
+    for (const m of members) textsBelow(m, key, below);
+    for (const texts of below.values()) out.push(textSentence(texts));
   });
   return out;
 }

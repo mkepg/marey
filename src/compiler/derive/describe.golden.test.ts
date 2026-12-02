@@ -18,7 +18,8 @@ const MAX_LINES = 60;
 /**
  * Scenes that exceed the bound, with the reason. They are long because they
  * hold many distinct objects or one object's long keyframe list, not runs of
- * generated ones, which the run rule cannot shorten. The test keeps this list
+ * generated ones, which the run rule cannot shorten, or because every text's
+ * words are said, which no summary may drop. The test keeps this list
  * honest: a scene listed here must still be over the bound, and every scene
  * not listed must be within it.
  */
@@ -31,6 +32,7 @@ const OVER_BOUND: Readonly<Record<string, string>> = {
   hourglass: "a hundred distinct hand-named objects",
   lighthouse: "two beams with long keyframe sequences",
   metronome: "many hand-named objects",
+  "toy-box": "hand-named letter blocks, each text's words said in a sentence of its own",
 };
 const goldenDir = join(root, "src/compiler/derive/__golden__");
 

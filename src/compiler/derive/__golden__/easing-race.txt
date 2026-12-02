@@ -14,15 +14,15 @@ Rectangle standLow is #1c2338.
 Rectangle boardEdge is #2b3350.
 Rectangle board is #0a0c12.
 Text title reads "EASING RACE" and is #f3ead7.
-2 texts, clock0 to clock2, are all #8d93ab.
+2 texts, clock0 to clock2, read "0 s" and "2 s", and are all #8d93ab.
 Rectangle clockTrack is #23293d.
 Rectangle clockFill is #f3ead7.
 7 rectangles, cut1 to cut7, are all #0a0c12.
 4 rectangles, lane1 to lane4, are in different colours.
 4 rectangles, apron1 to apron4, are in different colours.
-4 texts, num1 to num4, are all #f3ead7.
-4 texts, name1 to name4, are in different colours.
-4 texts, note1 to note4, are all #f3ead7.
+4 texts, num1 to num4, read "1", "2", "3" and "4", and are all #f3ead7.
+4 texts, name1 to name4, read "linear", "easeIn", "easeOut" and "easeInOut", and are in different colours.
+4 texts, note1 to note4, read "steady", "slow start", "slow finish" and "slow, fast, slow", and are all #f3ead7.
 4 lines, axes1 to axes4, are all #f3ead7.
 4 lines, curve1 to curve4, are in different colours.
 4 rectangles, pole1 to pole4, are all #efe6d2.

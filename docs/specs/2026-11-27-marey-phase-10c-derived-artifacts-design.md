@@ -255,6 +255,23 @@ hold many distinct hand-named objects or long keyframe lists, which no run
 rule shortens; the golden test lists them by name and fails if the list is
 wrong in either direction.
 
+**Amended 2026-12-03: a summary never drops a text's words.** Item 2 calls
+summarising a hand-written run harmless. It is harmless for shapes, whose
+sentence gives only kind, name and colour, but not for text: the summary
+`2 texts, clock0 to clock2, are all #8d93ab.` stood for the words "0 s" and
+"2 s", and a text inside a group had no sentence at all, so the description
+the player hands a screen reader left out words the image shows. Every
+drawn text's words are now said exactly once. A run of texts keeps one
+sentence and lists its members' words in index order (`7 texts, week_0 to
+week_6, read "W1", "W2", "W3", "W4", "W5", "W6" and "W7", and are all
+#b8a9d6.`), or says them once when every member's are the same (`each read
+"go"`). A text inside a group has a sentence of its own after the sentence of
+the top-level object or run that holds it, named by its path (`Text
+card.title reads "MOTION, WRITTEN" and is #f4efe6.`); the texts at one place
+in every member of a run of groups share one sentence of the run form. This
+puts toy-box over the bound (62 lines: five hand-named letter blocks and the
+lid each hold a text), so nine scenes now exceed it, toy-box among them.
+
 ### 5.2 Accessibility in the player
 
 `<marey-player>` gives its canvas `role="img"` and an `aria-label` of the

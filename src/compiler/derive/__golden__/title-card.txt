@@ -3,7 +3,10 @@ Polygon shaftA is #f4efe6.
 Polygon shaftB is #f4efe6.
 10 circles, glow1 to glow10, are in different colours.
 Group frame holds 15 objects.
+Text frame.label reads "06  SEQUENCE" and is #8a93a6.
 Group card holds 7 objects.
+Text card.title reads "MOTION, WRITTEN" and is #f4efe6.
+Text card.subtitle reads "every move in its own step" and is #9aa3b5.
 shaftA moves to (300, 270), starting at 0 s and taking 3.5 s, then returning.
 shaftB moves to (640, 270), starting at 0 s and taking 3.5 s, then returning.
 frame scales to (1, 1), starting at 0 s and taking 0.5 s.

@@ -2,7 +2,7 @@ The scene is 800 by 600 pixels with a #1a1b41 background and lasts 5 seconds.
 Text title reads "Sales by week" and is #f5e6d3.
 Line baselineRule is #7a4f8a.
 7 rectangles, bar_0 to bar_6, are all #feb93e.
-7 texts, amount_0 to amount_6, are all #f5e6d3.
-7 texts, week_0 to week_6, are all #b8a9d6.
+7 texts, amount_0 to amount_6, read "3", "7", "2", "9", "5", "8" and "4", and are all #f5e6d3.
+7 texts, week_0 to week_6, read "W1", "W2", "W3", "W4", "W5", "W6" and "W7", and are all #b8a9d6.
 bar_0 to bar_6 each scale to (1, 1), starting between 0.3 s and 1.8 s and taking 0.6 s.
 amount_0 to amount_6 each fade to 100%, starting between 0.9 s and 2.4 s and taking 0.25 s.

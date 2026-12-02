@@ -270,9 +270,10 @@ variant.
 `marey describe` prints a description of what a scene states: a sentence for
 the scene, a sentence for each top-level object with its colour and, for a
 `text`, its words, a sentence for each animation in the order they start, and a
-sentence for each physics block. Objects that `generate` made are described as
-a run in one sentence, so a scene made of many of them stays short. For the
-Bakery Sign in German:
+sentence for each physics block. A `text` inside a group has its own sentence,
+so every text's words are said. Objects that `generate` made are described as
+a run in one sentence, so a scene made of many of them stays short; a run of
+texts still lists every member's words. For the Bakery Sign in German:
 
 ```bash
 npx marey describe --values site/gallery/bakery-sign.de.json site/gallery/bakery-sign.marey
@@ -305,8 +306,9 @@ what it means, so it says that a rectangle named `counter` is `#6b4226`, not
 that it is a counter. The same text is what the player gives a screen reader,
 and the repository keeps one for every gallery scene, which a test compares
 with what the compiler writes now. The description is no longer than 60 lines
-for any gallery scene except the eight that have too many differently named
-objects for runs to shorten.
+for any gallery scene except nine: they have too many differently named
+objects, or keyframe lists too long, for runs to shorten, and in one of them,
+Toy Box, the words of six texts inside groups take a line each.
 
 ## From JavaScript
 

@@ -35,6 +35,45 @@ suite("describe: scene and objects", () => {
       .toContain(`Text t reads "Hi there" and is white.`);
   });
 
+  it("says the words of every member of a run of texts, in index order", () => {
+    const lines = text(scene(`
+      text lbl_2 { position: (1, 1), content: "three", color: orange }
+      text lbl_0 { position: (1, 1), content: "one", color: orange }
+      text lbl_1 { position: (1, 1), content: "two", color: orange }`));
+    expect(lines.slice(1)).toEqual([`3 texts, lbl_0 to lbl_2, read "one", "two" and "three", and are all orange.`]);
+  });
+
+  it("says the words of a run of texts once when every member has the same", () => {
+    const lines = text(scene(`generate i in 0 to 2 { text lbl { position: (1, 1), content: "go", color: red } }`));
+    expect(lines.slice(1)).toEqual([`3 texts, lbl_0 to lbl_2, each read "go" and are all red.`]);
+  });
+
+  it("says the words of a text inside a group, after the group's sentence", () => {
+    const lines = text(scene(`
+      group card {
+        rectangle back { position: (1, 1), size: (4, 4) }
+        group inner { text title { position: (1, 1), content: "Hello", color: cyan } }
+      }
+      circle after { position: (1, 1), radius: 5 }`));
+    expect(lines.slice(1)).toEqual([
+      "Group card holds 3 objects.",
+      `Text card.inner.title reads "Hello" and is cyan.`,
+      "Circle after is white.",
+    ]);
+  });
+
+  it("says the words of the texts inside a run of groups in one sentence, each text once", () => {
+    const words = ["A", "B", "C"];
+    const lines = text(scene(`generate w, i in ["A", "B", "C"] {
+      group block { rectangle face { position: (1, 1), size: (4, 4) } text glyph { position: (1, 1), content: w, color: blue } }
+    }`));
+    expect(lines.slice(1)).toEqual([
+      "3 groups, block_0 to block_2.",
+      `3 texts, block_0.glyph to block_2.glyph, read "A", "B" and "C", and are all blue.`,
+    ]);
+    for (const w of words) expect(lines.join("\n").split(JSON.stringify(w)).length - 1).toBe(1);
+  });
+
   it("describes a group by what it holds", () => {
     expect(text(scene(`group g { circle a { position: (1, 1), radius: 5 } circle b { position: (1, 1), radius: 5 } }`)))
       .toContain("Group g holds 2 objects.");

@@ -1747,7 +1747,10 @@ It has these parts, in this order:
    it plays until it comes to rest.
 2. A sentence for each top-level object, in source order: its kind, name and
    colour, and a `text`'s content in quotes. A colour equal to one of the nine
-   named colours is given by name and any other as hex.
+   named colours is given by name and any other as hex. A `text` inside a
+   group has a sentence of its own, named by its path (`card.title`), after
+   the sentence of the top-level object that holds it, so every text's words
+   are said once.
 3. A sentence for each animation, in the order the animations start, with
    one verb for each property: moves, turns, scales, fades or changes
    colour; the start, the duration and whether it loops. In the reduced
@@ -1759,10 +1762,12 @@ It has these parts, in this order:
 Objects that `generate` made are described as a run. Two or more siblings of
 one kind whose names are one stem and indices (`bar_0`, `dot_3_7`) are
 described in one sentence, and so are their animations and physics blocks, so
-a scene of a thousand generated objects is not a thousand lines. What the
-members share is stated once; times and durations that differ are a range,
-and positions, colours and scales that differ are `their own`. A member whose
-animation differs in kind is described apart from the rest.
+a scene of a thousand generated objects is not a thousand lines. A run of
+texts still says every member's words, in index order, or once when they are
+all the same. What the members share is stated once; times and durations
+that differ are a range, and positions, colours and scales that differ are
+`their own`. A member whose animation differs in kind is described apart
+from the rest.
 
 ## Limits the compiler enforces
 

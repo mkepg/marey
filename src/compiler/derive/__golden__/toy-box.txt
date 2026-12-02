@@ -13,26 +13,32 @@ Rectangle floor is #9a6a42.
 Rectangle frieze is #f1e0ba.
 Line friezeTop is #c9a46a.
 Line friezeLow is #c9a46a.
-26 texts, paint_0 to paint_25, are in different colours.
+26 texts, paint_0 to paint_25, read "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y" and "Z", and are in different colours.
 8 circles, mote_0 to mote_7, are all #ffdca6.
 4 groups, b0 to b3.
 6 groups, k0 to k5.
 Group m holds 4 objects.
+Text m.cube.glyph reads "M" and is #2c62a8.
 3 groups, s0 to s2.
 2 groups, d0 to d1.
 Group a holds 4 objects.
+Text a.cube.glyph reads "A" and is #d9452b.
 Group wedge holds 2 objects.
 Group lpiece holds 3 objects.
 Group r holds 4 objects.
+Text r.cube.glyph reads "R" and is #3f9a5b.
 Group car holds 7 objects.
 Group e holds 4 objects.
+Text e.cube.glyph reads "E" and is #f2b134.
 Group wedge2 holds 2 objects.
 Group y holds 4 objects.
+Text y.cube.glyph reads "Y" and is #2c62a8.
 Rectangle shadeL is #2a1a10.
 Rectangle shadeR is #2a1a10.
 Rectangle shadeR2 is #2a1a10.
 Rectangle shadeT is #2a1a10.
 Group lid holds 54 objects.
+Text lid.label reads "TOYS" and is #d9452b.
 mote_0 to mote_7 each move to their own position, starting at 0 s and taking between 2 s and 4 s, going back and forth forever.
 lid moves to (480, -330), starting at 0 s and taking 0.4 s.
 lid moves to (480, -330), starting at 0.4 s and taking 6.95 s.

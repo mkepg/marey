@@ -7,7 +7,7 @@ The scene is 960 by 540 pixels with a #070a18 background and lasts 12 seconds.
 Group system holds 109 objects.
 Text keyHead reads "ONE TURN" and is #8a90b0.
 3 circles, key1 to key3, are in different colours.
-3 texts, keyT1 to keyT3, are all #c9cde0.
+3 texts, keyT1 to keyT3, read "4 s", "6 s, its moon 3 s" and "12 s", and are all #c9cde0.
 s3, s7, s14, s17, s22 and s27 each fade to between 20% and 30%, starting at 0 s and taking between 1 s and 3 s, going back and forth forever.
 system.corona scales to (1.08, 1.08), starting at 0 s and taking 3 s, going back and forth forever.
 system.orbit1 to system.orbit3 each turn to between 390 degrees and 610 degrees, starting at 0 s and taking between 4 s and 12 s, repeating forever.
