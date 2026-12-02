@@ -1,0 +1,54 @@
+The scene is 960 by 540 pixels with a #141838 background and lasts 6 seconds.
+12 circles, star1 to star12, are in different colours.
+8 rectangles, dawn1 to dawn8, are in different colours.
+Circle glow is #f0936a.
+Circle halo is #fbbb72.
+Circle rim is #ffdb94.
+Circle core is #fff4d8.
+Rectangle cloudArim is #f0907a.
+Circle cloudArl is #f0907a.
+Circle cloudArr is #f0907a.
+Rectangle cloudA is #563a72.
+Circle cloudAl is #563a72.
+Circle cloudAr is #563a72.
+5 circles, cloudA1 to cloudA5, are all #563a72.
+Rectangle cloudBrim is #ffc480.
+Circle cloudBrl is #ffc480.
+Circle cloudBrr is #ffc480.
+Rectangle cloudB is #6a3768.
+Circle cloudBl is #6a3768.
+Circle cloudBr is #6a3768.
+5 circles, cloudB1 to cloudB5, are all #6a3768.
+Rectangle cloudCrim is #e07a72.
+Circle cloudCrl is #e07a72.
+Circle cloudCrr is #e07a72.
+Rectangle cloudC is #5e3a70.
+Circle cloudCl is #5e3a70.
+Circle cloudCr is #5e3a70.
+3 circles, cloudC1 to cloudC3, are all #5e3a70.
+3 circles, far1 to far3, are all #5c3a66.
+3 circles, near1 to near3, are all #34254c.
+Rectangle sea is #272250.
+Rectangle seaRose is #8c4a76.
+Rectangle seaPlum is #5a3a6c.
+Rectangle seaDeep is #3a2d5e.
+6 rectangles, swell1 to swell6, are in different colours.
+10 rectangles, glint1 to glint10, are in different colours.
+Rectangle seaLit is #c96a74.
+Rectangle mast is #2a1f40.
+Rectangle cabin is #2a1f40.
+Rectangle hull is #2a1f40.
+Circle duneBack is #1c1634.
+Circle beach is #17112c.
+Circle duneFront is #110d22.
+11 rectangles, reed1 to reed11, are in different colours.
+dawn1 to dawn8 each move to their own position, starting at 0 s and taking between 5 s and 6 s.
+glow moves to (600, 205), starting at 0 s and taking 6 s.
+halo moves to (600, 205), starting at 0 s and taking 6 s.
+rim moves to (600, 205), starting at 0 s and taking 6 s.
+core moves to (600, 205), starting at 0 s and taking 6 s.
+swell1 to swell6 each move to their own position, starting at 0 s and taking 6 s.
+glint1 to glint10 each move to their own position, starting at 0 s and taking 6 s.
+mast moves to (842, 321), starting at 0 s and taking 6 s.
+cabin moves to (830, 327), starting at 0 s and taking 6 s.
+hull moves to (836, 333), starting at 0 s and taking 6 s.

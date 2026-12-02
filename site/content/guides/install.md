@@ -10,10 +10,11 @@ guide installs the package and covers `marey check` and the library.
 [Export](/guides/export/) covers `marey export`.
 
 :::note
-This site documents the language and tools on Marey's `main` branch, which is
-version 0.7.0. Everything on this page also works on 0.6.0, except
-`--reporter`, which needs 0.7.0 or later; the section on it says so. The
-commands below install the newest version npm has.
+This site documents version 0.7.0. Everything on this page also works on
+0.6.0, except `--reporter`, which needs 0.7.0 or later; the section on it says
+so. `--set`, `--values`, `--motion` and `marey describe` need `marey-lang` 0.8.0
+or later; [Variants](/guides/variants/) covers them. The commands below install
+the newest version npm has.
 :::
 
 ## Install
@@ -146,7 +147,9 @@ npx marey check --export-ready --fps 60 lighthouse.marey
 is refused rather than reporting `ok` for a check it did not make:
 
 ```text
---fps has no effect without --export-ready. Usage: marey check  [--export-ready] [--fps <n>] [--reporter <text|github>] <file...>
+--fps has no effect without --export-ready. Usage: marey check  [--export-ready] [--fps <n>] [--reporter <text|github>]
+             [--set <name=value>]... [--values <file.json>] [--motion <full|reduced>]
+             <file...>
 ```
 
 The export bound that the message about `duration` mentions is
@@ -206,3 +209,9 @@ if (!result.ok) {
 The IR's types and the error type, `CompilerError`, are exported too, so a
 TypeScript project gets them with the function. `marey check` is this function
 plus the file reading and the export checks.
+
+`compile` takes the options that `--set`, `--values` and `--motion` build, as
+an optional second argument: `compile(source, { values: { title: "Bienvenue" },
+motion: "reduced" })`. The package exports `describe(source, options)` too,
+which returns `{ text }` or `{ errors }`. [Variants](/guides/variants/#from-javascript)
+covers both.

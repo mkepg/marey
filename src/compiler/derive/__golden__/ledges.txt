@@ -1,0 +1,10 @@
+The scene is 800 by 600 pixels with a #1a1b41 background and lasts 9 seconds.
+3 rectangles, ledge_0 to ledge_2, are all #6b4a7a.
+Rectangle paddle is #feb93e.
+24 rectangles, tile_0 to tile_23, are in different colours.
+3 groups, crate_0 to crate_2.
+paddle moves to (500, 350), starting at 0 s and taking 1 s, going back and forth forever.
+ledge_0 to ledge_2 are fixed in place.
+paddle is fixed in place.
+tile_0 to tile_23 fall under gravity.
+crate_0 to crate_2 fall under gravity.

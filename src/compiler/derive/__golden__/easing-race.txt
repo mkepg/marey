@@ -1,0 +1,74 @@
+The scene is 960 by 540 pixels with a #0b0e17 background and lasts 4 seconds.
+6 circles, glowL1 to glowL6, are all #ffe2a8.
+6 circles, glowR1 to glowR6, are all #ffe2a8.
+Rectangle mastL is #1a2033.
+Rectangle mastR is #1a2033.
+Rectangle lampsL is #1d2234.
+4 rectangles, bulbL1 to bulbL4, are all #fff6dc.
+Rectangle lampsR is #1d2234.
+4 rectangles, bulbR1 to bulbR4, are all #fff6dc.
+Rectangle standTop is #121726.
+Rectangle standMid is #171d2f.
+Rectangle standLow is #1c2338.
+5 lines, row1 to row5, are all #0b0e17.
+Rectangle boardEdge is #2b3350.
+Rectangle board is #0a0c12.
+Text title reads "EASING RACE" and is #f3ead7.
+2 texts, clock0 to clock2, read "0 s" and "2 s", and are all #8d93ab.
+Rectangle clockTrack is #23293d.
+Rectangle clockFill is #f3ead7.
+7 rectangles, cut1 to cut7, are all #0a0c12.
+4 rectangles, lane1 to lane4, are in different colours.
+4 rectangles, apron1 to apron4, are in different colours.
+4 texts, num1 to num4, read "1", "2", "3" and "4", and are all #f3ead7.
+4 texts, name1 to name4, read "linear", "easeIn", "easeOut" and "easeInOut", and are in different colours.
+4 texts, note1 to note4, read "steady", "slow start", "slow finish" and "slow, fast, slow", and are all #f3ead7.
+4 lines, axes1 to axes4, are all #f3ead7.
+4 lines, curve1 to curve4, are in different colours.
+4 rectangles, pole1 to pole4, are all #efe6d2.
+4 polygons, flag1 to flag4, are in different colours.
+Rectangle infield is #1e4a39.
+3 rectangles, mow1 to mow3, are all #22533f.
+Text caption reads "Every runner covers 640 px in 2 s. Only the easing differs." and is #d7e8dc.
+Line kerbTop is #e9e0cc.
+3 lines, laneLine1 to laneLine3, are all #f3ead7.
+Line kerbBottom is #e9e0cc.
+7 lines, eighth1 to eighth7, are all #f3ead7.
+Line start is #f3ead7.
+Rectangle finish is #f3ead7.
+16 rectangles, sq1 to sq16, are all #1a1614.
+7 circles, l1 to l7, are all #f3ead7.
+Circle lGlow is #f3ead7.
+Circle lRim is #2a120b.
+Circle lRunner is #f3ead7.
+7 circles, i1 to i7, are all #ffd36e.
+Circle iGlow is #ffd36e.
+Circle iRim is #2a120b.
+Circle iRunner is #ffd36e.
+7 circles, o1 to o7, are all #7fe0cf.
+Circle oGlow is #7fe0cf.
+Circle oRim is #2a120b.
+Circle oRunner is #7fe0cf.
+7 circles, b1 to b7, are all #b9c3ff.
+Circle bGlow is #b9c3ff.
+Circle bRim is #2a120b.
+Circle bRunner is #b9c3ff.
+clockFill scales to (1, 1), starting at 0 s and taking 2 s.
+pole1 to pole4 scale to (1, 1), starting at 0 s and taking 2 s.
+flag1 to flag4 scale to (1, 1), starting at 0 s and taking 2 s.
+l1 to l7 each move to their own position, starting at 0 s and taking 2 s.
+lGlow moves to (840, 168), starting at 0 s and taking 2 s.
+lRim moves to (840, 168), starting at 0 s and taking 2 s.
+lRunner moves to (840, 168), starting at 0 s and taking 2 s.
+i1 to i7 each move to their own position, starting at 0 s and taking 2 s.
+iGlow moves to (840, 248), starting at 0 s and taking 2 s.
+iRim moves to (840, 248), starting at 0 s and taking 2 s.
+iRunner moves to (840, 248), starting at 0 s and taking 2 s.
+o1 to o7 each move to their own position, starting at 0 s and taking 2 s.
+oGlow moves to (840, 328), starting at 0 s and taking 2 s.
+oRim moves to (840, 328), starting at 0 s and taking 2 s.
+oRunner moves to (840, 328), starting at 0 s and taking 2 s.
+b1 to b7 each move to their own position, starting at 0 s and taking 2 s.
+bGlow moves to (840, 408), starting at 0 s and taking 2 s.
+bRim moves to (840, 408), starting at 0 s and taking 2 s.
+bRunner moves to (840, 408), starting at 0 s and taking 2 s.

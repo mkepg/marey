@@ -311,6 +311,7 @@ const ANIMATION: IRAnimation = {
   loop: false,
   yoyo: false,
   handoff: false,
+  motion: "decorative",
 };
 
 /** The single documented boundary crossing into the real `Container` type. */

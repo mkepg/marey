@@ -83,7 +83,7 @@ describe("the gallery in the repository", () => {
     expect(gallery.entries.map((e) => e.id)).toEqual(config.gallery);
   });
 
-  it("lists the twenty-three scenes in the gallery's order", () => {
+  it("lists the twenty-four scenes in the gallery's order", () => {
     expect(config.gallery).toEqual([
       "lighthouse",
       "dusk-hills",
@@ -108,6 +108,7 @@ describe("the gallery in the repository", () => {
       "bar-chart-reveal",
       "physics-pile",
       "spring-cards",
+      "bakery-sign",
     ]);
   });
 

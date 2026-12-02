@@ -1,0 +1,61 @@
+The scene is 960 by 540 pixels with a #13221f background and lasts 6 seconds.
+10 circles, light1 to light10, are all #f2c27b.
+Rectangle windowFrame is #0c1715.
+Rectangle sky is #18273f.
+Rectangle skyLow is #213454.
+Circle moonHalo is #e9e4d0.
+Circle moon is #e9e4d0.
+4 circles, star1 to star4, are all #e9e4d0.
+Polygon hill is #0f1a24.
+Rectangle mullionV is #0c1715.
+Rectangle mullionH is #0c1715.
+Rectangle sill is #1d302c.
+Rectangle rail is #0f1c19.
+Line railLight is #2c4440.
+Rectangle deskTop is #3a2416.
+Rectangle deskFront is #24160e.
+Line deskEdge is #5a3a24.
+2 rectangles, book1 to book2, are in different colours.
+Rectangle book1Band is #c79a52.
+Rectangle book2Band is #c79a52.
+Polygon sheet is #e7dfcc.
+4 lines, staff1 to staff4, are all #6b5a48.
+Rectangle pencil is #e3b448.
+Polygon pencilTip is #e8cfa2.
+Circle contact is black.
+Polygon side is #4a2716.
+Polygon body is #7a4527.
+Line edgeLight is #a8673e.
+2 lines, grain1 to grain2, are all #5f341c.
+Polygon cap is #5e341d.
+Polygon recess is #2e190f.
+Polygon plate is #e9dcc0.
+8 lines, tick1 to tick8, are all #6b4a2c.
+Rectangle keyStem is #b8862f.
+Circle keyHead is #d9a441.
+Rectangle rodShadow is black.
+Rectangle rodShadowCore is black.
+Polygon weightShadow is black.
+Rectangle rod is #cfd3da.
+Circle knob is #d9a441.
+Polygon weight is #d9a441.
+Rectangle shine is #f6d88e.
+Circle hub is #b8862f.
+Circle hubCap is #f6d88e.
+Rectangle plinth is #5e341d.
+Line plinthLight is #9a5c35.
+Rectangle plinthShade is #3e2112.
+6 circles, glass1 to glass6, are all #2a1810.
+6 circles, halo1 to halo6, are in different colours.
+6 circles, lamp1 to lamp6, are in different colours.
+Circle deskGlow is #ffb347.
+rodShadow turns to 28 degrees, starting at 0 s and taking 1 s, going back and forth forever.
+rodShadowCore turns to 28 degrees, starting at 0 s and taking 1 s, going back and forth forever.
+weightShadow turns to 28 degrees, starting at 0 s and taking 1 s, going back and forth forever.
+rod turns to 28 degrees, starting at 0 s and taking 1 s, going back and forth forever.
+knob turns to 28 degrees, starting at 0 s and taking 1 s, going back and forth forever.
+weight turns to 28 degrees, starting at 0 s and taking 1 s, going back and forth forever.
+shine turns to 28 degrees, starting at 0 s and taking 1 s, going back and forth forever.
+halo1 to halo6 each fade to 35%, starting between 0 s and 5 s and taking 0.45 s, then returning.
+lamp1 to lamp6 each fade to 100%, starting between 0 s and 5 s and taking 0.45 s, then returning.
+deskGlow fades to 22%, starting at 0 s and taking 0.5 s, going back and forth forever.

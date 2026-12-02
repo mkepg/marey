@@ -1,0 +1,35 @@
+The scene is 960 by 540 pixels with a #f7ead4 background and lasts 8 seconds.
+8 rectangles, sky1 to sky8, are in different colours.
+7 polygons, ray1 to ray7, are all white.
+2 circles, halo1 to halo2, are all #f26b45.
+Circle sun is #e4553b.
+2 lines, gull1 to gull2, are all #1d2c48.
+Polygon headland is #4f7f86.
+Rectangle tower is #fbf3e4.
+Rectangle band is #e4553b.
+Rectangle lamp is #1d2c48.
+5 rectangles, sea1 to sea5, are in different colours.
+5 lines, glare1 to glare5, are all #f4a06c.
+11 lines, wave1 to wave11, are in different colours.
+Polygon shadow is #0b2a3a.
+Polygon hull is #1d2c48.
+Polygon stripe is #e4553b.
+Line mast is #1d2c48.
+Polygon mainsail is #fbf3e4.
+Polygon jib is #efe0c4.
+Polygon pennant is #e4553b.
+Rectangle bannerEdge is #fbf3e4.
+Rectangle banner is #1d2c48.
+Text title reads "SET SAIL" and is #fbf3e4.
+Text strap reads "THE MORNING CROSSING" and is #1d2c48.
+Rectangle frameTop is #fbf3e4.
+Rectangle frameBottom is #fbf3e4.
+Rectangle frameLeft is #fbf3e4.
+Rectangle frameRight is #fbf3e4.
+shadow moves to (470, 452), starting at 0 s and taking 8 s.
+hull moves to (470, 432), starting at 0 s and taking 8 s.
+stripe moves to (470, 425), starting at 0 s and taking 8 s.
+mast moves to (470, 420), starting at 0 s and taking 8 s.
+mainsail moves to (474, 412), starting at 0 s and taking 8 s.
+jib moves to (466, 412), starting at 0 s and taking 8 s.
+pennant moves to (471, 260), starting at 0 s and taking 8 s.

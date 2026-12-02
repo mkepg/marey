@@ -1,4 +1,4 @@
-import { compileSource } from "../compiler/compileSource";
+import { compileSource, type CompileOptions } from "../compiler/compileSource";
 import type { IRSceneNode } from "../compiler/sceneIR";
 import type { CompilerError } from "../compiler/types";
 
@@ -10,10 +10,13 @@ export interface CompileResult {
 }
 
 /** Compile Marey source to its Scene IR. Pure and synchronous: no DOM, no rendering. */
-export function compile(source: string): CompileResult {
-  const { ok, ir, errors } = compileSource(source);
+export function compile(source: string, options?: CompileOptions): CompileResult {
+  const { ok, ir, errors } = compileSource(source, options);
   return { ok, ir, errors };
 }
 
 export type * from "../compiler/sceneIR";
 export type { CompilerError } from "../compiler/types";
+export type { CompileOptions } from "../compiler/compileSource";
+
+export { describe } from "../compiler/derive/describe";

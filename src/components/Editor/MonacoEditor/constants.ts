@@ -5,6 +5,7 @@ import {
   FIT_VALUES,
   KIND_LABEL,
   LANGUAGE_CONTRACT,
+  MOTION_VALUES,
   NAMED_COLORS,
   REQUIRED_PROPS,
 } from "../../../compiler/languageContract";
@@ -102,6 +103,21 @@ const EASING_DOCS: Record<string, string> = Object.fromEntries(
   ]),
 );
 
+type MotionValue = (typeof MOTION_VALUES)[number];
+
+/** Keyed by `MotionValue`, so a word added to `MOTION_VALUES` needs its description here. */
+const MOTION_DESCRIPTIONS: Record<MotionValue, string> = {
+  essential: "The animation carries something the scene needs to say, such as a bar filling to show a value. The reduced-motion variant plays it as written.",
+  decorative: "The animation only adds movement, and is the default. The reduced-motion variant keeps its timing and removes the travel from a `position`, `rotation` or `scale` animation.",
+};
+
+const MOTION_DOCS: Record<string, string> = Object.fromEntries(
+  MOTION_VALUES.map((value) => [
+    value,
+    `### \`${value}\`\n**Type:** motion\n\n${MOTION_DESCRIPTIONS[value]}\n\n**Example:** \`motion: ${value}\``,
+  ]),
+);
+
 export const VALUE_DOCS: Record<string, string> = {
   [trueValue]: `### \`${trueValue}\`\n**Type:** boolean\n\nRepresents a boolean true value.\n\n**Example:** \`loop: ${trueValue}\``,
   [falseValue]: `### \`${falseValue}\`\n**Type:** boolean\n\nRepresents a boolean false value.\n\n**Example:** \`collideBounds: ${falseValue}\``,
@@ -111,6 +127,7 @@ export const VALUE_DOCS: Record<string, string> = {
   [fillValue]: `### \`${fillValue}\`\n**Type:** fit\n\nStretches the scene to exactly fill the preview window, ignoring aspect ratio.\n\n**Example:** \`fit: ${fillValue}\``,
   [noneValue]: `### \`${noneValue}\`\n**Type:** fit\n\nDisables scaling; the scene is displayed at its original size.\n\n**Example:** \`fit: ${noneValue}\``,
   ...EASING_DOCS,
+  ...MOTION_DOCS,
 };
 
 const propertyPlaceholder = (blockName: ContractBlockName, property: string): string =>

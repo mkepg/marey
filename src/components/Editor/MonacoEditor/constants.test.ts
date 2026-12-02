@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { KEYWORD_DOCS, propertyHoverMarkdown, physicsSnippet, TOKENIZER_KEYWORDS, VALUE_DOCS, worldSnippet } from "./constants";
-import { EASING_VALUES, PROP_TYPES } from "../../../compiler/languageContract";
+import { EASING_VALUES, MOTION_VALUES, PROP_TYPES } from "../../../compiler/languageContract";
 import { sequenceSnippet } from "./language";
 import { analyzeContext } from "./scanner";
 
@@ -23,6 +23,17 @@ describe("Marey editor guidance", () => {
   it("has a hover for every easing in the contract, and describes spring's overshoot", () => {
     for (const easing of EASING_VALUES) expect(VALUE_DOCS[easing], easing).toContain(`easing: ${easing}`);
     expect(VALUE_DOCS["spring"]).toContain("settles on it exactly");
+  });
+
+  it("shows the contract's own docs for maxWidth on text and motion on animate", () => {
+    expect(propertyHoverMarkdown("maxWidth", "text")).toContain("drawn at the largest smaller size that fits");
+    expect(propertyHoverMarkdown("motion", "animate")).toContain("reduced-motion variant keeps an essential animation");
+  });
+
+  it("has a hover for each motion word, naming what the reduced variant does", () => {
+    for (const word of MOTION_VALUES) expect(VALUE_DOCS[word], word).toContain(`motion: ${word}`);
+    expect(VALUE_DOCS["decorative"]).toContain("removes the travel");
+    expect(VALUE_DOCS["decorative"]).not.toContain("cuts");
   });
 
   it("describes from as held through the delay", () => {

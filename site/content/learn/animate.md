@@ -395,6 +395,53 @@ slides the rest of the way without turning. Both animations started at zero;
 the turn simply finished first. [Lesson 6](/learn/sequence/) shows how to make animations run one
 after another instead.
 
+## What an animation is for: motion
+
+:::note
+`motion` needs `marey-lang` 0.8.0 or later. Version 0.7.0, the one the rest of
+this site documents, does not have it and rejects the property.
+:::
+
+Some movement is the point of a scene, and some is only decoration. `motion`
+says which. `motion: essential` marks an animation that carries something the
+scene needs, such as a bar filling to show a value. `motion: decorative`, the
+default, marks one that only adds movement. It changes nothing in the scene you
+write. It matters to someone who has asked their system for less motion: the
+reduced-motion variant of a scene keeps every start, end and `duration`, and
+removes the travel from each decorative animation of `position`, `rotation` or
+`scale`. An animation that runs once holds its start and cuts to its end, and a
+looping one holds its start. Fades, colour
+changes and essential animations play as written. Here the ball is decorative
+and the bar is essential:
+
+```marey
+scene {
+  size: (960, 540)
+  background: #1d2c48
+  duration: 3
+
+  circle ball {
+    position: (120, 150)
+    radius: 30
+    color: #e4553b
+    animate { property: position, to: (840, 150), duration: 3 }
+  }
+  rectangle bar {
+    position: (120, 400)
+    size: (720, 24)
+    origin: (0, 0.5)
+    scale: (0, 1)
+    color: #fbf3e4
+    animate { property: scale, to: (1, 1), duration: 3, motion: essential }
+  }
+}
+```
+
+In the reduced variant the ball sits at its start and then shows at its end,
+and the bar fills as before. [Variants](/guides/variants/) shows how to
+compile and export that variant, and the player picks it for readers who
+ask for less motion.
+
 ## Reading the showcase
 
 Open "Show the source" under the Easing Race player at the top of the page:
@@ -641,3 +688,7 @@ lane while the square still crosses at its own pace.
   [spring](/reference/language/#spring))
 - Every `animate` block on a shape starts when the scene starts, and they run
   at the same time. ([Animation](/reference/language/#animation))
+- `motion` is `decorative` by default or `essential`. The reduced-motion
+  variant keeps every timing and removes the travel from a decorative
+  `position`, `rotation` or `scale` animation.
+  ([Reduced motion](/reference/language/#motion-and-the-reduced-motion-variant))

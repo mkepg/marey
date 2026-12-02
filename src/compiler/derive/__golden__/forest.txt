@@ -1,0 +1,32 @@
+The scene is 960 by 540 pixels with a #090e22 background and lasts 12 seconds.
+10 rectangles, band_0 to band_9, are in different colours.
+18 circles, star_0 to star_17, are all #d9e0fb.
+6 circles, halo_0 to halo_5, are all #d9e0fb.
+Circle moon is #f4eed8.
+2 circles, mare1 to mare2, are all #c9c3b0.
+Group far holds 181 objects.
+Group farFog holds 4 objects.
+Group middle holds 109 objects.
+Group nearFog holds 4 objects.
+2 rectangles, field1 to field2, are in different colours.
+Group pool holds 4 objects.
+Group lowFog holds 4 objects.
+20 groups, fly_0 to fly_19.
+Group near holds 55 objects.
+star_0 to star_17 each fade to 20%, starting at 0 s and taking between 1 s and 3 s, going back and forth forever.
+far.tree_0.crown to far.tree_19.crown each turn to between -0.9 degrees and 1 degrees, starting at 0 s and taking 2 s, going back and forth forever.
+farFog.bank moves to (40, 0), starting at 0 s and taking 6 s, going back and forth forever.
+farFog.bank fades to 100%, starting at 0 s and taking 3 s, going back and forth forever.
+middle.tree_0.crown to middle.tree_11.crown each turn to between -1.8 degrees and 1.6 degrees, starting at 0 s and taking between 2 s and 3 s, going back and forth forever.
+nearFog.bank moves to (40, 0), starting at 0 s and taking 6 s, going back and forth forever.
+nearFog.bank fades to 100%, starting at 0 s and taking 3 s, going back and forth forever.
+lowFog.bank moves to (40, 0), starting at 0 s and taking 6 s, going back and forth forever.
+lowFog.bank fades to 100%, starting at 0 s and taking 3 s, going back and forth forever.
+fly_0.hover to fly_19.hover each move to their own position, starting at 0 s and taking 2 s, going back and forth forever.
+fly_0.hover.light to fly_19.hover.light each fade to 100%, starting between 0 s and 3.3 s and taking 0.3 s.
+near.tree_0.crown to near.tree_5.crown each turn to between -2.6 degrees and 2.4 degrees, starting at 0 s and taking 3 s, going back and forth forever.
+fly_0.hover.light to fly_19.hover.light each fade to 0%, starting between 0.3 s and 3.6 s and taking 0.9 s.
+fly_0.hover.light to fly_19.hover.light each fade to 100%, starting between 3.7 s and 7 s and taking 0.3 s.
+fly_0.hover.light to fly_19.hover.light each fade to 0%, starting between 4 s and 7.3 s and taking 0.9 s.
+fly_0.hover.light to fly_19.hover.light each fade to 100%, starting between 7.4 s and 10.7 s and taking 0.3 s.
+fly_0.hover.light to fly_19.hover.light each fade to 0%, starting between 7.7 s and 11 s and taking 0.9 s.

@@ -1,6 +1,6 @@
-import { PlayerController, PlayerError } from "./controller";
-import type { PlayheadState } from "./controller";
-import { formatTime, diagnosticLines } from "./format";
+import { parseMotion, PlayerController, PlayerError, resolveMotion } from "./controller";
+import type { MotionSetting, PlayheadState } from "./controller";
+import { accessibleLabel, formatTime, diagnosticLines } from "./format";
 import { buildShareURLFor } from "../lib/share";
 import { tickToTime } from "../compiler/sceneIR";
 import type { CompilerError } from "../compiler/types";
@@ -13,6 +13,10 @@ const STYLE = `
 [hidden] { display: none !important; }
 .stage { position: absolute; inset: 0; }
 .stage canvas { display: block; width: 100%; height: 100%; }
+.description {
+  position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; pointer-events: none;
+}
 .diagnostics {
   position: absolute; inset: 0; overflow: auto; box-sizing: border-box; padding: 12px;
   font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -36,16 +40,26 @@ const STYLE = `
  * scrolls it into view downloads none of it.
  */
 export class MareyPlayerElement extends HTMLElement {
-  static observedAttributes = ["src", "autoplay", "loop", "controls"];
+  static observedAttributes = ["src", "autoplay", "loop", "controls", "motion", "aria-label"];
 
   private readonly controller: PlayerController;
   private readonly stage: HTMLDivElement;
+  /**
+   * Visually hidden, and in this shadow root with the canvas because
+   * `aria-describedby` resolves ids only within its own tree. Hidden from
+   * assistive technology too, or a screen reader would read it again as a
+   * paragraph after the image; a description computed through
+   * `aria-describedby` still includes hidden content it references.
+   */
+  private readonly descriptionEl: HTMLParagraphElement;
   private readonly diagnostics: HTMLDivElement;
   private controlsEl: HTMLDivElement | null = null;
   private playButton!: HTMLButtonElement;
   private seek!: HTMLInputElement;
   private timeEl!: HTMLSpanElement;
   private observer: IntersectionObserver | null = null;
+  private readonly reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  private readonly refreshMotion = (): void => void this.controller.refreshMotion();
   private visible = false;
   /** True from connectedCallback, which starts the first load, until disconnectedCallback. */
   private loading = false;
@@ -58,17 +72,25 @@ export class MareyPlayerElement extends HTMLElement {
     style.textContent = STYLE;
     this.stage = document.createElement("div");
     this.stage.className = "stage";
+    this.descriptionEl = document.createElement("p");
+    this.descriptionEl.id = "description";
+    this.descriptionEl.className = "description";
+    this.descriptionEl.setAttribute("aria-hidden", "true");
     this.diagnostics = document.createElement("div");
     this.diagnostics.className = "diagnostics";
     this.diagnostics.setAttribute("role", "alert");
     this.diagnostics.hidden = true;
-    root.append(style, this.stage, this.diagnostics);
+    root.append(style, this.stage, this.descriptionEl, this.diagnostics);
 
     this.controller = new PlayerController({
       autoplay: () => this.autoplay,
       loop: () => this.loop,
       // Read at load time, so a changed preference applies to the next load.
-      reducedMotion: () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      reducedMotion: () => this.reducedQuery.matches,
+      motion: () => resolveMotion(this.motion, this.reducedQuery.matches),
+      onDescription: (description) => {
+        this.descriptionEl.textContent = description;
+      },
       onReady: ({ width, height, duration }) => {
         this.diagnostics.hidden = true;
         // On the host's own style rather than in the shadow CSS, so a page
@@ -82,6 +104,7 @@ export class MareyPlayerElement extends HTMLElement {
       // left view and came back), so the box from that failure goes.
       onMounted: () => {
         this.diagnostics.hidden = true;
+        this.labelCanvas();
         this.updateControls();
       },
       onState: (s) => {
@@ -115,6 +138,13 @@ export class MareyPlayerElement extends HTMLElement {
   }
   set controls(value: boolean) {
     this.toggleAttribute("controls", value);
+  }
+  /** Which variant plays: `full`, `reduced`, or `auto`, which follows the viewer's preference. */
+  get motion(): MotionSetting {
+    return parseMotion(this.getAttribute("motion"));
+  }
+  set motion(value: MotionSetting) {
+    this.setAttribute("motion", value);
   }
 
   play(): void {
@@ -173,6 +203,7 @@ export class MareyPlayerElement extends HTMLElement {
       { rootMargin: "200px 0px" },
     );
     this.observer.observe(this);
+    this.reducedQuery.addEventListener("change", this.refreshMotion);
     this.loading = true;
     void this.controller.load(() => this.loadSource());
   }
@@ -180,6 +211,7 @@ export class MareyPlayerElement extends HTMLElement {
   disconnectedCallback(): void {
     this.observer?.disconnect();
     this.observer = null;
+    this.reducedQuery.removeEventListener("change", this.refreshMotion);
     this.visible = false;
     this.loading = false;
     this.controller.detach();
@@ -188,6 +220,8 @@ export class MareyPlayerElement extends HTMLElement {
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null): void {
     if (oldValue === newValue) return;
     if (name === "controls") this.syncControls();
+    if (name === "motion") this.refreshMotion();
+    if (name === "aria-label") this.labelCanvas();
     // An upgrade delivers attributeChangedCallback("src") before
     // connectedCallback, with isConnected already true, so isConnected cannot
     // tell it from a real change: only reload once connectedCallback has
@@ -198,6 +232,21 @@ export class MareyPlayerElement extends HTMLElement {
       // detach() cleared the controller's wish to be mounted; restore it if
       // the element is still on screen, since no observer entry will say so.
       if (this.visible) this.attachRenderer();
+    }
+  }
+
+  /**
+   * Names and describes the canvas on the stage (or canvases, for the moment a
+   * stale mount's is still there, about to be destroyed): the author's `aria-label` if
+   * they wrote one, which is only read, never changed, or the description's
+   * first two sentences. Called for each adopted mount, whose canvas is new.
+   */
+  private labelCanvas(): void {
+    const label = accessibleLabel(this.getAttribute("aria-label"), this.descriptionEl.textContent ?? "");
+    for (const canvas of this.stage.querySelectorAll("canvas")) {
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute("aria-label", label);
+      canvas.setAttribute("aria-describedby", this.descriptionEl.id);
     }
   }
 

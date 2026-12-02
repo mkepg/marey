@@ -1,4 +1,4 @@
-import type { EDGE_VALUES } from "./languageContract";
+import type { EDGE_VALUES, MOTION_VALUES } from "./languageContract";
 
 /**
  * The fixed simulation rate. 120Hz is chosen so that common export frame
@@ -51,7 +51,15 @@ export interface IRPoint {
 export type IRPointList = ReadonlyArray<IRPoint>;
 
 export type IRFit = "contain" | "cover" | "fill" | "none";
-export type IREasing = "linear" | "easeIn" | "easeOut" | "easeInOut" | "spring";
+/**
+ * The source easings, and two internal ones only `reduceMotion` writes:
+ * `cut` (0 at t = 0, 1 for every t > 0) and `hold` (0 everywhere). The
+ * language cannot name either; `EASING_VALUES` lists what source can.
+ */
+export type IREasing = "linear" | "easeIn" | "easeOut" | "easeInOut" | "spring" | "cut" | "hold";
+
+/** `animate`'s `motion`: whether the reduced-motion variant keeps its travel. */
+export type IRMotion = (typeof MOTION_VALUES)[number];
 
 export interface IRTransform {
   readonly position: IRPoint;
@@ -81,6 +89,11 @@ export interface IRAnimation {
   readonly loop: boolean;
   readonly yoyo: boolean;
   readonly handoff: boolean;
+  /**
+   * Always present, `"decorative"` when unwritten. Read only by
+   * `reduceMotion`, which keeps an essential animation as it is.
+   */
+  readonly motion: IRMotion;
 }
 
 export type IREdge = (typeof EDGE_VALUES)[number];

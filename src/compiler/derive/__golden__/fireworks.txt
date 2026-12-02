@@ -1,0 +1,88 @@
+The scene is 960 by 540 pixels with a #060818 background and lasts 12 seconds.
+8 rectangles, sky_0 to sky_7, are in different colours.
+20 circles, star_0 to star_19, are all #e8e6ff.
+5 groups, light_0 to light_4.
+5 groups, smoke_0 to smoke_4.
+5 groups, outer_0 to outer_4.
+5 groups, inner_0 to inner_4.
+5 groups, glitter_0 to glitter_4.
+5 groups, rocket_0 to rocket_4.
+16 rectangles, tower_0 to tower_15, are all #0b0c1c.
+288 rectangles, window_0_0_0 to window_2_5_15, are all #ffd27a.
+Polygon spire is #0b0c1c.
+Circle dome is #0b0c1c.
+Rectangle domeBase is #0b0c1c.
+Circle beacon is #ff4a4a.
+8 rectangles, river_0 to river_7, are in different colours.
+16 rectangles, towerR_0 to towerR_15, are all #10132e.
+Polygon spireR is #10132e.
+Circle domeR is #10132e.
+Rectangle domeBaseR is #10132e.
+5 groups, lightR_0 to lightR_4.
+5 groups, outerR_0 to outerR_4.
+5 groups, innerR_0 to innerR_4.
+5 groups, glitterR_0 to glitterR_4.
+9 lines, streak_0 to streak_8, are all #ffd27a.
+7 groups, ripples_0 to ripples_6.
+Line bank is #1c2048.
+star_0 to star_19 each fade to 20%, starting at 0 s and taking between 1 s and 3 s, going back and forth forever.
+window_0_0_0 to window_2_5_15 each fade to between 0% and 85%, starting at 0 s and taking between 1.5 s and 3 s, going back and forth forever.
+beacon fades to 15%, starting at 0 s and taking 1 s, going back and forth forever.
+streak_0 to streak_8 each scale to (1.8, 1), starting at 0 s and taking between 1 s and 2 s, going back and forth forever.
+ripples_0 to ripples_6 each move to their own position, starting at 0 s and taking between 2 s and 6 s, repeating forever.
+rocket_0 to rocket_4 each fade to 100%, starting between 0.2 s and 6.5 s and taking 0.05 s.
+rocket_0 to rocket_4 each move to their own position, starting between 0.25 s and 6.55 s and taking between 1.1 s and 1.45 s.
+light_0.flash to light_4.flash each fade to 100%, starting between 1.4 s and 7.95 s and taking 0.05 s.
+outer_0.spark_0 to outer_4.spark_35 each fade to 100%, starting between 1.4 s and 7.95 s and taking 0.04 s.
+lightR_0.flash to lightR_4.flash each fade to 100%, starting between 1.4 s and 7.95 s and taking 0.05 s.
+outerR_0.spark_0 to outerR_4.spark_35 each fade to 100%, starting between 1.4 s and 7.95 s and taking 0.04 s.
+outer_0.spark_0 to outer_4.spark_35 each move to their own position, starting between 1.44 s and 7.99 s and taking 1.3 s.
+outer_0.spark_0 to outer_4.spark_35 each change colour to their own colour, starting between 1.44 s and 7.99 s and taking 1.3 s.
+outer_0.spark_0 to outer_4.spark_35 each scale to their own size, starting between 1.44 s and 7.99 s and taking 0.25 s.
+outerR_0.spark_0 to outerR_4.spark_35 each move to their own position, starting between 1.44 s and 7.99 s and taking 1.3 s.
+outerR_0.spark_0 to outerR_4.spark_35 each change colour to their own colour, starting between 1.44 s and 7.99 s and taking 1.3 s.
+outerR_0.spark_0 to outerR_4.spark_35 each scale to their own size, starting between 1.44 s and 7.99 s and taking 0.25 s.
+light_0.flash to light_4.flash each fade to 0%, starting between 1.45 s and 8 s and taking 1.2 s.
+rocket_0 to rocket_4 each fade to 0%, starting between 1.45 s and 8 s and taking 0.05 s.
+lightR_0.flash to lightR_4.flash each fade to 0%, starting between 1.45 s and 8 s and taking 1.2 s.
+inner_0.spark_0 to inner_4.spark_17 each fade to 100%, starting between 1.46 s and 8.01 s and taking 0.04 s.
+innerR_0.spark_0 to innerR_4.spark_17 each fade to 100%, starting between 1.46 s and 8.01 s and taking 0.04 s.
+inner_0.spark_0 to inner_4.spark_17 each move to their own position, starting between 1.5 s and 8.05 s and taking 1.3 s.
+inner_0.spark_0 to inner_4.spark_17 each change colour to their own colour, starting between 1.5 s and 8.05 s and taking 1.3 s.
+inner_0.spark_0 to inner_4.spark_17 each scale to their own size, starting between 1.5 s and 8.05 s and taking 0.25 s.
+innerR_0.spark_0 to innerR_4.spark_17 each move to their own position, starting between 1.5 s and 8.05 s and taking 1.3 s.
+innerR_0.spark_0 to innerR_4.spark_17 each change colour to their own colour, starting between 1.5 s and 8.05 s and taking 1.3 s.
+innerR_0.spark_0 to innerR_4.spark_17 each scale to their own size, starting between 1.5 s and 8.05 s and taking 0.25 s.
+smoke_0.puff_0 to smoke_4.puff_4 each fade to 4.5%, starting between 1.9 s and 8.45 s and taking 0.8 s.
+glitter_0.glint_0 to glitter_4.glint_17 each fade to 100%, starting between 2.3 s and 9.25 s and taking 0.05 s.
+glitterR_0.glint_0 to glitterR_4.glint_17 each fade to 100%, starting between 2.3 s and 9.25 s and taking 0.05 s.
+glitter_0.glint_0 to glitter_4.glint_17 each fade to 10%, starting between 2.35 s and 9.3 s and taking 0.12 s.
+glitterR_0.glint_0 to glitterR_4.glint_17 each fade to 10%, starting between 2.35 s and 9.3 s and taking 0.12 s.
+glitter_0.glint_0 to glitter_4.glint_17 each fade to 100%, starting between 2.47 s and 9.42 s and taking 0.05 s.
+glitterR_0.glint_0 to glitterR_4.glint_17 each fade to 100%, starting between 2.47 s and 9.42 s and taking 0.05 s.
+glitter_0.glint_0 to glitter_4.glint_17 each fade to 10%, starting between 2.52 s and 9.47 s and taking 0.15 s.
+glitterR_0.glint_0 to glitterR_4.glint_17 each fade to 10%, starting between 2.52 s and 9.47 s and taking 0.15 s.
+glitter_0.glint_0 to glitter_4.glint_17 each fade to 90%, starting between 2.67 s and 9.62 s and taking 0.05 s.
+glitterR_0.glint_0 to glitterR_4.glint_17 each fade to 90%, starting between 2.67 s and 9.62 s and taking 0.05 s.
+smoke_0.puff_0 to smoke_4.puff_4 each fade to 0%, starting between 2.7 s and 9.25 s and taking 2.6 s.
+smoke_0.puff_0 to smoke_4.puff_4 each move to their own position, starting between 2.7 s and 9.25 s and taking 2.6 s.
+glitter_0.glint_0 to glitter_4.glint_17 each fade to 0%, starting between 2.72 s and 9.67 s and taking 0.6 s.
+glitter_0.glint_0 to glitter_4.glint_17 each move to their own position, starting between 2.72 s and 9.67 s and taking 0.6 s.
+glitterR_0.glint_0 to glitterR_4.glint_17 each fade to 0%, starting between 2.72 s and 9.67 s and taking 0.6 s.
+glitterR_0.glint_0 to glitterR_4.glint_17 each move to their own position, starting between 2.72 s and 9.67 s and taking 0.6 s.
+outer_0.spark_0 to outer_4.spark_35 each move to their own position, starting between 2.74 s and 9.29 s and taking 1.5 s.
+outer_0.spark_0 to outer_4.spark_35 each change colour to their own colour, starting between 2.74 s and 9.29 s and taking 1.5 s.
+outer_0.spark_0 to outer_4.spark_35 each fade to 0%, starting between 2.74 s and 9.29 s and taking 1.5 s.
+outer_0.spark_0 to outer_4.spark_35 each scale to (0.35, 0.35), starting between 2.74 s and 9.29 s and taking 1.5 s.
+outerR_0.spark_0 to outerR_4.spark_35 each move to their own position, starting between 2.74 s and 9.29 s and taking 1.5 s.
+outerR_0.spark_0 to outerR_4.spark_35 each change colour to their own colour, starting between 2.74 s and 9.29 s and taking 1.5 s.
+outerR_0.spark_0 to outerR_4.spark_35 each fade to 0%, starting between 2.74 s and 9.29 s and taking 1.5 s.
+outerR_0.spark_0 to outerR_4.spark_35 each scale to (0.35, 0.35), starting between 2.74 s and 9.29 s and taking 1.5 s.
+inner_0.spark_0 to inner_4.spark_17 each move to their own position, starting between 2.8 s and 9.35 s and taking 1.5 s.
+inner_0.spark_0 to inner_4.spark_17 each change colour to their own colour, starting between 2.8 s and 9.35 s and taking 1.5 s.
+inner_0.spark_0 to inner_4.spark_17 each fade to 0%, starting between 2.8 s and 9.35 s and taking 1.5 s.
+inner_0.spark_0 to inner_4.spark_17 each scale to (0.35, 0.35), starting between 2.8 s and 9.35 s and taking 1.5 s.
+innerR_0.spark_0 to innerR_4.spark_17 each move to their own position, starting between 2.8 s and 9.35 s and taking 1.5 s.
+innerR_0.spark_0 to innerR_4.spark_17 each change colour to their own colour, starting between 2.8 s and 9.35 s and taking 1.5 s.
+innerR_0.spark_0 to innerR_4.spark_17 each fade to 0%, starting between 2.8 s and 9.35 s and taking 1.5 s.
+innerR_0.spark_0 to innerR_4.spark_17 each scale to (0.35, 0.35), starting between 2.8 s and 9.35 s and taking 1.5 s.

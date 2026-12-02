@@ -1,7 +1,7 @@
 /** The value categories understood by the Marey type checker. */
 export type ValueKind =
   | "number" | "color" | "string" | "point" | "list"
-  | "fit" | "boolean" | "easing" | "animProperty" | "indefinitely" | "edges";
+  | "fit" | "boolean" | "easing" | "animProperty" | "indefinitely" | "edges" | "motion";
 
 export type ContractDefault =
   | number
@@ -60,12 +60,15 @@ export type DerivedDefaultStrategy = "polygonMinPoint";
  * `animate.from` is the third: absent, the animation starts from whatever
  * value the object holds when it is scheduled, which no literal can name.
  *
+ * `text.maxWidth` is the fourth: absent, the text has no width limit and is
+ * drawn at its `fontSize`; no number means "unlimited".
+ *
  * Declared here rather than left implicit so `languageContract.test.ts`'s gap
  * check keeps enumerating structurally: every optional property still has a
- * documented fallback, and this is a third kind of one rather than an
- * exception to the rule.
+ * documented fallback, and these four are kinds of fallback rather than
+ * exceptions to the rule.
  */
-export type AbsentMeaning = "indefinite" | "physicsGravity" | "currentValue";
+export type AbsentMeaning = "indefinite" | "physicsGravity" | "currentValue" | "unlimited";
 
 export interface PropertySpec {
   readonly kinds: ValueKind | readonly ValueKind[];
@@ -86,6 +89,11 @@ export interface BlockContract {
 export const FIT_VALUES = ["contain", "cover", "fill", "none"] as const;
 export const BOOLEAN_VALUES = ["true", "false"] as const;
 export const EASING_VALUES = ["linear", "easeIn", "easeOut", "easeInOut", "spring"] as const;
+/**
+ * `animate`'s `motion` words. A reduced-motion compile keeps an essential
+ * animation and removes the travel from a decorative one.
+ */
+export const MOTION_VALUES = ["essential", "decorative"] as const;
 export const DURATION_VALUES = ["indefinitely"] as const;
 /** The scene edges `world { bounds }` can wall off, in canonical order. */
 export const EDGE_VALUES = ["left", "right", "top", "bottom"] as const;
@@ -301,6 +309,13 @@ const textProperties = Object.freeze({
     "24",
     { default: 16, constraint: { kind: "positive" } },
   ),
+  maxWidth: property(
+    "number",
+    "The widest the text may be drawn, in pixels. Text wider than this at its fontSize is drawn at the largest smaller size that fits.",
+    "maxWidth: 240",
+    "240",
+    { constraint: { kind: "positive" }, absentMeans: "unlimited" },
+  ),
   ...visualProperties,
 });
 
@@ -374,6 +389,13 @@ const animateProperties = Object.freeze({
     "handoff: true",
     "false",
     { default: false },
+  ),
+  motion: property(
+    "motion",
+    "Whether the animation carries information the scene needs ('essential') or only adds movement ('decorative'). The reduced-motion variant keeps an essential animation and removes the travel from a decorative position, rotation or scale animation, keeping its timing.",
+    "motion: essential",
+    "decorative",
+    { default: "decorative" },
   ),
 });
 
@@ -514,6 +536,7 @@ export const KIND_LABEL: Readonly<Record<ValueKind, string>> = {
   animProperty: `an animatable property name (${ANIMATABLE_PROPERTIES.join(", ")})`,
   indefinitely: "the keyword 'indefinitely'",
   edges: "a list of scene edges, such as [left, right, bottom]",
+  motion: `a motion keyword (${MOTION_VALUES.join(" or ")})`,
 };
 
 /**
@@ -541,6 +564,7 @@ export const LIST_ELEMENT_NOUN_PLURAL: Readonly<Record<ValueKind, string>> = {
   animProperty: "animatable property names",
   indefinitely: "'indefinitely' keywords",
   edges: "scene edges",
+  motion: "motion keywords",
 };
 
 /**

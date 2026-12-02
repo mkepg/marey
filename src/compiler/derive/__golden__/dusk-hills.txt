@@ -1,0 +1,19 @@
+The scene is 800 by 600 pixels with a #2b2d5c background and lasts 12 seconds.
+6 rectangles, band_0 to band_5, are in different colours.
+Group nightfall holds 40 objects.
+Group sun holds 17 objects.
+4 polygons, ridge_0 to ridge_3, are in different colours.
+Group flock holds 18 objects.
+band_0 to band_5 each change colour to their own colour, starting at 0 s and taking 6 s, going back and forth forever.
+nightfall fades to 100%, starting at 0 s and taking 6 s, going back and forth forever.
+nightfall.star_0.spark to nightfall.star_19.spark each fade to 30%, starting at 0 s and taking between 0.5 s and 1.5 s, going back and forth forever.
+sun.body moves to (0, 185), starting at 0 s and taking 6 s, going back and forth forever.
+sun.body.eye_0 to sun.body.eye_1 scale to (1, 0.15), starting at 0 s and taking 6 s, going back and forth forever.
+sun.body.brow_0 to sun.body.brow_1 each move to their own position, starting at 0 s and taking 6 s, going back and forth forever.
+sun.body.brow_0 to sun.body.brow_1 each turn to between -10 degrees and 10 degrees, starting at 0 s and taking 6 s, going back and forth forever.
+sun.body.mouth scales to (0.7, 0.7), starting at 0 s and taking 6 s, going back and forth forever.
+ridge_0 to ridge_3 each change colour to their own colour, starting at 0 s and taking 6 s, going back and forth forever.
+flock moves to (930, 0), starting at 0 s and taking 6 s, repeating forever.
+flock.lead.wing_0 to flock.lead.wing_1 each turn to between -40 degrees and 40 degrees, starting at 0 s and taking 0.25 s, going back and forth forever.
+flock.left.wing_0 to flock.left.wing_1 turn to 0 degrees, starting at 0 s and taking 0.25 s, going back and forth forever.
+flock.last.wing_0 to flock.last.wing_1 each turn to between -40 degrees and 40 degrees, starting at 0 s and taking 0.25 s, going back and forth forever.

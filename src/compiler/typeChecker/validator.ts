@@ -6,6 +6,7 @@ import {
   LANGUAGE_CONTRACT,
   LIST_ELEMENT_NOUN_PLURAL,
   listTooLargeCode,
+  MOTION_VALUES,
   PROP_TYPES,
   REQUIRED_PROPS,
 } from "../languageContract";
@@ -27,6 +28,7 @@ import { contractStringDefault } from "./resolvers";
 // `clock.ts`'s re-export of the same function) share one implementation
 // instead of a second `Math.round(seconds * 120)` drifting out of step.
 import { secondsToTicks } from "../sceneIR";
+import { measureText } from "../textMetrics";
 
 type PropKind = AstValue["kind"];
 type PropContract = PropKind | readonly PropKind[];
@@ -893,6 +895,26 @@ export function collectErrors(ast: AstNode): CompilerError[] {
       }
     }
 
+    if (typeName === "text") {
+      // `maxWidth` needs the content measured, which is only possible when the
+      // font covers every character. Without `maxWidth` nothing is measured.
+      const maxWidthVal = node.props["maxWidth"];
+      const contentVal = node.props["content"];
+      if (maxWidthVal?.kind === "number" && contentVal?.kind === "string") {
+        const measured = measureText(contentVal.value, 1);
+        if ("missing" in measured) {
+          const named = measured.missing
+            .map((ch) => `'${ch}' (U+${(ch.codePointAt(0) as number).toString(16).toUpperCase().padStart(4, "0")})`)
+            .join(", ");
+          errors.push({
+            phase: "TYPE",
+            message: `[TYPE_TEXT_UNMEASURABLE] ${label}: 'maxWidth' needs the text measured, but the font has no glyph for ${named}. Remove 'maxWidth' or the uncovered character${measured.missing.length === 1 ? "" : "s"}.`,
+            ...errPosOf(contentVal),
+          });
+        }
+      }
+    }
+
     if (typeName === "line") {
       const hasPhysicalGroupAncestor = ancestors.some(
         (ancestor) => ancestor.type === "group" && ownsPhysics(ancestor)
@@ -974,6 +996,14 @@ export function collectErrors(ast: AstNode): CompilerError[] {
             : KIND_LABEL[effectiveExpected as PropKind] ?? effectiveExpected;
           errors.push({ phase: "TYPE", message: `${label}: property '${key}' expects ${expStr}, but got ${KIND_LABEL[val.kind] ?? val.kind}.`, ...errPos });
         }
+        continue;
+      }
+
+      // `motion` is read as a word by key name, so its kind always matches;
+      // a word that is not a motion value gets the kind diagnostic's wording,
+      // which lists both.
+      if (val.kind === "motion" && !(MOTION_VALUES as readonly string[]).includes(val.value)) {
+        errors.push({ phase: "TYPE", message: `${label}: property '${key}' expects ${KIND_LABEL.motion}, but got '${val.value}'.`, ...errPos });
         continue;
       }
 

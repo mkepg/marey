@@ -23,3 +23,11 @@ describe("compile (the public entry)", () => {
     expect(Object.keys(compile("banana")).sort()).toEqual(["errors", "ir", "ok"]);
   });
 });
+
+describe("describe (the public entry)", () => {
+  it("returns text for a valid scene", async () => {
+    const { describe: describeScene } = await import("./index");
+    const out = describeScene(`scene { size: (800, 600) circle c { position: (1, 2), radius: 3 } }`);
+    expect(out).toEqual({ text: expect.stringContaining("Circle c is white.") });
+  });
+});

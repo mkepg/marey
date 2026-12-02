@@ -10,8 +10,9 @@ covers both, and what the hashes an export prints can prove.
 
 The commands below need the package installed, as
 [Install and check](/guides/install/) shows. Every option on this page is the
-same in 0.6.0 and in 0.7.0. The one difference between
-the two is inside the Lottie file, which
+same in 0.6.0 and in 0.7.0, except `--set`, `--values` and `--motion`, which
+need `marey-lang` 0.8.0 or later. The one difference between
+0.6.0 and 0.7.0 is inside the Lottie file, which
 [the Lottie guide](/guides/lottie/) describes.
 
 ## Install the export browser
@@ -59,6 +60,15 @@ sharp after a video player or a site scales it.
 | `--fps <n>` | Frames per second. It must divide 120. | `30` |
 | `--duration <s>` | How many seconds to export, in place of the scene's `duration`. | the scene's `duration` |
 | `--out <path>` | Where to write: a file, or for `png` a directory. Missing directories are made. | the table above |
+| `--set <name=value>` | Give a top-level `let` that holds a string or a colour a new value. Repeatable. | the source's own |
+| `--values <file.json>` | The same, from a JSON object of names to strings. | none |
+| `--motion <full\|reduced>` | Export the scene as written, or its reduced-motion variant. | `full` |
+
+`--set`, `--values` and `--motion` make a variant of the scene, such as one in
+another language, or one with less movement, and every format honours them.
+They are the same options `marey check` and `marey describe` take, and
+[Variants](/guides/variants/) covers them. A later `--set` or `--values` wins
+for a name.
 
 The simulation runs 120 ticks a second, and `--fps` must divide 120 so that
 every frame lands on a tick: 24, 30 and 60 do, 25 does not. An export has
@@ -109,9 +119,15 @@ The two hashes answer different questions.
   every object's position, rotation, scale, alpha and colour, physics bodies
   included. The same hash means the same motion.
 
-The `frames` hash depends on the scene, `--fps` and `--duration`, and not on
-the format. The two seconds of the Lighthouse above give `frames 4f865ba0` as
-WebM, and the same as Lottie and as MP4:
+The `frames` hash depends on the scene, `--fps`, `--duration`, `--motion`,
+any colour values and any string value an `if` compares, since a comparison
+can move an object, and not on the format. A different wording of a `text`
+does not change it, because the hash covers positions, rotations, scales,
+alpha and colours, not what a text says, so one scene exported in two languages
+has two different `sha256` values and one `frames` hash.
+
+The two seconds of the Lighthouse above give `frames 4f865ba0` as WebM, and
+the same as Lottie and as MP4:
 
 ```text
 wrote l2.json  60 frames @ 30 fps  960x540  167037 B  sha256 267b3ccd41fba37ab5bf5845eb982eb176abf517f72e4a8464bc206e66c72990  frames 4f865ba0

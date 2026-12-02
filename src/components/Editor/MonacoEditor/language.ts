@@ -6,6 +6,7 @@ import {
   EASING_VALUES,
   EDGE_VALUES,
   FIT_VALUES,
+  MOTION_VALUES,
   KIND_LABEL,
   LANGUAGE_CONTRACT,
   NAMED_COLORS,
@@ -268,6 +269,11 @@ export function registerLanguage(monaco: typeof import("monaco-editor")): void {
           if (expectedTypes.includes("easing")) {
             for (const e of EASING_VALUES) {
               suggestions.push({ label: e, kind: monaco.languages.CompletionItemKind.Keyword, insertText: needsLeadingSpace ? ` ${e}` : e, detail: "easing", range });
+            }
+          }
+          if (expectedTypes.includes("motion")) {
+            for (const m of MOTION_VALUES) {
+              suggestions.push({ label: m, kind: monaco.languages.CompletionItemKind.Keyword, insertText: needsLeadingSpace ? ` ${m}` : m, detail: "motion", range });
             }
           }
           if (expectedTypes.includes("animProperty")) {

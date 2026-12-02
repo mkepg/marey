@@ -1,0 +1,23 @@
+// Export-matrix fixture for `--set`. `accent` is the settable colour: the box
+// is painted with it from frame 0, and the dot's colour animates towards it,
+// so the sampled frames (which hash animated colours) change with it too.
+let accent = #38bdf8
+
+scene {
+  size: (200, 150)
+  background: #101820
+  duration: 1
+
+  rectangle box {
+    position: (60, 75)
+    size: (60, 60)
+    color: accent
+  }
+
+  circle dot {
+    position: (150, 75)
+    radius: 20
+    color: #303030
+    animate { property: color, to: accent, duration: 0.5, easing: linear }
+  }
+}

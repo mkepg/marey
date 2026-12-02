@@ -21,7 +21,9 @@ The URL pins `marey-lang@0.7.0`. A pinned URL keeps serving the same file,
 so a later release cannot change your page under you. To move to a newer
 version, change the number: `npm view marey-lang version` prints the newest.
 The player first shipped in 0.6.0; the attributes, events and methods below
-are the same in 0.6.0 and 0.7.0.
+are the same in 0.6.0 and 0.7.0, except the `motion` attribute and the
+canvas's accessible name and description, which need `marey-lang` 0.8.0 or
+later.
 
 In a project with a bundler, install the package:
 
@@ -69,7 +71,7 @@ or the source written inside it in a `<script type="text/marey">`:
 
 ## Attributes
 
-Three attributes say how it plays. Each is also a property of the same name
+Four attributes say how it plays. Each is also a property of the same name
 that reads and sets it (`player.loop = true`), and so is `src`.
 
 | Attribute | Effect |
@@ -77,6 +79,7 @@ that reads and sets it (`player.loop = true`), and so is `src`.
 | `autoplay` | Start playing once the scene is ready, unless the reader's system asks for reduced motion. |
 | `loop` | When a scene with a `duration` reaches its end, start again from the beginning. A scene with no `duration` never ends, so it has nothing to loop. |
 | `controls` | Show the control bar: play and pause, a seek bar, the time, and an "Open in playground" link when the source is short enough to share. |
+| `motion` | Which variant of the scene plays: `auto`, `full` or `reduced`. The default is `auto`. See the next section. |
 
 There is no `muted`, `poster` or other `<video>` attribute: a scene has no
 sound, and the poster is the scene's own frame (next section).
@@ -89,7 +92,51 @@ player without `autoplay` shows until someone presses play.
 
 When the reader's system asks for less motion (`prefers-reduced-motion:
 reduce`), `autoplay` is ignored, and the poster frame stays until the reader
-presses play. The preference is read each time a scene loads.
+presses play. The preference is read each time a scene loads. This holds in
+every `motion` mode.
+
+The `motion` attribute chooses which variant of the scene plays:
+
+| `motion` | The scene that plays |
+|---|---|
+| `auto` (the default) | `reduced` while the reader's system asks for less motion, and `full` otherwise. |
+| `full` | The scene as written. |
+| `reduced` | The reduced-motion variant: every timing kept, with the travel taken out of each decorative `position`, `rotation` and `scale` animation. [The language reference](/reference/language/#motion-and-the-reduced-motion-variant) has the rules. |
+
+The values are matched exactly, so `Reduced` is not `reduced`: any other value,
+and no attribute, behaves as `auto`. Changing the attribute, or the reader's
+system setting while the page is open, compiles the scene again and draws the
+other variant at the same moment, playing if it was playing and paused if it
+was paused. A scene whose animations carry `motion: essential` keeps those in
+the reduced variant.
+
+So on a page with `autoplay` and the default `motion`, a reader who asks for
+less motion gets a poster frame of the reduced scene and plays the reduced
+scene, and every other reader the scene as written. This site's own players do
+the same.
+
+## Name and description
+
+The player gives its canvas `role="img"`. Its accessible name is the first two
+sentences of the scene's generated description (`marey describe`, which
+[Variants](/guides/variants/) covers), and its full description is attached
+with `aria-describedby` to a visually hidden paragraph inside the player.
+The description is of the variant that is playing, so a reduced scene is
+described as what is seen.
+
+To name the scene yourself, put an `aria-label` on the element:
+
+```html
+<marey-player src="lighthouse.marey" aria-label="A lighthouse beam sweeping a dusk sky"></marey-player>
+```
+
+The element's `aria-label` replaces the generated name on the canvas, and a
+change to it is picked up; the generated description stays attached. An empty
+`aria-label` counts as none. No other labelling attribute is passed on:
+`aria-labelledby` and `aria-describedby` on the element do nothing for the
+canvas, because an id can only be looked up inside the tree that holds it, and
+the canvas is inside the player's shadow root, where the page's ids are not
+visible. Use `aria-label`, or put the words beside the player in the page.
 
 ## Events
 

@@ -73,6 +73,17 @@ describe("checkOne", () => {
     expect(checkOne("x.marey", `scene { size: (8, 6) }`, plain).ok).toBe(true);
   });
 
+  it("applies --set values and renders a VALUE error with its position", () => {
+    const src = `let title = "Hi"
+let n = 3
+scene { size: (8, 6) text t { content: title, position: (1, 1) } }`;
+    expect(checkOne("x.marey", src, parseArgs(["--set", "title=Salut", "x.marey"])).ok).toBe(true);
+    const bad = checkOne("x.marey", src, parseArgs(["--set", "n=4", "--set", "gone=x", "x.marey"]));
+    expect(bad.ok).toBe(false);
+    expect(bad.lines.some((l) => l.startsWith("x.marey:2:1: [VALUE_NOT_SETTABLE]"))).toBe(true);
+    expect(bad.lines.some((l) => l.startsWith("x.marey: [VALUE_UNKNOWN]"))).toBe(true);
+  });
+
   it("fails an invalid scene and names the diagnostic", () => {
     const out = checkOne("x.marey", `scene { size: (8, 6) circle c { position: (1,2), radius: -3 } }`, plain);
     expect(out.ok).toBe(false);
@@ -147,7 +158,9 @@ describe("--reporter", () => {
 
   it("rejects an unknown reporter", () => {
     expect(parseArgs(["--reporter", "xml", "a.marey"]).error).toBe(
-      "Unrecognized reporter 'xml'. Usage: marey check  [--export-ready] [--fps <n>] [--reporter <text|github>] <file...>"
+      "Unrecognized reporter 'xml'. Usage: marey check  [--export-ready] [--fps <n>] [--reporter <text|github>]\n" +
+      "             [--set <name=value>]... [--values <file.json>] [--motion <full|reduced>]\n" +
+      "             <file...>"
     );
   });
 

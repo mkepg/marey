@@ -9,6 +9,7 @@ import {
   EDGE_VALUES,
   FIT_VALUES,
   LANGUAGE_CONTRACT,
+  MOTION_VALUES,
 } from "../../src/compiler/languageContract";
 import { loadGallery } from "./gallery";
 import { parseFrontMatter } from "./frontMatter";
@@ -108,8 +109,8 @@ describe("lesson vocabulary in the repository", () => {
   it("lists the course's fourteen lessons in order, each with the vocabulary it introduces", () => {
     expect(config.learn).toEqual([
       { slug: "first-scene", vocabulary: ["scene", "size", "background", "duration", "circle", "rectangle", "position", "radius", "color", "animate", "property", "to"] },
-      { slug: "shapes", vocabulary: ["polygon", "line", "text", "points", "thickness", "content", "fontSize", "alpha", "rotation", "origin", "layer", "fit", "contain", "cover", "fill", "none"] },
-      { slug: "animate", vocabulary: ["easing", "linear", "easeIn", "easeOut", "easeInOut", "spring", "from", "scale"] },
+      { slug: "shapes", vocabulary: ["polygon", "line", "text", "points", "thickness", "content", "fontSize", "maxWidth", "alpha", "rotation", "origin", "layer", "fit", "contain", "cover", "fill", "none"] },
+      { slug: "animate", vocabulary: ["easing", "linear", "easeIn", "easeOut", "easeInOut", "spring", "from", "scale", "motion", "essential", "decorative"] },
       { slug: "timing", vocabulary: ["loop", "yoyo", "delay", "true", "false"] },
       { slug: "groups", vocabulary: ["group"] },
       { slug: "sequence", vocabulary: ["sequence", "parallel"] },
@@ -133,6 +134,7 @@ describe("lesson vocabulary in the repository", () => {
       ...EASING_VALUES,
       ...DURATION_VALUES,
       ...EDGE_VALUES,
+      ...MOTION_VALUES,
       ...Object.values(LANGUAGE_CONTRACT).flatMap((kind) => Object.keys(kind.properties)),
     ]);
     const seen = new Map<string, string>();

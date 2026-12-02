@@ -1,0 +1,17 @@
+The scene is 800 by 600 pixels with a #2b2d5c background and lasts 5 seconds.
+Group sun holds 2 objects.
+Group back holds 1 object.
+Group middle holds 1 object.
+Group front holds 1 object.
+Text name reads "marey" and is #f5e6d3.
+sun moves to (400, 236), starting at 0 s and taking 1.1 s.
+sun scales to (1, 1), starting at 0 s and taking 1.1 s.
+sun fades to 100%, starting at 0 s and taking 0.6 s.
+back.ridge moves to (400, 346), starting at 0.9 s and taking 0.8 s.
+back.ridge fades to 100%, starting at 0.9 s and taking 0.5 s.
+middle.ridge moves to (400, 346), starting at 1.2 s and taking 0.8 s.
+middle.ridge fades to 100%, starting at 1.2 s and taking 0.5 s.
+front.ridge moves to (400, 346), starting at 1.5 s and taking 0.8 s.
+front.ridge fades to 100%, starting at 1.5 s and taking 0.5 s.
+name moves to (400, 450), starting at 2.2 s and taking 0.9 s.
+name fades to 100%, starting at 2.2 s and taking 0.9 s.

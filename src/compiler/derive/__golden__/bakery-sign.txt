@@ -1,0 +1,18 @@
+The scene is 960 by 540 pixels with a #2b1b14 background and lasts 8 seconds.
+Rectangle bracket is #6b4226.
+Rectangle counter is #6b4226.
+Rectangle counterTop is #8a5a34.
+Line chainL is #9a8f86.
+Line chainR is #9a8f86.
+Rectangle frame is #6b4226.
+Rectangle face is #f1dfb8.
+Text headline reads "Fresh bread each day" and is #3b2314.
+Text opening reads "Open from 6 to 18" and is #6b4226.
+3 groups, loaf_0 to loaf_2.
+chainL moves from (180, -376) to (180, 44), starting at 0 s and taking 1.2 s.
+chainR moves from (780, -376) to (780, 44), starting at 0 s and taking 1.2 s.
+frame moves from (480, -176) to (480, 244), starting at 0 s and taking 1.2 s.
+face moves from (480, -176) to (480, 244), starting at 0 s and taking 1.2 s.
+headline moves from (480, -208) to (480, 212), starting at 0 s and taking 1.2 s.
+opening moves from (480, -140) to (480, 280), starting at 0 s and taking 1.2 s.
+loaf_0.steam to loaf_2.steam each fade to 55%, starting between 0 s and 1 s and taking 1.5 s, going back and forth forever.

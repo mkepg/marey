@@ -1,0 +1,11 @@
+The scene is 960 by 540 pixels with a #14182b background and lasts 3 seconds.
+Text title reads "easing: spring" and is #f3ead7.
+Text caption reads "bounce sets how far each card swings past its size" and is #aeb6d6.
+5 rectangles, card_0 to card_4, are in different colours.
+5 texts, tag_0 to tag_4, read "0", "0.2", "0.4", "0.6" and "0.9", and are in different colours.
+title moves from (480, 40) to (480, 92), starting at 0 s and taking 0.9 s.
+title fades from 0% to 100%, starting at 0 s and taking 0.3 s.
+caption fades from 0% to 100%, starting at 0.3 s and taking 0.4 s.
+card_0 to card_4 each scale from (0.2, 0.2) to (1, 1), starting between 0.5 s and 1.1 s and taking 1.2 s.
+card_0 to card_4 each fade from 0% to 100%, starting between 0.5 s and 1.1 s and taking 0.2 s.
+tag_0 to tag_4 each fade from 0% to 100%, starting between 0.7 s and 1.3 s and taking 0.3 s.

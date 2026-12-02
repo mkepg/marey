@@ -1,0 +1,62 @@
+The scene is 960 by 540 pixels with a #030713 background and lasts 12 seconds.
+9 rectangles, sky_0 to sky_8, are in different colours.
+28 circles, star_0 to star_27, are all #eef2ff.
+Line meteor is white.
+8 circles, airglow_0 to airglow_7, are all #3dffb0.
+Group farCurtain holds 32 objects.
+Group highCurtain holds 32 objects.
+Group lowCurtain holds 32 objects.
+Group sideCurtain holds 32 objects.
+Polygon farRange is #0c1828.
+Line farRidge is #3dffb0.
+Group capA holds 1 object.
+Group capB holds 1 object.
+Group capC holds 1 object.
+Group capD holds 1 object.
+Polygon nearRange is #060c17.
+Group capE holds 1 object.
+Group capF holds 1 object.
+Group capG holds 1 object.
+Polygon snowfield is #13233a.
+Line snowRim is #6fd8b8.
+Group cabin holds 21 objects.
+8 groups, pine_0 to pine_7.
+star_0 to star_27 each fade to 15%, starting at 0 s and taking between 1 s and 3 s, going back and forth forever.
+airglow_0 to airglow_7 change colour to #a77bff, starting at 0 s and taking 6 s, going back and forth forever.
+farCurtain moves to (680, 146), starting at 0 s and taking 6 s, going back and forth forever.
+farCurtain scales to (1.06, 1.2), starting at 0 s and taking 2 s, going back and forth forever.
+farCurtain.sheet.ribbon_0 to farCurtain.sheet.ribbon_5 each change colour to their own colour, starting at 0 s and taking 3 s, going back and forth forever.
+farCurtain.sheet.hem changes colour to #e07bd8, starting at 0 s and taking 3 s, going back and forth forever.
+farCurtain.sheet.ray_0 to farCurtain.sheet.ray_23 each fade to 2%, starting at 0 s and taking between 0.75 s and 2 s, going back and forth forever.
+highCurtain moves to (340, 190), starting at 0 s and taking 3 s, going back and forth forever.
+highCurtain scales to (1.08, 1.22), starting at 0 s and taking 1.5 s, going back and forth forever.
+highCurtain turns to 3 degrees, starting at 0 s and taking 6 s, going back and forth forever.
+highCurtain.sheet.ribbon_0 to highCurtain.sheet.ribbon_5 each change colour to their own colour, starting at 0 s and taking 6 s, going back and forth forever.
+highCurtain.sheet.hem changes colour to #a77bff, starting at 0 s and taking 6 s, going back and forth forever.
+highCurtain.sheet.ray_0 to highCurtain.sheet.ray_23 each fade to 2%, starting at 0 s and taking between 0.75 s and 2 s, going back and forth forever.
+lowCurtain moves to (610, 270), starting at 0 s and taking 2 s, going back and forth forever.
+lowCurtain scales to (0.94, 1.18), starting at 0 s and taking 3 s, going back and forth forever.
+lowCurtain turns to -2 degrees, starting at 0 s and taking 6 s, going back and forth forever.
+lowCurtain.sheet.ribbon_0 to lowCurtain.sheet.ribbon_5 each change colour to their own colour, starting at 0 s and taking 6 s, going back and forth forever.
+lowCurtain.sheet.hem changes colour to #3dffb0, starting at 0 s and taking 6 s, going back and forth forever.
+lowCurtain.sheet.ray_0 to lowCurtain.sheet.ray_23 each fade to 2%, starting at 0 s and taking between 0.75 s and 2 s, going back and forth forever.
+sideCurtain moves to (150, 246), starting at 0 s and taking 1.5 s, going back and forth forever.
+sideCurtain scales to (1.1, 1.15), starting at 0 s and taking 6 s, going back and forth forever.
+sideCurtain.sheet.ribbon_0 to sideCurtain.sheet.ribbon_5 each change colour to their own colour, starting at 0 s and taking 3 s, going back and forth forever.
+sideCurtain.sheet.hem changes colour to #2fd8d0, starting at 0 s and taking 3 s, going back and forth forever.
+sideCurtain.sheet.ray_0 to sideCurtain.sheet.ray_23 each fade to 2%, starting at 0 s and taking between 0.75 s and 2 s, going back and forth forever.
+farRidge changes colour to #a77bff, starting at 0 s and taking 6 s, going back and forth forever.
+capA.snow changes colour to #d8cff4, starting at 0 s and taking 6 s, going back and forth forever.
+capB.snow changes colour to #d8cff4, starting at 0 s and taking 6 s, going back and forth forever.
+capC.snow changes colour to #d8cff4, starting at 0 s and taking 6 s, going back and forth forever.
+capD.snow changes colour to #d8cff4, starting at 0 s and taking 6 s, going back and forth forever.
+capE.snow changes colour to #d8cff4, starting at 0 s and taking 6 s, going back and forth forever.
+capF.snow changes colour to #d8cff4, starting at 0 s and taking 6 s, going back and forth forever.
+capG.snow changes colour to #d8cff4, starting at 0 s and taking 6 s, going back and forth forever.
+snowfield changes colour to #1d2040, starting at 0 s and taking 6 s, going back and forth forever.
+snowRim changes colour to #9a86e6, starting at 0 s and taking 6 s, going back and forth forever.
+cabin.smoke_0 to cabin.smoke_2 each move to their own position, starting at 0 s and taking between 2 s and 4 s, repeating forever.
+cabin.smoke_0 to cabin.smoke_2 each fade to 22%, starting at 0 s and taking between 1 s and 2 s, going back and forth forever.
+meteor fades to 90%, starting at 7 s and taking 0.1 s.
+meteor moves to (820, 118), starting at 7.1 s and taking 0.6 s.
+meteor fades to 0%, starting at 7.1 s and taking 0.6 s.

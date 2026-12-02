@@ -1,8 +1,29 @@
 import { lex } from "./lexer";
 import { parse } from "./parser";
 import { typeCheck } from "./typeChecker";
+import { reduceMotion } from "./derive/reduceMotion";
 import type { IRSceneNode } from "./sceneIR";
 import type { AstNode, CompilerError, ObjectNode, Token } from "./types";
+
+/** The motion modes a compile can be asked for; `full` is the default. */
+export const MOTION_MODES = ["full", "reduced"] as const;
+export type MotionMode = (typeof MOTION_MODES)[number];
+
+export interface CompileOptions {
+  /**
+   * String and colour values for top-level `let`s, by name. Each replaces
+   * that `let`'s initializer before anything reads it. Only a `let` whose
+   * initializer is one string literal, one hex colour or one named colour can
+   * be set; see the language reference, "Values from outside".
+   */
+  readonly values?: Readonly<Record<string, string>>;
+  /**
+   * `"reduced"` compiles the reduced-motion variant (`reduceMotion`): every
+   * timing as written, with the travel removed from decorative position,
+   * rotation and scale animations. Omitted or `"full"`, the scene as written.
+   */
+  readonly motion?: MotionMode;
+}
 
 export interface CompileOutcome {
   readonly ok: boolean;
@@ -79,7 +100,7 @@ function getAstSymbols(ast: AstNode): string[] {
  * function returns, not a step toward baking any one consumer's log shape in
  * here.
  */
-export function compileSource(source: string): CompileOutcome {
+export function compileSource(source: string, options: CompileOptions = {}): CompileOutcome {
   // Hoisted out of the `try` so the catch block below can still report how
   // many tokens `lex()` produced when a *later* stage is what throws — e.g.
   // the parser's 50-error abort (`parser/state.ts:112-115`,`:137-139`), which
@@ -91,7 +112,7 @@ export function compileSource(source: string): CompileOutcome {
   let tokens: Token[] = [];
   try {
     tokens = lex(source);
-    const { ast, errors: parseErrors, env } = parse(tokens);
+    const { ast, errors: parseErrors, env } = parse(tokens, options.values);
 
     const symbols = new Set<string>();
     if (env) for (const k of Object.keys(env)) symbols.add(k);
@@ -104,7 +125,8 @@ export function compileSource(source: string): CompileOutcome {
     }
 
     for (const s of getAstSymbols(ast)) symbols.add(s);
-    const { errors, ir } = typeCheck(ast);
+    const { errors, ir: written } = typeCheck(ast);
+    const ir = written !== null && options.motion === "reduced" ? reduceMotion(written) : written;
 
     return {
       ok: errors.length === 0 && ir !== null,

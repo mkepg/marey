@@ -1,0 +1,15 @@
+The scene is 800 by 600 pixels with a #1a1b41 background and lasts 7 seconds.
+2 rectangles, wall_0 to wall_1, are all #4a3560.
+8 circles, ball_0 to ball_7, are in different colours.
+8 rectangles, crate_0 to crate_7, are in different colours.
+7 polygons, wedge_0 to wedge_6, are in different colours.
+3 rectangles, plank_0 to plank_2, are in different colours.
+ball_0 to ball_7 each fade to 100%, starting between 0 s and 2.8 s and taking 0.01 s.
+crate_0 to crate_7 each fade to 100%, starting between 0 s and 2.8 s and taking 0.01 s.
+wedge_0 to wedge_6 each fade to 100%, starting between 0 s and 2.8 s and taking 0.01 s.
+plank_0 to plank_2 each fade to 100%, starting between 0 s and 2.8 s and taking 0.01 s.
+wall_0 to wall_1 take part in the physics simulation, for 0.05 s.
+ball_0 to ball_7 each fall under gravity, starting between 0.01 s and 2.81 s, for between 4.2 s and 7 s.
+crate_0 to crate_7 each fall under gravity, starting between 0.01 s and 2.81 s, for between 4.2 s and 7 s.
+wedge_0 to wedge_6 each fall under gravity, starting between 0.01 s and 2.81 s, for between 4.2 s and 7 s.
+plank_0 to plank_2 each fall under gravity, starting between 0.01 s and 2.81 s, for between 4.2 s and 7 s.

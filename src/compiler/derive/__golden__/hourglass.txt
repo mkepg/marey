@@ -1,0 +1,116 @@
+The scene is 960 by 540 pixels with a #120c09 background and lasts 12 seconds.
+8 rectangles, wall_0 to wall_7, are in different colours.
+6 rectangles, seam_0 to seam_5, are all black.
+Rectangle rail is black.
+Rectangle shelf is #2e1a10.
+Rectangle shelfLip is #4a2c19.
+9 rectangles, spineUp_0 to spineUp_8, are in different colours.
+9 rectangles, spineBand_0 to spineBand_8, are all #b58b45.
+Polygon leaning is #33251a.
+Group roomGlow holds 13 objects.
+Rectangle desk is #3a2114.
+Rectangle deskTop is #6e4126.
+Rectangle deskEdge is #94603a.
+4 lines, woodGrain_0 to woodGrain_3, are all #24130b.
+Group deskGlow holds 13 objects.
+3 rectangles, book_0 to book_2, are in different colours.
+3 rectangles, pages_0 to pages_2, are all #e6dcc2.
+3 rectangles, band_0 to band_2, are all #b58b45.
+3 rectangles, band2_0 to band2_2, are all #b58b45.
+Polygon inkwell is #1c2b33.
+Rectangle inkNeck is #26394a.
+Line inkShine is white.
+Line quill is #d9cfb8.
+Polygon feather is #e8dfca.
+Circle dish is #b58b45.
+Circle dishTop is #d0a95c.
+Rectangle candle is #efe3c6.
+Rectangle candleS is #d4c4a0.
+Circle drip is #f8efd8.
+Rectangle drip2 is #f8efd8.
+Rectangle wick is #2a1a10.
+Group flameGlow holds 13 objects.
+Group flicker holds 2 objects.
+Circle shadow is black.
+76 polygons, wall_0_0_0 to wall_18_1_1, are all #dcecff.
+2 rectangles, cap_0 to cap_1, are all #8a552c.
+Group underlay holds 14 objects.
+Group topSand holds 14 objects.
+150 circles, grain_0_0 to grain_12_10, are in different colours.
+Group lift holds 121 objects.
+Group shine holds 6 objects.
+roomGlow.pulse fades to 70%, starting at 0 s and taking 3 s, going back and forth forever.
+deskGlow.pulse fades to 70%, starting at 0 s and taking 3 s, going back and forth forever.
+flameGlow.pulse fades to 70%, starting at 0 s and taking 0.75 s, going back and forth forever.
+flicker scales to (0.88, 1.14), starting at 0 s and taking 0.25 s, going back and forth forever.
+flicker turns to 4 degrees, starting at 0 s and taking 0.75 s, going back and forth forever.
+shadow fades to 55%, starting at 0 s and taking 4.2 s.
+wall_0_0_0 to wall_18_1_1 each move to their own position, starting at 0 s and taking 0.05 s, going back and forth forever.
+underlay fades to 0%, starting at 0 s and taking 3.6 s.
+topSand fades to 0%, starting at 0 s and taking 5.79 s.
+lift moves to (480, 262), starting at 0 s and taking 4.2 s.
+lift.turn turns to 0 degrees, starting at 0 s and taking 4.45 s.
+lift.turn.heapShape_0 to lift.turn.heapShape_1 each fade to 0%, starting at 0 s and taking between 4.19 s and 10.19 s.
+lift.turn.packed_0 to lift.turn.packed_1 each fade to 0%, starting at 0 s and taking between 4.85 s and 10.85 s.
+shine fades to 100%, starting at 0 s and taking 4.2 s.
+underlay fades to 100%, starting at 3.6 s and taking 0.4 s.
+underlay fades to 100%, starting at 4 s and taking 0.19 s.
+grain_0_0 to grain_12_10 fade to 0%, starting at 4 s and taking 0.2 s.
+underlay fades to 0%, starting at 4.19 s and taking 0.01 s.
+lift.turn.heapShape_0 to lift.turn.heapShape_1 each fade to 100%, starting between 4.19 s and 10.19 s and taking 0.01 s.
+shadow fades to 15%, starting at 4.2 s and taking 0.3 s.
+underlay fades to 0%, starting at 4.2 s and taking 5.4 s.
+grain_0_0 to grain_12_10 each move to their own position, starting at 4.2 s and taking 1.6 s.
+grain_0_0 to grain_12_10 turn to 0 degrees, starting at 4.2 s and taking 1.6 s.
+lift moves to (480, 222), starting at 4.2 s and taking 0.3 s.
+lift.turn.heapShape_0 to lift.turn.heapShape_1 each fade to 100%, starting between 4.2 s and 10.2 s and taking 0.66 s.
+shine fades to 0%, starting at 4.2 s and taking 0.25 s.
+lift.turn turns to 180 degrees, starting at 4.45 s and taking 1 s.
+shine fades to 0%, starting at 4.45 s and taking 1 s.
+shadow fades to 15%, starting at 4.5 s and taking 0.95 s.
+lift moves to (480, 222), starting at 4.5 s and taking 0.95 s.
+lift.turn.packed_0 to lift.turn.packed_1 each fade to 100%, starting between 4.85 s and 10.85 s and taking 0.01 s.
+lift.turn.heapShape_0 to lift.turn.heapShape_1 each fade to 0%, starting between 4.86 s and 10.86 s and taking 0.1 s.
+lift.turn.packed_0 to lift.turn.packed_1 each scale to (1, 1), starting between 4.86 s and 10.86 s and taking 0.4 s.
+lift.turn.packed_0 to lift.turn.packed_1 each move to their own position, starting between 4.86 s and 10.86 s and taking 0.4 s.
+lift.turn.packed_0 to lift.turn.packed_1 each fade to 100%, starting between 5.26 s and 11.26 s and taking between 0.51 s and 0.53 s.
+shadow fades to 55%, starting at 5.45 s and taking 0.3 s.
+lift moves to (480, 262), starting at 5.45 s and taking 0.3 s.
+lift.turn turns to 180 degrees, starting at 5.45 s and taking 5 s.
+shine fades to 100%, starting at 5.45 s and taking 0.3 s.
+shadow fades to 55%, starting at 5.75 s and taking 4.45 s.
+lift moves to (480, 262), starting at 5.75 s and taking 4.45 s.
+shine fades to 100%, starting at 5.75 s and taking 4.45 s.
+topSand fades to 100%, starting at 5.79 s and taking 0.01 s.
+lift.turn.packed_0 to lift.turn.packed_1 each fade to 0%, starting between 5.79 s and 11.77 s and taking 0.01 s.
+topSand fades to 100%, starting at 5.8 s and taking 0.1 s.
+grain_0_0 to grain_12_10 fade to 100%, starting at 5.8 s and taking 0.1 s.
+grain_0_0 to grain_12_10 each move to their own position, starting at 5.8 s and taking 0.2 s.
+topSand fades to 0%, starting at 5.9 s and taking 0.1 s.
+topSand fades to 0%, starting at 6 s and taking 5.77 s.
+underlay fades to 100%, starting at 9.6 s and taking 0.4 s.
+underlay fades to 100%, starting at 10 s and taking 0.19 s.
+grain_0_0 to grain_12_10 fade to 0%, starting at 10 s and taking 0.2 s.
+underlay fades to 0%, starting at 10.19 s and taking 0.01 s.
+shadow fades to 15%, starting at 10.2 s and taking 0.3 s.
+grain_0_0 to grain_12_10 each move to their own position, starting at 10.2 s and taking 1.58 s.
+grain_0_0 to grain_12_10 turn to 0 degrees, starting at 10.2 s and taking 1.58 s.
+lift moves to (480, 222), starting at 10.2 s and taking 0.3 s.
+shine fades to 0%, starting at 10.2 s and taking 0.25 s.
+lift.turn turns to 0 degrees, starting at 10.45 s and taking 1 s.
+shine fades to 0%, starting at 10.45 s and taking 1 s.
+shadow fades to 15%, starting at 10.5 s and taking 0.95 s.
+lift moves to (480, 222), starting at 10.5 s and taking 0.95 s.
+shadow fades to 55%, starting at 11.45 s and taking 0.3 s.
+lift moves to (480, 262), starting at 11.45 s and taking 0.3 s.
+shine fades to 100%, starting at 11.45 s and taking 0.3 s.
+topSand fades to 100%, starting at 11.77 s and taking 0.01 s.
+topSand fades to 100%, starting at 11.78 s and taking 0.1 s.
+grain_0_0 to grain_12_10 fade to 100%, starting at 11.78 s and taking 0.1 s.
+grain_0_0 to grain_12_10 each move to their own position, starting at 11.78 s and taking 0.4 s.
+topSand fades to 0%, starting at 11.88 s and taking 0.1 s.
+topSand fades to 0%, starting at 11.98 s and taking 1 s.
+wall_0_0_0 to wall_18_1_1 are fixed in place.
+cap_0 to cap_1 are fixed in place.
+grain_0_0 to grain_12_10 fall under gravity, from 0 s, for 4 s.
+grain_0_0 to grain_12_10 fall under gravity, from 6 s, for 4 s.

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>marey-player: reduced motion and the description</title>
+<!--
+  One 9 s scene whose travel is decorative (a paddle that the reduced variant
+  holds, among falling bodies) under every `motion` setting, a text scene, and
+  two players with an aria-label of their author's. `far` is two screens down,
+  so it holds no canvas until the check scrolls to it. Served from the
+  repository root by player-check.mjs, which flips the emulated preference and
+  reads the accessibility tree.
+-->
+<style>
+  body { margin: 0; padding: 16px; background: #e9e7e2; font: 13px system-ui, sans-serif; color: #222; }
+  .row { display: grid; grid-template-columns: repeat(4, 280px); gap: 16px; }
+  marey-player { display: block; width: 280px; height: 210px; }
+  .gap { height: 2400px; }
+</style>
+</head>
+<body>
+<div class="row">
+  <marey-player id="auto" autoplay controls src="/src/examples/ledges.marey"></marey-player>
+  <marey-player id="full" autoplay motion="full" src="/src/examples/ledges.marey"></marey-player>
+  <marey-player id="reduced" motion="reduced" src="/src/examples/ledges.marey"></marey-player>
+  <marey-player id="unknown" motion="banana" src="/src/examples/ledges.marey"></marey-player>
+  <marey-player id="text" src="/src/examples/bar-chart-reveal.marey"></marey-player>
+  <marey-player id="named" aria-label="A chart our author named" src="/docs/media/bars-reveal.marey"></marey-player>
+  <marey-player id="blank" aria-label="" src="/docs/media/bars-reveal.marey"></marey-player>
+</div>
+<div class="gap"></div>
+<marey-player id="far" src="/src/examples/ledges.marey"></marey-player>
+<script>
+  window.__events = [];
+  for (const el of document.querySelectorAll("marey-player")) {
+    for (const type of ["ready", "error", "ended"]) {
+      el.addEventListener(type, (e) => window.__events.push({ id: el.id, type, detail: e.detail ?? null, t: performance.now() }));
+    }
+  }
+
+  // Every preference listener added or removed from here on, whoever adds it.
+  window.__listeners = { added: 0, removed: 0 };
+  const QUERY = "(prefers-reduced-motion: reduce)";
+  const { addEventListener, removeEventListener } = MediaQueryList.prototype;
+  MediaQueryList.prototype.addEventListener = function (...args) {
+    if (this.media === QUERY && args[0] === "change") window.__listeners.added++;
+    return addEventListener.apply(this, args);
+  };
+  MediaQueryList.prototype.removeEventListener = function (...args) {
+    if (this.media === QUERY && args[0] === "change") window.__listeners.removed++;
+    return removeEventListener.apply(this, args);
+  };
+
+  // Media query lists hear a change in the order they were created: this one
+  // before any player's, and the one the script below adds after them all. Both
+  // run in the task of the change, so nothing plays on between the two readings.
+  const readAuto = () => {
+    const el = document.getElementById("auto");
+    return { currentTime: el.currentTime, paused: el.paused, canvas: el.shadowRoot.querySelector("canvas") !== null };
+  };
+  window.__changes = [];
+  window.__watch = (onChange) => {
+    const list = matchMedia(QUERY);
+    addEventListener.call(list, "change", onChange);
+    return list;
+  };
+  window.__first = window.__watch((e) => window.__changes.push({ matches: e.matches, before: readAuto() }));
+  window.__watchLast = () => {
+    window.__last = window.__watch(() => {
+      window.__changes[window.__changes.length - 1].after = readAuto();
+    });
+  };
+</script>
+<script type="module">
+  import "/dist/player/marey-player.mjs";
+
+  // The player names its canvas at the moment it adopts a mount, so this reads
+  // each new mount before its first frame. One entry per adopted mount.
+  window.__adopted = [];
+  const named = new WeakSet();
+  for (const el of document.querySelectorAll("marey-player")) {
+    new MutationObserver((records) => {
+      for (const r of records) {
+        if (r.target.nodeName !== "CANVAS" || named.has(r.target)) continue;
+        named.add(r.target);
+        window.__adopted.push({ id: el.id, currentTime: el.currentTime, paused: el.paused });
+      }
+    }).observe(el.shadowRoot, { subtree: true, attributes: true, attributeFilter: ["role"] });
+  }
+  window.__watchLast();
+</script>
+</body>
+</html>

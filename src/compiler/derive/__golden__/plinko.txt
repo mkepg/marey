@@ -1,0 +1,54 @@
+The scene is 960 by 540 pixels with a #0d1030 background and lasts 10 seconds.
+10 rectangles, band_0 to band_9, are in different colours.
+10 circles, star_0 to star_9, are all #f3e9d2.
+Polygon wash is #ffe9a8.
+Polygon wash2 is #ffe9a8.
+Polygon backing is #1c2358.
+2 polygons, backing2 to backing3, are in different colours.
+36 circles, peg_0_0 to peg_7_7, are all #e8b44a.
+36 circles, shine_0_0 to shine_7_7, are all #f3e9d2.
+2 rectangles, neck_0 to neck_1, are all #e8b44a.
+2 rectangles, rail_0 to rail_1, are all #e8b44a.
+2 rectangles, wall_0 to wall_1, are all #e8b44a.
+9 texts, score_0 to score_8, read "10", "25", "50", "100", "500", "100", "50", "25" and "10", and are all #f3e9d2.
+8 rectangles, divider_0 to divider_7, are all #f3e9d2.
+8 circles, cap_0 to cap_7, are all #f3e9d2.
+10 rectangles, slat_0 to slat_9, are all #c23b55.
+Rectangle paddle is #ff6b6b.
+16 groups, disc_0 to disc_15.
+2 rectangles, post_0 to post_1, are all #f3e9d2.
+16 rectangles, stripe_0_0 to stripe_7_1, are all #c23b55.
+2 rectangles, sign_0 to sign_1, are all #2a1630.
+2 rectangles, signIn_0 to signIn_1, are all #c23b55.
+20 circles, signBulb_0_0 to signBulb_9_1, are all #ffe9a8.
+6 texts, title_0 to title_5, read "P", "L", "I", "N", "K" and "O", and are all #f3e9d2.
+Text prizeA reads "TOP" and is #f3e9d2.
+Text prizeB reads "PRIZE" and is #f3e9d2.
+Text prizeC reads "500" and is #ffe9a8.
+Rectangle counter is #2a1630.
+2 rectangles, counterSide_0 to counterSide_1, are all #2a1630.
+2 rectangles, sideTop_0 to sideTop_1, are all #e8b44a.
+Rectangle counterTop is #e8b44a.
+8 rectangles, panel_0 to panel_7, are all #331b3a.
+16 circles, lamp_0 to lamp_15, are all #ffe9a8.
+16 rectangles, canvas_0 to canvas_15, are in different colours.
+16 circles, scallop_0 to scallop_15, are in different colours.
+Rectangle pelmet is #e8b44a.
+16 circles, bulb_0 to bulb_15, are all #ffe9a8.
+star_0 to star_9 each fade to 20%, starting at 0 s and taking between 1 s and 2.5 s, going back and forth forever.
+paddle moves to (514, 104), starting at 0 s and taking 1.25 s, going back and forth forever.
+paddle turns to 18 degrees, starting at 0 s and taking 1.25 s, going back and forth forever.
+disc_0 to disc_15 each move to their own position, starting at 0 s and taking between 0.3 s and 3.3 s.
+signBulb_0_0 to signBulb_9_1 each fade to between 25% and 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
+lamp_0 to lamp_15 each fade to between 25% and 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
+bulb_0 to bulb_15 each fade to between 25% and 100%, starting at 0 s and taking 0.5 s, going back and forth forever.
+slat_0 to slat_9 turn to 90 degrees, starting at 7.8 s and taking 1 s, then returning.
+peg_0_0 to peg_7_7 are fixed in place.
+neck_0 to neck_1 are fixed in place.
+rail_0 to rail_1 are fixed in place.
+wall_0 to wall_1 are fixed in place.
+divider_0 to divider_7 are fixed in place.
+slat_0 to slat_9 are fixed in place.
+paddle is fixed in place.
+disc_0 to disc_15 each fall under gravity, starting between 0.3 s and 3.3 s, for between 4.5 s and 7.5 s.
+disc_0 to disc_15 fall under gravity, from 7.8 s, for 2 s.

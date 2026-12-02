@@ -1,0 +1,32 @@
+The scene is 960 by 540 pixels with a #070b16 background and lasts 10 seconds.
+Group depth holds 6 objects.
+336 groups, dot_0_0 to dot_23_13.
+Group splash holds 3 objects.
+Group drop holds 2 objects.
+depth fades to 100%, starting at 0 s and taking 0.15 s.
+splash fades to 100%, starting at 0 s and taking 0.08 s.
+drop fades to 0%, starting at 0 s and taking 9 s.
+dot_0_0 to dot_23_13 each scale to (2.4, 2.4), starting between 0.01 s and 3.49 s and taking 0.15 s.
+dot_0_0 to dot_23_13 each fade to 100%, starting between 0.01 s and 3.49 s and taking 0.15 s.
+splash fades to 0%, starting at 0.08 s and taking 0.9 s.
+splash scales to (2.5, 2.5), starting at 0.08 s and taking 0.9 s.
+depth fades to 50%, starting at 0.15 s and taking 1.85 s.
+dot_0_0 to dot_23_13 each scale to (0.6, 0.6), starting between 0.16 s and 3.64 s and taking 0.75 s.
+dot_0_0 to dot_23_13 each fade to 35%, starting between 0.16 s and 3.64 s and taking 0.75 s.
+splash scales to (1, 1), starting at 0.98 s and taking 0.02 s.
+depth fades to 85%, starting at 2 s and taking 0.15 s.
+dot_0_0 to dot_23_13 each scale to (2, 2), starting between 2.01 s and 5.49 s and taking 0.15 s.
+dot_0_0 to dot_23_13 each fade to 75%, starting between 2.01 s and 5.49 s and taking 0.15 s.
+depth fades to 50%, starting at 2.15 s and taking 1.85 s.
+dot_0_0 to dot_23_13 each scale to (0.6, 0.6), starting between 2.16 s and 5.64 s and taking 0.75 s.
+dot_0_0 to dot_23_13 each fade to 35%, starting between 2.16 s and 5.64 s and taking 0.75 s.
+depth fades to 70%, starting at 4 s and taking 0.15 s.
+dot_0_0 to dot_23_13 each scale to (1.6, 1.6), starting between 4.01 s and 7.49 s and taking 0.15 s.
+dot_0_0 to dot_23_13 each fade to 50%, starting between 4.01 s and 7.49 s and taking 0.15 s.
+depth fades to 50%, starting at 4.15 s and taking 1.85 s.
+dot_0_0 to dot_23_13 each scale to (0.6, 0.6), starting between 4.16 s and 7.64 s and taking 0.75 s.
+dot_0_0 to dot_23_13 each fade to 35%, starting between 4.16 s and 7.64 s and taking 0.75 s.
+drop fades to 100%, starting at 9 s and taking 0.85 s.
+drop scales to (0.8, 0.8), starting at 9 s and taking 0.85 s.
+drop fades to 0%, starting at 9.85 s and taking 0.05 s.
+drop scales to (3, 3), starting at 9.9 s and taking 0.05 s.

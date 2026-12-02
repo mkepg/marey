@@ -402,7 +402,7 @@ describe("origin", () => {
 
 const TO_BLUE = {
   property: "color", to: "#0000ff", from: null, duration: 1, delay: 0, easing: "linear", bounce: 0.25,
-  loop: false, yoyo: false, handoff: false,
+  loop: false, yoyo: false, handoff: false, motion: "decorative",
 } as const;
 
 /** The colour a `Graphics`' first draw instruction recorded (fill or stroke). */

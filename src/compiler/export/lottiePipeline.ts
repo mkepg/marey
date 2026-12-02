@@ -1,3 +1,4 @@
+import type { MotionMode } from "../compileSource";
 import { planLottie, hexToRgb01, type LayerSpec } from "./lottieGeometry";
 import { encodeLottie, type LottieDoc } from "./lottieEncode";
 import type { FrameSnapshot } from "../renderer/frameSampler";
@@ -118,6 +119,10 @@ export interface LottieExportObserver {
 
 export interface RunLottieExportOptions {
   readonly source: string;
+  /** String and colour `let` values set from outside the source. */
+  readonly values?: Readonly<Record<string, string>>;
+  /** `reduced` exports the reduced-motion variant; omitted, the scene as written. */
+  readonly motion?: MotionMode;
   readonly fps: number;
   /** Explicit export bound in seconds. Overrides the scene's own duration. */
   readonly durationSeconds?: number;
@@ -166,6 +171,8 @@ export async function runLottieExport(opts: RunLottieExportOptions): Promise<Lot
   return withRasterExport(
     {
       source: opts.source,
+      values: opts.values,
+      motion: opts.motion,
       fps: opts.fps,
       durationSeconds: opts.durationSeconds,
       // Planning runs after the build and before sampling (ruling T8-R1).

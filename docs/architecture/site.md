@@ -157,7 +157,11 @@ do), and add the id to `gallery` in `site.json` at its place in the order.
 The scene must have a finite `duration` and pass
 `marey check --export-ready`; a `poster` must fall inside the duration; the
 `text` tag must be present exactly when the scene has a `text` object.
-`gallery.test.ts` pins the full order of the 23 entries.
+`gallery.test.ts` pins the full order of the 24 entries.
+A scene's values files, such as `bakery-sign.fr.json` and `bakery-sign.de.json`
+beside `bakery-sign.marey`, are not read by the generator: the entry's page
+shows the scene as written, and the variants guide shows the commands that
+apply the files.
 
 `site.json` and the content directories must agree both ways: a listed page
 without its file and a file that is not listed are both build errors.

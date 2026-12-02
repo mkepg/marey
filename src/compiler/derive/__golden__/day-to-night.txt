@@ -1,0 +1,76 @@
+The scene is 960 by 540 pixels with a #2f6fb6 background and lasts 12 seconds.
+9 rectangles, sky1 to sky9, are in different colours.
+Group stars holds 17 objects.
+Group sky holds 11 objects.
+Group cloudA holds 2 objects.
+Group cloudB holds 2 objects.
+Polygon farCity is #8196b0.
+Polygon cityBack is #5e6f88.
+23 rectangles, win1 to win23, are all #2a3248.
+Polygon cityFront is #404d64.
+Rectangle river is #4a78a8.
+5 lines, ripple1 to ripple5, are all white.
+Rectangle quay is #6f7889.
+Group shine holds 7 objects.
+sky1 to sky9 each change colour to their own colour, starting at 0 s and taking 3 s.
+stars fades to 0%, starting at 0 s and taking 3.2 s.
+stars.star2, stars.star4, stars.star6, stars.star9 and stars.star10, stars.star12 and stars.star13, stars.star15 and stars.star17 each fade to 20%, starting at 0 s and taking between 1 s and 3 s, going back and forth forever.
+sky turns to 360 degrees, starting at 0 s and taking 12 s, repeating forever.
+sky.sun.sunDisc changes colour to #ff7f3f, starting at 0 s and taking 2.6 s.
+sky.moon turns to -360 degrees, starting at 0 s and taking 12 s, repeating forever.
+sky.moon.moonDisc changes colour to #f2c47f, starting at 0 s and taking 3.5 s.
+cloudA moves to (300, 96), starting at 0 s and taking 6 s, going back and forth forever.
+cloudA.cloudABody changes colour to #e9928a, starting at 0 s and taking 3 s.
+cloudA.cloudAUnder changes colour to #b9607a, starting at 0 s and taking 3 s.
+cloudB moves to (662, 178), starting at 0 s and taking 6 s, going back and forth forever.
+cloudB.cloudBBody changes colour to #e9928a, starting at 0 s and taking 3 s.
+cloudB.cloudBUnder changes colour to #b9607a, starting at 0 s and taking 3 s.
+farCity changes colour to #6a4a7a, starting at 0 s and taking 3 s.
+cityBack changes colour to #3f2f54, starting at 0 s and taking 3 s.
+cityFront changes colour to #2a1f3e, starting at 0 s and taking 3 s.
+river changes colour to #8f4f73, starting at 0 s and taking 3 s.
+quay changes colour to #3e3050, starting at 0 s and taking 3 s.
+shine fades to 0%, starting at 0 s and taking 3.4 s.
+shine.shine1 to shine.shine7 each fade to 20%, starting at 0 s and taking between 1 s and 2 s, going back and forth forever.
+win1 to win23 each change colour to their own colour, starting between 2.2 s and 4.8 s and taking 0.4 s.
+sky.sun.sunDisc changes colour to #ff7f3f, starting at 2.6 s and taking 6.8 s.
+sky1 to sky9 each change colour to their own colour, starting at 3 s and taking 3 s.
+cloudA.cloudABody changes colour to #1a2140, starting at 3 s and taking 3 s.
+cloudA.cloudAUnder changes colour to #121834, starting at 3 s and taking 3 s.
+cloudB.cloudBBody changes colour to #1a2140, starting at 3 s and taking 3 s.
+cloudB.cloudBUnder changes colour to #121834, starting at 3 s and taking 3 s.
+farCity changes colour to #171d3a, starting at 3 s and taking 3 s.
+cityBack changes colour to #0f1528, starting at 3 s and taking 3 s.
+cityFront changes colour to #06091a, starting at 3 s and taking 3 s.
+river changes colour to #080f2a, starting at 3 s and taking 3 s.
+quay changes colour to #0e1222, starting at 3 s and taking 3 s.
+stars fades to 100%, starting at 3.2 s and taking 1.8 s.
+shine fades to 100%, starting at 3.4 s and taking 1.6 s.
+sky.moon.moonDisc changes colour to #eef1fb, starting at 3.5 s and taking 2.5 s.
+stars fades to 100%, starting at 5 s and taking 2.4 s.
+shine fades to 100%, starting at 5 s and taking 3.6 s.
+sky1 to sky9 each change colour to their own colour, starting at 6 s and taking 3 s.
+sky.moon.moonDisc changes colour to #f2c47f, starting at 6 s and taking 2.5 s.
+cloudA.cloudABody changes colour to #f2bfa8, starting at 6 s and taking 3 s.
+cloudA.cloudAUnder changes colour to #d99b93, starting at 6 s and taking 3 s.
+cloudB.cloudBBody changes colour to #f2bfa8, starting at 6 s and taking 3 s.
+cloudB.cloudBUnder changes colour to #d99b93, starting at 6 s and taking 3 s.
+farCity changes colour to #8a7896, starting at 6 s and taking 3 s.
+cityBack changes colour to #4d4664, starting at 6 s and taking 3 s.
+cityFront changes colour to #352f4b, starting at 6 s and taking 3 s.
+river changes colour to #b4868f, starting at 6 s and taking 3 s.
+quay changes colour to #5d566d, starting at 6 s and taking 3 s.
+stars fades to 0%, starting at 7.4 s and taking 1.8 s.
+win1 to win23 each change colour to #2a3248, starting between 8.2 s and 10.8 s and taking 0.6 s.
+shine fades to 0%, starting at 8.6 s and taking 1.6 s.
+sky1 to sky9 each change colour to their own colour, starting at 9 s and taking 3 s.
+cloudA.cloudABody changes colour to #f5f8fc, starting at 9 s and taking 3 s.
+cloudA.cloudAUnder changes colour to #d3dce8, starting at 9 s and taking 3 s.
+cloudB.cloudBBody changes colour to #f5f8fc, starting at 9 s and taking 3 s.
+cloudB.cloudBUnder changes colour to #d3dce8, starting at 9 s and taking 3 s.
+farCity changes colour to #8196b0, starting at 9 s and taking 3 s.
+cityBack changes colour to #5e6f88, starting at 9 s and taking 3 s.
+cityFront changes colour to #404d64, starting at 9 s and taking 3 s.
+river changes colour to #4a78a8, starting at 9 s and taking 3 s.
+quay changes colour to #6f7889, starting at 9 s and taking 3 s.
+sky.sun.sunDisc changes colour to #fff4d6, starting at 9.4 s and taking 2.6 s.

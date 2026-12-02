@@ -244,6 +244,45 @@ for the operators available, and the worked example under "Reuse" for a
 characters. `fontSize` is optional and defaults to `16`. A scene may contain
 at most 500 `text` objects in total.
 
+`maxWidth` is an optional width in pixels, greater than 0, that the text may
+not exceed. The compiler measures the content at `fontSize`, and if it is
+wider than `maxWidth` it draws the text at the largest size that fits:
+`fontSize * maxWidth / measured width`. A text that already fits is drawn as
+written, so `maxWidth` only ever shrinks text and never enlarges it. The
+shrunk size is what the preview, every export and the player draw, and what
+`origin` anchors, so a shrunk text sits where any other text of that width
+would. `maxWidth` itself is not carried into the compiled scene.
+
+Width is measured from the font every `text` is drawn in, JetBrains Mono:
+the sum of each character's advance width, after the same folding of tab,
+newline, form feed and carriage return into spaces that drawing applies. A
+character the font has no glyph for cannot be measured, so a `text` with
+`maxWidth` and such a character is `[TYPE_TEXT_UNMEASURABLE]`, naming the
+characters. Without `maxWidth` nothing is measured and any character is
+accepted as before. Wrapping, ellipsis and per-language styling are not
+provided: shrinking is the one way a longer wording is kept inside its box.
+
+```marey
+let title = "Fresh bread each day"
+
+scene {
+  size: (800, 200)
+  background: #2b1b14
+
+  text headline {
+    position: (400, 100)
+    content: title
+    fontSize: 48
+    maxWidth: 620
+    color: orange
+  }
+}
+```
+
+At 48 pixels JetBrains Mono's characters are each 28.8 pixels wide, so this
+20-character title measures 576 and is drawn at 48. A title of 26 characters
+would measure 748.8 and be drawn at `48 * 620 / 748.8`, about 39.7.
+
 `group` has no required properties. **Only `group` may contain other visual
 objects** — nesting a shape inside a `circle`, `rectangle`, `polygon`,
 `line`, or `text` is a compile error.
@@ -268,8 +307,8 @@ scene {
 ## Animation
 
 `animate` is a child block of a shape or `group`. It requires `property`,
-`to`, and `duration`. `from`, `delay`, `easing`, `bounce`, `loop`, `yoyo`, and
-`handoff` are optional. `handoff` applies to an `animate` with a `physics`
+`to`, and `duration`. `from`, `delay`, `easing`, `bounce`, `loop`, `yoyo`, `motion`,
+and `handoff` are optional. `handoff` applies to an `animate` with a `physics`
 sibling that can receive its exit velocity — directly on the same object, inside one
 `parallel`, or as a later `sequence` step — and is covered under Sequencing.
 
@@ -624,6 +663,74 @@ scene {
   }
 }
 ```
+
+### motion and the reduced-motion variant
+
+`motion` marks what an animation is for: `essential` or `decorative`, written
+as bare words, with `decorative` the default. An essential animation carries
+something the scene needs to say, such as a bar filling to show a value; a
+decorative one only adds movement. `motion` changes nothing in the scene as
+written. It matters when a scene is compiled as its reduced-motion variant,
+which `marey check`, `marey export` and `marey describe` take as `--motion
+reduced` and the library as `motion: "reduced"`.
+
+**The reduced variant keeps every timing and removes the travel.** Every
+animation keeps its start, its end and its `duration`, so a `sequence` takes
+the same time, a `parallel` waits for the same child, and a `handoff`
+happens on the same tick. What changes is the path a decorative animation of
+`position`, `rotation` or `scale` takes between its two values:
+
+| The decorative animation | In the reduced variant |
+|---|---|
+| Neither `loop` nor `yoyo` | It holds its start value, which is its `from` when one is written, until it begins (so through any `delay`). It then shows its `to` from its first tick on, and holds it to the end of its `duration`. It is one cut, not movement. |
+| `loop: true` or `yoyo: true` | It holds its start value for as long as it runs. Nothing moves. |
+
+Everything else is unchanged:
+
+- An `alpha` or `color` animation is not reduced, because a fade or a colour
+  change is what reduced-motion guidance offers in place of movement.
+- An `essential` animation is not reduced, whatever its property.
+- `physics` is not reduced. A simulation's motion is usually its content, and
+  freezing it would change what collides with what.
+
+A `handoff` needs no rule of its own. It passes the speed an animation had in
+its last ticks to the physics body, and a cut or a held animation is not moving
+in its last ticks, so the body starts at rest. An animation only one tick long
+is already a cut, so it hands off the same speed in both variants.
+
+`cut` and `hold` are the names of the two curves the variant uses inside the
+compiler. They are not easings a scene can write: `easing: cut` is the same
+unknown-easing error as any other unknown name. An unknown `motion` word is
+an error naming both, and `motion` in any block but `animate` is an unknown
+property.
+
+```marey
+scene {
+  size: (800, 400)
+  background: #0a0e1a
+  duration: 3
+
+  circle drifter {
+    position: (100, 120)
+    radius: 24
+    color: cyan
+    animate { property: position, to: (700, 120), duration: 2 }
+  }
+
+  rectangle meter {
+    position: (100, 300)
+    size: (600, 20)
+    origin: (0, 0.5)
+    scale: (0, 1)
+    color: orange
+    animate { property: scale, to: (1, 1), duration: 2, motion: essential }
+  }
+}
+```
+
+Here the `drifter` is decorative, so in the reduced variant it sits at
+`(100, 120)` and moves to `(700, 120)` on the first tick after it starts,
+while the `meter` is essential and still fills over two seconds.
 
 ## Sequencing
 
@@ -1555,14 +1662,121 @@ There is also no `sqrt`, `atan2`, `pow`, `abs`, `min`, `max`, `floor`, or
 `round`. None is needed by the scenes this layer was built for, and adding
 operators nothing demands is how a small language stops being small.
 
+### Values from outside
+
+A scene's source can be given new values for some of its `let`s without being
+edited. This is how one source makes several variants, such as a title in
+several languages: the source stays the one place that says what the scene is,
+and the values come from outside it. The compiler takes them as an option of
+the same name, `values`, an object of names to strings. `marey check`,
+`marey export` and `marey describe` build it from two flags, each repeatable
+and combined with the other:
+
+- `--set NAME=VALUE` gives one value. The name is everything before the first
+  `=`, so a value may itself contain `=`.
+- `--values FILE.json` reads a file holding one JSON object whose every value
+  is a string.
+
+The flags are applied in the order written, and a later one replaces an
+earlier one for the same name, whichever flag it is. A colour is written as a
+hex colour (`"#ff8800"`) or one of the nine colour names (`"orange"`).
+
+**What can be set.** A top-level `let`, one declared before `scene`, whose
+initializer is a single string, a single hex colour or a single named colour.
+That follows the rule in "Where expressions stop". A string or a colour can
+only be compared for equality, so no value of either kind can change how many
+objects a scene has or what they are named. A number could (`generate i in 0
+to n`), so numbers, booleans, points and lists cannot be set.
+
+**What happens to the value.** It replaces the `let`'s initializer before
+anything evaluates it, so every later use sees the new value: a `let` derived
+from it (`let b = a`), a conditional that compares it (`if a == "fr" then ...`)
+and an object property all follow. A derived `let` cannot itself be set. A
+template parameter, or a `let` inside the scene, that has the same name as the
+top-level one shadows it in its own scope, as it always does. Without values,
+the declared ones are used, so a scene with settable `let`s compiles and
+previews as written. A string value is held to the same limits as a string
+written in the source, 500 characters for `content`.
+
+```marey
+let title  = "Fresh bread each day"
+let accent = orange
+let note   = title  // follows `title`, but cannot be set itself
+
+scene {
+  size: (960, 540)
+  background: #2b1b14
+
+  text headline {
+    position: (480, 270)
+    content: note
+    fontSize: 48
+    maxWidth: 620
+    color: accent
+  }
+}
+```
+
+Compiled with `title` set to `"Jeden Morgen frisches Brot"` and `accent` set to
+`"#ff8800"`, this scene's headline reads the German title in that colour,
+shrunk to fit its `maxWidth`. Misusing a value is a compile error in its own
+phase, `VALUE`:
+
+| Code | When |
+|---|---|
+| `VALUE_UNKNOWN` | No top-level `let` has that name. The message lists the names that can be set. It has no source position. |
+| `VALUE_NOT_SETTABLE` | The `let` exists but is not a single string or colour: a number, boolean, point or list, or a value derived from another `let`. It is reported at the `let`. |
+| `VALUE_KIND` | A colour `let` was given something that is neither a hex colour nor a named one. A string `let` accepts any value, so it never gets this. It is reported at the `let`. |
+| `VALUE_FILE` | `marey` could not use a `--values` file: it cannot be read, is not JSON, or is not one object of strings. It comes from the command line, before anything compiles. |
+
+The playground and the embeddable player do not take values: they compile a
+scene as written.
+
+## The text description
+
+`marey describe FILE` prints a plain-English description of the compiled
+scene, and the package's `describe(source, options)` returns the same text
+(`{ text }`) or the compile errors (`{ errors }`). It takes the same values
+and motion options as a compile. The description is generated from the
+compiled scene and says what the source states, never what a scene means. It
+is the text the player offers a screen reader.
+
+It has these parts, in this order:
+
+1. A sentence for the scene: its size, background colour and length, or that
+   it plays until it comes to rest.
+2. A sentence for each top-level object, in source order: its kind, name and
+   colour, and a `text`'s content in quotes. A colour equal to one of the nine
+   named colours is given by name and any other as hex. A `text` inside a
+   group has a sentence of its own, named by its path (`card.title`), after
+   the sentence of the top-level object that holds it, so every text's words
+   are said once.
+3. A sentence for each animation, in the order the animations start, with
+   one verb for each property: moves, turns, scales, fades or changes
+   colour; the start, the duration and whether it loops. In the reduced
+   variant a cut animation reads as what is seen ("appears at (180, 44) at
+   0 s") and a held one as not moving.
+4. A sentence for each physics block: falls under gravity, is fixed in
+   place, or is set moving.
+
+Objects that `generate` made are described as a run. Two or more siblings of
+one kind whose names are one stem and indices (`bar_0`, `dot_3_7`) are
+described in one sentence, and so are their animations and physics blocks, so
+a scene of a thousand generated objects is not a thousand lines. A run of
+texts still says every member's words, in index order, or once when they are
+all the same. What the members share is stated once; times and durations
+that differ are a range, and positions, colours and scales that differ are
+`their own`. A member whose animation differs in kind is described apart
+from the rest.
+
 ## Limits the compiler enforces
 
 A short list of hard walls. Crossing any of these is a compile error, not a
 runtime warning or a silent clamp.
 
 - `duration` (on `animate` or `physics`) must be strictly greater than 0;
-  `delay` must be 0 or greater; `radius`, `thickness`, and `fontSize` must be
-  greater than 0; `size`'s width and height must each be greater than 0;
+  `delay` must be 0 or greater; `radius`, `thickness`, `fontSize`, and a
+  `text`'s `maxWidth` must be greater than 0; `size`'s width and height must each be greater than 0;
   `alpha`, `airDrag`, and a `physics` block's `bounce` must fall between `0.0`
   and `1.0` inclusive, while an `animate` block's `bounce` must fall between
   `0.0` and `0.9`; no `scale` component may be negative; and `polygon`

@@ -10,6 +10,16 @@ export function formatTime(seconds: number): string {
 }
 
 /**
+ * The canvas's accessible name: the author's own `aria-label` as written, or
+ * the first two sentences of the generated description, which has one sentence
+ * per line. A blank `aria-label` is no label, as in ARIA.
+ */
+export function accessibleLabel(authorLabel: string | null, description: string): string {
+  if (authorLabel !== null && authorLabel.trim() !== "") return authorLabel;
+  return description.split("\n", 2).join(" ");
+}
+
+/**
  * The lines a failed player prints: the player's code and message, then one
  * line per compiler error. The compiler's message already starts with its own
  * `[CODE]`, and a position is only known for some phases, so an error without

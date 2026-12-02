@@ -24,6 +24,7 @@ describe("language contract", () => {
       property: "animProperty", to: ["number", "point", "color"], from: ["number", "point", "color"],
       duration: "number", delay: "number",
       easing: "easing", bounce: "number", loop: "boolean", yoyo: "boolean", handoff: "boolean",
+      motion: "motion",
     });
     expect(Object.keys(LANGUAGE_CONTRACT.scene.properties)).toEqual([
       "background", "size", "fit", "duration",

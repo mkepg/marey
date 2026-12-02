@@ -1,6 +1,7 @@
 /**
  * Measured check of the embeddable player, `<marey-player>` (Phase 9A, spec §6
- * exit criteria 2 to 6), against the built bundle in `dist/player/`.
+ * exit criteria 2 to 6; Phase 10C, spec §4.3 and §5.2), against the built
+ * bundle in `dist/player/`.
  *
  * Every requirement compares a measurement with a reference. The player's
  * frames are read through its test hook, `el[Symbol.for("marey.player.debug")]
@@ -23,7 +24,14 @@
  *   6. font host: on a page that declares its own, not yet used,
  *      `JetBrains Mono` @font-face (`player/font-host.html`), the text scene
  *      mounts, still hashes as the export does, and the page's own text in
- *      that family keeps the page's face.
+ *      that family keeps the page's face;
+ *   7. motion mode (`player/motion.html`): each `motion` setting draws its
+ *      variant's frames, and a change of the attribute or of the emulated
+ *      preference (while playing, paused, seeking, loading or out of view)
+ *      remounts on the same tick with the play state kept, fetching nothing;
+ *   8. accessibility tree: what Chromium exposes for the canvas, against what
+ *      `marey describe` prints, with an author's `aria-label`, across a flip,
+ *      and after a failed compile.
  *
  * It builds the player (and the CLI, for the references), serves the
  * repository root from its own `node:http` server on a free port, and closes
@@ -31,7 +39,7 @@
  *
  * Usage:
  *   node tools/visual-check/player-check.mjs [--out .visual-check/phase9a/player]
- *     [--only agreement,many,reducedMotion,errors,currentTime,fontHost] [--headed]
+ *     [--only agreement,many,reducedMotion,errors,currentTime,fontHost,motion,accessibility] [--headed]
  *
  * Writes `report.json` and two screenshots to `--out`; exits 1 if any
  * requirement failed or a page raised an error.
@@ -52,7 +60,7 @@ function arg(name, fallback = null) {
 const ROOT = fileURLToPath(new URL("../..", import.meta.url)).replace(/[\\/]$/, "");
 const outDir = resolve(arg("out", ".visual-check/phase9a/player"));
 const headed = process.argv.includes("--headed");
-const ALL = ["agreement", "currentTime", "reducedMotion", "errors", "fontHost", "many"];
+const ALL = ["agreement", "currentTime", "reducedMotion", "errors", "fontHost", "motion", "accessibility", "many"];
 const only = arg("only", ALL.join(",")).split(",");
 for (const name of only) if (!ALL.includes(name)) throw new Error(`--only: unknown requirement "${name}"; one of ${ALL.join(", ")}`);
 mkdirSync(outDir, { recursive: true });
@@ -689,10 +697,378 @@ async function checkMany(browser) {
   await ctx.close();
 }
 
+// --- 7 and 8: the motion mode, and what assistive technology is given ------------
+
+const MOTION_SCENE = "src/examples/ledges.marey";
+const BARS_SCENE = "docs/media/bars-reveal.marey";
+/** Where the paused flip stands: the paddle is mid-travel in the full variant. */
+const FLIP_TICK = 300;
+
+/** What `marey describe` prints: `describeIR` of the variant's IR. */
+function cliDescription(scene, motion) {
+  const r = spawnSync(process.execPath, ["bin/marey.mjs", "describe", scene, "--motion", motion], { cwd: ROOT, encoding: "utf8" });
+  if (r.status !== 0) throw new Error(`marey describe ${scene}: exit ${r.status}\n${r.stdout}${r.stderr}`);
+  return r.stdout.trimEnd();
+}
+const firstTwoSentences = (description) => description.split("\n").slice(0, 2).join(" ");
+const tickOf = (seconds) => Math.round(seconds * TICK_HZ * 1000) / 1000;
+
+/** The hidden description's text. */
+const describedAs = (page, id) =>
+  page.evaluate((i) => document.getElementById(i).shadowRoot.querySelector("#description").textContent, id);
+/** Waits for a description; a wrong one is left for the caller's own check to report. */
+const waitDescription = (page, id, text) =>
+  page
+    .waitForFunction(([i, t]) => document.getElementById(i).shadowRoot.querySelector("#description").textContent === t, [id, text], { timeout: 10000, polling: 20 })
+    .catch(() => {});
+const adoptedCount = (page, id) => page.evaluate((i) => window.__adopted.filter((a) => a.id === i).length, id);
+/** Waits until player `id` has adopted its `n`th mount and returns that mount's first reading. */
+async function adoption(page, id, n) {
+  await page.waitForFunction(([i, k]) => window.__adopted.filter((a) => a.id === i).length >= k, [id, n], { timeout: 20000, polling: 20 });
+  return page.evaluate(([i, k]) => window.__adopted.filter((a) => a.id === i)[k - 1], [id, n]);
+}
+const canvasCount = (page, id) => page.evaluate((i) => document.getElementById(i).shadowRoot.querySelectorAll("canvas").length, id);
+
+async function checkMotion(browser, refs) {
+  const req = "7 motion mode";
+  const m = (report.measurements.motion = {});
+  const full = cliDescription(MOTION_SCENE, "full");
+  const reduced = cliDescription(MOTION_SCENE, "reduced");
+  record(req, "the references differ: the two variants' frames, and their descriptions",
+    refs.motionFull.hash !== refs.motionReduced.hash && full !== reduced,
+    `frames full ${refs.motionFull.hash}, reduced ${refs.motionReduced.hash}`);
+  const ticks = Array.from({ length: refs.motionFull.frames }, (_, i) => i * TICKS_PER_FRAME);
+
+  const { ctx, page } = await open(browser, "motion", "motion.html", {
+    reducedMotion: "no-preference",
+    before: (p) =>
+      p.route("**/ledges.marey?slow", async (r) => {
+        await sleep(800);
+        await r.fulfill({ path: join(ROOT, MOTION_SCENE), contentType: "text/plain" });
+      }),
+  });
+  await waitEvents(page, "ready", 8);
+  for (const id of ["auto", "full", "reduced", "unknown"]) await adoption(page, id, 1);
+
+  // Each setting draws its variant.
+  const set = {};
+  for (const id of ["full", "reduced"]) set[id] = (await hookHash(page, id, ticks)).hash;
+  record(req, 'motion="full" draws the frames marey export prints, motion="reduced" those of --motion reduced',
+    set.full === refs.motionFull.hash && set.reduced === refs.motionReduced.hash, `full ${set.full}, reduced ${set.reduced}`);
+
+  // The preference flips while playing.
+  const requests = () => network.filter((n) => n.phase === "motion" && n.path.endsWith("/ledges.marey")).length;
+  const readies = () => page.evaluate(() => window.__events.filter((e) => e.id === "auto" && e.type === "ready").length);
+  await page.evaluate(() => {
+    const el = document.getElementById("auto");
+    el.currentTime = 1;
+    el.play();
+  });
+  await page.waitForFunction(() => document.getElementById("auto").currentTime > 1.2, null, { timeout: 30000, polling: 20 });
+  const counts = { requests: requests(), ready: await readies() };
+  let mounts = await adoptedCount(page, "auto");
+  await page.evaluate(() => {
+    window.__series = [];
+    const sample = () => {
+      window.__series.push(document.getElementById("auto").currentTime);
+      if (window.__series.length < 120) requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
+  });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  let landed = await adoption(page, "auto", mounts + 1);
+  await page.waitForFunction((t) => document.getElementById("auto").currentTime > t + 0.1, landed.currentTime, { timeout: 30000, polling: 20 }).catch(() => {});
+  const change = await page.evaluate(() => window.__changes[window.__changes.length - 1]);
+  const later = await readState(page, "auto");
+  const series = await page.evaluate(() => window.__series);
+  const backwards = series.filter((t, i) => i > 0 && t < series[i - 1]).length;
+  m.playingFlip = { change, landed, later, samples: series.length, backwards };
+  record(req, "the preference flips to reduce while playing: same tick, still playing, straight after the change event",
+    change.matches && change.before.canvas && !change.before.paused && !change.after.canvas &&
+      change.after.currentTime === change.before.currentTime && !change.after.paused,
+    `before: tick ${tickOf(change.before.currentTime)}, paused ${change.before.paused}, canvas ${change.before.canvas}; ` +
+      `after: tick ${tickOf(change.after.currentTime)}, paused ${change.after.paused}, canvas ${change.after.canvas}`);
+  record(req, "the new mount starts on that tick, playing", landed.currentTime === change.before.currentTime && !landed.paused,
+    `adopted at tick ${tickOf(landed.currentTime)}, paused ${landed.paused}`);
+  record(req, "it plays on from there and never steps back", !later.paused && later.currentTime > landed.currentTime && backwards === 0,
+    `later: tick ${tickOf(later.currentTime)}, paused ${later.paused}; ${backwards} steps back in ${series.length} samples`);
+  const countsAfter = { requests: requests(), ready: await readies(), canvases: await canvasCount(page, "auto") };
+  record(req, "the flip fetched nothing, fired no second ready, and left one canvas",
+    countsAfter.requests === counts.requests && countsAfter.ready === counts.ready && countsAfter.canvases === 1,
+    `requests ${counts.requests} -> ${countsAfter.requests}, ready ${counts.ready} -> ${countsAfter.ready}, canvases ${countsAfter.canvases}`);
+  let hash = (await hookHash(page, "auto", ticks)).hash;
+  record(req, "auto now draws the reduced variant's frames", hash === refs.motionReduced.hash, `live ${hash}, export --motion reduced ${refs.motionReduced.hash}`);
+  const reducedText = await describedAs(page, "auto");
+  record(req, "and is described as the reduced variant", reducedText === reduced, JSON.stringify(reducedText.split("\n")[5]));
+
+  // It flips back while paused, mid-travel. `full` and `reduced` stand on the same tick.
+  const at = {};
+  for (const id of ["full", "reduced"]) at[id] = (await hookHash(page, id, [FLIP_TICK])).hash;
+  await page.evaluate((s) => {
+    const el = document.getElementById("auto");
+    el.currentTime = s;
+    el.pause();
+  }, FLIP_TICK / TICK_HZ);
+  await sleep(300);
+  const pausedBefore = { ...(await readState(page, "auto")), hash: (await hookHash(page, "auto", [FLIP_TICK])).hash };
+  mounts = await adoptedCount(page, "auto");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  landed = await adoption(page, "auto", mounts + 1);
+  await sleep(300);
+  const pausedAfter = { ...(await readState(page, "auto")), hash: (await hookHash(page, "auto", [FLIP_TICK])).hash };
+  m.pausedFlip = { at, pausedBefore, landed, pausedAfter };
+  record(req, `it flips back while paused on tick ${FLIP_TICK}: still paused on tick ${FLIP_TICK}`,
+    [pausedBefore, landed, pausedAfter].every((s) => s.paused && s.currentTime * TICK_HZ === FLIP_TICK),
+    [["before", pausedBefore], ["adopted", landed], ["after", pausedAfter]].map(([k, s]) => `${k}: tick ${tickOf(s.currentTime)}, paused ${s.paused}`).join("; "));
+  record(req, "the frame on screen goes from the reduced variant's to the full variant's",
+    at.full !== at.reduced && pausedBefore.hash === at.reduced && pausedAfter.hash === at.full,
+    `before ${pausedBefore.hash}, after ${pausedAfter.hash}; reduced ${at.reduced}, full ${at.full}`);
+  record(req, "and the description is the full variant's again", (await describedAs(page, "auto")) === full);
+
+  // The attribute, with a seek pending in the same task.
+  mounts = await adoptedCount(page, "auto");
+  const set4 = await page.evaluate(() => {
+    const el = document.getElementById("auto");
+    el.currentTime = 4;
+    el.motion = "reduced";
+    return { attribute: el.getAttribute("motion"), currentTime: el.currentTime, paused: el.paused };
+  });
+  landed = await adoption(page, "auto", mounts + 1);
+  await sleep(200);
+  const after4 = await readState(page, "auto");
+  hash = (await hookHash(page, "auto", [480])).hash;
+  const at480 = {};
+  for (const id of ["full", "reduced"]) at480[id] = (await hookHash(page, id, [480])).hash;
+  m.seekFlip = { set4, landed, after4, hash, at480 };
+  record(req, "motion set while a seek is pending: on the seek's target, still paused, in the other variant",
+    set4.attribute === "reduced" && [set4, landed, after4].every((s) => s.currentTime === 4 && s.paused) && hash === at480.reduced && at480.full !== at480.reduced,
+    `straight after the set ${set4.currentTime} s, adopted ${landed.currentTime} s, later ${after4.currentTime} s, paused ${after4.paused}; frame ${hash}, reduced's ${at480.reduced}`);
+
+  // Several flips in one task.
+  mounts = await adoptedCount(page, "auto");
+  await page.evaluate(() => {
+    const el = document.getElementById("auto");
+    el.motion = "full";
+    el.motion = "reduced";
+    el.removeAttribute("motion");
+  });
+  landed = await adoption(page, "auto", mounts + 1);
+  await sleep(800);
+  hash = (await hookHash(page, "auto", [480])).hash;
+  const quick = { adopted: (await adoptedCount(page, "auto")) - mounts, canvases: await canvasCount(page, "auto") };
+  m.quickFlips = { landed, hash, ...quick };
+  record(req, "three flips in one task (full, reduced, no attribute): one mount adopted, the full variant, same tick, one canvas",
+    quick.adopted === 1 && quick.canvases === 1 && landed.currentTime === 4 && landed.paused && hash === at480.full,
+    `adopted ${quick.adopted}, canvases ${quick.canvases}; tick ${tickOf(landed.currentTime)}, paused ${landed.paused}; frame ${hash}, full's ${at480.full}`);
+
+  // A flip while a load is in flight.
+  mounts = await adoptedCount(page, "auto");
+  const inFlight = await page.evaluate(() => {
+    const el = document.getElementById("auto");
+    el.removeAttribute("autoplay");
+    el.src = "/src/examples/ledges.marey?slow";
+    el.motion = "reduced";
+    return { description: el.shadowRoot.querySelector("#description").textContent, canvases: el.shadowRoot.querySelectorAll("canvas").length };
+  });
+  await adoption(page, "auto", mounts + 1);
+  await sleep(300);
+  hash = (await hookHash(page, "auto", [480])).hash;
+  const loadMounts = (await adoptedCount(page, "auto")) - mounts;
+  m.loadFlip = { inFlight, hash, loadMounts };
+  record(req, "motion set while a load is in flight: no description and no canvas until it arrives, then one mount, of the new variant",
+    inFlight.description === "" && inFlight.canvases === 0 && loadMounts === 1 && hash === at480.reduced && (await describedAs(page, "auto")) === reduced,
+    `in flight: description ${JSON.stringify(inFlight.description)}, canvases ${inFlight.canvases}; then ${loadMounts} mount(s), frame ${hash}, reduced's ${at480.reduced}`);
+
+  // An unknown value follows the preference, and so does a player out of view.
+  const was = { unknown: await describedAs(page, "unknown"), far: await describedAs(page, "far"), farCanvases: await canvasCount(page, "far") };
+  mounts = await adoptedCount(page, "unknown");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await waitDescription(page, "unknown", reduced);
+  await waitDescription(page, "far", reduced);
+  const is = { farCanvases: await canvasCount(page, "far"), property: await page.evaluate(() => document.getElementById("unknown").motion) };
+  for (const id of ["unknown", "far", "full", "reduced"]) is[id] = await describedAs(page, id);
+  record(req, 'motion="banana" behaves as auto: full, then reduced once the preference changes',
+    was.unknown === full && is.unknown === reduced && is.property === "auto", `el.motion ${JSON.stringify(is.property)}; ${JSON.stringify(is.unknown.split("\n")[5])}`);
+  if (is.unknown === reduced) await adoption(page, "unknown", mounts + 1);
+  hash = (await hookHash(page, "unknown", [480])).hash;
+  record(req, "and draws the reduced variant's frame", hash === at480.reduced, `frame ${hash}, reduced's ${at480.reduced}`);
+  record(req, 'motion="full" and motion="reduced" do not follow the preference', is.full === full && is.reduced === reduced);
+  record(req, "a player out of view holds no canvas and its description follows the preference",
+    was.farCanvases === 0 && is.farCanvases === 0 && was.far === full && is.far === reduced, `canvases ${was.farCanvases} -> ${is.farCanvases}`);
+  await page.evaluate(() => document.getElementById("far").scrollIntoView());
+  await adoption(page, "far", 1);
+  hash = (await hookHash(page, "far", ticks)).hash;
+  record(req, "scrolled into view, it draws the reduced variant's frames", hash === refs.motionReduced.hash, `live ${hash}`);
+  await page.evaluate(() => scrollTo(0, 0));
+
+  // Listeners: one for each connected player, gone with it, back once when it returns.
+  const listeners = () => page.evaluate(() => ({ ...window.__listeners }));
+  const l0 = await listeners();
+  await page.evaluate(() => {
+    window.__removed = document.getElementById("unknown");
+    window.__removed.remove();
+  });
+  const l1 = await listeners();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await waitDescription(page, "far", full);
+  const removedText = await page.evaluate(() => window.__removed.shadowRoot.querySelector("#description").textContent);
+  await page.evaluate(() => document.querySelector(".row").append(window.__removed));
+  await waitDescription(page, "unknown", full);
+  const l2 = await listeners();
+  m.listeners = { initial: l0, removed: l1, returned: l2 };
+  record(req, "8 players added 8 preference listeners, and flips added none", l0.added === 8 && l0.removed === 0, JSON.stringify(l0));
+  record(req, "a removed player takes its listener with it, and a flip leaves it as it was",
+    l1.added === 8 && l1.removed === 1 && removedText === reduced, `${JSON.stringify(l1)}; description unchanged: ${removedText === reduced}`);
+  record(req, "returned to the page, it adds one listener and loads in the mode of that moment",
+    l2.added === 9 && l2.removed === 1 && (await describedAs(page, "unknown")) === full, JSON.stringify(l2));
+  const errors = await page.evaluate(() => window.__events.filter((e) => e.type === "error"));
+  record(req, "no player reported an error", errors.length === 0, JSON.stringify(errors));
+  await ctx.close();
+
+  // The autoplay gate does not depend on the mode.
+  const gate = await open(browser, "motion-gate", "motion.html", { reducedMotion: "reduce" });
+  await waitEvents(gate.page, "ready", 8);
+  for (const id of ["full", "auto"]) await adoption(gate.page, id, 1);
+  await sleep(300);
+  const gated = {};
+  for (const id of ["full", "auto"]) gated[id] = { ...(await readState(gate.page, id)), description: await describedAs(gate.page, id) };
+  m.gate = gated;
+  record(req, 'under reduce, autoplay is suppressed for motion="full" and for auto alike, each in its own variant',
+    Object.values(gated).every((s) => s.paused && s.currentTime === s.duration) && gated.full.description === full && gated.auto.description === reduced,
+    Object.entries(gated).map(([id, s]) => `${id} ${s.currentTime}/${s.duration} s, paused ${s.paused}`).join("; "));
+  await gate.ctx.close();
+}
+
+/** The node Chromium gives assistive technology for player `id`'s canvas, or null without one. */
+async function axCanvas(cdp, id) {
+  const { result } = await cdp.send("Runtime.evaluate", {
+    expression: `document.getElementById(${JSON.stringify(id)}).shadowRoot.querySelector("canvas")`,
+  });
+  if (!result.objectId) return null;
+  const { nodes } = await cdp.send("Accessibility.getPartialAXTree", { objectId: result.objectId, fetchRelatives: false });
+  const n = nodes[0];
+  return { ignored: n.ignored, role: n.role?.value, name: n.name?.value ?? "", description: n.description?.value ?? "" };
+}
+
+async function checkAccessibility(browser) {
+  const req = "8 accessibility tree";
+  const seen = (report.measurements.accessibility = {});
+  const bars = cliDescription(BARS_SCENE, "full");
+  const { ctx, page } = await open(browser, "accessibility", "motion.html", {
+    reducedMotion: "no-preference",
+    before: (p) => p.route("**/broken.marey", (r) => r.fulfill({ body: "banana", contentType: "text/plain" })),
+  });
+  await waitEvents(page, "ready", 8);
+  for (const id of ["auto", "text", "named", "blank"]) await adoption(page, id, 1);
+  const cdp = await ctx.newCDPSession(page);
+  await cdp.send("Accessibility.enable");
+  // A description is one string to assistive technology: the sentences, joined by spaces.
+  const matches = (ax, label, description) =>
+    ax !== null && !ax.ignored && ax.role === "image" && ax.name === label && ax.description === description.split("\n").join(" ");
+  const show = (ax) =>
+    ax === null ? "no canvas" : `${ax.ignored ? "ignored " : ""}${ax.role} ${JSON.stringify(ax.name)}; description of ${ax.description.length} characters, ...${JSON.stringify(ax.description.slice(-60))}`;
+
+  for (const [id, scene] of [["auto", MOTION_SCENE], ["text", "src/examples/bar-chart-reveal.marey"], ["blank", BARS_SCENE]]) {
+    const expected = cliDescription(scene, "full");
+    seen[id] = await axCanvas(cdp, id);
+    record(req, `${id}: the canvas is an image named by the first two sentences and described by all that marey describe prints`,
+      matches(seen[id], firstTwoSentences(expected), expected), show(seen[id]));
+    record(req, `${id}: the hidden element holds what marey describe prints`, (await describedAs(page, id)) === expected);
+  }
+  const hidden = await page.evaluate(() => {
+    const root = document.getElementById("auto").shadowRoot;
+    const p = root.querySelector("#description");
+    const r = p.getBoundingClientRect();
+    return { width: r.width, height: r.height, clip: getComputedStyle(p).clipPath, sameTree: p.getRootNode() === root.querySelector("canvas").getRootNode() };
+  });
+  record(req, "the hidden element takes 1 x 1 px, all of it clipped, in the canvas's own tree scope",
+    hidden.width === 1 && hidden.height === 1 && hidden.clip === "inset(50%)" && hidden.sameTree, JSON.stringify(hidden));
+
+  // An author's aria-label.
+  const author = "A chart our author named";
+  const hostLabel = () => page.evaluate(() => document.getElementById("named").getAttribute("aria-label"));
+  seen.named = await axCanvas(cdp, "named");
+  const asWritten = await hostLabel();
+  record(req, "named: the canvas has the author's aria-label and the generated description, and the attribute is as written",
+    matches(seen.named, author, bars) && asWritten === author, `${show(seen.named)}; host aria-label ${JSON.stringify(asWritten)}`);
+  await page.evaluate(() => document.getElementById("named").setAttribute("aria-label", "Renamed"));
+  const renamed = await axCanvas(cdp, "named");
+  await page.evaluate(() => document.getElementById("named").removeAttribute("aria-label"));
+  const unnamed = await axCanvas(cdp, "named");
+  const removed = await hostLabel();
+  record(req, "named: a changed aria-label is followed, and a removed one gives way to the generated label and is not put back",
+    renamed?.name === "Renamed" && unnamed?.name === firstTwoSentences(bars) && removed === null,
+    `${JSON.stringify(renamed?.name)}, then ${JSON.stringify(unnamed?.name)}; host aria-label ${removed}`);
+
+  // Across a flip: a new canvas, so a new label and description.
+  await page.evaluate((label) => document.getElementById("named").setAttribute("aria-label", label), author);
+  const mounts = { auto: await adoptedCount(page, "auto"), named: await adoptedCount(page, "named") };
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await adoption(page, "auto", mounts.auto + 1);
+  await adoption(page, "named", mounts.named + 1);
+  const reduced = cliDescription(MOTION_SCENE, "reduced");
+  seen.autoReduced = await axCanvas(cdp, "auto");
+  seen.namedReduced = await axCanvas(cdp, "named");
+  record(req, "after a flip to reduce, auto's new canvas is described as the reduced variant",
+    matches(seen.autoReduced, firstTwoSentences(reduced), reduced), show(seen.autoReduced));
+  record(req, "and named's new canvas has the author's label and the reduced description",
+    matches(seen.namedReduced, author, cliDescription(BARS_SCENE, "reduced")), show(seen.namedReduced));
+
+  // The whole tree: an image for each canvas, and the controls still there.
+  await adoption(page, "blank", 2);
+  await adoption(page, "text", 2);
+  await adoption(page, "unknown", 2);
+  const { nodes } = await cdp.send("Accessibility.getFullAXTree");
+  const named = (role) => nodes.filter((n) => !n.ignored && n.role?.value === role).map((n) => n.name?.value ?? "");
+  const tree = (seen.tree = { images: named("image"), buttons: named("button"), sliders: named("slider") });
+  const canvases = await page.evaluate(() => [...document.querySelectorAll("marey-player")].reduce((n, el) => n + el.shadowRoot.querySelectorAll("canvas").length, 0));
+  record(req, "the full tree holds one named image for each canvas, and auto's play button and seek slider",
+    canvases === 7 && tree.images.length === canvases && tree.images.every((name) => name !== "") &&
+      /^(Play|Pause)$/.test(tree.buttons.join()) && tree.sliders.join() === "Seek",
+    `${tree.images.length} images, ${canvases} canvases; buttons ${tree.buttons.join()}; sliders ${tree.sliders.join()}`);
+
+  // The description reaches assistive technology once, as each image's
+  // description, and never again as text in the reading order. Of every node
+  // in the full tree, those assistive technology is given (not ignored) are
+  // searched for any but an image whose name or value holds one of its sentences.
+  const descriptions = await page.evaluate(() =>
+    Object.fromEntries([...document.querySelectorAll("marey-player")].map((el) => [el.id, el.shadowRoot.querySelector("#description").textContent])),
+  );
+  const sentences = [...new Set(Object.values(descriptions).flatMap((d) => d.split("\n")).filter((s) => s !== ""))];
+  const carriers = nodes.filter((n) => !n.ignored && n.role?.value !== "image").filter((n) => {
+    const text = `${n.name?.value ?? ""}\n${n.value?.value ?? ""}`;
+    return sentences.some((s) => text.includes(s));
+  });
+  seen.tree.carriers = carriers.map((n) => ({ role: n.role?.value, name: (n.name?.value ?? "").slice(0, 80) }));
+  record(req, "no node but an image carries a sentence of a description (the hidden element is out of the reading order)",
+    sentences.length > 0 && carriers.length === 0,
+    `${nodes.length} nodes, ${nodes.filter((n) => n.ignored).length} ignored; ${sentences.length} distinct sentences; ` +
+      `carried by ${carriers.length}${carriers.length ? `: ${JSON.stringify(seen.tree.carriers.slice(0, 3))}` : ""}`);
+  const described = {};
+  // A player out of view (`far`) holds no canvas to describe.
+  for (const id of Object.keys(descriptions)) if ((await canvasCount(page, id)) > 0) described[id] = await axCanvas(cdp, id);
+  seen.tree.described = Object.fromEntries(Object.entries(described).map(([id, ax]) => [id, ax?.description.length ?? null]));
+  record(req, "and every canvas is still described by its player's full description, through aria-describedby",
+    Object.keys(described).length === canvases && Object.entries(described).every(([id, ax]) => ax !== null && descriptions[id] !== "" && ax.description === descriptions[id].split("\n").join(" ")),
+    Object.entries(seen.tree.described).map(([id, n]) => `${id} ${n}`).join(", "));
+
+  // A source that does not compile.
+  await page.evaluate(() => {
+    document.getElementById("text").src = "/broken.marey";
+  });
+  await waitEvents(page, "error", 1, 10000);
+  const codes = await page.evaluate(() => window.__events.filter((e) => e.type === "error").map((e) => `${e.id}:${e.detail.code}`));
+  const broken = (seen.broken = { codes, description: await describedAs(page, "text"), canvas: await axCanvas(cdp, "text") });
+  record(req, "a source that does not compile leaves no description and no image",
+    codes.join() === "text:PLAYER_COMPILE_FAILED" && broken.description === "" && broken.canvas === null,
+    `${codes.join()}; description ${JSON.stringify(broken.description)}; ${show(broken.canvas)}`);
+  await ctx.close();
+}
+
 // --- run ------------------------------------------------------------------------
 
 const wants = (name) => only.includes(name);
-const needsCli = wants("agreement") || wants("currentTime") || wants("errors") || wants("fontHost");
+const needsCli = wants("agreement") || wants("currentTime") || wants("errors") || wants("fontHost") || wants("motion") || wants("accessibility");
 npmRun("build:player");
 if (needsCli) {
   npmRun("build:export-page");
@@ -704,6 +1080,10 @@ if (wants("agreement")) {
 } else if (wants("fontHost")) {
   const s = AGREEMENT_SCENES.find((a) => a.id === "text");
   refs.text = exportFrames(s.path, ["--fps", String(FPS)]);
+}
+if (wants("motion")) {
+  refs.motionFull = exportFrames(MOTION_SCENE, ["--fps", String(FPS)]);
+  refs.motionReduced = exportFrames(MOTION_SCENE, ["--fps", String(FPS), "--motion", "reduced"]);
 }
 const frame0 = wants("currentTime") ? exportFrames("docs/media/bars-reveal.marey", ["--duration", "0.25", "--fps", "4"]) : null;
 report.references = { ...refs, ...(frame0 ? { barsFrame0: frame0 } : {}) };
@@ -723,6 +1103,8 @@ try {
     ["reducedMotion", () => checkReducedMotion(browser)],
     ["errors", () => checkErrors(browser)],
     ["fontHost", () => checkFontHost(browser, refs.text)],
+    ["motion", () => checkMotion(browser, refs)],
+    ["accessibility", () => checkAccessibility(browser)],
     ["many", () => checkMany(browser)],
   ];
   for (const [name, fn] of steps) {

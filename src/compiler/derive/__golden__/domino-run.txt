@@ -1,0 +1,94 @@
+The scene is 960 by 540 pixels with a #0e1a20 background and lasts 10 seconds.
+7 rectangles, band_0 to band_6, are in different colours.
+24 rectangles, paper_0 to paper_23, are all #2a3d40.
+5 rectangles, sky_0 to sky_4, are in different colours.
+2 circles, moonHalo1 to moonHalo2, are all #dfe8ff.
+Circle moon is #f4efd8.
+8 circles, star_0 to star_7, are all #f4efd8.
+Group cloudA holds 3 objects.
+Group cloudB holds 3 objects.
+Polygon roofs is #0b1426.
+4 rectangles, roofLight_0 to roofLight_3, are all #ffd9a0.
+2 rectangles, jamb_0 to jamb_1, are all #2b1f17.
+Rectangle head is #2b1f17.
+Rectangle sill is #3b2a1e.
+Rectangle sillLit is #6b4f39.
+Rectangle mullion is #2b1f17.
+Rectangle transom is #2b1f17.
+Polygon moonbeam is #cfe0ff.
+Polygon moonbeam2 is #cfe0ff.
+3 polygons, lampLight_0 to lampLight_2, are all #ffc477.
+Circle shadeGlow is #ffc477.
+Circle clockRim is #2b1f17.
+Circle clockFace is #e9dcc0.
+12 circles, mark_0 to mark_11, are all #2b1f17.
+Line hourHand is #2b1f17.
+Line minuteHand is #2b1f17.
+Circle clockPin is #c9a24a.
+Group pendulum holds 3 objects.
+Rectangle desk is #4e301c.
+Rectangle deskEdge is #9a6a42.
+Rectangle deskLip is #6b4428.
+2 rectangles, drawer_0 to drawer_1, are all #573620.
+2 rectangles, drawerLip_0 to drawerLip_1, are all #7a4f2f.
+2 circles, knob_0 to knob_1, are all #c9a24a.
+5 lines, grain_0 to grain_4, are all #3e2615.
+Circle pool is #ffc477.
+Group stackA holds 3 objects.
+Group stackB holds 3 objects.
+Group stackC holds 3 objects.
+Rectangle ruler is #d9c27a.
+Group rulerMarks holds 21 objects.
+4 rectangles, stair_0 to stair_3, are in different colours.
+4 rectangles, leaves_0 to leaves_3, are all #efe3c8.
+Group cupInside holds 3 objects.
+Rectangle tea is #6b3b1f.
+13 groups, domino_0 to domino_12.
+Group marble holds 3 objects.
+Group ball holds 3 objects.
+Circle saucer is #d9cfbb.
+Circle handle is #f1e8d6.
+Circle handleIn is #1d2e31.
+Polygon bowl is #f1e8d6.
+Rectangle band is #2f5fa8.
+Rectangle rim is #fffaf0.
+4 circles, drop_0 to drop_3, are all #c58a5a.
+3 groups, steam1 to steam3.
+Rectangle lampFoot is #c9a24a.
+Rectangle lampStem is #a8843a.
+Rectangle lampArm is #a8843a.
+Polygon shade is #2f6b4f.
+Rectangle shadeLit is #ffd9a0.
+star_0 to star_7 each fade to 20%, starting at 0 s and taking between 1 s and 5 s, going back and forth forever.
+cloudA moves to (350, 100), starting at 0 s and taking 5 s, going back and forth forever.
+cloudB moves to (452, 182), starting at 0 s and taking 5 s, going back and forth forever.
+pendulum turns to 12 degrees, starting at 0 s and taking 1 s, going back and forth forever.
+domino_0.tile to domino_12.tile each move to (0, 0), starting at 0 s and taking between 0.45 s and 2.25 s.
+marble moves to (110, 375), starting at 0 s and taking 0.6 s.
+ball moves to (835, 373), starting at 0 s and taking 2.4 s.
+drop_0 to drop_3 fade to 0%, starting at 0 s and taking 3.15 s.
+steam1.wisp to steam3.wisp move to (0, -36), starting at 0 s and taking 2.5 s, repeating forever.
+steam1.wisp to steam3.wisp fade to 100%, starting at 0 s and taking 1.25 s, going back and forth forever.
+drop_0 to drop_3 each move to their own position, starting at 3.15 s and taking 0.22 s.
+drop_0 to drop_3 fade to 100%, starting at 3.15 s and taking 0.05 s.
+drop_0 to drop_3 each move to their own position, starting at 3.37 s and taking 0.22 s.
+drop_0 to drop_3 fade to 0%, starting at 3.37 s and taking 0.22 s.
+drop_0 to drop_3 each move to their own position, starting at 3.58 s and taking 0.05 s.
+marble moves to (110, 375), starting at 4.4 s and taking 0.25 s.
+marble moves to (18.6, 333.8), starting at 4.65 s and taking 0.5 s.
+marble turns to 0 degrees, starting at 4.65 s and taking 0.5 s.
+domino_0.tile to domino_12.tile each move to (0, 0), starting between 4.95 s and 6.75 s and taking 0.5 s.
+domino_0.tile to domino_12.tile each turn to 0 degrees, starting between 4.95 s and 6.75 s and taking 0.5 s.
+marble moves to (18.6, 333.8), starting at 5.15 s and taking 4.85 s.
+domino_0.tile to domino_12.tile each move to (0, 0), starting between 5.45 s and 7.25 s and taking between 2.75 s and 4.55 s.
+ball moves to (850, 330), starting at 7.3 s and taking 0.35 s.
+ball moves to (835, 373), starting at 7.65 s and taking 0.35 s.
+ball turns to 0 degrees, starting at 7.65 s and taking 0.35 s.
+ball moves to (835, 373), starting at 8 s and taking 2 s.
+desk is fixed in place.
+ruler is fixed in place.
+stair_0 to stair_3 are fixed in place.
+cupInside is fixed in place.
+domino_0.tile to domino_12.tile each fall under gravity, starting between 0.45 s and 2.25 s, for 4.5 s.
+marble falls under gravity, from 0.6 s, for 3.8 s.
+ball falls under gravity, from 2.4 s, for 4.9 s.

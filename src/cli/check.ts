@@ -2,12 +2,19 @@ import { readFileSync } from "node:fs";
 import { compileSource } from "../compiler/compileSource";
 import { planExport, type ExportDiagnosticCode } from "../compiler/export/exportContract";
 import type { CompilerError } from "../compiler/types";
+import { parseValueArgs } from "./valueArgs";
+import { parseMotionArg } from "./motionArg";
+import type { MotionMode } from "../compiler/compileSource";
 
 export interface CheckArgs {
   readonly files: readonly string[];
   readonly exportReady: boolean;
   readonly fps: number | null;
   readonly reporter: Reporter;
+  /** From `--set` and `--values`; replaces top-level string and colour `let`s. */
+  readonly values: Readonly<Record<string, string>>;
+  /** From `--motion`; `reduced` checks the reduced-motion variant. */
+  readonly motion: MotionMode;
   readonly error: string | null;
 }
 
@@ -44,7 +51,9 @@ const RATE_DEPENDENT_CODES: ReadonlySet<ExportDiagnosticCode> = new Set([
  * instead.
  */
 export const CHECK_USAGE =
-  "marey check  [--export-ready] [--fps <n>] [--reporter <text|github>] <file...>";
+  "marey check  [--export-ready] [--fps <n>] [--reporter <text|github>]\n" +
+  "             [--set <name=value>]... [--values <file.json>] [--motion <full|reduced>]\n" +
+  "             <file...>";
 
 /** Workflow-command data escaping, as GitHub's runner decodes it. */
 export function escapeData(s: string): string {
@@ -73,7 +82,15 @@ export function formatGithubAnnotation(
 }
 
 /** Pure. Never touches argv beyond what is passed in. */
-export function parseArgs(argv: readonly string[]): CheckArgs {
+export function parseArgs(rawArgv: readonly string[]): CheckArgs {
+  const failed = (error: string): CheckArgs =>
+    ({ files: [], exportReady: false, fps: null, reporter: "text", values: {}, motion: "full", error });
+  const split = parseValueArgs(rawArgv);
+  if ("error" in split) return failed(split.error);
+  const motionSplit = parseMotionArg(split.rest);
+  if ("error" in motionSplit) return failed(motionSplit.error);
+  const { values } = split;
+  const { motion, rest: argv } = motionSplit;
   const files: string[] = [];
   let exportReady = false;
   let fps: number | null = null;
@@ -137,7 +154,7 @@ export function parseArgs(argv: readonly string[]): CheckArgs {
     error = `no files given. Usage: ${CHECK_USAGE}`;
   }
 
-  return { files, exportReady, fps, reporter, error };
+  return { files, exportReady, fps, reporter, values, motion, error };
 }
 
 /**
@@ -161,7 +178,7 @@ export function checkOne(
   const render = (e: CompilerError): string =>
     args.reporter === "github" ? formatGithubAnnotation(file, e) : formatDiagnostic(file, e);
 
-  const outcome = compileSource(source);
+  const outcome = compileSource(source, { values: args.values, motion: args.motion });
 
   if (!outcome.ok) {
     return { ok: false, lines: outcome.errors.map(render) };

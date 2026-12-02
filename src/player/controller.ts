@@ -1,4 +1,7 @@
 import { compile } from "../package";
+import { MOTION_MODES } from "../compiler/compileSource";
+import type { MotionMode } from "../compiler/compileSource";
+import { describeIR } from "../compiler/derive/describe";
 import { secondsToTicks, timeToTick, tickToTime } from "../compiler/sceneIR";
 import type { IRSceneNode } from "../compiler/sceneIR";
 import type { CompilerError } from "../compiler/types";
@@ -17,6 +20,20 @@ export class PlayerError extends Error {
     this.code = code;
     this.name = "PlayerError";
   }
+}
+
+/** What `<marey-player motion>` can say. `auto` follows the viewer's preference. */
+export type MotionSetting = "auto" | MotionMode;
+
+/** The `motion` attribute's value; anything unknown, or no attribute, is `auto`. */
+export function parseMotion(attribute: string | null): MotionSetting {
+  return MOTION_MODES.find((mode) => mode === attribute) ?? "auto";
+}
+
+/** The variant to compile for a setting and the viewer's `prefers-reduced-motion`. */
+export function resolveMotion(setting: MotionSetting, prefersReduced: boolean): MotionMode {
+  if (setting !== "auto") return setting;
+  return prefersReduced ? "reduced" : "full";
 }
 
 /**
@@ -56,7 +73,16 @@ export type SourceLoader = () => Promise<string>;
 export interface ControllerOptions {
   autoplay: () => boolean;
   loop: () => boolean;
+  /** Whether the viewer asked for less motion, which suppresses autoplay in every mode. */
   reducedMotion: () => boolean;
+  /** The variant to compile. Read when a source is compiled and by `refreshMotion()`. */
+  motion: () => MotionMode;
+  /**
+   * The description (`describeIR`) of the variant just compiled, or null once
+   * there is no compiled scene: from the start of a load until it compiles,
+   * so a load that fails leaves none.
+   */
+  onDescription(description: string | null): void;
   onReady(info: { width: number; height: number; duration: number }): void;
   onError(code: PlayerErrorCode, message: string, errors: ReadonlyArray<CompilerError>): void;
   onEnded(): void;
@@ -79,7 +105,8 @@ interface Playhead {
  * Asynchrony is the hard part: a load and a mount can each finish after the
  * world moved on (a newer load, the element leaving view). Every result is
  * checked against the generation it started under and dropped, or a mount
- * destroyed, when it is stale.
+ * destroyed, when it is stale. A change of motion mode is one more mount
+ * attempt, of the other variant, so the same check covers it.
  */
 export class PlayerController {
   private loadGen = 0;
@@ -87,6 +114,8 @@ export class PlayerController {
   private mountGen = 0;
   private _ir: IRSceneNode | null = null;
   private _source: string | null = null;
+  /** The variant `_ir` is. */
+  private motion: MotionMode = "full";
   private _errors: ReadonlyArray<CompilerError> = [];
   private _mount: PlayerMount | null = null;
   private mountFn: MountFn | null = null;
@@ -119,6 +148,7 @@ export class PlayerController {
     this._ir = null;
     this._source = null;
     this._errors = [];
+    this.options.onDescription(null);
 
     let source: string;
     try {
@@ -131,15 +161,13 @@ export class PlayerController {
     }
     if (gen !== this.loadGen) return;
 
-    const out = compile(source);
-    if (!out.ok || out.ir === null) {
-      this._errors = out.errors;
-      this.options.onError("PLAYER_COMPILE_FAILED", "The scene did not compile.", out.errors);
+    const ir = this.compileVariant(source);
+    if (ir === null) {
+      this.options.onError("PLAYER_COMPILE_FAILED", "The scene did not compile.", this._errors);
       return;
     }
 
     this._source = source;
-    this._ir = out.ir;
     const poster = this.endTick ?? 0;
     this.stored =
       this.options.autoplay() && !this.options.reducedMotion()
@@ -147,9 +175,9 @@ export class PlayerController {
         : { tick: poster, playing: false };
     this.shown = { ...this.stored, endTick: this.endTick, reachedTick: this.stored.tick };
     this.options.onReady({
-      width: out.ir.width,
-      height: out.ir.height,
-      duration: out.ir.duration ?? Infinity,
+      width: ir.width,
+      height: ir.height,
+      duration: ir.duration ?? Infinity,
     });
     this.options.onState(this.shown);
     if (this.attached) await this.mountNow();
@@ -164,21 +192,38 @@ export class PlayerController {
   detach(): void {
     this.attached = false;
     this.mountGen++;
-    const m = this._mount;
-    if (!m) return;
-    const s = m.getState();
-    // A seek not yet performed is where the reader asked to be.
-    const tick = this.seekPending() ? this.seekTarget! : s.tick;
+    // Off screen already, or still loading: there is nothing to put away. The
+    // exception is a remount for a motion change, the one mount that starts an
+    // indefinite scene past tick 0, left while it is pending.
+    const indefinite = this._ir?.duration === null;
+    if (!this._mount && !(indefinite && this.stored.tick !== 0)) return;
+    this.takeDownMount();
     // An indefinite scene has no position worth keeping: its physics cannot
     // be resumed from a tick without replaying it (spec §4.4).
-    this.stored = { tick: s.endTick === null ? 0 : tick, playing: s.playing || this.resumeAt !== null };
-    this.shown = {
-      ...s,
-      tick: this.stored.tick,
-      reachedTick: s.endTick === null ? 0 : s.reachedTick,
-    };
-    this.teardownMount();
+    if (indefinite) {
+      this.stored = { ...this.stored, tick: 0 };
+      this.shown = { ...this.shown, tick: 0, reachedTick: 0 };
+    }
     this.options.onState(this.shown);
+  }
+
+  /**
+   * Call when what `options.motion()` answers may have changed. Compiles the
+   * other variant from the source already loaded and, in view, remounts on the
+   * same tick with the play state kept: the reduced variant keeps every start,
+   * end and duration, so a tick is the same moment in both (Phase 10C spec
+   * §4.3). An indefinite scene keeps its tick too, replayed from 0.
+   */
+  async refreshMotion(): Promise<void> {
+    const source = this._source;
+    // No source means a load is in flight, which compiles in the mode it finds
+    // when its source arrives, or that the load failed: nothing to recompile.
+    if (source === null || this.options.motion() === this.motion) return;
+    this.takeDownMount();
+    // A mode changes no diagnostic, so a source that compiled still does.
+    this.compileVariant(source);
+    // mountNow() makes a mount still pending, of the old variant, stale.
+    if (this.attached) await this.mountNow();
   }
 
   play(): void {
@@ -271,6 +316,56 @@ export class PlayerController {
 
   private get endTick(): number | null {
     return this._ir && this._ir.duration !== null ? secondsToTicks(this._ir.duration) : null;
+  }
+
+  /** Compiles `source` in the current mode into `_ir`, or into `_errors` and null. */
+  private compileVariant(source: string): IRSceneNode | null {
+    const motion = this.options.motion();
+    const out = compile(source, { motion });
+    if (!out.ok || out.ir === null) {
+      this._errors = out.errors;
+      return null;
+    }
+    this.motion = motion;
+    this._ir = out.ir;
+    this.options.onDescription(this.describeOrNull(out.ir));
+    return out.ir;
+  }
+
+  /**
+   * The description is an aid beside the scene, so a fault in it leaves the
+   * scene without one (as a failed load does) rather than stopping it
+   * mounting.
+   */
+  private describeOrNull(ir: IRSceneNode): string | null {
+    try {
+      return describeIR(ir);
+    } catch {
+      return null;
+    }
+  }
+
+  /** Stores where the mount is, if there is one, for the next mount to start from, and destroys it. */
+  private takeDownMount(): void {
+    const m = this._mount;
+    if (!m) return;
+    const s = m.getState();
+    this.stored = this.playheadOf(s);
+    // Until the next mount reports for itself. It will have reached only the
+    // tick it starts on, which is how far an indefinite scene can be sought.
+    this.shown = { ...s, ...this.stored, reachedTick: this.stored.tick };
+    this.teardownMount();
+  }
+
+  /** The playhead as the reader asked for it, counting a seek the mount has not performed. */
+  private playheadOf(s: PlayheadState): Playhead {
+    if (!this.seekPending()) return { tick: s.tick, playing: s.playing };
+    // The mount's own state is the one from before the seek. Playback goes on
+    // from the target exactly when a resume is armed; a playing scene sought
+    // to its end has none armed, and starts over there if it loops.
+    const target = this.seekTarget!;
+    if (s.playing && target === s.endTick && this.options.loop()) return { tick: 0, playing: true };
+    return { tick: target, playing: this.resumeAt !== null };
   }
 
   private syncShownFromStored(): void {

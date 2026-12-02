@@ -1,0 +1,62 @@
+The scene is 960 by 540 pixels with a #7e4c2a background and lasts 8 seconds.
+8 rectangles, plank_0 to plank_7, are in different colours.
+8 lines, seam_0 to seam_7, are all #4e2c16.
+8 lines, grainA_0 to grainA_7, are all #5e351b.
+8 lines, grainB_0 to grainB_7, are all #a26a40.
+8 circles, nailT_0 to nailT_7, are all #3d2412.
+8 circles, nailB_0 to nailB_7, are all #3d2412.
+Rectangle floorBack is #9a6a42.
+Rectangle footing is #4e2c16.
+Rectangle floor is #9a6a42.
+3 lines, board_0 to board_2, are all #6e4628.
+6 circles, pool_0 to pool_5, are all #ffdca6.
+Rectangle frieze is #f1e0ba.
+Line friezeTop is #c9a46a.
+Line friezeLow is #c9a46a.
+26 texts, paint_0 to paint_25, read "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y" and "Z", and are in different colours.
+8 circles, mote_0 to mote_7, are all #ffdca6.
+4 groups, b0 to b3.
+6 groups, k0 to k5.
+Group m holds 4 objects.
+Text m.cube.glyph reads "M" and is #2c62a8.
+3 groups, s0 to s2.
+2 groups, d0 to d1.
+Group a holds 4 objects.
+Text a.cube.glyph reads "A" and is #d9452b.
+Group wedge holds 2 objects.
+Group lpiece holds 3 objects.
+Group r holds 4 objects.
+Text r.cube.glyph reads "R" and is #3f9a5b.
+Group car holds 7 objects.
+Group e holds 4 objects.
+Text e.cube.glyph reads "E" and is #f2b134.
+Group wedge2 holds 2 objects.
+Group y holds 4 objects.
+Text y.cube.glyph reads "Y" and is #2c62a8.
+Rectangle shadeL is #2a1a10.
+Rectangle shadeR is #2a1a10.
+Rectangle shadeR2 is #2a1a10.
+Rectangle shadeT is #2a1a10.
+Group lid holds 54 objects.
+Text lid.label reads "TOYS" and is #d9452b.
+mote_0 to mote_7 each move to their own position, starting at 0 s and taking between 2 s and 4 s, going back and forth forever.
+lid moves to (480, -330), starting at 0 s and taking 0.4 s.
+lid moves to (480, -330), starting at 0.4 s and taking 6.95 s.
+lid moves to (480, 270), starting at 7.35 s and taking 0.45 s.
+lid moves to (480, 258), starting at 7.8 s and taking 0.05 s.
+lid moves to (480, 270), starting at 7.85 s and taking 0.05 s.
+floor takes part in the physics simulation, for 0.05 s.
+b0.ball falls under gravity.
+k0.brick to k5.brick each fall under gravity and are set moving at their own velocity.
+m.cube falls under gravity and is set moving at (40, -60).
+s0.ball to s2.ball each fall under gravity and are set moving at their own velocity.
+d0.die to d1.die each fall under gravity and are set moving at their own velocity.
+a.cube falls under gravity and is set moving at (0, -90).
+wedge falls under gravity and is set moving at (30, -120).
+lpiece falls under gravity and is set moving at (-80, -120).
+b1.ball to b3.ball each fall under gravity and are set moving at their own velocity.
+r.cube falls under gravity and is set moving at (0, -140).
+car falls under gravity and is set moving at (-60, -160).
+e.cube falls under gravity and is set moving at (-10, -200).
+wedge2 falls under gravity and is set moving at (-60, -200).
+y.cube falls under gravity and is set moving at (-30, -240).

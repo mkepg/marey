@@ -45,6 +45,17 @@ export function parseValue(state: ParserState, currentKey?: string): AstValue {
     };
   }
 
+  // `motion: essential` is read the same way: the two words stay ordinary
+  // names everywhere else, and the type checker judges the word.
+  if (t.type === "IDENT" && currentKey === "motion") {
+    const tok = state.consume("IDENT");
+    return {
+      kind: "motion",
+      value: tok.value as string,
+      line: t.line, col: t.col, endLine: t.line, endCol: tok.endCol,
+    };
+  }
+
   if (t.type === "LBRACKET" && currentKey === "bounds") return parseEdges(state);
 
   return parseExpr(state, 0, ROOT_CTX);

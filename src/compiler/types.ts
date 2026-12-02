@@ -124,6 +124,19 @@ export interface AnimPropertyValue {
   readonly endCol: number;
 }
 
+/**
+ * `motion: essential` names a word, read by key name like `property`; the
+ * type checker says whether it is one of the motion words.
+ */
+export interface MotionValue {
+  readonly kind: "motion";
+  readonly value: string;
+  readonly line: number;
+  readonly col: number;
+  readonly endLine: number;
+  readonly endCol: number;
+}
+
 export interface IndefinitelyValue {
   readonly kind: "indefinitely";
   readonly line: number;
@@ -159,6 +172,7 @@ export type AstValue =
   | BooleanValue
   | EasingValue
   | AnimPropertyValue
+  | MotionValue
   | IndefinitelyValue
   | EdgesValue;
 
