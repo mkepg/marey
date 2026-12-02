@@ -4,7 +4,7 @@
  * prints the red summary, and puts the file back byte for byte.
  *
  * Groups:
- *   diagnostics  every new diagnostic and error (sections 6.1); runs the five
+ *   diagnostics  every new diagnostic and error (section 6.1); runs the five
  *                covering test files.
  *   reduced      eval/reducedMotion.test.ts's rules (sections 3.2 and "What
  *                this does not show").
@@ -16,11 +16,17 @@
  *
  * Every file the chosen mutations touch must have no uncommitted change
  * (`git diff --quiet`) before the run starts, or nothing runs. Each mutated
- * file is restored in a `finally`, on SIGINT and SIGTERM, and on an uncaught
- * error. A process killed outright (Windows' TerminateProcess, SIGKILL) runs
- * none of those; since only clean tracked files are mutated, `git checkout --
- * <file>` then restores the one named in the last "mutating" line. The
- * script writes nothing else: its output goes to stdout.
+ * file is restored in a `finally` as soon as its check returns, including
+ * when the check throws. The script runs every check synchronously, so a
+ * signal handler of its own could not run while a file is mutated, and it
+ * has none: Ctrl+C stops the check that is running, the script sees that
+ * check end on a signal or on an interrupted exit status (130, or Windows'
+ * 0xC000013A), restores the file, and stops with exit 130 instead of going
+ * on to the next mutation. A process killed outright (Windows'
+ * TerminateProcess, SIGKILL) restores nothing; since only clean tracked files
+ * are mutated, `git checkout -- <file>` then restores the one named in the
+ * last "mutating" line. The script writes nothing else: its output goes to
+ * stdout.
  *
  * vitest finds no tests when the working directory's drive letter is lower
  * case (docs/engineering-lessons.md, section 6), as Git Bash's `/c/...` gives
@@ -79,26 +85,31 @@ function restoreAll() {
   for (const [file, text] of pending) writeFileSync(file, text);
   pending.clear();
 }
-for (const signal of ["SIGINT", "SIGTERM"]) {
-  process.on(signal, () => {
-    restoreAll();
-    process.exit(130);
-  });
-}
 process.on("uncaughtException", (e) => {
   restoreAll();
   console.error(e);
   process.exit(1);
 });
 
+/** A child stopped by Ctrl+C: 128 + SIGINT, or Windows' STATUS_CONTROL_C_EXIT. */
+const INTERRUPTED_STATUS = new Set([130, 0xc000013a]);
+class Interrupted extends Error {}
+function stopIfInterrupted(r, what) {
+  if (r.signal || INTERRUPTED_STATUS.has(r.status)) {
+    throw new Interrupted(`${what} was interrupted (${r.signal ?? `exit ${r.status}`}); stopping`);
+  }
+}
+
 const CWD = process.cwd().replace(/^[a-z]:/, (d) => d.toUpperCase());
 const run = ([cmd, args]) => {
   const r = spawnSync(cmd, args, { cwd: CWD, encoding: "utf8", maxBuffer: 256 << 20 });
+  stopIfInterrupted(r, "the check");
   return { status: r.status, out: (r.stdout ?? "") + (r.stderr ?? "") };
 };
 const buildPackage = () => {
   const npm = process.platform === "win32" ? "npm.cmd" : "npm";
   const r = spawnSync(npm, ["run", "build:package"], { cwd: CWD, encoding: "utf8", shell: process.platform === "win32" });
+  stopIfInterrupted(r, "build:package");
   if (r.status !== 0) throw new Error(`build:package failed:\n${r.stdout}${r.stderr}`);
 };
 
@@ -141,8 +152,7 @@ try {
         continue;
       }
       pending.set(m.file, original);
-      console.log(`
-mutating ${m.file}`);
+      console.log(`\nmutating ${m.file}`);
       try {
         writeFileSync(m.file, original.replace(m.from, m.to));
         if (group === "locale") { buildPackage(); rebuilt = true; }
@@ -159,7 +169,13 @@ mutating ${m.file}`);
     const again = summary(group, run(RUN[group]));
     console.log(`=== ${group}: after every restore, exit ${again.status}${again.lines.length ? `; ${again.lines.at(-1)}` : ""}`);
   }
+} catch (e) {
+  if (!(e instanceof Interrupted)) throw e;
+  restoreAll();
+  console.error(`\n${e.message}`);
+  process.exitCode = 130;
 } finally {
   restoreAll();
+  // The package was built from a mutated file; build it again from the restored one.
   if (rebuilt) buildPackage();
 }
