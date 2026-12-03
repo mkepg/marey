@@ -842,8 +842,22 @@ Its steps that touch the C runtime:
 ```
 
 It uses the runner's own gcc and `nm`, and `MAREY_REQUIRE_CC=1` makes a
-missing compiler fail each step instead of skipping it. The run id of the
-merge's CI run is added to this section after the merge.
+missing compiler fail each step instead of skipping it.
+
+The first run on `main` after the merge, CI run
+[47178537941](https://github.com/mkepg/marey/actions/runs/47178537941) on
+`ac8dceb`, passed every step, including the Test suite (the C unit checks with
+`MAREY_REQUIRE_CC=1`), the package build and the C corpus. Its `check:c`
+summary:
+
+```
+gated, export hash: 192 of 192 scenes match (160 timeline-only, 32 physics)
+gated, closed table: 130 of 130 timeline-only hashed scenes match
+reported, closed table: 25 of 27 physics hashed scenes match (not gated)
+extra plans: 367 of 367 match (24 and 60 fps, own length; 113 scenes have no own length)
+objects: 7482 evaluated, 484 replayed from tracks
+check:c: all passed  (145.8 s)
+```
 
 ## 5. Resource figures
 
@@ -1436,7 +1450,6 @@ listener on 5199, only connections in `TIME_WAIT`.
   157 scenes and took 289 s here on mains power and 929 s on battery; it
   runs by hand. CI runs `check:c`, which covers state by hash and not
   pixels.
-- **The CI run itself** (section 4): its id is added after the merge.
 - **Version.** `package.json` is 0.7.0 in every run above (`npx marey
   --version` prints `0.7.0`); it moves to 0.8.0 in the commit after this
   record. The embed and workflow pins in the docs stay at 0.7.0 until 0.8.0
