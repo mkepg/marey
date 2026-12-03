@@ -18,10 +18,11 @@ export const COMMANDS: Readonly<Record<string, (rest: readonly string[]) => Prom
 
 /**
  * Re-exported so the bundle (`dist/cli/marey.mjs`) carries them: the export
- * checks drive `exportScene` directly, launch with the same flags, and name a
- * C header's scene as `marey export` does.
+ * checks drive `exportScene` directly (or several exports through one browser
+ * with `openExportSession`), launch with the same flags, and name a C
+ * header's scene as `marey export` does.
  */
-export { exportScene, EXPORT_LAUNCH_ARGS } from "./exportDriver";
+export { exportScene, openExportSession, EXPORT_LAUNCH_ARGS } from "./exportDriver";
 export { cIdentifier } from "../compiler/export/cHeader";
 
 /**

@@ -158,26 +158,76 @@ function defaultPageRoot(): string {
   return fileURLToPath(new URL("../export-page/", import.meta.url));
 }
 
-export async function exportScene(opts: ExportSceneOptions): Promise<ExportSceneResult> {
+/** Refuses a C export without its identifier, before anything else runs. */
+function requireIdentifier(opts: ExportSceneOptions): void {
   if (opts.format === "c" && opts.identifier === undefined) {
     throw new Error("[export] A C header needs a scene identifier.");
   }
-  const plannedFrameCount = preflight(opts.source, opts.values, opts.motion, opts.fps, opts.durationSeconds);
+}
 
-  const pageRoot = opts.pageRoot ?? defaultPageRoot();
-  if (!existsSync(join(pageRoot, "index.html"))) {
-    throw new Error(`[export] The export page is not built: ${join(pageRoot, "index.html")} is missing.`);
+/** The page root, checked to hold a built export page, before any browser starts. */
+function builtPageRoot(pageRoot: string | undefined): string {
+  const root = pageRoot ?? defaultPageRoot();
+  if (!existsSync(join(root, "index.html"))) {
+    throw new Error(`[export] The export page is not built: ${join(root, "index.html")} is missing.`);
   }
+  return root;
+}
 
-  let browser: Browser;
+async function launchExportBrowser(): Promise<Browser> {
   try {
-    browser = await chromium.launch({ args: [...EXPORT_LAUNCH_ARGS] });
+    return await chromium.launch({ args: [...EXPORT_LAUNCH_ARGS] });
   } catch (e) {
     throw new Error(mapLaunchError(e) ?? String(e));
   }
+}
 
+export async function exportScene(opts: ExportSceneOptions): Promise<ExportSceneResult> {
+  requireIdentifier(opts);
+  const plannedFrameCount = preflight(opts.source, opts.values, opts.motion, opts.fps, opts.durationSeconds);
+  const pageRoot = builtPageRoot(opts.pageRoot);
+  const browser = await launchExportBrowser();
   try {
-    const page = await browser.newPage();
+    return await exportInBrowser(browser, pageRoot, opts, plannedFrameCount);
+  } finally {
+    await browser.close();
+  }
+}
+
+/**
+ * Several exports through one browser, for a check that exports many scenes
+ * (`tools/c-check/c-corpus.mjs`). Each export gets a fresh page and runs
+ * exactly what `exportScene` runs; only the browser launch is shared, which
+ * is most of a small export's time. The page root is the session's, so an
+ * export's options carry none.
+ */
+export interface ExportSession {
+  readonly exportScene: (opts: Omit<ExportSceneOptions, "pageRoot">) => Promise<ExportSceneResult>;
+  readonly close: () => Promise<void>;
+}
+
+export async function openExportSession(pageRoot?: string): Promise<ExportSession> {
+  const root = builtPageRoot(pageRoot);
+  const browser = await launchExportBrowser();
+  return {
+    exportScene: async (opts) => {
+      requireIdentifier(opts);
+      const plannedFrameCount = preflight(opts.source, opts.values, opts.motion, opts.fps, opts.durationSeconds);
+      return exportInBrowser(browser, root, opts, plannedFrameCount);
+    },
+    close: () => browser.close(),
+  };
+}
+
+/** One export on a fresh page of `browser`: the part `exportScene` and a session share. */
+async function exportInBrowser(
+  browser: Browser,
+  pageRoot: string,
+  opts: ExportSceneOptions,
+  plannedFrameCount: number,
+): Promise<ExportSceneResult> {
+  const page = await browser.newPage();
+  try {
     const assembler = new FrameAssembler(plannedFrameCount);
     const frames: Uint8Array[] = [];
     // The first frame refusal, kept because the page only sees an HTTP
@@ -266,7 +316,7 @@ export async function exportScene(opts: ExportSceneOptions): Promise<ExportScene
       counts: opts.format === "c" ? (result.counts ?? null) : null,
     };
   } finally {
-    await browser.close();
+    await page.close();
   }
 }
 

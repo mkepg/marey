@@ -3,7 +3,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium, type Browser } from "playwright-core";
-import { routeAction, assertSameFrameCount, exportScene, runExport, EXPORT_LAUNCH_ARGS } from "./exportDriver";
+import { routeAction, assertSameFrameCount, exportScene, openExportSession, runExport, EXPORT_LAUNCH_ARGS } from "./exportDriver";
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -128,11 +128,19 @@ describe("exportScene before the browser", () => {
   });
 });
 
-describe("exportScene with --format c", () => {
-  /** A browser whose page records the request and answers with `result`. */
-  function fakeBrowser(result: unknown): { requests: unknown[]; browser: unknown } {
-    const requests: unknown[] = [];
-    const page = {
+/** A browser whose pages record each request and answer with `result`, counting pages opened and closed. */
+function fakeBrowser(result: unknown): {
+  requests: unknown[];
+  browser: unknown;
+  pages: { opened: number; closed: number };
+  closed: () => number;
+} {
+  const requests: unknown[] = [];
+  const pages = { opened: 0, closed: 0 };
+  let browserClosed = 0;
+  const newPage = async () => {
+    pages.opened++;
+    return {
       route: async () => {},
       goto: async () => {},
       waitForFunction: async () => {},
@@ -140,10 +148,18 @@ describe("exportScene with --format c", () => {
         requests.push(request);
         return result;
       },
+      close: async () => {
+        pages.closed++;
+      },
     };
-    return { requests, browser: { newPage: async () => page, close: async () => {} } };
-  }
+  };
+  const close = async () => {
+    browserClosed++;
+  };
+  return { requests, browser: { newPage, close }, pages, closed: () => browserClosed };
+}
 
+describe("exportScene with --format c", () => {
   const counts = { objects: 1, animations: 0, steps: 0, tracks: 0, bakedFrames: 0 };
   const pageResult = {
     ok: true, fps: 30, frameCount: 30, width: 80, height: 60, hash: "0badf00d",
@@ -175,6 +191,54 @@ describe("exportScene with --format c", () => {
     const result = await exportScene({ source: BOUNDED, format: "lottie", fps: 30, durationSeconds: null, pageRoot: builtPageRoot() });
     expect(fake.requests).toEqual([{ source: BOUNDED, format: "lottie", fps: 30 }]);
     expect(result.counts).toBeNull();
+  });
+});
+
+describe("openExportSession", () => {
+  const pageResult = {
+    ok: true, fps: 30, frameCount: 30, width: 80, height: 60, hash: "0badf00d",
+    fileBase64: null, text: "/* header */\n", counts: { objects: 1, animations: 0, steps: 0, tracks: 0, bakedFrames: 0 },
+  };
+
+  it("runs several exports through one browser launch, each on a fresh page it closes", async () => {
+    const fake = fakeBrowser(pageResult);
+    const launch = vi.spyOn(chromium, "launch").mockResolvedValue(fake.browser as Browser);
+    const session = await openExportSession(builtPageRoot());
+    const a = await session.exportScene({ source: BOUNDED, format: "c", fps: 30, durationSeconds: 1, identifier: "a" });
+    const b = await session.exportScene({ source: BOUNDED, format: "c", fps: 30, durationSeconds: null, identifier: "b" });
+    await session.close();
+    expect(launch).toHaveBeenCalledTimes(1);
+    expect(launch).toHaveBeenCalledWith({ args: [...EXPORT_LAUNCH_ARGS] });
+    expect(fake.requests).toEqual([
+      { source: BOUNDED, format: "c", fps: 30, durationSeconds: 1, identifier: "a" },
+      { source: BOUNDED, format: "c", fps: 30, identifier: "b" },
+    ]);
+    expect(fake.pages).toEqual({ opened: 2, closed: 2 });
+    expect(fake.closed()).toBe(1);
+    expect([a.hash, b.hash]).toEqual(["0badf00d", "0badf00d"]);
+    expect(Buffer.from(a.file!).toString("utf8")).toBe("/* header */\n");
+  });
+
+  it("refuses what exportScene refuses, before opening a page", async () => {
+    const fake = fakeBrowser(pageResult);
+    vi.spyOn(chromium, "launch").mockResolvedValue(fake.browser as Browser);
+    const session = await openExportSession(builtPageRoot());
+    await expect(
+      session.exportScene({ source: UNBOUNDED, format: "c", fps: 30, durationSeconds: null, identifier: "u" }),
+    ).rejects.toThrow("[EXPORT_UNBOUNDED_SCENE]");
+    await expect(session.exportScene({ source: BOUNDED, format: "c", fps: 30, durationSeconds: null })).rejects.toThrow(
+      "[export] A C header needs a scene identifier.",
+    );
+    await session.close();
+    expect(fake.pages.opened).toBe(0);
+  });
+
+  it("refuses an unbuilt export page without launching a browser", async () => {
+    const launch = vi.spyOn(chromium, "launch").mockRejectedValue(new Error("launched"));
+    await expect(openExportSession(mkdtempSync(join(tmpdir(), "marey-page-")))).rejects.toThrow(
+      "[export] The export page is not built",
+    );
+    expect(launch).not.toHaveBeenCalled();
   });
 });
 

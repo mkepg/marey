@@ -19,17 +19,15 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { cosDeg, detExp, sinDeg } from "../../src/compiler/detMath";
 import { evaluateEasing, releaseEndOf, springOmega, type ReleaseEnd } from "../../src/compiler/renderer/easing";
 import {
-  CORE_LIBC_SYMBOLS,
-  CORE_LIBM_SYMBOLS,
   RUNTIME_C_DIR,
   compileC,
+  coreSymbolCheck,
   exeName,
   findNm,
   makeBuildDir,
   removeBuildDir,
   resolveCompiler,
   runExe,
-  undefinedSymbols,
 } from "./cc.mjs";
 
 const DRIVERS = fileURLToPath(new URL("./drivers", import.meta.url));
@@ -386,26 +384,17 @@ describe.skipIf(!found.cc)("marey_math.c against the reference", () => {
       return;
     }
     const nm = tool.nm;
-    const allowed = new Set([...CORE_LIBM_SYMBOLS, ...CORE_LIBC_SYMBOLS]);
-    const symbols = undefinedSymbols(nm, object);
-    console.info(`[c-check] marey_math.o undefined symbols (${nm}): ${symbols.join(", ")}`);
-    expect(symbols.filter((s) => !allowed.has(s))).toEqual([]);
-    // It does call into libm: a check that lists nothing has checked nothing.
-    expect(symbols).toContain("fmod");
-
     // marey.o may also call what marey_math.o defines, the other core unit,
     // and nothing from the desktop units (marey_hash.c, marey_play.c).
-    const mathDefines = runExe(nm, ["-g", "--defined-only", object])
-      .split(/\r?\n/)
-      .map((line) => line.trim().split(/\s+/).pop() ?? "")
-      .filter((name) => name !== "")
-      .map((name) => (process.platform === "darwin" ? name.replace(/^_/, "") : name));
-    expect(mathDefines).toContain("marey_evaluate_easing");
-    const coreSymbols = undefinedSymbols(nm, coreObject);
-    console.info(`[c-check] marey.o undefined symbols (${nm}): ${coreSymbols.join(", ")}`);
-    const coreAllowed = new Set([...allowed, ...mathDefines]);
-    expect(coreSymbols.filter((s) => !coreAllowed.has(s))).toEqual([]);
-    expect(coreSymbols).toContain("marey_evaluate_easing");
+    const check = coreSymbolCheck(nm, object, coreObject);
+    console.info(`[c-check] marey_math.o undefined symbols (${nm}): ${check.math.join(", ")}`);
+    console.info(`[c-check] marey.o undefined symbols (${nm}): ${check.core.join(", ")}`);
+    expect(check.mathOutside).toEqual([]);
+    expect(check.coreOutside).toEqual([]);
+    // It does call into libm: a check that lists nothing has checked nothing.
+    expect(check.math).toContain("fmod");
+    expect(check.mathDefines).toContain("marey_evaluate_easing");
+    expect(check.core).toContain("marey_evaluate_easing");
   });
 
   it("includes only the core's allowed headers", () => {

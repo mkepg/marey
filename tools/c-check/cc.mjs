@@ -130,12 +130,44 @@ export function runExe(exe, args = []) {
  * allowed headers, and these four do no floating-point arithmetic and
  * allocate nothing. A compiler also emits calls to `memcpy` and `memset` on
  * its own, for a struct copy or a zeroed initialiser, so a core unit can
- * reference them without naming them. Anything else, including the
- * compiler's support routines (a stack probe, a stack protector), fails the
- * check until it is added here with its reason.
+ * reference them without naming them.
+ *
+ * From the toolchain, the support routines a compiler inserts on its own
+ * for the fixed flags, listed by name in `CORE_TOOLCHAIN_SYMBOLS`. None is
+ * called by the runtime's source and none does arithmetic on its values.
+ * Anything else fails the check until it is added here with its reason.
  */
 export const CORE_LIBM_SYMBOLS = Object.freeze(["sqrt", "fmod", "floor", "trunc", "fabs"]);
 export const CORE_LIBC_SYMBOLS = Object.freeze(["memcpy", "memset", "memmove", "memcmp"]);
+
+/**
+ * Toolchain-inserted symbols, each named, none written in the runtime.
+ *
+ * - `__stack_chk_fail`, `__stack_chk_guard`: gcc's stack protector. Ubuntu's
+ *   gcc (the CI runner's) enables `-fstack-protector-strong` by default, so a
+ *   function with a local array reads the guard and calls the failure
+ *   routine when its canary is overwritten. `__stack_chk_fail_local` is the
+ *   same routine as 32-bit position-independent code calls it. The flags are
+ *   fixed (spec §3.1), so the protector is accepted rather than turned off.
+ * - `___chkstk_ms`, `__chkstk_ms`: the stack probe a Windows target (MinGW
+ *   gcc; the name gains an underscore on 32-bit) calls before a frame larger
+ *   than a page, so the guard page is touched in order. It moves the stack
+ *   pointer and nothing else.
+ */
+export const CORE_TOOLCHAIN_SYMBOLS = Object.freeze([
+  "__stack_chk_fail",
+  "__stack_chk_fail_local",
+  "__stack_chk_guard",
+  "___chkstk_ms",
+  "__chkstk_ms",
+]);
+
+/** Every external symbol a core unit may reference: libm, libc and toolchain. */
+export const CORE_ALLOWED_SYMBOLS = Object.freeze([
+  ...CORE_LIBM_SYMBOLS,
+  ...CORE_LIBC_SYMBOLS,
+  ...CORE_TOOLCHAIN_SYMBOLS,
+]);
 
 /** The directory `cmd` runs from: its own when it is a path, else the first match on `PATH`. */
 function commandDir(cmd, env) {
@@ -186,4 +218,37 @@ export function undefinedSymbols(nm, objectFile) {
     .filter((name) => name !== "")
     .map((name) => (process.platform === "darwin" ? name.replace(/^_/, "") : name));
   return [...new Set(names)].sort();
+}
+
+/** The global symbols `objectFile` defines, as `nm -g --defined-only` lists them. */
+export function definedSymbols(nm, objectFile) {
+  const out = runExe(nm, ["-g", "--defined-only", objectFile]);
+  const names = out
+    .split(/\r?\n/)
+    .map((line) => line.trim().split(/\s+/).pop() ?? "")
+    .filter((name) => name !== "")
+    .map((name) => (process.platform === "darwin" ? name.replace(/^_/, "") : name));
+  return [...new Set(names)].sort();
+}
+
+/**
+ * The core's undefined-symbol check (spec §3.1) over its two units.
+ * `marey_math.o` may reference only `CORE_ALLOWED_SYMBOLS`; `marey.o` may
+ * also reference what `marey_math.o` defines, and nothing from the desktop
+ * units. Returns each unit's undefined symbols and those outside its
+ * allowlist.
+ */
+export function coreSymbolCheck(nm, mathObject, coreObject) {
+  const allowed = new Set(CORE_ALLOWED_SYMBOLS);
+  const mathDefines = definedSymbols(nm, mathObject);
+  const coreAllowed = new Set([...allowed, ...mathDefines]);
+  const math = undefinedSymbols(nm, mathObject);
+  const core = undefinedSymbols(nm, coreObject);
+  return {
+    math,
+    core,
+    mathDefines,
+    mathOutside: math.filter((s) => !allowed.has(s)),
+    coreOutside: core.filter((s) => !coreAllowed.has(s)),
+  };
 }

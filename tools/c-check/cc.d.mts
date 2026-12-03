@@ -3,6 +3,8 @@ export const REPO_ROOT: string;
 export const RUNTIME_C_DIR: string;
 export const CORE_LIBM_SYMBOLS: readonly string[];
 export const CORE_LIBC_SYMBOLS: readonly string[];
+export const CORE_TOOLCHAIN_SYMBOLS: readonly string[];
+export const CORE_ALLOWED_SYMBOLS: readonly string[];
 export function exeName(base: string, platform?: string): string;
 export function resolveCompiler(
   env?: Record<string, string | undefined>,
@@ -19,3 +21,9 @@ export function findNm(
   env?: Record<string, string | undefined>,
 ): { nm: string; reason: null } | { nm: null; reason: string };
 export function undefinedSymbols(nm: string, objectFile: string): string[];
+export function definedSymbols(nm: string, objectFile: string): string[];
+export function coreSymbolCheck(
+  nm: string,
+  mathObject: string,
+  coreObject: string,
+): { math: string[]; core: string[]; mathDefines: string[]; mathOutside: string[]; coreOutside: string[] };

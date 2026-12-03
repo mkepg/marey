@@ -2,7 +2,7 @@
 # `action.yml` at the repository root, and `.github/workflows/action.yml` tests
 # that action. This workflow is not meant to be consumed from outside.
 #
-# Five gates, in increasing order of what they prove:
+# Six gates, in increasing order of what they prove:
 #
 #   1. `npm test`  — the headless suite. Fast, and the bulk of the coverage.
 #   2. `npm run build` — `tsc -b && vite build`, so a type error fails CI even
@@ -13,6 +13,9 @@
 #   5. `marey export`, every canonical scene and format, twice, checked byte
 #      for byte against itself — except mp4, gated on its frame hash and
 #      size instead, with its bytes only reported (R47).
+#   6. the C runtime (`runtime/c/`), built with the runner's gcc, plays every
+#      tracked scene to the same `frames` hash the export prints, and to the
+#      closed table's hash for every timeline-only scene (Phase 10D spec §5.1).
 #
 # The third gate is the one the suite cannot replace: the scene corpora are the
 # closest thing this project has to users, and a language change that breaks
@@ -81,3 +84,11 @@ jobs:
 
       - name: marey export, every canonical scene and format, twice
         run: npm run build:export-page && npm run build:cli && npm run check:export
+
+      # Exports every tracked scene with --format c through the export page and
+      # CLI the step above built, and builds each header with gcc. A missing
+      # compiler fails the step instead of skipping it.
+      - name: The C runtime matches the reference hash on every scene
+        run: npm run check:c
+        env:
+          MAREY_REQUIRE_CC: "1"
