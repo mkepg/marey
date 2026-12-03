@@ -70,7 +70,10 @@ describe("the C toolchain harness", () => {
     } finally {
       removeBuildDir(dir);
     }
-  });
+    // It copies or links the Node executable twice and runs each copy, which
+    // took 6.8 to 13 s on a loaded Windows machine: past vitest's default
+    // 5 s, so it is given the C tests' time.
+  }, 60_000);
 
   it("names executables for the platform", () => {
     expect(exeName("fmt", "win32")).toBe("fmt.exe");
