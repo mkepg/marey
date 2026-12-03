@@ -376,8 +376,15 @@ long marey_earcut(const double *xy, uint32_t n, uint32_t *triangles) {
   ec_state s;
   ec_node *outer;
   if (n < 3) return 0;
-  /* The result is a long, and n - 2 triangles must fit in one. */
-  if ((unsigned long)n > (unsigned long)LONG_MAX) return -1;
+  /*
+   * The result is a long, and n - 2 triangles must fit in one. Only a 32-bit
+   * long can be too small for a uint32_t count. Where long is wider, the test
+   * is always false, and gcc's -Wtype-limits (in -Wextra) refuses to compile
+   * it under -Werror, so it is left out there.
+   */
+#if LONG_MAX < 4294967295
+  if (n > (uint32_t)LONG_MAX) return -1;
+#endif
   /* 3n + 4 nodes may not fit in a 32-bit size_t's count of bytes. */
   s.cap = MAREY_EARCUT_POOL_NODES(n);
   if (s.cap > SIZE_MAX / sizeof(ec_node)) return -1;
