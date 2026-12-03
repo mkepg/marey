@@ -236,6 +236,7 @@ describe.skipIf(!found.cc)("marey_math.c against the reference", () => {
   let dir = "";
   let exe = "";
   let object = "";
+  let coreObject = "";
 
   beforeAll(() => {
     const cc = found.cc as string;
@@ -243,6 +244,13 @@ describe.skipIf(!found.cc)("marey_math.c against the reference", () => {
     const lib = join(RUNTIME_C_DIR, "marey_math.c");
     exe = compileC(cc, { sources: [join(DRIVERS, "math_driver.c"), lib], output: join(dir, exeName("math_driver")) });
     object = compileC(cc, { sources: [lib], output: join(dir, "marey_math.o"), objectOnly: true });
+    // The other core unit, the timeline player. Built here so the
+    // symbol and header checks below cover the whole core in one place.
+    coreObject = compileC(cc, {
+      sources: [join(RUNTIME_C_DIR, "marey.c")],
+      output: join(dir, "marey.o"),
+      objectOnly: true,
+    });
   }, 60_000);
 
   afterAll(() => {
@@ -373,25 +381,40 @@ describe.skipIf(!found.cc)("marey_math.c against the reference", () => {
     // this test skipped in the report, never passed.
     const tool = findNm(found.cc as string);
     if (tool.nm === null) {
-      process.stderr.write(`[c-check] marey_math symbol check skipped: ${tool.reason}\n`);
+      process.stderr.write(`[c-check] core symbol check skipped: ${tool.reason}\n`);
       ctx.skip(tool.reason);
       return;
     }
-    const symbols = undefinedSymbols(tool.nm, object);
+    const nm = tool.nm;
     const allowed = new Set([...CORE_LIBM_SYMBOLS, ...CORE_LIBC_SYMBOLS]);
-    console.info(`[c-check] marey_math.o undefined symbols (${tool.nm}): ${symbols.join(", ")}`);
+    const symbols = undefinedSymbols(nm, object);
+    console.info(`[c-check] marey_math.o undefined symbols (${nm}): ${symbols.join(", ")}`);
     expect(symbols.filter((s) => !allowed.has(s))).toEqual([]);
     // It does call into libm: a check that lists nothing has checked nothing.
     expect(symbols).toContain("fmod");
+
+    // marey.o may also call what marey_math.o defines, the other core unit,
+    // and nothing from the desktop units (marey_hash.c, marey_play.c).
+    const mathDefines = runExe(nm, ["-g", "--defined-only", object])
+      .split(/\r?\n/)
+      .map((line) => line.trim().split(/\s+/).pop() ?? "")
+      .filter((name) => name !== "")
+      .map((name) => (process.platform === "darwin" ? name.replace(/^_/, "") : name));
+    expect(mathDefines).toContain("marey_evaluate_easing");
+    const coreSymbols = undefinedSymbols(nm, coreObject);
+    console.info(`[c-check] marey.o undefined symbols (${nm}): ${coreSymbols.join(", ")}`);
+    const coreAllowed = new Set([...allowed, ...mathDefines]);
+    expect(coreSymbols.filter((s) => !coreAllowed.has(s))).toEqual([]);
+    expect(coreSymbols).toContain("marey_evaluate_easing");
   });
 
   it("includes only the core's allowed headers", () => {
-    const allowed = new Set(["stddef.h", "stdint.h", "float.h", "string.h", "math.h", "marey_math.h"]);
-    for (const file of ["marey_math.h", "marey_math.c"]) {
+    const allowed = new Set(["stddef.h", "stdint.h", "float.h", "string.h", "math.h", "marey_math.h", "marey.h"]);
+    for (const file of ["marey_math.h", "marey_math.c", "marey.h", "marey.c"]) {
       const source = readFileSync(join(RUNTIME_C_DIR, file), "utf8");
       const included = [...source.matchAll(/^\s*#\s*include\s*[<"]([^>"]+)[>"]/gm)].map((m) => m[1]);
       expect(included.length).toBeGreaterThan(0);
-      expect(included.filter((h) => !allowed.has(h))).toEqual([]);
+      expect(included.filter((h) => !allowed.has(h)), file).toEqual([]);
     }
   });
 
@@ -406,13 +429,16 @@ describe.skipIf(!found.cc)("marey_math.c against the reference", () => {
       ctx.skip("needs gcc on an x86 host");
       return;
     }
-    const build = () =>
-      compileC(cc, {
-        sources: [join(RUNTIME_C_DIR, "marey_math.c")],
-        output: join(dir, "x87.o"),
-        objectOnly: true,
-        extraFlags: ["-mfpmath=387"],
-      });
-    expect(build).toThrow("Marey's runtime needs FLT_EVAL_METHOD == 0");
+    // Both core units: marey.c reaches the guard through marey.h.
+    for (const file of ["marey_math.c", "marey.c"]) {
+      const build = () =>
+        compileC(cc, {
+          sources: [join(RUNTIME_C_DIR, file)],
+          output: join(dir, "x87.o"),
+          objectOnly: true,
+          extraFlags: ["-mfpmath=387"],
+        });
+      expect(build, file).toThrow("Marey's runtime needs FLT_EVAL_METHOD == 0");
+    }
   });
 });

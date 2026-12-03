@@ -17,10 +17,14 @@
  * level) is written as a track: its snapshot in every frame of the export,
  * sampled by the reference runtime. Its descendants are written as ordinary
  * objects and evaluated in its local frame.
+ *
+ * The second half of this file is the player that plays such a scene
+ * (marey.c); see "The player" below.
  */
 #ifndef MAREY_H
 #define MAREY_H
 
+#include <stddef.h>
 #include <stdint.h>
 
 #include "marey_math.h"
@@ -201,6 +205,216 @@ typedef struct marey_scene {
   /* Track t's frame f is track_frames[t * frame_count + f]. */
   const marey_track_frame *track_frames;
 } marey_scene;
+
+/* ------------------------------------------------------------------------ */
+/* The player                                                               */
+/*
+ * marey.c plays a scene's timeline: a port of the timeline parts of
+ * src/compiler/renderer/sceneRuntime.ts, of timeline.ts and color.ts, and of
+ * the initial layout in builder.ts. It reproduces, bit for bit, the object
+ * state the reference runtime's frame sampler (frameSampler.ts
+ * sampleFrames) reads after each `advanceOneTick(); paintExactTick();`.
+ *
+ * The core allocates nothing and prints nothing. The caller provides the
+ * player (a marey_player, which may live on the stack) and the storage the
+ * player keeps its state in, sized by MAREY_STORAGE_SIZE from the counts the
+ * scene header defines:
+ *
+ *   static marey_storage_cell storage[
+ *       MAREY_STORAGE_CELLS(LOGO_OBJECT_COUNT, LOGO_ANIMATION_COUNT)];
+ *   marey_player player;
+ *   if (marey_init(&player, &logo, storage, sizeof storage, 30, 120) != MAREY_OK) ...
+ *   for each frame after the first:
+ *     for (t = 0; t < player.ticks_per_frame; t++) marey_tick(&player);
+ *     for (i = 0; i < logo.object_count; i++) marey_snapshot(&player, i, &s);
+ *
+ * An object written as a track (one the physics world moves) is not
+ * evaluated: it replays its track. Tracks hold one row per planned frame, so
+ * they exist only at frame ticks (multiples of ticks_per_frame). Between two
+ * frame ticks, and after the last planned frame, a replayed object holds the
+ * row of the last frame tick reached. Snapshots that are compared with the
+ * reference are taken at frame ticks only, where the track is exact.
+ */
+
+/* The fixed simulation rate (sceneIR.ts TICK_HZ). */
+#define MAREY_TICK_HZ 120
+
+/* What marey_init returns. */
+typedef enum marey_status {
+  MAREY_OK = 0,
+  MAREY_ERR_ARGUMENT = 1,    /* a null player or scene */
+  MAREY_ERR_STORAGE = 2,     /* null storage, or less than marey_storage_size(scene) bytes */
+  MAREY_ERR_FPS = 3,         /* fps is 0 or does not divide MAREY_TICK_HZ */
+  MAREY_ERR_FRAME_COUNT = 4, /* frame_count is 0 */
+  MAREY_ERR_PLAN = 5         /* the scene has tracks, and fps or frame_count is not its export's plan */
+} marey_status;
+
+/*
+ * One running animation: sceneRuntime.ts RunningAnim, with its AnimTime
+ * (timeline.ts) inline. Tick counts are doubles, as the TypeScript's numbers
+ * are. Private to marey.c; declared here only so that MAREY_STORAGE_SIZE can
+ * be a constant expression.
+ */
+typedef struct marey_runner {
+  double start_x;      /* startVal: a number in start_x, a point in start_x and start_y */
+  double start_y;
+  double target_x;     /* targetVal, likewise */
+  double target_y;
+  double elapsed;      /* AnimTime.elapsedTicks */
+  double duration;     /* AnimTime.durationTicks */
+  double direction;    /* AnimTime.direction */
+  double delay;        /* AnimTime.delayTicks */
+  double prev_elapsed; /* AnimTime.prevElapsedTicks */
+  int32_t start_color; /* startVal of a colour runner, 0xRRGGBB */
+  int32_t target_color;
+  uint32_t object;     /* RunningAnim.container: an index in marey_scene.objects */
+  uint8_t completed;   /* AnimTime.completed */
+  uint8_t loop;        /* AnimTime.loop */
+  uint8_t yoyo;        /* AnimTime.yoyo */
+  uint8_t wrapped;     /* AnimTime.wrappedThisTick */
+  uint8_t has_ticked;  /* RunningAnim.hasTicked */
+  uint8_t completed_this_tick; /* RunningAnim.completedThisTick */
+} marey_runner;
+
+/*
+ * One object's live state: what snapshotFor (frameSampler.ts) reads off its
+ * container, and its SequenceRunner (sceneRuntime.ts). Private to marey.c.
+ */
+typedef struct marey_node {
+  double x;            /* __mareyLayout.currentPos.x */
+  double y;            /* __mareyLayout.currentPos.y */
+  double rotation;     /* Container.rotation, radians */
+  double scale_x;      /* __mareyLayout.currentScale.x */
+  double scale_y;      /* __mareyLayout.currentScale.y */
+  double alpha;        /* Container.alpha */
+  int32_t color;       /* __mareyLayout.currentColor, or MAREY_COLOR_NONE for a group */
+  uint32_t step_index; /* SequenceRunner.stepIndex */
+  uint8_t visible;     /* Container.visible */
+  uint8_t sequence;    /* SequenceRunner.state: none, WAITING, RUNNING or DONE */
+} marey_node;
+
+/*
+ * The bytes of storage a player needs for a scene of `object_count` objects
+ * and `animation_count` animations: the header's <NAME>_OBJECT_COUNT and
+ * <NAME>_ANIMATION_COUNT. A runner slot per animation (each animation runs at
+ * most once), a node per object, and the running list.
+ */
+#define MAREY_STORAGE_SIZE(object_count, animation_count)                 \
+  ((size_t)(animation_count) * (sizeof(marey_runner) + sizeof(uint32_t)) + \
+   (size_t)(object_count) * sizeof(marey_node))
+
+/*
+ * Storage must be aligned for a double. An array of marey_storage_cell is,
+ * and MAREY_STORAGE_CELLS is how many cells hold MAREY_STORAGE_SIZE bytes
+ * (at least one, so the array is never empty).
+ */
+typedef union marey_storage_cell {
+  double d;
+  uint64_t u;
+  void *p;
+} marey_storage_cell;
+
+#define MAREY_STORAGE_CELLS(object_count, animation_count) \
+  (MAREY_STORAGE_SIZE(object_count, animation_count) / sizeof(marey_storage_cell) + 1)
+
+/* A player. Every field is read-only to the caller. */
+typedef struct marey_player {
+  const marey_scene *scene;
+  marey_runner *runners; /* one slot per animation of the scene, by index */
+  marey_node *nodes;     /* one per object of the scene, by index */
+  uint32_t *running;     /* SceneRuntime.runningAnims: runner slots in spawn order */
+  uint32_t running_count;
+  uint32_t fps;
+  uint32_t ticks_per_frame; /* MAREY_TICK_HZ / fps */
+  uint32_t frame_count;
+  uint32_t tick;      /* ticks advanced since marey_init */
+  uint32_t evaluated; /* objects whose timeline this player evaluates */
+  uint32_t replayed;  /* objects replayed from tracks */
+} marey_player;
+
+/* One object's state: ObjectSnapshot (frameSampler.ts), field for field. */
+typedef struct marey_object_snapshot {
+  const char *id;  /* IRObjectNode.id */
+  double x;        /* parent-local, as layout.currentPos holds it */
+  double y;
+  double rotation; /* radians */
+  double scale_x;
+  double scale_y;
+  double alpha;    /* the object's own, not composed with its ancestors' */
+  uint8_t visible;
+  int32_t color;   /* 0xRRGGBB, or MAREY_COLOR_NONE for a group */
+  uint8_t replayed; /* 1 when the object replays a track */
+} marey_object_snapshot;
+
+/*
+ * One drawn object in the draw list, in paint order (marey_draw).
+ *
+ * The matrix maps the object's local geometry to scene space, as PixiJS
+ * composes it: a point (x, y) of the geometry is drawn at
+ * (a*x + c*y + tx, b*x + d*y + ty). It is the parents' matrices times the
+ * object's own (position, rotation, scale and pivot). Rotations go through
+ * marey_sin_deg and marey_cos_deg rather than libm, so the matrix is close
+ * to, not bit-identical with, the browser's; it is not part of the hash.
+ *
+ * The local geometry, by object->kind:
+ *   circle:    centre (radius, radius), radius object->radius;
+ *   rectangle: (0, 0) to (width, height);
+ *   polygon:   points[0 .. point_count), closed and filled;
+ *   line:      points[0 .. point_count), open, stroked object->thickness wide;
+ *   text:      object->content at object->font_size, in a box (0, 0) to
+ *              (w, h) that the host measures with its own font. The pivot of
+ *              a text is origin * (w, h), and the header does not carry the
+ *              browser's measurement, so for a text this matrix places the
+ *              box's (0, 0) at the pivot: the host draws the box with its
+ *              top-left at (-origin_x * w, -origin_y * h) in local space.
+ *              Every other kind's pivot is in the matrix already.
+ * Groups draw nothing and are not listed; their matrices and alpha reach
+ * their children. An object that is not visible, or a group that is not, is
+ * not listed, nor is anything inside it.
+ */
+typedef struct marey_draw_item {
+  uint32_t index;              /* in marey_scene.objects */
+  const marey_object *object;  /* kind, geometry, text content and size */
+  const marey_point *points;   /* polygon and line: object->point_count points; else NULL */
+  double a, b, c, d, tx, ty;   /* local geometry to scene space */
+  double alpha;                /* the product of this object's alpha and every ancestor's */
+  int32_t color;               /* the current 0xRRGGBB */
+} marey_draw_item;
+
+typedef void (*marey_draw_fn)(void *ctx, const marey_draw_item *item);
+
+/* The bytes of storage marey_init needs for `scene`: MAREY_STORAGE_SIZE of its counts. */
+size_t marey_storage_size(const marey_scene *scene);
+
+/*
+ * Builds the scene at tick 0 (builder.ts buildNode, then the SceneRuntime
+ * constructor) in `storage`, which must hold storage_size bytes, at least
+ * marey_storage_size(scene), aligned for a double, and must outlive the
+ * player. `fps` must divide MAREY_TICK_HZ. A scene with tracks plays only
+ * at its export's plan, so fps and frame_count must equal scene->fps and
+ * scene->frame_count. A scene without tracks plays at any such fps for as
+ * long as the caller steps it; frame_count is recorded for the caller and
+ * must not be 0. Returns MAREY_OK, or the reason it refused, leaving the
+ * player unusable.
+ */
+marey_status marey_init(marey_player *player, const marey_scene *scene, void *storage, size_t storage_size,
+                        uint32_t fps, uint32_t frame_count);
+
+/* A short English description of a status, for a host that prints. */
+const char *marey_status_text(marey_status status);
+
+/* Advances one tick: SceneRuntime.advanceOneTick() then paintExactTick(). */
+void marey_tick(marey_player *player);
+
+/*
+ * Writes object `index`'s state, in reference order (marey_scene.objects
+ * order, which is snapshotFor's), and returns 1; returns 0 when index is out
+ * of range.
+ */
+int marey_snapshot(const marey_player *player, uint32_t index, marey_object_snapshot *out);
+
+/* Calls `draw` once per drawn object, in paint order (see marey_draw_item). */
+void marey_draw(const marey_player *player, marey_draw_fn draw, void *ctx);
 
 #ifdef __cplusplus
 }
