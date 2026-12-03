@@ -1,6 +1,6 @@
 ---
 title: Guides
-description: Task guides for Marey. Install and check scenes, export every format, make variants of one scene, embed the player, check scenes in CI, edit an export in a Lottie editor, and read the compiler's errors.
+description: Task guides for Marey. Install and check scenes, export every format, make variants of one scene, embed the player, check scenes in CI, edit an export in a Lottie editor, run a scene in C, and read the compiler's errors.
 ---
 
 The guides cover tasks rather than the language: getting a scene out of the
@@ -25,6 +25,9 @@ itself is taught in [the course](/learn/), and stated in full in
 - [Edit an export in a Lottie editor](/guides/lottie/): what a Marey Lottie
   file holds, its fitted keyframes, what is baked into it, and how to retime a
   motion.
+- [Run a scene in C](/guides/c-runtime/): export a scene as a C header, build
+  it with the C runtime, check its frames hash, write PNG frames without a
+  browser, and draw it on a device.
 - [Reading errors](/guides/errors/): how the compiler's messages read, and
   seventeen common mistakes with their fixes.
 

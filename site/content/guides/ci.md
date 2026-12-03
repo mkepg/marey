@@ -97,7 +97,7 @@ every change to it.
 | Input | Default | Meaning |
 |---|---|---|
 | `files` | `*.marey` | Git pathspecs of the scenes to check, separated by spaces or new lines. Only tracked files are listed. |
-| `export` | (empty) | Formats to export when every scene passes: `png`, `apng`, `webm`, `mp4`, `lottie`, separated by spaces or commas. Empty means check only. |
+| `export` | (empty) | Formats to export when every scene passes: `png`, `apng`, `webm`, `mp4`, `lottie`, `c`, separated by spaces or commas. Empty means check only. `c` needs `marey-lang` 0.8.0 or later. |
 | `export-dir` | `marey-export` | Directory the exports go into. |
 | `upload` | `true` | Upload `export-dir` as a workflow artifact after a fully successful export. |
 | `artifact-name` | `marey-export` | Name of the uploaded artifact. |

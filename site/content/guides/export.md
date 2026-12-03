@@ -1,17 +1,18 @@
 ---
 title: Export
-description: Export a Marey scene as PNG frames, an animated PNG, WebM or MP4 video, or Lottie JSON with marey export or the playground's Export menu, and use the frames hash to prove two exports are the same.
+description: Export a Marey scene as PNG frames, an animated PNG, WebM or MP4 video, Lottie JSON or a C header with marey export or the playground's Export menu, and use the frames hash to prove two exports are the same.
 ---
 
-`marey export` turns one scene file into a file that plays without Marey: PNG
-frames, an animated PNG, a video, or a Lottie animation. The playground's
-Export menu writes the same files from the scene you are editing. This guide
+`marey export` turns one scene file into a file that plays without Marey's
+JavaScript: PNG frames, an animated PNG, a video, a Lottie animation, or a C
+header for the C runtime. The playground's Export menu writes the same files,
+except the C header, from the scene you are editing. This guide
 covers both, and what the hashes an export prints can prove.
 
 The commands below need the package installed, as
 [Install and check](/guides/install/) shows. Every option on this page is the
-same in 0.6.0 and in 0.7.0, except `--set`, `--values` and `--motion`, which
-need `marey-lang` 0.8.0 or later. The one difference between
+same in 0.6.0 and in 0.7.0, except `--set`, `--values`, `--motion` and
+`--format c`, which need `marey-lang` 0.8.0 or later. The one difference between
 0.6.0 and 0.7.0 is inside the Lottie file, which
 [the Lottie guide](/guides/lottie/) describes.
 
@@ -36,7 +37,7 @@ Name one file and a format:
 npx marey export lighthouse.marey --format apng
 ```
 
-Each run writes one output. These are the five formats, and where each goes
+Each run writes one output. These are the six formats, and where each goes
 unless you say otherwise:
 
 | `--format` | Writes | Default name | Size |
@@ -46,6 +47,7 @@ unless you say otherwise:
 | `webm` | VP9 video | `lighthouse.webm` | twice the scene's |
 | `mp4` | H.264 video | `lighthouse.mp4` | twice the scene's |
 | `lottie` | Lottie JSON | `lighthouse.json` | the scene's |
+| `c` | A C99 header for the C runtime | `lighthouse.h` | the scene's |
 
 The default name is the scene file's name with the format's extension, in the
 directory you run the command from. Video is encoded at twice the scene's
@@ -56,7 +58,7 @@ sharp after a video player or a site scales it.
 
 | Option | Meaning | Default |
 |---|---|---|
-| `--format <name>` | `png`, `apng`, `webm`, `mp4` or `lottie`. Required. | none |
+| `--format <name>` | `png`, `apng`, `webm`, `mp4`, `lottie` or `c`. Required. | none |
 | `--fps <n>` | Frames per second. It must divide 120. | `30` |
 | `--duration <s>` | How many seconds to export, in place of the scene's `duration`. | the scene's `duration` |
 | `--out <path>` | Where to write: a file, or for `png` a directory. Missing directories are made. | the table above |
@@ -134,9 +136,16 @@ wrote l2.json  60 frames @ 30 fps  960x540  167037 B  sha256 267b3ccd41fba37ab5b
 wrote lighthouse.mp4  60 frames @ 30 fps  1920x1080  580865 B  sha256 e304f0c001a2c93bf5faf60b9221a1a4cf4f226d89eee783fdc2fb6e8057e6d5  frames 4f865ba0
 ```
 
-Run an export twice and compare the two lines. For `png`, `apng`, `webm` and
-`lottie`, both hashes match: the same source gave the same file and the same
-motion. That is the check to make after changing a scene, upgrading Marey, or
+A C header also prints the counts of what it holds, after the hashes, and the
+same `frames` hash, which the C runtime reproduces when it plays the header:
+
+```text
+wrote l2.h  60 frames @ 30 fps  960x540  211606 B  sha256 3d022d8f9853a41c8b46ea50cb2012080df9b02e364c1c6994f644cf92a14943  frames 4f865ba0  objects 302  animations 77  steps 40  tracks 0  baked frames 0
+```
+
+Run an export twice and compare the two lines. For `png`, `apng`, `webm`,
+`lottie` and `c`, both hashes match: the same source gave the same file and
+the same motion. That is the check to make after changing a scene, upgrading Marey, or
 moving to another machine, when the result should not have changed.
 
 MP4 is the one format whose bytes change from run to run. The same export run
@@ -165,6 +174,7 @@ and the same `frames` hash.
 | Video on your own web page in a `<video>` element | `webm` and `mp4` | Give both as `<source>` elements, and a browser that lacks one codec plays the other. |
 | Frames to composite, grade or cut in another tool | `png` | Lossless frames, numbered in order. |
 | An animation in an app or site that has a Lottie player, or to adjust in a Lottie editor | `lottie` | Vector shapes and keyframes that scale to any size. [The Lottie guide](/guides/lottie/) describes the file. |
+| A scene played by a C program, on a desktop or a device, with no browser | `c` | Constant data that the C runtime in the package plays, frame for frame identical to the export. [Run a scene in C](/guides/c-runtime/) shows how. |
 | A scene a reader can pause, scrub and open in the playground | none: embed it | [Embed a scene](/guides/embed/) puts the source itself on the page. |
 
 ## From the playground

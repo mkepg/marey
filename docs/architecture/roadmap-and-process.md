@@ -401,6 +401,21 @@ explicitly rather than quietly deviating.
     documentation. Design:
     `docs/specs/2026-11-27-marey-phase-10c-derived-artifacts-design.md`. Plan:
     `docs/plans/2026-11-27-phase-10c-derived-artifacts.md`.
+- **Phase 10D — a portable C runtime** (roadmap §13, "Other runtimes"; the
+  last of 10A–10D).
+  - **Status: merged into `main` (`MERGE_SHA`); evidence in
+    `eval/RESULTS-PHASE-10D.md`.** `marey export --format c` writes a scene as
+    a C99 header with every double as an exact hexadecimal constant, and
+    `runtime/c/` plays it: the timeline is ported from the TypeScript
+    operation for operation, objects with physics are replayed from tracks
+    the export sampled, and the core allocates nothing and calls only `sqrt`,
+    `fmod`, `floor`, `trunc` and `fabs` from libm. `npm run check:c`, in CI,
+    requires the C `frames` hash to equal the export's on every tracked
+    scene. `runtime/c/` ships in the package; version notes read
+    "`marey-lang` 0.8.0 or later". Design:
+    `docs/specs/2026-12-03-marey-phase-10d-portable-c-runtime-design.md`.
+    Plan: `docs/plans/2026-12-03-phase-10d-portable-c-runtime.md`. Notes:
+    `docs/architecture/c-runtime.md`.
 
 ## Reference docs
 
