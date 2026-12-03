@@ -540,6 +540,53 @@ describe.skipIf(!found.cc)("the C runtime core's draw list", () => {
     const exe = compileC(cc, { sources: [tu, libObjects[0], libObjects[1]], output: join(sub, exeName("static")), includes: [sub] });
     expect(run(exe).status).toBe(0);
   }, 60_000);
+
+  it("refuses a null player, a null scene and null storage, each with its own status", () => {
+    const fixture = compileFixture(SEQUENCE_SCENE);
+    const sub = join(dir, `nulls${built++}`);
+    mkdirSync(sub);
+    writeFileSync(join(sub, "demo.h"), cHeader(fixture.ir, fixture.plan, "demo"));
+    const tu = join(sub, "nulls.c");
+    // Each call names its own expected status, so a refusal that answered
+    // with another code fails as surely as one that let the call through.
+    writeFileSync(
+      tu,
+      [
+        "#include <stdio.h>",
+        '#include "demo.h"',
+        "static marey_storage_cell storage[MAREY_STORAGE_CELLS(DEMO_OBJECT_COUNT, DEMO_ANIMATION_COUNT)];",
+        "int main(void) {",
+        "  marey_player player;",
+        '  printf("%d %d %d %d\\n",',
+        "         (int)marey_init(NULL, &demo, storage, sizeof storage, 30, 1),",
+        "         (int)marey_init(&player, NULL, storage, sizeof storage, 30, 1),",
+        "         (int)marey_init(&player, &demo, NULL, sizeof storage, 30, 1),",
+        "         (int)marey_init(&player, &demo, storage, sizeof storage, 30, 1));",
+        "  return 0;",
+        "}",
+        "",
+      ].join("\n"),
+    );
+    const exe = compileC(cc, { sources: [tu, libObjects[0], libObjects[1]], output: join(sub, exeName("nulls")), includes: [sub] });
+    const r = run(exe);
+    expect(r.status, r.stderr).toBe(0);
+    // MAREY_ERR_ARGUMENT, MAREY_ERR_ARGUMENT, MAREY_ERR_STORAGE, MAREY_OK.
+    expect(r.stdout.trim()).toBe("1 1 2 0");
+  }, 60_000);
+
+  it("marey_play refuses --png-frames or --size without --png, and a size past 65535", () => {
+    const fixture = compileFixture(SEQUENCE_SCENE);
+    const exe = buildPlayer(cHeader(fixture.ir, fixture.plan, "timeline"), "timeline");
+    for (const args of [["--png-frames", "0"], ["--size", "64x64"]]) {
+      const r = run(exe, args);
+      expect(r.status, args.join(" ")).toBe(1);
+      expect(r.stdout).toBe("");
+      expect(r.stderr.trim()).toBe("marey_play: --png-frames and --size need --png DIR");
+    }
+    const r = run(exe, ["--png", join(dir, "never-written"), "--size", "65536x64"]);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("usage: marey_play");
+  }, 60_000);
 });
 
 /** Object ids in `marey_scene.objects` order: depth first in IR order, as the header writes them. */

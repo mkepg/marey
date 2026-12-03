@@ -180,6 +180,15 @@ describe("which objects are written as tracks", () => {
       `[export] ${frames.length - 1} sampled frames were given for a plan of ${fixture.plan.frameCount}.`,
     );
   });
+
+  it("refuses frames that lack a snapshot of an object it writes as a track", () => {
+    const fixture = compileFixture(PHYSICS_SCENE);
+    const frames = sampleInNode(fixture);
+    const id = PHYSICS_SCENE_BAKED[0];
+    // Frame 3 loses that one object; every other frame is whole.
+    const gap = frames.map((f, i) => (i === 3 ? { ...f, objects: f.objects.filter((o) => o.id !== id) } : f));
+    expect(() => layoutCScene(fixture.ir, fixture.plan, gap)).toThrow(`[export] Frame 3 has no snapshot of '${id}'.`);
+  });
 });
 
 describe("the layout", () => {
@@ -290,6 +299,15 @@ describe("the C text", () => {
     expect(() => renderCHeader(withId("a\uD800b"), "t")).toThrow("it has a lone surrogate");
     expect(() => renderCHeader(withId("a\uDC00"), "t")).toThrow("it has a lone surrogate");
     expect(() => renderCHeader(withId("a\u0000b"), "t")).toThrow("C strings end at U+0000");
+  });
+
+  it("refuses an animated property it has no code for", () => {
+    // The validator admits five properties, so compiled source never reaches
+    // this; a layout built by hand can.
+    const { ir, plan } = compileFixture(TIMELINE_SCENE);
+    const layout = layoutCScene(ir, plan);
+    const skewed = { ...layout, animations: [{ ...layout.animations[0], property: "skew" }] };
+    expect(() => renderCHeader(skewed, "t")).toThrow("[export] A C header cannot hold an animation of 'skew'.");
   });
 
   it("refuses an identifier that is not one", () => {

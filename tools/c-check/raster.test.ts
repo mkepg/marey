@@ -212,6 +212,46 @@ describe.skipIf(!found.cc)("marey_raster.c refuses sizes it cannot hold", () => 
     expect(refused(exe, name)).toBe("failed: a circle's radius is too large to draw");
   });
 
+  it("refuses a drawing size past 65535 on either axis, and keeps 65535", () => {
+    const fixture = compileFixture(`scene {
+  size: (64, 64)
+  background: #000000
+  duration: 1
+  rectangle r { position: (0, 0), size: (8, 8), color: red }
+}
+`);
+    const sub = join(dir, "size-limit");
+    mkdirSync(sub);
+    writeFileSync(join(sub, "tiny.h"), cHeader(fixture.ir, fixture.plan, "tiny"));
+    const tu = join(sub, "size_limit.c");
+    writeFileSync(
+      tu,
+      [
+        "#include <stdio.h>",
+        '#include "marey_raster.h"',
+        '#include "tiny.h"',
+        "int main(void) {",
+        "  marey_raster r;",
+        "  const int wide = marey_raster_init(&r, &tiny, 65536, 64, 0);",
+        "  const int tall = marey_raster_init(&r, &tiny, 64, 65536, 0);",
+        "  const int edge = marey_raster_init(&r, &tiny, 65535, 1, 0);",
+        "  if (edge) marey_raster_free(&r);",
+        '  printf("%d %d %d\\n", wide, tall, edge);',
+        "  return 0;",
+        "}",
+        "",
+      ].join("\n"),
+    );
+    const program = compileC(found.cc as string, {
+      sources: [tu, ...RASTER_SOURCES, ...["marey.c", "marey_math.c"].map((f) => join(RUNTIME_C_DIR, f))],
+      output: join(sub, exeName("size_limit")),
+      includes: [sub],
+    });
+    const r = spawnSync(program, [], { encoding: "utf8" });
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.stdout.trim()).toBe("0 0 1");
+  }, 60_000);
+
   it("refuses a polygon earcut runs out of nodes for, rather than writing past its pool", () => {
     // The normal pool draws it; a pool of n nodes cannot hold the split it needs.
     const f = draw("split-polygon");
