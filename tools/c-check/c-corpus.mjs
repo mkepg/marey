@@ -1,6 +1,11 @@
 /**
  * `npm run check:c`: the C runtime against the reference runtime on every
- * tracked scene (Phase 10D spec §5.1).
+ * tracked scene (Phase 10D spec §5.1), after the unit-level checks
+ * (spec §5.2: `vitest run tools/c-check` under `MAREY_REQUIRE_CC=1`, so no C
+ * test can skip).
+ *
+ * The run fails when no scene is found, and, without `--only`, when the
+ * tracked corpus and the closed table do not list the same scenes.
  *
  * For every tracked `.marey` file that compiles, `marey export --format c`
  * writes a header at 30 fps for 4 s (the closed table's plan in
@@ -110,6 +115,29 @@ function readClosedTable(text = readFileSync(TABLE_FILE, "utf8")) {
     table.set(resolve(TABLE_DIR, m[1]), m[2]);
   }
   return table;
+}
+
+/** Terminal colour codes, removed from vitest's output before it is read or logged. */
+const ANSI = /\x1b\[[0-9;]*m/g;
+
+/**
+ * Runs the unit-level checks (spec §5.2: number formatting, detMath and the
+ * easings, the header, the runtime core and the symbol test) with
+ * `MAREY_REQUIRE_CC=1`, so none of them can skip. Vitest runs from the
+ * repository root. On Windows the root is spelled with an upper-case drive
+ * letter, because from a lower-case one vitest finds no tests.
+ */
+function runUnitChecks() {
+  const root = process.platform === "win32" ? REPO_ROOT.replace(/^([a-z]):/, (_, d) => `${d.toUpperCase()}:`) : REPO_ROOT;
+  const r = spawnSync(process.execPath, [join(root, "node_modules", "vitest", "vitest.mjs"), "run", "tools/c-check"], {
+    cwd: root,
+    env: { ...process.env, MAREY_REQUIRE_CC: "1" },
+    encoding: "utf8",
+    windowsHide: true,
+    maxBuffer: 1 << 28,
+  });
+  if (r.error) throw r.error;
+  return { status: r.status, output: `${r.stdout}${r.stderr}` };
 }
 
 function trackedScenes() {
@@ -381,7 +409,7 @@ async function main() {
     console.error(`check:c: ${relative(REPO_ROOT, CLI_BUNDLE)} is missing. Run: npm run build:export-page && npm run build:cli`);
     return 1;
   }
-  const { openExportSession, cIdentifier } = await import(new URL(`file:///${CLI_BUNDLE.replace(/\\/g, "/")}`).href);
+  const { openExportSession, cIdentifier } = await import(pathToFileURL(CLI_BUNDLE).href);
 
   const log = [];
   const say = (line) => {
@@ -413,15 +441,55 @@ async function main() {
           failed++;
         }
       }
-      if (!check.math.includes("fmod")) {
-        say("FAIL  marey_math.o lists no fmod: the symbol check read nothing");
-        failed++;
+      // A list without these read nothing: marey_math.o calls fmod, and
+      // marey.o calls the easing marey_math.o defines.
+      for (const [unit, list, symbol] of [
+        ["marey_math.o", check.math, "fmod"],
+        ["marey.o", check.core, "marey_evaluate_easing"],
+      ]) {
+        if (!list.includes(symbol)) {
+          say(`FAIL  ${unit} lists no ${symbol}: the symbol check read nothing`);
+          failed++;
+        }
       }
     }
 
+    // §5.2: the unit-level checks (tools/c-check), with a missing compiler a failure.
+    const units = runUnitChecks();
+    const plain = units.output.replace(ANSI, "");
+    for (const line of plain.trimEnd().split(/\r?\n/)) log.push(`vitest: ${line}`);
+    say(`unit checks (vitest run tools/c-check, MAREY_REQUIRE_CC=1): exit ${units.status}`);
+    for (const line of plain.split(/\r?\n/)) {
+      if (/^\s*(Test Files|Tests)\s/.test(line)) say(`  ${line.trim()}`);
+    }
+    if (units.status !== 0) {
+      say("FAIL  the unit checks failed (their full output is in the raw log)");
+      failed++;
+    }
+
     const table = readClosedTable();
-    const scenes = trackedScenes().filter((p) => only === null || p.includes(only));
+    const tracked = trackedScenes();
+    const scenes = tracked.filter((p) => only === null || p.includes(only));
     say(`scenes: ${scenes.length} tracked .marey files${only === null ? "" : ` matching '${only}'`}; closed table: ${table.size} entries`);
+    if (scenes.length === 0) {
+      say(`FAIL  no scene to check: ${only === null ? "git ls-files listed no .marey file" : `none matches '${only}'`}`);
+      failed++;
+    }
+    // Without --only, the corpus and the closed table cover one set of scenes, both ways.
+    if (only === null) {
+      const trackedSet = new Set(tracked.map((p) => resolve(REPO_ROOT, p)));
+      const notInTable = [...trackedSet].filter((p) => !table.has(p));
+      const notTracked = [...table.keys()].filter((p) => !trackedSet.has(p));
+      for (const [what, list] of [
+        ["are tracked but not in the closed table", notInTable],
+        ["are in the closed table but not tracked", notTracked],
+      ]) {
+        if (list.length > 0) {
+          say(`FAIL  ${list.length} scenes ${what}: ${list.map((p) => relative(REPO_ROOT, p).replace(/\\/g, "/")).join(", ")}`);
+          failed++;
+        }
+      }
+    }
     say("");
 
     session = await openExportSession();

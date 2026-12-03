@@ -63,8 +63,12 @@ jobs:
 
       - run: npm ci
 
+      # MAREY_REQUIRE_CC=1: the suite's C unit tests fail, rather than skip,
+      # when the runner has no C compiler.
       - name: Test suite
         run: npm test
+        env:
+          MAREY_REQUIRE_CC: "1"
 
       - name: Typecheck and build
         run: npm run build
