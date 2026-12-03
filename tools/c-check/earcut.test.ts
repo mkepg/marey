@@ -31,6 +31,8 @@ const DRIVER = fileURLToPath(new URL("./drivers/earcut_driver.c", import.meta.ur
 
 let dir = "";
 let exe = "";
+/** The driver with the node pool cut to n nodes, so any split runs out. */
+let smallPoolExe = "";
 
 beforeAll(() => {
   if (!found.cc) return;
@@ -39,20 +41,30 @@ beforeAll(() => {
     sources: [DRIVER, join(RUNTIME_C_DIR, "marey_earcut.c")],
     output: join(dir, exeName("earcut_driver")),
   });
+  smallPoolExe = compileC(found.cc, {
+    sources: [DRIVER, join(RUNTIME_C_DIR, "marey_earcut.c")],
+    output: join(dir, exeName("earcut_driver_small_pool")),
+    extraFlags: ["-DMAREY_EARCUT_POOL_NODES(n)=(n)"],
+  });
 }, 60_000);
 
 afterAll(() => {
   if (dir) removeBuildDir(dir);
 });
 
-/** The C port's triangles for each polygon (flat x, y lists). */
-function portTriangles(polygons: number[][]): number[][] {
+/** The driver's line for each polygon (flat x, y lists): its triangles, "-" for none, "x" for refused. */
+function portLines(polygons: number[][], driver = exe): string[] {
   const input = polygons.map((p) => `${p.length / 2} ${p.map(hexFloat).join(" ")}`).join("\n") + "\n";
-  const r = spawnSync(exe, [], { input, encoding: "utf8", maxBuffer: 1 << 28 });
+  const r = spawnSync(driver, [], { input, encoding: "utf8", maxBuffer: 1 << 28 });
   expect(r.status, r.stderr).toBe(0);
   const lines = r.stdout.trim().split(/\r?\n/);
   expect(lines).toHaveLength(polygons.length);
-  return lines.map((line) => (line === "-" ? [] : line.split(" ").map(Number)));
+  return lines;
+}
+
+/** The C port's triangles for each polygon. */
+function portTriangles(polygons: number[][]): number[][] {
+  return portLines(polygons).map((line) => (line === "-" ? [] : line.split(" ").map(Number)));
 }
 
 /** Compares the port with earcut over `polygons`; returns how many differ, naming the first. */
@@ -150,5 +162,23 @@ describe.skipIf(!found.cc)("marey_earcut.c", () => {
       }
     }
     expect(compare(polygons)).toEqual({ differing: 0, first: null });
+  }, 120_000);
+
+  it("refuses a polygon when its node pool runs out, instead of writing past it", () => {
+    // The pool's bound (3n + 4) is proved in marey_earcut.c, so no input
+    // reaches the guard in a normal build. Built with a pool of exactly n
+    // nodes, every split runs out. Each such polygon must come back refused
+    // ("x"), and every other one exactly as earcut gives it.
+    const rnd = random(3);
+    const polygons: number[][] = [];
+    for (let k = 0; k < 3000; k++) {
+      const n = 4 + Math.floor(rnd() * 6);
+      polygons.push(Array.from({ length: 2 * n }, () => Math.floor(rnd() * 6)));
+    }
+    const lines = portLines(polygons, smallPoolExe);
+    expect(lines.filter((l) => l === "x").length).toBeGreaterThan(0);
+    lines.forEach((line, k) => {
+      if (line !== "x") expect(line === "-" ? "" : line, `polygon ${k}`).toBe(earcut(polygons[k]).join(" "));
+    });
   }, 120_000);
 });

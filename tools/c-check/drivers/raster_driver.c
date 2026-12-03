@@ -5,8 +5,9 @@
  *
  *   raster_driver <case> <out.png>
  *
- * It prints "<width> <height> text_skipped <n>". Each case is described in
- * raster.test.ts, which reads the PNG back.
+ * It prints "<width> <height> text_skipped <n>", or, when the rasteriser
+ * refuses the frame, writes "failed: <reason>" to standard error and exits 4.
+ * Each case is described in raster.test.ts, which reads the PNG back.
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -145,6 +146,25 @@ int main(int argc, char **argv) {
     o.point_count = 2;
     o.thickness = 1.8;
     draw(&r, &o, pts, 0, 0, 1, 0xffffff);
+  } else if (strcmp(name, "huge-circle") == 0 || strcmp(name, "1e300-circle") == 0) {
+    /*
+     * A radius too large to tessellate: 7.85e33 makes ceil(2.3 * sqrt(2r))
+     * = 2^58 + 64 quarter-turn segments, whose 8 doubles each wrap a 64-bit
+     * size_t to 4096 bytes, and 1e300 makes a count no size_t can hold.
+     */
+    marey_object o = object_of(MAREY_KIND_CIRCLE);
+    o.radius = strcmp(name, "huge-circle") == 0 ? 7852244776612221500000000000000000.0 : 1e300;
+    draw(&r, &o, NULL, 0, 0, 1, 0xffffff);
+  } else if (strcmp(name, "split-polygon") == 0) {
+    /*
+     * A self-crossing outline that earcut triangulates only by splitting it
+     * (its last pass), scaled by 8. Built with a pool of n nodes, earcut runs
+     * out of nodes at the split; the normal pool draws it.
+     */
+    static const marey_point pts[9] = {{16, 24}, {32, 8}, {0, 16}, {0, 8}, {16, 0}, {0, 40}, {32, 16}, {0, 8}, {0, 0}};
+    marey_object o = object_of(MAREY_KIND_POLYGON);
+    o.point_count = 9;
+    draw(&r, &o, pts, 8, 4, 1, 0xffffff);
   } else if (strcmp(name, "text") == 0) {
     marey_object o = object_of(MAREY_KIND_TEXT);
     o.content = "hello";
@@ -156,7 +176,13 @@ int main(int argc, char **argv) {
   }
 
   marey_raster_resolve(&r);
-  if (r.failed || !marey_png_write_file(argv[2], r.pixels, r.width, r.height)) return 3;
+  if (r.failed) {
+    /* Refused: says why, writes no image. */
+    fprintf(stderr, "failed: %s\n", r.failure != NULL ? r.failure : "(no reason)");
+    marey_raster_free(&r);
+    return 4;
+  }
+  if (!marey_png_write_file(argv[2], r.pixels, r.width, r.height)) return 3;
   printf("%lu %lu text_skipped %lu\n", (unsigned long)r.width, (unsigned long)r.height, (unsigned long)r.text_skipped);
   marey_raster_free(&r);
   return 0;

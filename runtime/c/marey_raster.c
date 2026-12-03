@@ -52,7 +52,10 @@
  * Resolve
  * -------
  * A pixel is the average of its four samples taken in pairs, each average
- * rounding up: ((s0 + s1 + 1) / 2 + (s2 + s3 + 1) / 2 + 1) / 2.
+ * rounding up: ((s0 + s1 + 1) / 2 + (s2 + s3 + 1) / 2 + 1) / 2. This rule
+ * reproduces SwiftShader's resolve, the export's rasteriser; it was chosen by
+ * the measurement below, with no source read, and may differ in the last bit
+ * from a frame exported on a hardware GPU.
  *
  * Measured
  * --------
@@ -88,12 +91,35 @@ static const double PI = 3.14159265358979323846;
 /* Sub-pixel positions per pixel a vertex can take; see "Sub-pixel precision" above. */
 static const double SUBPIXELS = 16;
 
-static int grow_verts(marey_raster *r, size_t doubles) {
+/* Marks the frame failed, keeping the first reason. */
+static void fail(marey_raster *r, const char *reason) {
+  if (!r->failed) r->failure = reason;
+  r->failed = 1;
+}
+
+/*
+ * Whether `items` elements of `per` * `elem_size` bytes each fit in a size_t;
+ * when they do not, the frame is marked failed. Every buffer this rasteriser
+ * grows is sized through it, so no size computation can wrap.
+ */
+static int fits(marey_raster *r, size_t items, size_t per, size_t elem_size) {
+  if (per != 0 && items > SIZE_MAX / elem_size / per) {
+    fail(r, "a shape needs a buffer larger than a size_t can count");
+    return 0;
+  }
+  return 1;
+}
+
+/* Grows r->verts to hold `points` points, two doubles each. */
+static int grow_verts(marey_raster *r, size_t points) {
+  size_t doubles;
   double *v;
+  if (!fits(r, points, 2, sizeof(double))) return 0;
+  doubles = 2 * points;
   if (doubles <= r->verts_cap) return 1;
   v = (double *)realloc(r->verts, doubles * sizeof(double));
   if (v == NULL) {
-    r->failed = 1;
+    fail(r, "out of memory");
     return 0;
   }
   r->verts = v;
@@ -101,12 +127,16 @@ static int grow_verts(marey_raster *r, size_t doubles) {
   return 1;
 }
 
-static int grow_triangles(marey_raster *r, size_t n) {
+/* Grows r->triangles to hold `triangles` triangles, three indices each. */
+static int grow_triangles(marey_raster *r, size_t triangles) {
+  size_t n;
   uint32_t *t;
+  if (!fits(r, triangles, 3, sizeof(uint32_t))) return 0;
+  n = 3 * triangles;
   if (n <= r->triangles_cap) return 1;
   t = (uint32_t *)realloc(r->triangles, n * sizeof(uint32_t));
   if (t == NULL) {
-    r->failed = 1;
+    fail(r, "out of memory");
     return 0;
   }
   r->triangles = t;
@@ -116,10 +146,11 @@ static int grow_triangles(marey_raster *r, size_t n) {
 
 static int grow_crossings(marey_raster *r, size_t n) {
   marey_raster_crossing *c;
+  if (!fits(r, n, 1, sizeof(marey_raster_crossing))) return 0;
   if (n <= r->crossings_cap) return 1;
   c = (marey_raster_crossing *)realloc(r->crossings, n * sizeof(marey_raster_crossing));
   if (c == NULL) {
-    r->failed = 1;
+    fail(r, "out of memory");
     return 0;
   }
   r->crossings = c;
@@ -176,11 +207,13 @@ int marey_raster_init(marey_raster *r, const marey_scene *scene, uint32_t width,
   r->clip_x1 = r->offset_x + scene->width * r->scale_x;
   r->clip_y1 = r->offset_y + scene->height * r->scale_y;
 
+  /* At most 65535 * 65535 pixels, which fits a 32-bit size_t; their 16 bytes of samples each may not. */
   pixels = (size_t)width * height;
+  if (pixels > SIZE_MAX / (MAREY_RASTER_SAMPLES * 4)) return 0;
   r->pixels = (uint8_t *)malloc(pixels * 4);
   r->samples = (uint8_t *)malloc(pixels * MAREY_RASTER_SAMPLES * 4);
   r->cover = (uint8_t *)calloc(pixels * MAREY_RASTER_SAMPLES, 1);
-  if (r->pixels == NULL || r->samples == NULL || r->cover == NULL || !grow_verts(r, 64) || !grow_crossings(r, 64)) {
+  if (r->pixels == NULL || r->samples == NULL || r->cover == NULL || !grow_verts(r, 32) || !grow_crossings(r, 64)) {
     marey_raster_free(r);
     return 0;
   }
@@ -433,16 +466,32 @@ static void to_output(marey_raster *r, const marey_draw_item *it, size_t count) 
 }
 
 /*
+ * The most points per quarter-turn a circle is drawn with, 2^24: a radius of
+ * about 2.7e13 px. PixiJS would need 2^26 points (a gigabyte of vertices) to
+ * draw a circle this size, and a larger one is refused rather than converted:
+ * the quarter-turn count is computed in double, and converting a double past
+ * SIZE_MAX to size_t is undefined behaviour in C.
+ */
+#define MAX_CIRCLE_SEGMENTS 16777216.0
+
+/*
  * A circle's outline, as buildCircle.mjs (pixi.js 8.16.0) builds a circle of
  * radius `radius` at (radius, radius): 4n points, n = ceil(2.3 * sqrt(2r)),
- * one every quarter-turn / n. Returns the number of points, 0 for none.
+ * one every quarter-turn / n. Returns the number of points, 0 for none, and
+ * marks the frame failed for a radius too large to draw.
  */
 static size_t circle_points(marey_raster *r, double radius) {
   const double c = radius;
+  double segments;
   size_t n, i, q;
   if (!(radius > 0)) return 0;
-  n = (size_t)ceil(2.3 * sqrt(radius + radius));
-  if (!grow_verts(r, 8 * n)) return 0;
+  segments = ceil(2.3 * sqrt(radius + radius));
+  if (!(segments <= MAX_CIRCLE_SEGMENTS)) {
+    fail(r, "a circle's radius is too large to draw");
+    return 0;
+  }
+  n = (size_t)segments;
+  if (!grow_verts(r, 4 * n)) return 0;
   for (i = 0; i < n; i++) {
     const double a = PI / 2 * ((double)i / (double)n);
     const double cs = i == 0 ? 1 : cos(a), sn = i == 0 ? 0 : sin(a);
@@ -486,7 +535,13 @@ static size_t line_strip(marey_raster *r, const marey_point *pts, size_t length,
   double x0, y0, x1, y1, x2, y2, perp_x, perp_y, perp1_x, perp1_y, dist;
   size_t count = 0, i;
   double *v;
-  if (length < 2 || !grow_verts(r, 2 * (6 * length + 8))) return 0;
+  if (length < 2) return 0;
+  /* At most 6 points per interior point (a join) and 2 at each end; length is at most 2^32 - 1. */
+  if (length > (SIZE_MAX - 8) / 6) {
+    fail(r, "a line has more points than a size_t can count");
+    return 0;
+  }
+  if (!grow_verts(r, 6 * length + 8)) return 0;
   v = r->verts;
 
   x0 = pts[0].x;
@@ -640,7 +695,7 @@ void marey_raster_draw(void *raster, const marey_draw_item *it) {
       break;
     case MAREY_KIND_RECTANGLE:
       /* builder.ts: rect(0, 0, width, height). */
-      if (!grow_verts(r, 8)) return;
+      if (!grow_verts(r, 4)) return;
       r->verts[0] = 0;
       r->verts[1] = 0;
       r->verts[2] = o->width;
@@ -658,14 +713,15 @@ void marey_raster_draw(void *raster, const marey_draw_item *it) {
        */
       long t, triangles;
       if (it->points == NULL || o->point_count < 3) return;
-      if (!grow_verts(r, 2 * (size_t)o->point_count) || !grow_triangles(r, 3 * (size_t)o->point_count)) return;
+      /* earcut makes at most point_count - 2 triangles. */
+      if (!grow_verts(r, o->point_count) || !grow_triangles(r, o->point_count)) return;
       for (i = 0; i < o->point_count; i++) {
         r->verts[2 * i] = it->points[i].x;
         r->verts[2 * i + 1] = it->points[i].y;
       }
       triangles = marey_earcut(r->verts, o->point_count, r->triangles);
       if (triangles < 0) {
-        r->failed = 1;
+        fail(r, "a polygon could not be triangulated (out of memory, or earcut ran out of nodes)");
         return;
       }
       for (t = 0; t < triangles; t++) {

@@ -26,7 +26,9 @@ extern "C" {
  * earcut(xy) does with no holes, and writes the triangles' point indices,
  * three per triangle, to `triangles`, which must hold 3 * n entries (earcut
  * makes at most n - 2 triangles). Returns the number of triangles, or -1 when
- * memory runs out.
+ * it cannot: memory runs out, n is too large to count in a long or a size_t,
+ * or the node pool or the triangle buffer would be exceeded (which the bound
+ * in marey_earcut.c rules out, but is checked rather than written past).
  */
 long marey_earcut(const double *xy, uint32_t n, uint32_t *triangles);
 

@@ -34,6 +34,7 @@
  */
 #include "marey_earcut.h"
 
+#include <limits.h>
 #include <stdlib.h>
 
 /* createNode's object. */
@@ -47,16 +48,33 @@ typedef struct ec_state {
   ec_node *pool;
   size_t used, cap;
   uint32_t *triangles;
-  long count;
+  long count, max_triangles;
+  int failed; /* the pool or the triangle buffer ran out; the result is refused */
 } ec_state;
 
 /*
- * createNode. The pool holds 3n + 4 nodes: linkedList makes n, and each
- * split makes two more while leaving both halves at least 3 nodes, so a
- * polygon of n points is split fewer than n times.
+ * The nodes the pool holds for a polygon of n points. linkedList makes n.
+ * Give a ring of k nodes the potential k - 2: an ear or a cured intersection
+ * lowers it, and a split turns one ring of m nodes into two of at least 3
+ * whose potentials sum to m - 2, each at least 1. So the splits form a binary
+ * tree whose n - 2 or fewer units of potential bound its leaves, there are at
+ * most n - 3 splits, each making two nodes, and fewer than 3n + 4 nodes in
+ * all. Likewise at most n - 2 triangles. Both are checked anyway, and a test
+ * build defines a smaller pool to show that running out is refused, not
+ * written past.
  */
+#ifndef MAREY_EARCUT_POOL_NODES
+#define MAREY_EARCUT_POOL_NODES(n) (3 * (size_t)(n) + 4)
+#endif
+
+/* createNode; NULL, and the state failed, when the pool is used up. */
 static ec_node *create_node(ec_state *s, uint32_t i, double x, double y) {
-  ec_node *p = &s->pool[s->used++];
+  ec_node *p;
+  if (s->used >= s->cap) {
+    s->failed = 1;
+    return NULL;
+  }
+  p = &s->pool[s->used++];
   p->i = i;
   p->x = x;
   p->y = y;
@@ -65,15 +83,20 @@ static ec_node *create_node(ec_state *s, uint32_t i, double x, double y) {
 }
 
 static void push_triangle(ec_state *s, uint32_t a, uint32_t b, uint32_t c) {
+  if (s->count >= s->max_triangles) {
+    s->failed = 1;
+    return;
+  }
   s->triangles[3 * s->count] = a;
   s->triangles[3 * s->count + 1] = b;
   s->triangles[3 * s->count + 2] = c;
   s->count++;
 }
 
-/* insertNode */
+/* insertNode; NULL when the pool is used up. */
 static ec_node *insert_node(ec_state *s, uint32_t i, double x, double y, ec_node *last) {
   ec_node *p = create_node(s, i, x, y);
+  if (p == NULL) return NULL;
   if (last == NULL) {
     p->prev = p;
     p->next = p;
@@ -154,9 +177,15 @@ static ec_node *linked_list(ec_state *s, const double *data, uint32_t n) {
   ec_node *last = NULL;
   uint32_t i;
   if (signed_area(data, n) > 0) {
-    for (i = 0; i < n; i++) last = insert_node(s, i, data[2 * i], data[2 * i + 1], last);
+    for (i = 0; i < n; i++) {
+      last = insert_node(s, i, data[2 * i], data[2 * i + 1], last);
+      if (last == NULL) return NULL;
+    }
   } else {
-    for (i = n; i-- > 0;) last = insert_node(s, i, data[2 * i], data[2 * i + 1], last);
+    for (i = n; i-- > 0;) {
+      last = insert_node(s, i, data[2 * i], data[2 * i + 1], last);
+      if (last == NULL) return NULL;
+    }
   }
   if (last != NULL && equals(last, last->next)) {
     remove_node(last);
@@ -257,12 +286,13 @@ static int is_valid_diagonal(const ec_node *a, const ec_node *b) {
           (equals(a, b) && area(a->prev, a, a->next) > 0 && area(b->prev, b, b->next) > 0));
 }
 
-/* splitPolygon */
+/* splitPolygon; NULL, leaving the ring as it was, when the pool is used up. */
 static ec_node *split_polygon(ec_state *s, ec_node *a, ec_node *b) {
   ec_node *a2 = create_node(s, a->i, a->x, a->y);
-  ec_node *b2 = create_node(s, b->i, b->x, b->y);
+  ec_node *b2 = a2 == NULL ? NULL : create_node(s, b->i, b->x, b->y);
   ec_node *an = a->next;
   ec_node *bp = b->prev;
+  if (b2 == NULL) return NULL;
   a->next = b;
   b->prev = a;
   a2->next = an;
@@ -300,6 +330,7 @@ static void split_earcut(ec_state *s, ec_node *start) {
     while (b != a->prev) {
       if (a->i != b->i && is_valid_diagonal(a, b)) {
         ec_node *c = split_polygon(s, a, b);
+        if (c == NULL) return;
         a = filter_points(a, a->next);
         c = filter_points(c, c->next);
         earcut_linked(s, a, 0);
@@ -317,7 +348,7 @@ static void earcut_linked(ec_state *s, ec_node *ear, int pass) {
   ec_node *stop;
   if (ear == NULL) return;
   stop = ear;
-  while (ear->prev != ear->next) {
+  while (!s->failed && ear->prev != ear->next) {
     ec_node *prev = ear->prev, *next = ear->next;
     if (is_ear(ear)) {
       push_triangle(s, prev->i, ear->i, next->i);
@@ -345,14 +376,20 @@ long marey_earcut(const double *xy, uint32_t n, uint32_t *triangles) {
   ec_state s;
   ec_node *outer;
   if (n < 3) return 0;
-  s.cap = 3 * (size_t)n + 4;
+  /* The result is a long, and n - 2 triangles must fit in one. */
+  if ((unsigned long)n > (unsigned long)LONG_MAX) return -1;
+  /* 3n + 4 nodes may not fit in a 32-bit size_t's count of bytes. */
+  s.cap = MAREY_EARCUT_POOL_NODES(n);
+  if (s.cap > SIZE_MAX / sizeof(ec_node)) return -1;
   s.pool = (ec_node *)malloc(s.cap * sizeof(ec_node));
   if (s.pool == NULL) return -1;
   s.used = 0;
   s.triangles = triangles;
   s.count = 0;
+  s.max_triangles = (long)n;
+  s.failed = 0;
   outer = linked_list(&s, xy, n);
   if (outer != NULL && outer->next != outer->prev) earcut_linked(&s, outer, 0);
   free(s.pool);
-  return s.count;
+  return s.failed ? -1 : s.count;
 }

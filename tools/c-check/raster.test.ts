@@ -11,10 +11,12 @@
  * makes a missing compiler fail instead.
  */
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { cHeader } from "../../src/compiler/export/cHeader";
+import { compileFixture } from "../../src/compiler/export/cHeader.fixtures";
 import { RUNTIME_C_DIR, compileC, exeName, makeBuildDir, removeBuildDir, resolveCompiler } from "./cc.mjs";
 import { decodePng } from "./png.mjs";
 
@@ -25,13 +27,19 @@ const DRIVER = fileURLToPath(new URL("./drivers/raster_driver.c", import.meta.ur
 
 let dir = "";
 let exe = "";
+/** The same driver with earcut's node pool cut to n nodes, so a polygon that needs a split runs out. */
+let smallPoolExe = "";
+
+const RASTER_SOURCES = ["marey_raster.c", "marey_earcut.c", "marey_png.c"].map((f) => join(RUNTIME_C_DIR, f));
 
 beforeAll(() => {
   if (!found.cc) return;
   dir = makeBuildDir("raster");
-  exe = compileC(found.cc, {
-    sources: [DRIVER, ...["marey_raster.c", "marey_earcut.c", "marey_png.c"].map((f) => join(RUNTIME_C_DIR, f))],
-    output: join(dir, exeName("raster_driver")),
+  exe = compileC(found.cc, { sources: [DRIVER, ...RASTER_SOURCES], output: join(dir, exeName("raster_driver")) });
+  smallPoolExe = compileC(found.cc, {
+    sources: [DRIVER, ...RASTER_SOURCES],
+    output: join(dir, exeName("raster_driver_small_pool")),
+    extraFlags: ["-DMAREY_EARCUT_POOL_NODES(n)=(n)"],
   });
 }, 60_000);
 
@@ -182,4 +190,73 @@ describe.skipIf(!found.cc)("marey_raster.c", () => {
     expect(f.textSkipped).toBe(1);
     expect(f.redArea()).toBe(0);
   });
+});
+
+/** Runs a driver case that must be refused; returns its standard error. */
+function refused(driver: string, name: string): string {
+  const out = join(dir, `${name}-refused.png`);
+  const r = spawnSync(driver, [name, out], { encoding: "utf8" });
+  // 4 is the driver's "refused" exit; a crash is a signal or a large status.
+  expect(r.status, `${name}: stderr ${r.stderr}`).toBe(4);
+  expect(existsSync(out)).toBe(false);
+  return r.stderr.trim();
+}
+
+describe.skipIf(!found.cc)("marey_raster.c refuses sizes it cannot hold", () => {
+  // A radius of 7.85e33 makes ceil(2.3 * sqrt(2r)) = 2^58 + 64 segments, whose
+  // 64-byte quarter-turn of vertices wraps a 64-bit size_t to 4096 bytes: the
+  // loop then wrote about 2^61 doubles past it. At 1e300 the count does not
+  // fit a size_t at all, and converting it was undefined (gcc gave 0, so the
+  // circle was silently left out). Both must be refused, with a reason.
+  it.each(["huge-circle", "1e300-circle"])("refuses a circle too large to tessellate: %s", (name) => {
+    expect(refused(exe, name)).toBe("failed: a circle's radius is too large to draw");
+  });
+
+  it("refuses a polygon earcut runs out of nodes for, rather than writing past its pool", () => {
+    // The normal pool draws it; a pool of n nodes cannot hold the split it needs.
+    const f = draw("split-polygon");
+    expect(f.redArea()).toBeGreaterThan(100);
+    expect(refused(smallPoolExe, "split-polygon")).toBe(
+      "failed: a polygon could not be triangulated (out of memory, or earcut ran out of nodes)",
+    );
+  });
+
+  it.each([
+    ["7852244776612221500000000000000000", "the reviewer's scene"],
+    // 1e300, written out: the language has no exponent notation.
+    [`1${"0".repeat(300)}`, "1e300, a radius past any size_t"],
+  ])("marey_play reports a scene whose circle has radius %s (%s) as not drawable, and writes nothing", (radius) => {
+    // A valid scene: it compiles and exports, so the desktop player must
+    // refuse it cleanly rather than crash.
+    const fixture = compileFixture(`scene {
+  size: (64, 64)
+  background: #000000
+  duration: 1
+  circle big {
+    position: (0, 0)
+    radius: ${radius}
+    color: orange
+  }
+}
+`);
+    const sub = join(dir, `huge-${radius.length}`);
+    mkdirSync(sub);
+    writeFileSync(join(sub, "huge.h"), cHeader(fixture.ir, fixture.plan, "huge"));
+    const player = compileC(found.cc as string, {
+      sources: [
+        join(RUNTIME_C_DIR, "marey_play_scene.c"),
+        ...["marey.c", "marey_math.c", "marey_hash.c", "marey_play.c"].map((f) => join(RUNTIME_C_DIR, f)),
+        ...RASTER_SOURCES,
+      ],
+      output: join(sub, exeName("marey_play")),
+      includes: [sub],
+      extraFlags: ['-DMAREY_SCENE_HEADER="huge.h"', "-DMAREY_SCENE=huge"],
+    });
+    const frames = join(sub, "frames");
+    mkdirSync(frames);
+    const r = spawnSync(player, ["--png", frames, "--png-frames", "0"], { encoding: "utf8" });
+    expect(r.status, r.stderr).toBe(2);
+    expect(r.stderr.trim()).toBe("huge: frame 0: cannot be drawn: a circle's radius is too large to draw");
+    expect(readdirSync(frames)).toEqual([]);
+  }, 60_000);
 });

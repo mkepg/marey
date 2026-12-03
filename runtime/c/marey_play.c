@@ -110,7 +110,7 @@ static int write_frame(const marey_player *player, marey_raster *raster, const p
   marey_draw(player, marey_raster_draw, raster);
   marey_raster_resolve(raster);
   if (raster->failed) {
-    fprintf(stderr, "%s: frame %lu: out of memory while drawing\n", scene->name, (unsigned long)index);
+    fprintf(stderr, "%s: frame %lu: cannot be drawn: %s\n", scene->name, (unsigned long)index, raster->failure);
     free(path);
     return 0;
   }

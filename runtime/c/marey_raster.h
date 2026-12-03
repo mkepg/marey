@@ -21,7 +21,10 @@
  *   - with four samples per pixel at the standard 4x MSAA positions, as the
  *     export's render texture is multisampled (antialias: true, 4 samples),
  *     with vertices snapped to 1/16 of a pixel and the samples averaged when
- *     the frame is resolved (marey_raster.c says how each was measured);
+ *     the frame is resolved (marey_raster.c says how each was measured). The
+ *     resolve rule reproduces SwiftShader's resolve, the export's rasteriser;
+ *     it was chosen by measurement, with no source read, and may differ in
+ *     the last bit from a frame exported on a hardware GPU;
  *   - over the scene's background.
  *
  * Text is not drawn: it needs a font engine, and the draw list hands a host
@@ -94,7 +97,14 @@ typedef struct marey_raster {
   int64_t touch_x0, touch_y0, touch_x1, touch_y1;
 
   uint32_t text_skipped; /* text items given to marey_raster_draw since the last clear */
-  int failed;            /* set when scratch memory could not be grown; the frame is incomplete */
+  /*
+   * Set when something could not be drawn: a buffer could not be grown, a
+   * size would not fit in a size_t, or a circle is too large to tessellate.
+   * The frame is then incomplete. It stays set until marey_raster_free, and
+   * `failure` says why, in English, for the first such case.
+   */
+  int failed;
+  const char *failure;
 } marey_raster;
 
 /*
