@@ -224,7 +224,7 @@ Its new diagnostics are `VALUE_UNKNOWN`, `VALUE_NOT_SETTABLE`, `VALUE_KIND`,
 `docs/plans/2026-11-27-phase-10c-derived-artifacts.md`.
 `roadmap-and-process.md`'s Phase 10C bullet carries the same status.
 
-**10D — a portable C runtime is merged into `main` (`MERGE_SHA`); evidence in
+**10D — a portable C runtime is merged into `main` (`b4ee80e`); evidence in
 `eval/RESULTS-PHASE-10D.md`.** It is the last of the four 10A–10D sub-phases.
 `marey export --format c` writes a scene as a C99 header of constant data, and
 `runtime/c/` plays it: a core that allocates nothing and calls only `sqrt`,
