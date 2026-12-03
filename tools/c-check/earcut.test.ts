@@ -111,6 +111,7 @@ describe.skipIf(!found.cc)("marey_earcut.c", () => {
     const polygons = trackedPolygons();
     // A corpus that lost its polygons would pass vacuously.
     expect(polygons.length).toBeGreaterThan(200);
+    console.info(`[c-check] sweep earcut: ${polygons.length} polygons of the tracked scenes`);
     expect(compare(polygons)).toEqual({ differing: 0, first: null });
   }, 120_000);
 

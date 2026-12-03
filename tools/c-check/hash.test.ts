@@ -339,6 +339,7 @@ describe.skipIf(!found.cc)("marey_hash.c against the reference", () => {
     writeFileSync(input, encodeCases(cases));
     runExe(hashExe, [input, output]);
     const got = readFileSync(output, "latin1").split("\n").filter((l) => l !== "");
+    console.info(`[c-check] sweep hashFrames: ${cases.length} frame lists`);
     expect(got).toEqual(cases.map((frames) => hashFrames(frames)));
   }, 60_000);
 });

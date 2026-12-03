@@ -127,6 +127,7 @@ describe.skipIf(!found.cc)("the C header", () => {
     });
     const lines = runExe(exe).trim().split(/\r?\n/);
     // "<literal mismatches> <strtod mismatches>", after any mismatch lines.
+    console.info(`[c-check] sweep hex floats: ${values.length} doubles written as literals and read back`);
     expect(lines.at(-1), lines.slice(0, -1).join("\n")).toBe("0 0");
     expect(values.length).toBeGreaterThanOrEqual(50_000);
   }, 120_000);

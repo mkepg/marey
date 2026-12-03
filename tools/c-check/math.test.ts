@@ -260,7 +260,9 @@ describe.skipIf(!found.cc)("marey_math.c against the reference", () => {
     const input = Float64Array.from(xs);
     const got = runMode(exe, dir, mode, input);
     const want = input.map(reference);
-    return compareBits((i) => `${mode}(${input[i]} = ${hex(input[i])})`, want, got);
+    const result = compareBits((i) => `${mode}(${input[i]} = ${hex(input[i])})`, want, got);
+    console.info(`[c-check] sweep ${mode}: ${input.length} values, ${result.mismatches} differ bit for bit`);
+    return result;
   }
 
   it("sinDeg, over a dense sweep of degrees", () => {
@@ -325,6 +327,7 @@ describe.skipIf(!found.cc)("marey_math.c against the reference", () => {
       want[i] = evaluateEasing(t, name, RELEASE_CODES[r], bounce);
     }
     const got = runMode(exe, dir, "easing", input);
+    console.info(`[c-check] sweep easing: ${n} rows of (t, bounce, easing, release end)`);
     const label = (i: number) => {
       const [t, bounce, e, r] = input.subarray(4 * i, 4 * i + 4);
       return `${EASING_CODES[e] ?? `code ${e}`} release ${RELEASE_CODES[r] ?? "none"} bounce ${bounce} t ${t} (${hex(t)})`;
