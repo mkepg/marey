@@ -23,7 +23,12 @@
  * 4. From that directory: `npx marey --version`; `npx marey check` on a copy
  *    of a canonical scene; `npx marey export ... --format lottie`, which
  *    uses the machine's already-installed Chromium (no environment variable
- *    is set); and a bare `import { compile } from "marey-lang"` script.
+ *    is set); `npx marey export ... --format c` on a copy of an animated
+ *    gallery scene, whose header is then built with the installed
+ *    `runtime/c/` sources and the runtime's exact flags and run, and must
+ *    print the `frames` hash the export printed (without a C compiler the
+ *    build is skipped and the line says so; `MAREY_REQUIRE_CC=1` makes that
+ *    a failure); and a bare `import { compile } from "marey-lang"` script.
  * 5. The consumer typecheck (spec §2.3): a small file that imports
  *    `compile`, `IRSceneNode` and `CompilerError` from "marey-lang", compiled
  *    with this repository's own `tsc --noEmit --strict`, once under
@@ -68,15 +73,18 @@
  */
 import { spawnSync } from "node:child_process";
 import { createServer } from "node:http";
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
+import { C_FLAGS, exeName, resolveCompiler } from "../c-check/cc.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const PACKAGE_VERSION = JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf8")).version;
 const SCENE_PATH = resolve(ROOT, "eval/scenes-3b/radial-dots.marey");
+/** The C check's scene: radial-dots is static, so it plays a gallery scene that animates. */
+const C_SCENE_PATH = resolve(ROOT, "site/gallery/sunrise.marey");
 const TSC = resolve(ROOT, "node_modules/typescript/bin/tsc");
 
 /**
@@ -125,9 +133,13 @@ const NPX_CLI = resolveNpmCli("npx");
  * 129 from Phase 10A, which adds `detMath.d.ts` to `dist/lib/types` and
  * `dist/player/types`; 131 from Phase 10C, which adds `textMetrics.d.ts` to
  * the same two type graphs, and 133 when it adds `derive/reduceMotion.d.ts`
- * to both, and 135 when it adds `derive/describe.d.ts` to both.
+ * to both, and 135 when it adds `derive/describe.d.ts` to both; 150 from
+ * Phase 10D, which adds `runtime/c/` to `files`: the runtime's 14 sources
+ * (`marey`, `marey_math`, `marey_hash`, `marey_raster`, `marey_png` and
+ * `marey_earcut`, each a `.c` and a `.h`, plus `marey_play.c` and
+ * `marey_play_scene.c`) and its `NOTICE`.
  */
-const EXPECTED_FILE_COUNT = 135;
+const EXPECTED_FILE_COUNT = 150;
 
 /**
  * Chromium flags for headless WebGL. A literal copy of `EXPORT_LAUNCH_ARGS`
@@ -328,6 +340,42 @@ try {
     const line = r.stdout.trim().split(/\r?\n/).at(-1) ?? "";
     if (r.status !== 0 || !line.startsWith("wrote ")) throw new Error(describe(r));
     return line;
+  });
+
+  check("npx marey export <copy of sunrise.marey> --format c, run in C", () => {
+    const cScene = join(installDir, "sunrise.marey");
+    cpSync(C_SCENE_PATH, cScene);
+    const header = join(installDir, "scene.h");
+    const r = runNpx(["marey", "export", cScene, "--format", "c", "--out", header], { cwd: installDir });
+    const line = r.stdout.trim().split(/\r?\n/).at(-1) ?? "";
+    const exported = / frames ([0-9a-f]{8})(?:\s|$)/.exec(line)?.[1];
+    if (r.status !== 0 || !line.startsWith("wrote ") || exported === undefined) throw new Error(describe(r));
+    const { cc, reason } = resolveCompiler();
+    if (cc === null) return `exported (frames ${exported}); not built: ${reason}`;
+    const runtimeDir = join(installDir, "node_modules", "marey-lang", "runtime", "c");
+    const sources = readdirSync(runtimeDir)
+      .filter((f) => f.endsWith(".c"))
+      .sort()
+      .map((f) => join(runtimeDir, f));
+    const exe = join(installDir, exeName("marey_play"));
+    // Angle brackets, not quotes, name the header, so no argument needs shell quoting.
+    const built = run(cc, [
+      ...C_FLAGS,
+      "-I", runtimeDir,
+      "-I", installDir,
+      "-DMAREY_SCENE_HEADER=<scene.h>",
+      "-DMAREY_SCENE=scene",
+      ...sources,
+      "-o", exe,
+      "-lm",
+    ]);
+    if (built.status !== 0) throw new Error(describe(built));
+    const played = run(exe, []);
+    const hash = /^scene {2}frames ([0-9a-f]{8}) /.exec(played.stdout)?.[1];
+    if (played.status !== 0 || hash !== exported) {
+      throw new Error(`the C program printed '${played.stdout.trim()}', expected frames ${exported} (${describe(played)})`);
+    }
+    return `${sources.length} installed sources built with ${cc}; frames ${hash}, as exported`;
   });
 
   check('node -e "import { compile } from \'marey-lang\'"', () => {

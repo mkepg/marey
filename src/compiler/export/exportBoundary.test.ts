@@ -19,6 +19,8 @@ import lottiePipelineSource from "./lottiePipeline.ts?raw";
 import apngPipelineSource from "./apngPipeline.ts?raw";
 import pngPipelineSource from "./pngPipeline.ts?raw";
 import rasterExportSource from "./rasterExport.ts?raw";
+import cHeaderSource from "./cHeader.ts?raw";
+import cPipelineSource from "./cPipeline.ts?raw";
 import devExportSeamSource from "../../lib/devExportSeam.ts?raw";
 import useExportSource from "../../hooks/useExport.ts?raw";
 import topBarSource from "../../components/TopBar/TopBar.tsx?raw";
@@ -261,6 +263,21 @@ describe("export boundary", () => {
     expect(importsModule(lottieEncodeSource, "pixi\\.js")).toBe(false);
     expect(importsModule(lottieEncodeSource, "sceneIR")).toBe(false);
     expect(importsModule(lottieEncodeSource, "harfbuzzjs")).toBe(false);
+  });
+
+  /**
+   * The CLI imports `cHeader.ts` (`cIdentifier`), so a pixi.js import here,
+   * or one of the pipeline that samples, would pull the renderer into the
+   * Node bundle, and even a type import of `frameSampler.ts` takes the
+   * renderer's types into the CLI's project, which cannot check them.
+   */
+  it("cHeader.ts does not import pixi.js, rasterExport or the renderer's runtime or types", () => {
+    expect(cHeaderSource).toContain("export function renderCHeader");
+    expect(importsModule(cHeaderSource, "pixi\\.js")).toBe(false);
+    expect(importsModule(cHeaderSource, "rasterExport")).toBe(false);
+    expect(importsModule(cHeaderSource, "sceneRuntime")).toBe(false);
+    expect(importsModule(cHeaderSource, "builder")).toBe(false);
+    expect(importsModule(cHeaderSource, "frameSampler")).toBe(false);
   });
 
   it("lottieFit.ts does not import pixi.js, sceneIR or harfbuzzjs in any form", () => {
@@ -631,6 +648,7 @@ describe("export boundary — R3 shared pipelines and their production entry poi
     ["lottiePipeline.ts", lottiePipelineSource, "const doc: LottieDoc = encodeLottie(layers, frames, plan, {"],
     ["apngPipeline.ts", apngPipelineSource, "return encodeApng(pngs, { fps: plan.fps });"],
     ["rasterExport.ts", rasterExportSource, "return await use({ ir, plan, app, root, frames, rasterize } as RasterizingExport);"],
+    ["cPipeline.ts", cPipelineSource, "text: renderCHeader(layout, opts.identifier),"],
     // Not a pipeline: the CLI's export page (spec §4.2), which calls the
     // four pipelines above and must reach no dev seam for the same reason.
     ["exportPage/main.ts", exportPageMainSource, EXPORT_PAGE_LANDMARK],
@@ -789,6 +807,8 @@ describe("export boundary — the CLI export page", () => {
       "src/compiler/export/apngPipeline.ts",
       "src/compiler/export/videoPipeline.ts",
       "src/compiler/export/lottiePipeline.ts",
+      "src/compiler/export/cPipeline.ts",
+      "src/compiler/export/cHeader.ts",
       "src/compiler/export/rasterExport.ts",
       "src/compiler/export/textOutline.ts",
       "src/compiler/renderer/frameSampler.ts",
@@ -802,14 +822,14 @@ describe("export boundary — the CLI export page", () => {
   });
 
   /**
-   * An allowlist rather than a denylist: the page may import the four
+   * An allowlist rather than a denylist: the page may import the five
    * pipelines' entry points, `hashFrames`, and its own protocol, and nothing
    * else. So `rasterExport.ts` (whose `withRasterExport` would let the page
    * hold a second copy of the orchestration, R45), a pipeline's other exports
    * (`lottiePipeline.ts`'s `collectTextLayouts`), and any module not listed
    * here all fail, each by name.
    */
-  it("main.ts reaches the pipelines only through runPngExport, runApngExport, runVideoExport and runLottieExport, and never imports rasterExport", () => {
+  it("main.ts reaches the pipelines only through runPngExport, runApngExport, runVideoExport, runLottieExport and runCExport, and never imports rasterExport", () => {
     const code = stripComments(exportPageMainSource);
     expect(code).toContain(EXPORT_PAGE_LANDMARK);
     expect(importsModule(code, "rasterExport")).toBe(false);
@@ -818,6 +838,7 @@ describe("export boundary — the CLI export page", () => {
       "../compiler/export/apngPipeline": "runApngExport",
       "../compiler/export/videoPipeline": "runVideoExport",
       "../compiler/export/lottiePipeline": "runLottieExport",
+      "../compiler/export/cPipeline": "runCExport",
     };
     expect(importSpecifiers(code).sort()).toEqual(
       [...Object.keys(entryPoints), "../compiler/export/frameHash", "./protocol"].sort(),

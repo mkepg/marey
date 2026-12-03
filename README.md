@@ -103,6 +103,7 @@ npx marey-lang check --reporter github scene.marey
 | `webm` | VP9 video (`scene.webm`) |
 | `mp4` | H.264 video (`scene.mp4`) |
 | `lottie` | Lottie JSON (`scene.json`) |
+| `c` | A C99 header for the C runtime in `runtime/c/` (`scene.h`); needs `marey-lang` 0.8.0 or later |
 
 `--fps` defaults to 30 and must divide 120, so every frame lands on a
 simulation tick. `--duration <s>` overrides the scene's own `duration`, and
@@ -117,6 +118,30 @@ object's sampled state at every frame. Running the same export twice and
 comparing the two lines is the determinism check. MP4 is the one format whose
 bytes differ between runs: its `frames` hash matches, and the difference is
 inside the browser's H.264 encoder.
+
+**C.** `--format c` writes the scene as constant data in one C99 header, and
+the package ships the C runtime that plays it, in
+`node_modules/marey-lang/runtime/c/`: a core that allocates nothing and calls
+only `sqrt`, `fmod`, `floor` and `fabs` from libm, all exactly rounded, and
+a desktop player that prints the `frames` hash and writes PNG frames without
+a browser. On every scene in this
+repository its hash equals the export's, bit for bit (`npm run check:c`, in
+CI). Physics is not simulated in C: objects the physics world moves are
+replayed from per-frame tracks, so such a scene plays only at the rate and
+length it was exported with. Text is handed to the host to draw. The
+[C runtime guide](https://marey.pages.dev/guides/c-runtime/) builds and plays
+a gallery scene.
+
+```bash
+npx marey-lang export scene.marey --format c --out scene.h
+R=node_modules/marey-lang/runtime/c
+gcc -std=c99 -pedantic -Wall -Wextra -Werror -ffp-contract=off -I $R -iquote . \
+  -DMAREY_SCENE_HEADER='"scene.h"' -DMAREY_SCENE=scene $R/*.c -o marey_play -lm
+./marey_play
+```
+
+`-iquote .` rather than `-I .` keeps a scene header named like a standard
+header, such as `math.h`, from replacing the one the runtime includes.
 
 **Variants.** `check`, `export` and `describe` take three options that make a
 variant of one source (they need `marey-lang` 0.8.0 or later):
@@ -207,7 +232,7 @@ fails, nothing is exported.
 | Input | Default | Meaning |
 |---|---|---|
 | `files` | `*.marey` | Git pathspecs of the scenes to check, separated by whitespace or newlines. |
-| `export` | (empty) | Formats to export: `png`, `apng`, `webm`, `mp4`, `lottie`, separated by whitespace or commas. Empty means check only. |
+| `export` | (empty) | Formats to export: `png`, `apng`, `webm`, `mp4`, `lottie`, `c`, separated by whitespace or commas. Empty means check only. `c` needs `marey-lang` 0.8.0 or later. |
 | `export-dir` | `marey-export` | Directory the exports go into. |
 | `upload` | `true` | Upload `export-dir` as a workflow artifact after a fully successful export. |
 | `artifact-name` | `marey-export` | Name of the uploaded artifact. |
@@ -414,7 +439,7 @@ is not in CI: it needs a real browser and a person to read the captures.
 | [`docs/LANGUAGE.md`](docs/LANGUAGE.md) | The language reference. Behaviour, units, and edge cases, every example compiled by the suite. |
 | [`docs/determinism.md`](docs/determinism.md) | What "the same output every time" means, how the renderer makes it hold, how it is checked, and the bug that showed the checks had a hole. |
 | [`docs/specs/2026-09-09-marey-engineering-roadmap-design.md`](docs/specs/2026-09-09-marey-engineering-roadmap-design.md) | The roadmap, its decisions, and the research that overturned the previous one. |
-| [`docs/architecture/`](docs/architecture/) | Architecture notes by subsystem: parser, renderer, language contract, share links. |
+| [`docs/architecture/`](docs/architecture/) | Architecture notes by subsystem: parser, renderer, language contract, share links, the C runtime. |
 | [`docs/engineering-lessons.md`](docs/engineering-lessons.md) | A running record of process mistakes made building this, each with its evidence. Mostly about the ways a green test suite can be wrong. |
 | [`docs/research/`](docs/research/) | Primary-source research on where this could go, including the case against the direction it didn't take. |
 

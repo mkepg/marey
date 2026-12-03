@@ -433,6 +433,16 @@ second non-browser backend.
 > as a candidate, here and in the results file, and not built.
 > Evidence: `eval/RESULTS-PHASE-10B-MEASUREMENT.md`; design:
 > `2026-11-27-marey-phase-10b-layout-design.md`.
+>
+> **Amended 2026-12-03 (10D):** "Other runtimes" is built as a C99 runtime,
+> `runtime/c/`, that plays a scene exported with `marey export --format c` and
+> matches the reference runtime's `frames` hash bit for bit on every tracked
+> scene. The timeline is ported; physics is not: objects the physics world
+> moves are replayed from per-frame tracks, so a physics scene plays only at
+> the rate and length it was exported with. Text is drawn by the host,
+> evaluation is double precision only (fixed-point could not match), and no
+> microcontroller has run it. Design:
+> `2026-12-03-marey-phase-10d-portable-c-runtime-design.md`.
 
 ---
 

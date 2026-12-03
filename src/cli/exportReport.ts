@@ -3,6 +3,8 @@
  * constraint 9), and the mapping of Playwright's own missing-executable
  * error onto Marey's `[EXPORT_BROWSER_MISSING]` diagnostic (spec §3.1).
  */
+import type { CliHeaderCounts } from "../exportPage/protocol";
+
 export interface ExportSummary {
   readonly out: string;
   readonly frameCount: number;
@@ -14,18 +16,27 @@ export interface ExportSummary {
   readonly hash: string;
   /** The x264 version, present only for an MP4 that went through ffmpeg. */
   readonly ffmpeg?: string;
+  /** A C header's resource figures (Phase 10D spec §2), present only for `--format c`. */
+  readonly counts?: CliHeaderCounts;
 }
 
 /**
  * Exactly:
  * `wrote <out>  <n> frames @ <fps> fps  <w>x<h>  <bytes> B  sha256 <hex>  frames <hash>`,
- * with `  ffmpeg <version>` appended for an x264 MP4. Repeating an export and
+ * with `  ffmpeg <version>` appended for an x264 MP4, and
+ * `  objects <n>  animations <n>  steps <n>  tracks <n>  baked frames <n>` for
+ * a C header. Repeating an export and
  * comparing two lines is then the whole determinism check a reader needs
  * (spec §3), so the format is fixed rather than merely documented.
  */
 export function summaryLine(s: ExportSummary): string {
-  const line = `wrote ${s.out}  ${s.frameCount} frames @ ${s.fps} fps  ${s.width}x${s.height}  ${s.bytes} B  sha256 ${s.sha256}  frames ${s.hash}`;
-  return s.ffmpeg === undefined ? line : `${line}  ffmpeg ${s.ffmpeg}`;
+  let line = `wrote ${s.out}  ${s.frameCount} frames @ ${s.fps} fps  ${s.width}x${s.height}  ${s.bytes} B  sha256 ${s.sha256}  frames ${s.hash}`;
+  if (s.ffmpeg !== undefined) line += `  ffmpeg ${s.ffmpeg}`;
+  if (s.counts !== undefined) {
+    const c = s.counts;
+    line += `  objects ${c.objects}  animations ${c.animations}  steps ${c.steps}  tracks ${c.tracks}  baked frames ${c.bakedFrames}`;
+  }
+  return line;
 }
 
 /**

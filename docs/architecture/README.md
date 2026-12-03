@@ -116,6 +116,9 @@ backwards into `renderer/clock.ts`, which now just re-exports both.
   `docs/specs/2026-11-12-marey-phase-9b-github-action-design.md`.
   `action/run.mjs` is plain ESM on Node built-ins with no build step, and the
   workflow runs the action against `examples/starter/` on every pull request.
+- **`runtime/c/`, `src/compiler/export/cHeader.ts` and `tools/c-check/`**
+  (the portable C runtime and `marey export --format c`) — read
+  `c-runtime.md`, and `renderer.md` for the TypeScript it ports.
 - **`site/` and `vite-plugins/site.ts`** (the documentation site: the course,
   guides, gallery and rendered reference at `/learn/`, `/guides/`, `/gallery/`
   and `/reference/`) — read `site.md`. `tools/visual-check/site-check.mjs` is
@@ -220,6 +223,21 @@ Its new diagnostics are `VALUE_UNKNOWN`, `VALUE_NOT_SETTABLE`, `VALUE_KIND`,
 `docs/specs/2026-11-27-marey-phase-10c-derived-artifacts-design.md`; plan:
 `docs/plans/2026-11-27-phase-10c-derived-artifacts.md`.
 `roadmap-and-process.md`'s Phase 10C bullet carries the same status.
+
+**10D — a portable C runtime is merged into `main` (`MERGE_SHA`); evidence in
+`eval/RESULTS-PHASE-10D.md`.** It is the last of the four 10A–10D sub-phases.
+`marey export --format c` writes a scene as a C99 header of constant data, and
+`runtime/c/` plays it: a core that allocates nothing and calls only `sqrt`,
+`fmod`, `floor` and `fabs` from libm, all exactly rounded, a desktop
+player that prints the `frames` hash, and a
+reference rasteriser that writes PNG frames. On every tracked scene the C
+hash equals the export's, bit for bit (`npm run check:c`, in CI). Objects the
+physics world moves are replayed from per-frame tracks, not simulated, and
+text is left to the host to draw. `runtime/c/` ships in the package. Design:
+`docs/specs/2026-12-03-marey-phase-10d-portable-c-runtime-design.md`; plan:
+`docs/plans/2026-12-03-phase-10d-portable-c-runtime.md`; notes:
+`c-runtime.md`. `roadmap-and-process.md`'s Phase 10D bullet carries the same
+status.
 
 **9A — the embeddable player is merged into `main`** (fast-forward,
 2026-11-06). It adds `<marey-player>`, a custom element

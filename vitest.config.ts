@@ -9,7 +9,7 @@ export default defineConfig({
     alias: { react: "preact/compat" },
   },
   test: {
-    include: ["src/**/*.test.ts", "vite-plugins/**/*.test.ts", "action/**/*.test.ts", "site/**/*.test.ts"],
+    include: ["src/**/*.test.ts", "vite-plugins/**/*.test.ts", "action/**/*.test.ts", "site/**/*.test.ts", "tools/c-check/**/*.test.ts"],
     environment: "node",
     server: { deps: { inline: ["zustand"] } },
   },

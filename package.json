@@ -1,6 +1,6 @@
 {
   "name": "marey-lang",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "A text-first compiler for generative, deterministic 2D motion graphics.",
   "license": "MIT",
   "repository": {
@@ -29,7 +29,8 @@
     "dist/cli/marey.mjs",
     "dist/lib/",
     "dist/export-page/",
-    "dist/player/"
+    "dist/player/",
+    "runtime/c/"
   ],
   "scripts": {
     "dev": "vite",
@@ -45,6 +46,8 @@
     "check": "npm run build:cli && node bin/marey.mjs check",
     "check:export": "node tools/cli-check/export-matrix.mjs",
     "check:pack": "node tools/cli-check/pack-check.mjs",
+    "check:c": "node tools/c-check/c-corpus.mjs",
+    "check:c-pixels": "node tools/c-check/pixel-check.mjs",
     "prepublishOnly": "npm test && npm run build && npm run build:package && npm run check:pack"
   },
   "dependencies": {

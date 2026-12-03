@@ -13,7 +13,8 @@
  *   equal `frameCount`;
  * - the size is checked against the bytes, not only against what the page
  *   reports: png frames and the APNG by their IHDR, the Lottie document by its
- *   `w`/`h`, all at the scene's size; webm and mp4 by the coded size
+ *   `w`/`h`, the C header by its scene's `.width`/`.height`, all at the
+ *   scene's size; webm and mp4 by the coded size
  *   mediabunny reads from the container, at exactly twice the scene's size
  *   (`VIDEO_SCALE`);
  * - the variant rows (Phase 10C): `values-variant` exported with `--set`'s
@@ -24,6 +25,9 @@
  *   variant in the output itself (`checkVariantContent`). Dropping `values` or
  *   `motion` anywhere on the path from the CLI to the encoder turns the rows
  *   of that format red, because the scene is then exported as written;
+ * - a C header (`c`) must also report its counts, and a scene with physics
+ *   (`compound-logo`) must carry at least one track while the others carry
+ *   none (Phase 10D spec §2);
  * - the font refusal (5C deferral 14): `bar-chart` as png with the font
  *   request aborted must reject with a message that starts with
  *   `[EXPORT_FONT_UNAVAILABLE]`.
@@ -54,7 +58,7 @@ import { inflateSync } from "node:zlib";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ALL_FORMATS, BufferSource, Input } from "mediabunny";
-import { EXPORT_LAUNCH_ARGS, exportScene } from "../../dist/cli/marey.mjs";
+import { EXPORT_LAUNCH_ARGS, cIdentifier, exportScene } from "../../dist/cli/marey.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -64,13 +68,23 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
  * an export, so every size assertion below has a value no export produced.
  */
 const SCENES = [
-  { name: "bar-chart", path: "eval/scenes-3b/bar-chart.marey", width: 800, height: 600 },
-  { name: "radial-dots", path: "eval/scenes-3b/radial-dots.marey", width: 800, height: 600 },
-  { name: "compound-logo", path: "eval/scenes-3b/compound-logo.marey", width: 800, height: 600 },
-  { name: "timeline-ticks", path: "eval/scenes-3b/timeline-ticks.marey", width: 800, height: 600 },
+  { name: "bar-chart", path: "eval/scenes-3b/bar-chart.marey", width: 800, height: 600, physics: false },
+  { name: "radial-dots", path: "eval/scenes-3b/radial-dots.marey", width: 800, height: 600, physics: false },
+  { name: "compound-logo", path: "eval/scenes-3b/compound-logo.marey", width: 800, height: 600, physics: true },
+  { name: "timeline-ticks", path: "eval/scenes-3b/timeline-ticks.marey", width: 800, height: 600, physics: false },
 ];
 
-const FORMATS = ["png", "apng", "webm", "mp4", "lottie"];
+const FORMATS = ["png", "apng", "webm", "mp4", "lottie", "c"];
+
+/**
+ * One export's request. A C header is named after its output file, which the
+ * matrix never writes, so it names each as `marey export --out <scene>.h`
+ * would.
+ */
+function requestFor(scene, format, source) {
+  const request = { source, format, fps: FPS, durationSeconds: null };
+  return format === "c" ? { ...request, identifier: cIdentifier(`${scene.name}.h`) } : request;
+}
 
 /**
  * The two variant scenes (Phase 10C), 200x150 each, and the option each is
@@ -105,7 +119,7 @@ const VARIANTS = [
  * and its size instead. An mp4 encoder that is byte-identical belongs in this
  * set.
  */
-const BYTE_GATED_FORMATS = new Set(["png", "apng", "webm", "lottie"]);
+const BYTE_GATED_FORMATS = new Set(["png", "apng", "webm", "lottie", "c"]);
 
 /** The button's rate and the CLI's default (`EXPORT_FPS`, `src/compiler/export/exportDefaults.ts`). */
 const FPS = 30;
@@ -146,6 +160,25 @@ async function videoSize(bytes) {
   }
 }
 
+/** A C99 hex floating constant as `hexFloat` (`cHeader.ts`) writes it, read back exactly; NaN otherwise. */
+function parseHexFloat(text) {
+  const m = /^(-?)0x([01])(?:\.([0-9a-f]+))?p([+-]\d+)$/.exec(text);
+  if (!m) return NaN;
+  const view = new DataView(new ArrayBuffer(8));
+  const exponent = m[2] === "1" ? Number(m[4]) + 1023 : 0;
+  let bits = (BigInt(exponent) << 52n) | BigInt(`0x${(m[3] ?? "").padEnd(13, "0")}`);
+  if (m[1] === "-") bits |= 1n << 63n;
+  view.setBigUint64(0, bits);
+  return view.getFloat64(0);
+}
+
+/** The `.width`/`.height` of the header's `marey_scene` initializer; null when it has none. */
+function headerSize(bytes) {
+  const text = Buffer.from(bytes).toString("utf8");
+  const m = /static const marey_scene \w+ = \{[\s\S]*?\.width = (\S+), \.height = (\S+),/.exec(text);
+  return m === null ? null : { width: parseHexFloat(m[1]), height: parseHexFloat(m[2]) };
+}
+
 const sizeText = (s) => (s === null ? "unreadable" : `${s.width}x${s.height}`);
 const sameSize = (a, b) => a !== null && b !== null && a.width === b.width && a.height === b.height;
 
@@ -171,6 +204,8 @@ async function sizesInBytes(format, result) {
     case "webm":
     case "mp4":
       return [await videoSize(result.file).catch(() => null)];
+    case "c":
+      return [headerSize(result.file)];
   }
 }
 
@@ -195,11 +230,24 @@ async function checkOne(format, scene, result, label) {
   const sizes = await sizesInBytes(format, result);
   const wrong = sizes.findIndex((s) => !sameSize(s, expected));
   if (wrong >= 0) {
-    const where = format === "png" ? `frame ${wrong}'s IHDR` : format === "lottie" ? "w/h" : "bytes";
+    const where = format === "png" ? `frame ${wrong}'s IHDR` : format === "lottie" ? "w/h" : format === "c" ? "scene size" : "bytes";
     problems.push(`${label}: ${where} ${sizeText(sizes[wrong])}, expected ${sizeText(expected)}`);
+  }
+  if (format === "c") {
+    const c = result.counts;
+    if (c === null) problems.push(`${label}: no counts`);
+    else if (scene.physics !== undefined && (c.tracks > 0) !== scene.physics) {
+      problems.push(`${label}: ${c.tracks} tracks, but the scene ${scene.physics ? "has" : "has no"} physics`);
+    }
   }
   return problems;
 }
+
+/** A C header's counts, for its line. */
+const countsText = (result) =>
+  result.counts === null
+    ? ""
+    : `  objects ${result.counts.objects} animations ${result.counts.animations} steps ${result.counts.steps} tracks ${result.counts.tracks} baked ${result.counts.bakedFrames}`;
 
 async function runCase(scene, format) {
   const source = readScene(scene);
@@ -207,7 +255,7 @@ async function runCase(scene, format) {
   const runs = [];
   try {
     for (let i = 0; i < 2; i++) {
-      runs.push(await exportScene({ source, format, fps: FPS, durationSeconds: null }));
+      runs.push(await exportScene(requestFor(scene, format, source)));
     }
   } catch (e) {
     return { ok: false, ms: Date.now() - started, detail: `export ${runs.length + 1} threw: ${e.message}` };
@@ -230,7 +278,7 @@ async function runCase(scene, format) {
   if (a.hash !== b.hash) problems.push(`hash differs: ${a.hash} vs ${b.hash}`);
 
   const detail =
-    `${a.frameCount} frames  ${sizeText(a)}  sha256 ${shaA.slice(0, 16)}  frames ${a.hash}${note}` +
+    `${a.frameCount} frames  ${sizeText(a)}  sha256 ${shaA.slice(0, 16)}  frames ${a.hash}${note}${countsText(a)}` +
     (problems.length > 0 ? `  | ${problems.join("; ")}` : "");
   return { ok: problems.length === 0, ms, detail };
 }
@@ -339,6 +387,9 @@ const rgb01 = (hex) => hexToRgb(hex).map((n) => n / 255);
  *   Phase 10C notes, not gated here.)
  * - webm and mp4: no decoder runs in Node, so these rows are gated on the
  *   frame hash and, for webm, on the bytes differing from the default's.
+ * - c: `values-variant`'s header holds the set colour as an integer
+ *   (`0xff8800`) and the default's does not; `reduced-variant`'s holds a
+ *   `cut` easing and the default's does not.
  */
 function checkVariantContent(variant, format, variantRun, defaultRun) {
   const problems = [];
@@ -371,7 +422,17 @@ function checkVariantContent(variant, format, variantRun, defaultRun) {
       const dotEnd = dots[dots.length - 1];
       if (!sameRgb(dotEnd, rgb01(VARIANT_ACCENT))) problems.push(`dot's last colour ${JSON.stringify(dotEnd)}, expected ${JSON.stringify(rgb01(VARIANT_ACCENT))}`);
     }
+    if (format === "c") {
+      const has = (run) => Buffer.from(run.file).toString("utf8").includes(".color = 0xff8800");
+      if (!has(variantRun)) problems.push("the header does not hold the set colour 0xff8800");
+      if (has(defaultRun)) problems.push("the default header holds 0xff8800, so this check could not fail");
+    }
   } else if (variant.name === "reduced-variant") {
+    if (format === "c") {
+      const cut = (run) => Buffer.from(run.file).toString("utf8").includes("MAREY_EASE_CUT");
+      if (!cut(variantRun)) problems.push("the header holds no cut easing");
+      if (cut(defaultRun)) problems.push("the default header holds a cut easing, so this check could not fail");
+    }
     const START = 30;
     const END = 170;
     const between = (x) => x !== START && x !== END;
@@ -397,7 +458,7 @@ function checkVariantContent(variant, format, variantRun, defaultRun) {
 
 async function runVariantCase(variant, format, cache) {
   const source = readFileSync(resolve(ROOT, variant.path), "utf8");
-  const request = { source, format, fps: FPS, durationSeconds: null };
+  const request = requestFor(variant, format, source);
   const started = Date.now();
   const runs = [];
   let plain;
