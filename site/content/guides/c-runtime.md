@@ -6,16 +6,19 @@ description: Export a Marey scene as a C99 header with marey export --format c, 
 `marey export --format c` writes a scene as one C99 header of constant data,
 and the package carries a small C runtime, in `runtime/c/`, that plays it with
 no browser and no JavaScript, and whose core allocates no memory. The runtime
-is a second implementation of Marey's timeline, written from the TypeScript one, and on
-every scene in the repository it produces the same object state, frame for
-frame and bit for bit, as the export's own simulation. The `frames` hash that
+is a second implementation of Marey's timeline, written from the TypeScript
+one, and on every scene in the repository it produces the same object state,
+frame for frame and bit for bit, as the export's own simulation. Objects with
+physics are the exception: the runtime replays them from the export rather
+than simulating them, as [Physics](#physics) explains. The `frames` hash that
 [Export](/guides/export/) describes is how you check that for yourself.
 
 :::note
 Everything on this page needs `marey-lang` 0.8.0 or later. The commands use the
 gallery's [Lighthouse](/gallery/lighthouse/) and [Hourglass](/gallery/hourglass/),
 saved as `lighthouse.marey` and `hourglass.marey` in a directory where the
-package is installed, and gcc. clang takes the same flags.
+package is installed, and gcc. The flags are standard C99 options that gcc
+and clang both accept, but only gcc builds have been measured.
 :::
 
 ## Export a header

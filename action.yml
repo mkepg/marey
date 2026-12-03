@@ -1,5 +1,5 @@
 name: Marey
-description: Check Marey scenes, annotate each diagnostic on its line, and export the scenes as APNG, video, Lottie or PNG frames.
+description: Check Marey scenes, annotate each diagnostic on its line, and export the scenes as APNG, video, Lottie, PNG frames or C headers (C needs marey-lang 0.8.0 or later).
 branding:
   icon: film
   color: blue

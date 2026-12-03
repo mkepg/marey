@@ -121,8 +121,9 @@ inside the browser's H.264 encoder.
 
 **C.** `--format c` writes the scene as constant data in one C99 header, and
 the package ships the C runtime that plays it, in
-`node_modules/marey-lang/runtime/c/`: a core that allocates nothing and uses
-five exactly rounded libm functions, and a desktop player that prints the
+`node_modules/marey-lang/runtime/c/`: a core that allocates nothing and calls
+only `sqrt`, `fmod`, `floor`, `trunc` and `fabs` from libm, all exactly
+rounded, and a desktop player that prints the
 `frames` hash and writes PNG frames without a browser. On every scene in this
 repository its hash equals the export's, bit for bit (`npm run check:c`, in
 CI). Physics is not simulated in C: objects the physics world moves are
@@ -228,7 +229,7 @@ fails, nothing is exported.
 | Input | Default | Meaning |
 |---|---|---|
 | `files` | `*.marey` | Git pathspecs of the scenes to check, separated by whitespace or newlines. |
-| `export` | (empty) | Formats to export: `png`, `apng`, `webm`, `mp4`, `lottie`, separated by whitespace or commas. Empty means check only. |
+| `export` | (empty) | Formats to export: `png`, `apng`, `webm`, `mp4`, `lottie`, `c`, separated by whitespace or commas. Empty means check only. `c` needs `marey-lang` 0.8.0 or later. |
 | `export-dir` | `marey-export` | Directory the exports go into. |
 | `upload` | `true` | Upload `export-dir` as a workflow artifact after a fully successful export. |
 | `artifact-name` | `marey-export` | Name of the uploaded artifact. |

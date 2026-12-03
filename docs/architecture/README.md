@@ -227,8 +227,9 @@ Its new diagnostics are `VALUE_UNKNOWN`, `VALUE_NOT_SETTABLE`, `VALUE_KIND`,
 **10D — a portable C runtime is merged into `main` (`MERGE_SHA`); evidence in
 `eval/RESULTS-PHASE-10D.md`.** It is the last of the four 10A–10D sub-phases.
 `marey export --format c` writes a scene as a C99 header of constant data, and
-`runtime/c/` plays it: a core that allocates nothing and calls five exactly
-rounded libm functions, a desktop player that prints the `frames` hash, and a
+`runtime/c/` plays it: a core that allocates nothing and calls only `sqrt`,
+`fmod`, `floor`, `trunc` and `fabs` from libm, all exactly rounded, a desktop
+player that prints the `frames` hash, and a
 reference rasteriser that writes PNG frames. On every tracked scene the C
 hash equals the export's, bit for bit (`npm run check:c`, in CI). Objects the
 physics world moves are replayed from per-frame tracks, not simulated, and

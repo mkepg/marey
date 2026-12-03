@@ -83,8 +83,12 @@ jobs:
           sudo apt-get update && sudo apt-get install -y ffmpeg
           npx playwright install --with-deps chromium-headless-shell
 
+      # MAREY_REQUIRE_CC=1: the packed runtime/c/ is built and played rather
+      # than skipped when the runner has no C compiler.
       - name: Package builds, packs and installs
         run: npm run check:pack
+        env:
+          MAREY_REQUIRE_CC: "1"
 
       - name: marey export, every canonical scene and format, twice
         run: npm run build:export-page && npm run build:cli && npm run check:export
