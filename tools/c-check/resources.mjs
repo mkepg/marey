@@ -24,8 +24,11 @@
  * The run fails when the C side's counts differ from the counts the export
  * printed (objects, animations, steps, tracks, tracks times frames for the
  * baked frames, and the number of objects written as tracks), when the two
- * storage figures differ, or when no scene was measured. Error samples (the
- * closed table's `error` entries) have no export and are skipped by name.
+ * storage figures differ, or when no scene was measured, and it stops when
+ * the program that prints the element sizes exits non-zero or prints
+ * nothing. A median of an even count is the mean of the middle two. Error
+ * samples (the closed table's `error` entries) have no export and are
+ * skipped by name.
  *
  * Output: one row per scene on standard output; the same rows, the element
  * sizes and the compiler go to `.visual-check/10d/resources.txt` and
@@ -210,7 +213,11 @@ async function main() {
   let failed = 0;
   try {
     const sizesExe = compileC(cc, { sources: [writeTo(buildDir, "sizes.c", SIZES_SOURCE)], output: join(buildDir, exeName("sizes")) });
-    const sizes = fields(`sizeof ${spawnSync(sizesExe, [], { encoding: "utf8" }).stdout}`, "sizeof");
+    const sr = spawnSync(sizesExe, [], { encoding: "utf8" });
+    if (sr.status !== 0 || sr.stdout.trim() === "") {
+      throw new Error(`the sizes program exited ${sr.status ?? sr.error?.message} and printed ${sr.stdout.trim() === "" ? "nothing" : sr.stdout.trim()}: ${(sr.stderr ?? "").trim()}`);
+    }
+    const sizes = fields(`sizeof ${sr.stdout}`, "sizeof");
     say(`sizeof: ${Object.entries(sizes).map(([k, v]) => `${k} ${v}`).join(", ")}`);
     const coreObjects = ["marey.c", "marey_math.c"].map((f) =>
       compileC(cc, { sources: [join(RUNTIME_C_DIR, f)], output: join(buildDir, f.replace(/\.c$/, ".o")), objectOnly: true }),
@@ -251,7 +258,10 @@ async function main() {
       ]) {
         const top = ok.reduce((best, r) => (pick(r) > pick(best) ? r : best));
         const sorted = ok.map(pick).sort((a, b) => a - b);
-        say(`${label} bytes: median ${sorted[Math.floor(sorted.length / 2)]}, largest ${pick(top)} (${top.scene})`);
+        const mid = Math.floor(sorted.length / 2);
+        // With an even count, the median is the mean of the two middle values.
+        const median = sorted.length % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+        say(`${label} bytes: median ${median}, largest ${pick(top)} (${top.scene})`);
       }
     }
     say(`resources: ${failed === 0 ? `all ${rows.length} measured` : `${failed} failed`}  (${((Date.now() - started) / 1000).toFixed(1)} s)`);

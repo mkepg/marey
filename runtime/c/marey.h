@@ -265,6 +265,7 @@ typedef struct marey_runner {
   double direction;    /* AnimTime.direction */
   double delay;        /* AnimTime.delayTicks */
   double prev_elapsed; /* AnimTime.prevElapsedTicks */
+  double omega;        /* a spring's springOmega(bounce) (easing.ts), computed once; 0 for other curves */
   int32_t start_color; /* startVal of a colour runner, 0xRRGGBB */
   int32_t target_color;
   uint32_t object;     /* RunningAnim.container: an index in marey_scene.objects */

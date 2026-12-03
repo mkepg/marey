@@ -17,6 +17,9 @@
  * block's length starts on a byte boundary), then LEN and its one's
  * complement NLEN, both little-endian, then LEN bytes; LEN is at most 65535.
  * The data is streamed: no buffer the size of the image is allocated.
+ *
+ * The CRC table is filled on first use, unguarded, so the first PNG must
+ * not be written from two threads at once.
  */
 #include "marey_png.h"
 

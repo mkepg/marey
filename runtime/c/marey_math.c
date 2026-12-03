@@ -168,13 +168,17 @@ double marey_det_exp(double x) {
  * `Math.round` defines it. It is not floor(x + 0.5): that sum rounds for
  * 0.49999999999999994 (giving 1) and for odd integers at and above 2^52.
  *
- * x - floor(x) is exact for every finite x (the fraction of a double is
- * representable at its own ulp, and is 0 from 2^52 up, where every double is
- * an integer), so comparing it with 0.5 decides the tie exactly and adds no
- * rounding of its own. NaN and the infinities fail the comparison (inf - inf
- * is NaN) and come back unchanged. A result of zero from a negative x is -0,
- * as `Math.round` requires for x in [-0.5, -0]; -0 itself is kept, since
- * floor(-0) is -0 and its fraction is 0.
+ * x - floor(x) is exact for every finite x outside (-0.5, 0) (the fraction
+ * of a double is representable at its own ulp, and is 0 from 2^52 up, where
+ * every double is an integer), so there comparing it with 0.5 decides the tie
+ * exactly and adds no rounding of its own. For x in (-0.5, 0) it is 1 + x,
+ * which can round (at -1e-20 it gives 1). The exact value lies in (0.5, 1),
+ * and rounding to nearest cannot carry it below 0.5, which is representable,
+ * so the comparison still holds, f becomes 0 and the result is -0: what
+ * `Math.round` gives for every x there. NaN and the infinities fail the
+ * comparison (inf - inf is NaN) and come back unchanged. A result of zero
+ * from a negative x is -0, as `Math.round` requires for x in [-0.5, -0]; -0
+ * itself is kept, since floor(-0) is -0 and its fraction is 0.
  */
 double marey_js_round(double x) {
   double f;
@@ -195,8 +199,10 @@ static const double OMEGA_HI = 200;
 /*
  * easing.ts springOmega. The bisection takes exactly OMEGA_STEPS steps with
  * no exit that depends on the data, so it reaches the TypeScript's double.
- * The TypeScript memoises per bounce; a cache changes no result, and the
- * core keeps no mutable state, so this recomputes.
+ * The TypeScript memoises per bounce. The core keeps no mutable static
+ * state, so it keeps the result per runner instead: marey.c's new_runner
+ * calls this once and passes it to every evaluation of that spring. The
+ * function is pure, so a kept result is the double a fresh call returns.
  */
 double marey_spring_omega(double bounce) {
   const double zeta = 1 - bounce;
@@ -216,11 +222,12 @@ double marey_spring_omega(double bounce) {
 
 /*
  * easing.ts springCurve: the damped oscillator for t in (0, 1). Critically
- * damped exactly when zeta is 1, never within a tolerance.
+ * damped exactly when zeta is 1, never within a tolerance. `w` is
+ * springOmega(bounce), which the TypeScript reads from its memo and the
+ * caller here passes in.
  */
-static double spring_curve(double t, double bounce) {
+static double spring_curve(double t, double bounce, double w) {
   const double zeta = 1 - bounce;
-  const double w = marey_spring_omega(bounce);
   double wd, deg;
   if (zeta == 1) {
     const double wt = w * t;
@@ -239,7 +246,7 @@ marey_release_end marey_release_end_of(int handoff, int yoyo, int loop) {
 }
 
 /* easing.ts evaluateEasing, its tests in the same order. */
-double marey_evaluate_easing(double t, marey_easing easing, marey_release_end release, double bounce) {
+double marey_evaluate_easing(double t, marey_easing easing, marey_release_end release, double bounce, double omega) {
   /* Before the clamp to 1 below: `hold` stays at its start even at t = 1. */
   if (easing == MAREY_EASE_HOLD) return 0;
   if (t <= 0) return 0;
@@ -247,7 +254,7 @@ double marey_evaluate_easing(double t, marey_easing easing, marey_release_end re
   if (easing == MAREY_EASE_CUT) return 1;
 
   /* Before the release-end swaps, which do not apply to a spring. */
-  if (easing == MAREY_EASE_SPRING) return spring_curve(t, bounce);
+  if (easing == MAREY_EASE_SPRING) return spring_curve(t, bounce, omega);
 
   if (release == MAREY_RELEASE_END) {
     /* Slopes 2 -> 0.5 and 0 -> 0.5. */

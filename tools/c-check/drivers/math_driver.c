@@ -69,7 +69,9 @@ int main(int argc, char **argv) {
       double bounce = read_double(b + 8);
       int easing = (int)read_double(b + 16);
       int release = (int)read_double(b + 24);
-      r = marey_evaluate_easing(x, (marey_easing)easing, (marey_release_end)release, bounce);
+      /* The omega the core's runner keeps: marey_spring_omega(bounce) for a spring. */
+      double omega = easing == MAREY_EASE_SPRING ? marey_spring_omega(bounce) : 0;
+      r = marey_evaluate_easing(x, (marey_easing)easing, (marey_release_end)release, bounce, omega);
     } else if (width == 3) {
       r = (double)marey_release_end_of(x != 0, read_double(b + 8) != 0, read_double(b + 16) != 0);
     } else if (mode[0] == 's') {

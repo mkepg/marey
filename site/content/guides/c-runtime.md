@@ -224,7 +224,7 @@ gcc -std=c99 -pedantic -Wall -Wextra -Werror -ffp-contract=off -I $R -I . \
 frame 0: 208 objects drawn
 frame 120: 208 objects drawn
 frame 240: 208 objects drawn
-storage: 27032 bytes
+storage: 27648 bytes
 ```
 
 The steps are the same on any host:

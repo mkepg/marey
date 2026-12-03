@@ -100,8 +100,9 @@ typedef struct marey_raster {
   /*
    * Set when something could not be drawn: a buffer could not be grown, a
    * size would not fit in a size_t, or a circle is too large to tessellate.
-   * The frame is then incomplete. It stays set until marey_raster_free, and
-   * `failure` says why, in English, for the first such case.
+   * The frame is then incomplete. It stays set until marey_raster_init clears
+   * it (marey_raster_free does not), and `failure` says why, in English, for
+   * the first such case.
    */
   int failed;
   const char *failure;

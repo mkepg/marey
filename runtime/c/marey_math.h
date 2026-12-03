@@ -79,8 +79,8 @@ double marey_js_round(double x);
 /*
  * easing.ts springOmega: the spring's natural frequency for `bounce`. The
  * TypeScript memoises it per bounce; this computes it on every call (60
- * bisection steps), and a caller that evaluates one spring often can keep
- * the result.
+ * bisection steps), so a caller computes it once per spring and passes it
+ * to marey_evaluate_easing.
  */
 double marey_spring_omega(double bounce);
 
@@ -90,8 +90,10 @@ marey_release_end marey_release_end_of(int handoff, int yoyo, int loop);
 /*
  * easing.ts evaluateEasing: eased progress for linear progress t. `bounce`
  * shapes only the spring; the IR always carries it, so there is no default.
+ * `omega` is marey_spring_omega(bounce) for a spring, the value the
+ * TypeScript's springOmega memoises; every other curve ignores it.
  */
-double marey_evaluate_easing(double t, marey_easing easing, marey_release_end release, double bounce);
+double marey_evaluate_easing(double t, marey_easing easing, marey_release_end release, double bounce, double omega);
 
 #ifdef __cplusplus
 }

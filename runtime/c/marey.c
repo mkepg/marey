@@ -233,7 +233,8 @@ static void apply_anim(marey_player *pl, uint32_t slot, double p) {
   const marey_animation *anim = animation_of(pl, slot);
   marey_node *n = &pl->nodes[ra->object];
   const double e = marey_evaluate_easing(p, (marey_easing)anim->easing,
-                                         marey_release_end_of(anim->handoff, anim->yoyo, anim->loop), anim->bounce);
+                                         marey_release_end_of(anim->handoff, anim->yoyo, anim->loop), anim->bounce,
+                                         ra->omega);
 
   if (anim->property == MAREY_PROP_ALPHA) {
     /* alphaAt: clamped to [0, 1] for a spring only. */
@@ -302,6 +303,12 @@ static void new_runner(marey_player *pl, uint32_t object, uint32_t slot) {
   /* secondsToTicks(0) is 1, so a delay of 0 is short-circuited to 0 ticks. */
   ra->delay = anim->delay <= 0 ? 0 : seconds_to_ticks(anim->delay);
   ra->prev_elapsed = 0;
+  /*
+   * easing.ts springOmega, once per runner rather than per evaluation: the
+   * TypeScript memoises it per bounce, and the core keeps no mutable static
+   * state. apply_anim reads it every tick and at the completion snap.
+   */
+  ra->omega = anim->easing == MAREY_EASE_SPRING ? marey_spring_omega(anim->bounce) : 0;
   ra->wrapped = 0;
   ra->has_ticked = 0;
   ra->completed_this_tick = 0;

@@ -25,8 +25,9 @@ each command ran:
 - the four checks, before each commit, on that commit's tree (section 6.2).
 
 Raw output is in `.visual-check/10d/t8/`, the runs on `887bc2e` and
-`9aa5e08` in its `final/` and `final2/` folders (git-ignored; re-run the
-commands to regenerate it). The runs on `887bc2e` were made with the laptop
+`9aa5e08` in its `final/` and `final2/` folders, and the runs after the
+spring fix (below) in `final3/` (git-ignored; re-run the commands to
+regenerate it). The runs on `887bc2e` were made with the laptop
 on battery, which throttled it (section 6.2 measures by how much); those on
 `9aa5e08` and earlier were on mains power. The times below are those of the
 run quoted.
@@ -102,6 +103,21 @@ Four commits were added while gathering this evidence:
   the other C tests have. No assertion changed.
 
 No tolerance, gate or pre-registered number was moved.
+
+**After the record: a spring's natural frequency is computed once per
+runner.** The C core called `marey_spring_omega` (60 bisection steps, each a
+`marey_det_exp`) on every evaluation of a spring: every tick and at the
+completion snap. `easing.ts` memoises `springOmega` per `bounce`; the core
+keeps no mutable static state, so `new_runner` now computes it once into a
+new `marey_runner.omega`, and `marey_evaluate_easing` takes it as an
+argument. The arithmetic is the same, operation for operation, so no double
+changes: `check:c` re-ran on that tree, with the unit sweeps (the spring at
+bounces 0, 0.25 and 0.9 among them), and passed 192 of 192, 130 of 130 and
+367 of 367, with every row of `check-c.json` (each scene's C hash at every
+plan) equal to section 1's run (`final3/check-c.txt`). `marey.o` now also
+references `marey_spring_omega`. The runner grew from 96 to 104 bytes, so
+section 5's storage figures were measured again on that tree; nothing else
+in this record moved.
 
 ## 1. Bit-identical state (spec section 5.1)
 
@@ -811,8 +827,8 @@ merge's CI run is added to this section after the merge.
 
 ## 5. Resource figures
 
-Command (after `npm run build:export-page && npm run build:cli`), on
-`887bc2e`:
+Command (after `npm run build:export-page && npm run build:cli`), on the
+tree that keeps a spring's natural frequency in its runner (above):
 
 ```
 node tools/c-check/resources.mjs
@@ -823,19 +839,21 @@ of section 1, and builds each header with a small program that prints, from
 the C side, the header's counts, the bytes of its constant data and the
 storage a player needs, on the ABI of the compiler that builds it. The run
 fails when the C side's counts differ from those the export printed, or
-`MAREY_STORAGE_SIZE` from `marey_storage_size`. Output
-(`final/resources-run.txt`; rows in `final/resources.json`, identical to the
-run on `7fa5a53`):
+`MAREY_STORAGE_SIZE` from `marey_storage_size`. A median of the 192 scenes
+is the mean of the middle two. Output (`final3/resources-run.txt`; rows in
+`final3/resources.json`). Against the runs on `887bc2e` and `7fa5a53`, which
+were identical, every scene's counts, header bytes and data bytes are the
+same, and its storage is 8 bytes more per animation:
 
 ```
 compiler: cc (cc (Rev2, Built by MSYS2 project) 14.2.0)  target: x86_64-w64-mingw32  flags: -std=c99 -pedantic -Wall -Wextra -Werror -ffp-contract=off
-sizeof: pointer 8, marey_scene 128, marey_object 184, marey_animation 96, marey_step 12, marey_point 16, marey_track_frame 56, marey_runner 96, marey_node 64, marey_player 64
+sizeof: pointer 8, marey_scene 128, marey_object 184, marey_animation 96, marey_step 12, marey_point 16, marey_track_frame 56, marey_runner 104, marey_node 64, marey_player 64
 scenes: 192, exported at 30 fps for 4 s
 ...
 header bytes: median 6806, largest 2977526 (site/gallery/hourglass.marey)
 data bytes: median 2521, largest 1654809 (site/gallery/hourglass.marey)
-storage bytes: median 576, largest 614044 (site/gallery/fireworks.marey)
-resources: all 192 measured  (61.6 s)
+storage bytes: median 576, largest 656020 (site/gallery/fireworks.marey)
+resources: all 192 measured  (46.0 s)
 ```
 
 What each figure is:
@@ -849,7 +867,7 @@ What each figure is:
   device this is what goes in flash. The compiler may merge equal strings and
   pad the arrays, so the linked size can differ by a little.
 - **Player storage** is `MAREY_STORAGE_SIZE(<NAME>_OBJECT_COUNT,
-  <NAME>_ANIMATION_COUNT)`: the RAM `marey_init` needs, `animations * (96 +
+  <NAME>_ANIMATION_COUNT)`: the RAM `marey_init` needs, `animations * (104 +
   4) + objects * 64` bytes on this ABI. It equals `marey_storage_size(&scene)`
   for every scene. A `marey_player` (64 bytes) comes on top, and the caller's
   `MAREY_STORAGE_CELLS` array rounds the storage up to whole 8-byte cells.
@@ -859,9 +877,11 @@ What each figure is:
   at 4 s.
 
 The figures are this ABI's (x86-64, 8-byte pointers). On Linux with gcc
-13.3 (`x86_64-linux-gnu`, also 8-byte pointers), every `sizeof` and every
-scene's counts, data bytes and storage are the same; only toy-box's header
-size differs, because its tracks hold a different simulation (section 4).
+13.3 (`x86_64-linux-gnu`, also 8-byte pointers), measured on `9aa5e08`
+with the 96-byte runner, every `sizeof` and every scene's counts, data bytes
+and storage were the same; only toy-box's header size differed, because its
+tracks hold a different simulation (section 4). The 8-byte `omega` was not
+measured there.
 
 The resources script's own checks, each run red on `7fa5a53`
 (`resources-red.txt`):
@@ -895,14 +915,16 @@ with `nm -u` (section 1's output):
 
 ```
 marey_math.o undefined symbols: floor, fmod, sqrt
-marey.o undefined symbols: marey_cos_deg, marey_evaluate_easing, marey_js_round, marey_release_end_of, marey_sin_deg, memset
+marey.o undefined symbols: marey_cos_deg, marey_evaluate_easing, marey_js_round, marey_release_end_of, marey_sin_deg, marey_spring_omega, memset
 ```
 
-`marey_math.o` takes three functions from libm, all exact or correctly
-rounded under IEEE-754; the allowlist admits five (`sqrt`, `fmod`, `floor`,
-`trunc`, `fabs`), and `trunc` and `fabs` are not referenced by this build.
+That is the run after the spring fix (`final3/check-c.txt`); section 1's,
+before it, lacks `marey_spring_omega`. `marey_math.o` takes three functions
+from libm, all exact or correctly rounded under IEEE-754; the allowlist
+admits five (`sqrt`, `fmod`, `floor`, `trunc`, `fabs`), and `trunc` and
+`fabs` are not referenced by this build.
 `marey.o` takes `memset`, which the compiler emits for a zeroed initialiser,
-and five functions `marey_math.o` defines. Neither references `malloc`,
+and six functions `marey_math.o` defines. Neither references `malloc`,
 `printf` or any other libc function, and neither references `sin`, `cos` or
 `exp`. Ubuntu's gcc also inserts `__stack_chk_fail`, its stack protector
 (section 4), which the allowlist admits by name as a toolchain symbol;
@@ -913,7 +935,7 @@ player storage, at 30 fps for 4 s on this ABI.
 
 | Scene | Objects | Animations | Steps | Points | Tracks | Track frames | Header (B) | Scene data (B) | Player storage (B) |
 |---|---|---|---|---|---|---|---|---|---|
-| `docs/media/bars-reveal.marey` | 7 | 7 | 0 | 0 | 0 | 0 | 6765 | 2177 | 1148 |
+| `docs/media/bars-reveal.marey` | 7 | 7 | 0 | 0 | 0 | 0 | 6765 | 2177 | 1204 |
 | `docs/research/2026-09-24-export-quality-probes/edge-band/text-stem.marey` | 1 | 0 | 0 | 0 | 0 | 0 | 1598 | 330 | 64 |
 | `eval/layout/reference/L1-centred.marey` | 6 | 0 | 0 | 0 | 0 | 0 | 3972 | 1321 | 384 |
 | `eval/layout/reference/L1-centreline.marey` | 6 | 0 | 0 | 0 | 0 | 0 | 3971 | 1321 | 384 |
@@ -999,73 +1021,73 @@ player storage, at 30 fps for 4 s on this ABI.
 | `eval/scenes-r2/arc-row.marey` | 20 | 0 | 0 | 0 | 0 | 0 | 10522 | 4043 | 1280 |
 | `eval/scenes-r2/bar-chart.marey` | 8 | 0 | 0 | 2 | 0 | 0 | 5008 | 1725 | 512 |
 | `eval/scenes-r2/collide-stack.marey` | 4 | 0 | 0 | 0 | 4 | 480 | 41732 | 27793 | 256 |
-| `eval/scenes-r2/cross-fade.marey` | 2 | 2 | 0 | 0 | 0 | 0 | 2775 | 722 | 328 |
+| `eval/scenes-r2/cross-fade.marey` | 2 | 2 | 0 | 0 | 0 | 0 | 2775 | 722 | 344 |
 | `eval/scenes-r2/drop-ball.marey` | 2 | 0 | 0 | 2 | 1 | 120 | 13570 | 7276 | 128 |
 | `eval/scenes-r2/fade-then-drop.marey` | 1 | 0 | 0 | 0 | 1 | 120 | 13225 | 7049 | 64 |
-| `eval/scenes-r2/fade-title.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 1995 | 431 | 164 |
+| `eval/scenes-r2/fade-title.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 1995 | 431 | 172 |
 | `eval/scenes-r2/freeze-mid.marey` | 3 | 0 | 0 | 0 | 3 | 360 | 32312 | 20881 | 192 |
 | `eval/scenes-r2/grid-16.marey` | 16 | 0 | 0 | 0 | 0 | 0 | 8659 | 3285 | 1024 |
-| `eval/scenes-r2/param-easing.marey` | 8 | 4 | 0 | 0 | 0 | 0 | 5866 | 2093 | 912 |
-| `eval/scenes-r2/pulse-dot.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 1995 | 423 | 164 |
+| `eval/scenes-r2/param-easing.marey` | 8 | 4 | 0 | 0 | 0 | 0 | 5866 | 2093 | 944 |
+| `eval/scenes-r2/pulse-dot.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 1995 | 423 | 172 |
 | `eval/scenes-r2/radial-dots.marey` | 12 | 0 | 0 | 0 | 0 | 0 | 6473 | 2475 | 768 |
 | `eval/scenes-r2/repeated-badge.marey` | 15 | 0 | 0 | 0 | 0 | 0 | 7894 | 3148 | 960 |
 | `eval/scenes-r2/scale-ramp.marey` | 9 | 0 | 0 | 0 | 0 | 0 | 5151 | 1897 | 576 |
-| `eval/scenes-r2/slide-card.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 1997 | 424 | 164 |
-| `eval/scenes-r2/spin-triangle.marey` | 2 | 1 | 0 | 3 | 0 | 0 | 2584 | 682 | 228 |
-| `eval/scenes-r2/stagger-bars.marey` | 10 | 10 | 0 | 0 | 0 | 0 | 9137 | 3053 | 1640 |
+| `eval/scenes-r2/slide-card.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 1997 | 424 | 172 |
+| `eval/scenes-r2/spin-triangle.marey` | 2 | 1 | 0 | 3 | 0 | 0 | 2584 | 682 | 236 |
+| `eval/scenes-r2/stagger-bars.marey` | 10 | 10 | 0 | 0 | 0 | 0 | 9137 | 3053 | 1720 |
 | `eval/scenes-r2/three-act.marey` | 1 | 0 | 0 | 0 | 1 | 120 | 15542 | 7050 | 64 |
 | `eval/scenes-r2/throw-arc.marey` | 1 | 0 | 0 | 0 | 1 | 120 | 13786 | 7048 | 64 |
 | `eval/scenes-r2/timeline-ticks.marey` | 15 | 0 | 0 | 30 | 0 | 0 | 9300 | 3582 | 960 |
 | `eval/scenes/arc-row.marey` | 21 | 0 | 0 | 0 | 0 | 0 | 11149 | 4247 | 1344 |
 | `eval/scenes/bar-chart.marey` | 9 | 0 | 0 | 2 | 0 | 0 | 5499 | 1939 | 576 |
 | `eval/scenes/collide-stack.marey` | 5 | 0 | 0 | 2 | 4 | 480 | 43452 | 28021 | 320 |
-| `eval/scenes/cross-fade.marey` | 2 | 2 | 0 | 0 | 0 | 0 | 2775 | 722 | 328 |
+| `eval/scenes/cross-fade.marey` | 2 | 2 | 0 | 0 | 0 | 0 | 2775 | 722 | 344 |
 | `eval/scenes/drop-ball.marey` | 2 | 0 | 0 | 2 | 1 | 120 | 14452 | 7276 | 128 |
 | `eval/scenes/fade-then-drop.marey` | 2 | 0 | 0 | 2 | 1 | 120 | 12200 | 7277 | 128 |
-| `eval/scenes/fade-title.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 1993 | 431 | 164 |
+| `eval/scenes/fade-title.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 1993 | 431 | 172 |
 | `eval/scenes/freeze-mid.marey` | 3 | 0 | 0 | 0 | 3 | 360 | 34400 | 20881 | 192 |
 | `eval/scenes/grid-16.marey` | 16 | 0 | 0 | 0 | 0 | 0 | 8711 | 3317 | 1024 |
-| `eval/scenes/param-easing.marey` | 16 | 4 | 0 | 8 | 0 | 0 | 10118 | 3885 | 1424 |
-| `eval/scenes/pulse-dot.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 1971 | 423 | 164 |
+| `eval/scenes/param-easing.marey` | 16 | 4 | 0 | 8 | 0 | 0 | 10118 | 3885 | 1456 |
+| `eval/scenes/pulse-dot.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 1971 | 423 | 172 |
 | `eval/scenes/radial-dots.marey` | 13 | 0 | 0 | 0 | 0 | 0 | 6922 | 2672 | 832 |
 | `eval/scenes/repeated-badge.marey` | 15 | 0 | 0 | 0 | 0 | 0 | 7816 | 3118 | 960 |
 | `eval/scenes/scale-ramp.marey` | 10 | 0 | 0 | 0 | 0 | 0 | 5632 | 2104 | 640 |
-| `eval/scenes/slide-card.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 1997 | 424 | 164 |
-| `eval/scenes/spin-triangle.marey` | 1 | 1 | 0 | 3 | 0 | 0 | 2154 | 476 | 164 |
-| `eval/scenes/stagger-bars.marey` | 10 | 10 | 0 | 0 | 0 | 0 | 9167 | 3053 | 1640 |
+| `eval/scenes/slide-card.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 1997 | 424 | 172 |
+| `eval/scenes/spin-triangle.marey` | 1 | 1 | 0 | 3 | 0 | 0 | 2154 | 476 | 172 |
+| `eval/scenes/stagger-bars.marey` | 10 | 10 | 0 | 0 | 0 | 0 | 9167 | 3053 | 1720 |
 | `eval/scenes/three-act.marey` | 1 | 0 | 0 | 0 | 1 | 120 | 15719 | 7049 | 64 |
 | `eval/scenes/throw-arc.marey` | 2 | 0 | 0 | 2 | 1 | 120 | 14410 | 7276 | 128 |
 | `eval/scenes/timeline-ticks.marey` | 16 | 0 | 0 | 30 | 0 | 0 | 9782 | 3793 | 1024 |
-| `examples/starter/hello.marey` | 2 | 2 | 0 | 0 | 0 | 0 | 2760 | 713 | 328 |
-| `site/gallery/aurora.marey` | 259 | 189 | 2 | 1064 | 0 | 0 | 230749 | 88993 | 35476 |
-| `site/gallery/bakery-sign.marey` | 27 | 9 | 0 | 19 | 0 | 0 | 17418 | 6746 | 2628 |
-| `site/gallery/day-to-night.marey` | 86 | 152 | 132 | 200 | 0 | 0 | 96944 | 36682 | 20704 |
-| `site/gallery/domino-run.marey` | 241 | 41 | 16 | 137 | 22 | 2640 | 351922 | 202784 | 19524 |
-| `site/gallery/easing-race.marey` | 157 | 49 | 0 | 96 | 0 | 0 | 92562 | 37280 | 14948 |
-| `site/gallery/fireworks.marey` | 1396 | 5247 | 2497 | 1960 | 0 | 0 | 2474977 | 853294 | 614044 |
-| `site/gallery/forest.marey` | 527 | 202 | 120 | 684 | 0 | 0 | 345984 | 142355 | 53928 |
-| `site/gallery/hourglass.marey` | 500 | 70 | 63 | 750 | 228 | 27360 | 2977526 | 1654809 | 39000 |
-| `site/gallery/lighthouse.marey` | 302 | 77 | 40 | 1457 | 0 | 0 | 211672 | 92385 | 27028 |
-| `site/gallery/metronome.marey` | 89 | 20 | 0 | 78 | 0 | 0 | 51372 | 20843 | 7696 |
-| `site/gallery/orrery.marey` | 177 | 15 | 0 | 75 | 0 | 0 | 93296 | 39017 | 12828 |
-| `site/gallery/plinko.marey` | 333 | 62 | 0 | 26 | 77 | 9240 | 865686 | 590332 | 27512 |
-| `site/gallery/postcard.marey` | 88 | 11 | 0 | 206 | 0 | 0 | 54076 | 22071 | 6732 |
-| `site/gallery/ripple.marey` | 1358 | 4047 | 2029 | 0 | 0 | 0 | 1982536 | 688465 | 491612 |
-| `site/gallery/set-sail.marey` | 60 | 7 | 0 | 103 | 0 | 0 | 34786 | 14256 | 4540 |
-| `site/gallery/spring-cards.marey` | 12 | 18 | 0 | 0 | 0 | 0 | 12831 | 4304 | 2568 |
-| `site/gallery/sunrise.marey` | 99 | 31 | 0 | 0 | 0 | 0 | 56411 | 22608 | 9436 |
-| `site/gallery/title-card.marey` | 36 | 42 | 31 | 38 | 0 | 0 | 33074 | 12418 | 6504 |
-| `site/gallery/toy-box.marey` | 267 | 13 | 5 | 184 | 25 | 3000 | 433555 | 225756 | 18388 |
-| `src/examples/bar-chart-reveal.marey` | 23 | 14 | 0 | 2 | 0 | 0 | 16614 | 6101 | 2872 |
-| `src/examples/dusk-hills.marey` | 88 | 46 | 0 | 255 | 0 | 0 | 64736 | 26888 | 10232 |
+| `examples/starter/hello.marey` | 2 | 2 | 0 | 0 | 0 | 0 | 2760 | 713 | 344 |
+| `site/gallery/aurora.marey` | 259 | 189 | 2 | 1064 | 0 | 0 | 230749 | 88993 | 36988 |
+| `site/gallery/bakery-sign.marey` | 27 | 9 | 0 | 19 | 0 | 0 | 17418 | 6746 | 2700 |
+| `site/gallery/day-to-night.marey` | 86 | 152 | 132 | 200 | 0 | 0 | 96944 | 36682 | 21920 |
+| `site/gallery/domino-run.marey` | 241 | 41 | 16 | 137 | 22 | 2640 | 351922 | 202784 | 19852 |
+| `site/gallery/easing-race.marey` | 157 | 49 | 0 | 96 | 0 | 0 | 92562 | 37280 | 15340 |
+| `site/gallery/fireworks.marey` | 1396 | 5247 | 2497 | 1960 | 0 | 0 | 2474977 | 853294 | 656020 |
+| `site/gallery/forest.marey` | 527 | 202 | 120 | 684 | 0 | 0 | 345984 | 142355 | 55544 |
+| `site/gallery/hourglass.marey` | 500 | 70 | 63 | 750 | 228 | 27360 | 2977526 | 1654809 | 39560 |
+| `site/gallery/lighthouse.marey` | 302 | 77 | 40 | 1457 | 0 | 0 | 211672 | 92385 | 27644 |
+| `site/gallery/metronome.marey` | 89 | 20 | 0 | 78 | 0 | 0 | 51372 | 20843 | 7856 |
+| `site/gallery/orrery.marey` | 177 | 15 | 0 | 75 | 0 | 0 | 93296 | 39017 | 12948 |
+| `site/gallery/plinko.marey` | 333 | 62 | 0 | 26 | 77 | 9240 | 865686 | 590332 | 28008 |
+| `site/gallery/postcard.marey` | 88 | 11 | 0 | 206 | 0 | 0 | 54076 | 22071 | 6820 |
+| `site/gallery/ripple.marey` | 1358 | 4047 | 2029 | 0 | 0 | 0 | 1982536 | 688465 | 523988 |
+| `site/gallery/set-sail.marey` | 60 | 7 | 0 | 103 | 0 | 0 | 34786 | 14256 | 4596 |
+| `site/gallery/spring-cards.marey` | 12 | 18 | 0 | 0 | 0 | 0 | 12831 | 4304 | 2712 |
+| `site/gallery/sunrise.marey` | 99 | 31 | 0 | 0 | 0 | 0 | 56411 | 22608 | 9684 |
+| `site/gallery/title-card.marey` | 36 | 42 | 31 | 38 | 0 | 0 | 33074 | 12418 | 6840 |
+| `site/gallery/toy-box.marey` | 267 | 13 | 5 | 184 | 25 | 3000 | 433555 | 225756 | 18492 |
+| `src/examples/bar-chart-reveal.marey` | 23 | 14 | 0 | 2 | 0 | 0 | 16614 | 6101 | 2984 |
+| `src/examples/dusk-hills.marey` | 88 | 46 | 0 | 255 | 0 | 0 | 64736 | 26888 | 10600 |
 | `src/examples/ledges.marey` | 37 | 0 | 0 | 0 | 31 | 3720 | 395576 | 215801 | 2368 |
-| `src/examples/logo-reveal.marey` | 10 | 11 | 5 | 15 | 0 | 0 | 9787 | 3475 | 1740 |
+| `src/examples/logo-reveal.marey` | 10 | 11 | 5 | 15 | 0 | 0 | 9787 | 3475 | 1828 |
 | `src/examples/physics-pile.marey` | 28 | 0 | 0 | 21 | 28 | 3360 | 324284 | 194163 | 1792 |
-| `tools/cli-check/scenes/reduced-variant.marey` | 1 | 2 | 0 | 0 | 0 | 0 | 2290 | 520 | 264 |
-| `tools/cli-check/scenes/values-variant.marey` | 2 | 1 | 0 | 0 | 0 | 0 | 2431 | 617 | 228 |
+| `tools/cli-check/scenes/reduced-variant.marey` | 1 | 2 | 0 | 0 | 0 | 0 | 2290 | 520 | 280 |
+| `tools/cli-check/scenes/values-variant.marey` | 2 | 1 | 0 | 0 | 0 | 0 | 2431 | 617 | 236 |
 | `tools/share-image/share-image.marey` | 58 | 0 | 0 | 95 | 0 | 0 | 32733 | 13713 | 3712 |
-| `tools/visual-check/scenes/bars-reveal.marey` | 9 | 7 | 0 | 2 | 0 | 0 | 7858 | 2620 | 1276 |
-| `tools/visual-check/scenes/color-sequence.marey` | 4 | 5 | 2 | 2 | 0 | 0 | 4810 | 1462 | 756 |
+| `tools/visual-check/scenes/bars-reveal.marey` | 9 | 7 | 0 | 2 | 0 | 0 | 7858 | 2620 | 1332 |
+| `tools/visual-check/scenes/color-sequence.marey` | 4 | 5 | 2 | 2 | 0 | 0 | 4810 | 1462 | 796 |
 | `tools/visual-check/scenes/fit-contain.marey` | 5 | 0 | 0 | 0 | 0 | 0 | 3474 | 1124 | 320 |
 | `tools/visual-check/scenes/fit-cover.marey` | 5 | 0 | 0 | 0 | 0 | 0 | 3472 | 1124 | 320 |
 | `tools/visual-check/scenes/fit-fill.marey` | 5 | 0 | 0 | 0 | 0 | 0 | 3471 | 1124 | 320 |
@@ -1073,38 +1095,38 @@ player storage, at 30 fps for 4 s on this ABI.
 | `tools/visual-check/scenes/freeze-midair.marey` | 1 | 0 | 0 | 0 | 1 | 120 | 10388 | 7047 | 64 |
 | `tools/visual-check/scenes/freeze.marey` | 5 | 0 | 0 | 0 | 5 | 600 | 64541 | 34713 | 320 |
 | `tools/visual-check/scenes/ghost.marey` | 2 | 0 | 0 | 0 | 1 | 120 | 14386 | 7244 | 128 |
-| `tools/visual-check/scenes/hello-face.marey` | 47 | 25 | 13 | 61 | 24 | 2880 | 344417 | 174372 | 5508 |
+| `tools/visual-check/scenes/hello-face.marey` | 47 | 25 | 13 | 61 | 24 | 2880 | 344417 | 174372 | 5708 |
 | `tools/visual-check/scenes/idle.marey` | 1 | 0 | 0 | 0 | 1 | 120 | 11557 | 7048 | 64 |
-| `tools/visual-check/scenes/linear-motion.marey` | 2 | 2 | 0 | 0 | 0 | 0 | 2753 | 715 | 328 |
+| `tools/visual-check/scenes/linear-motion.marey` | 2 | 2 | 0 | 0 | 0 | 0 | 2753 | 715 | 344 |
 | `tools/visual-check/scenes/logo-freeze.marey` | 3 | 0 | 0 | 0 | 1 | 120 | 13670 | 7450 | 192 |
 | `tools/visual-check/scenes/logo.marey` | 5 | 0 | 0 | 0 | 2 | 240 | 27475 | 14568 | 320 |
 | `tools/visual-check/scenes/lottie-ease-handoff-yoyo.marey` | 1 | 0 | 0 | 0 | 1 | 120 | 11654 | 7047 | 64 |
 | `tools/visual-check/scenes/lottie-ease-handoff.marey` | 1 | 0 | 0 | 0 | 1 | 120 | 11666 | 7047 | 64 |
-| `tools/visual-check/scenes/lottie-ease-in.marey` | 1 | 2 | 0 | 0 | 0 | 0 | 2288 | 519 | 264 |
-| `tools/visual-check/scenes/lottie-ease-inout.marey` | 1 | 2 | 0 | 0 | 0 | 0 | 2296 | 519 | 264 |
-| `tools/visual-check/scenes/lottie-ease-linear.marey` | 1 | 2 | 0 | 0 | 0 | 0 | 2296 | 519 | 264 |
-| `tools/visual-check/scenes/lottie-ease-out.marey` | 1 | 2 | 0 | 0 | 0 | 0 | 2290 | 519 | 264 |
-| `tools/visual-check/scenes/lottie-easing-halfframe.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 2026 | 425 | 164 |
+| `tools/visual-check/scenes/lottie-ease-in.marey` | 1 | 2 | 0 | 0 | 0 | 0 | 2288 | 519 | 280 |
+| `tools/visual-check/scenes/lottie-ease-inout.marey` | 1 | 2 | 0 | 0 | 0 | 0 | 2296 | 519 | 280 |
+| `tools/visual-check/scenes/lottie-ease-linear.marey` | 1 | 2 | 0 | 0 | 0 | 0 | 2296 | 519 | 280 |
+| `tools/visual-check/scenes/lottie-ease-out.marey` | 1 | 2 | 0 | 0 | 0 | 0 | 2290 | 519 | 280 |
+| `tools/visual-check/scenes/lottie-easing-halfframe.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 2026 | 425 | 172 |
 | `tools/visual-check/scenes/lottie-layer-order.marey` | 2 | 0 | 0 | 0 | 0 | 0 | 2083 | 524 | 128 |
 | `tools/visual-check/scenes/lottie-line-caps.marey` | 2 | 0 | 0 | 6 | 0 | 0 | 2344 | 624 | 128 |
 | `tools/visual-check/scenes/lottie-line-miter.marey` | 2 | 0 | 0 | 6 | 0 | 0 | 2452 | 624 | 128 |
 | `tools/visual-check/scenes/lottie-line-scale.marey` | 2 | 0 | 0 | 4 | 0 | 0 | 2322 | 588 | 128 |
 | `tools/visual-check/scenes/lottie-opacity-flatten.marey` | 2 | 0 | 0 | 0 | 0 | 0 | 2023 | 523 | 128 |
-| `tools/visual-check/scenes/lottie-outpoint.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 2026 | 425 | 164 |
-| `tools/visual-check/scenes/lottie-text-ascii.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 2004 | 434 | 164 |
-| `tools/visual-check/scenes/lottie-text-ligature.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 2003 | 434 | 164 |
-| `tools/visual-check/scenes/lottie-text-mark.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 2032 | 438 | 164 |
-| `tools/visual-check/scenes/lottie-text-multiline.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 2010 | 439 | 164 |
-| `tools/visual-check/scenes/lottie-text-scaled.marey` | 2 | 3 | 2 | 0 | 0 | 0 | 3205 | 848 | 428 |
+| `tools/visual-check/scenes/lottie-outpoint.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 2026 | 425 | 172 |
+| `tools/visual-check/scenes/lottie-text-ascii.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 2004 | 434 | 172 |
+| `tools/visual-check/scenes/lottie-text-ligature.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 2003 | 434 | 172 |
+| `tools/visual-check/scenes/lottie-text-mark.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 2032 | 438 | 172 |
+| `tools/visual-check/scenes/lottie-text-multiline.marey` | 1 | 1 | 0 | 0 | 0 | 0 | 2010 | 439 | 172 |
+| `tools/visual-check/scenes/lottie-text-scaled.marey` | 2 | 3 | 2 | 0 | 0 | 0 | 3205 | 848 | 452 |
 | `tools/visual-check/scenes/lottie-version-field.marey` | 1 | 0 | 0 | 0 | 0 | 0 | 1589 | 325 | 64 |
 | `tools/visual-check/scenes/origin-physics.marey` | 5 | 0 | 0 | 0 | 4 | 480 | 56947 | 28009 | 320 |
 | `tools/visual-check/scenes/pile.marey` | 5 | 0 | 0 | 0 | 5 | 600 | 64984 | 34713 | 320 |
-| `tools/visual-check/scenes/ring-pulse.marey` | 14 | 12 | 0 | 0 | 0 | 0 | 11825 | 4043 | 2096 |
-| `tools/visual-check/scenes/spring-from.marey` | 4 | 8 | 2 | 3 | 0 | 0 | 5939 | 1758 | 1056 |
-| `tools/visual-check/scenes/test-card.marey` | 38 | 17 | 0 | 7 | 2 | 240 | 51136 | 22950 | 4132 |
-| `tools/visual-check/scenes/timeline-sweep.marey` | 14 | 1 | 0 | 26 | 0 | 0 | 9090 | 3418 | 996 |
+| `tools/visual-check/scenes/ring-pulse.marey` | 14 | 12 | 0 | 0 | 0 | 0 | 11825 | 4043 | 2192 |
+| `tools/visual-check/scenes/spring-from.marey` | 4 | 8 | 2 | 3 | 0 | 0 | 5939 | 1758 | 1120 |
+| `tools/visual-check/scenes/test-card.marey` | 38 | 17 | 0 | 7 | 2 | 240 | 51136 | 22950 | 4268 |
+| `tools/visual-check/scenes/timeline-sweep.marey` | 14 | 1 | 0 | 26 | 0 | 0 | 9090 | 3418 | 1004 |
 | `tools/visual-check/scenes/tumble.marey` | 2 | 0 | 0 | 3 | 2 | 240 | 26389 | 14012 | 128 |
-| `tools/visual-check/scenes/wave-row.marey` | 17 | 15 | 0 | 2 | 0 | 0 | 14318 | 4965 | 2588 |
+| `tools/visual-check/scenes/wave-row.marey` | 17 | 15 | 0 | 2 | 0 | 0 | 14318 | 4965 | 2708 |
 
 ## 6. The checks
 
@@ -1326,7 +1348,7 @@ listener on 5199, only connections in `TIME_WAIT`.
   a 32-bit target's pointers would make `marey_object`, `marey_scene` and the
   player smaller, and that was not measured. Code size, stack depth and the
   time a tick takes were not measured on any target. The largest scene's
-  player storage is 614,044 bytes (fireworks) and its header compiles to
+  player storage is 656,020 bytes (fireworks) and its header compiles to
   1,654,809 bytes of data (hourglass at 4 s), more than many small parts
   have; the median scene needs 576 bytes of storage and 2,521 of data.
 - **Double precision only.** The bit-for-bit claim rests on IEEE-754 binary64
