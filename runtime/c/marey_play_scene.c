@@ -4,7 +4,8 @@
  * Built with the header to play and its scene's identifier:
  *
  *   cc ... -DMAREY_SCENE_HEADER='"logo.h"' -DMAREY_SCENE=logo \
- *       marey_play.c marey_play_scene.c marey.c marey_math.c marey_hash.c -lm
+ *       marey_play.c marey_play_scene.c marey.c marey_math.c marey_hash.c \
+ *       marey_raster.c marey_earcut.c marey_png.c -lm
  *
  * The header gets a translation unit of its own, which includes nothing but
  * the header (and through it marey.h). The scene's identifier is derived from

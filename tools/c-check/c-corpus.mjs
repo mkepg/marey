@@ -59,7 +59,7 @@
  *   npm run check:c
  *   node tools/c-check/c-corpus.mjs --only gallery   # scenes whose path contains the text
  */
-import { spawn, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -69,17 +69,21 @@ import {
   C_FLAGS,
   compileC,
   coreSymbolCheck,
-  exeName,
   findNm,
   makeBuildDir,
   removeBuildDir,
   resolveCompiler,
 } from "./cc.mjs";
-
-const OUT_DIR = join(REPO_ROOT, ".visual-check", "10d");
-const TABLE_DIR = join(REPO_ROOT, "src", "compiler", "renderer");
-const TABLE_FILE = join(TABLE_DIR, "sceneFrameHashes.test.ts");
-const CLI_BUNDLE = join(REPO_ROOT, "dist", "cli", "marey.mjs");
+import {
+  CLI_BUNDLE,
+  LIB_SOURCES,
+  OUT_DIR,
+  buildProgram,
+  parsePlayed,
+  readClosedTable,
+  runAsync,
+  trackedScenes,
+} from "./corpus-lib.mjs";
 
 /** The closed table's plan, and the gate's. */
 const BASE = { key: "30fps-4s", fps: 30, durationSeconds: 4 };
@@ -94,28 +98,6 @@ const HEX8 = /^[0-9a-f]{8}$/;
 
 // ---------------------------------------------------------------------------
 // Inputs.
-
-/**
- * The closed table, read from its one copy in `sceneFrameHashes.test.ts`, as
- * absolute path -> value (an 8-hex hash, "text" or "error"). Every line of
- * the `BASELINE` literal must be an entry of that shape, so a change to the
- * table's layout fails here instead of silently dropping entries.
- */
-function readClosedTable(text = readFileSync(TABLE_FILE, "utf8")) {
-  const open = "const BASELINE: Readonly<Record<string, string>> = {";
-  const start = text.indexOf(open);
-  if (start < 0) throw new Error(`${TABLE_FILE}: no BASELINE literal`);
-  const end = text.indexOf("\n};", start);
-  if (end < 0) throw new Error(`${TABLE_FILE}: BASELINE is not closed`);
-  const table = new Map();
-  for (const line of text.slice(start + open.length, end).split(/\r?\n/)) {
-    if (line.trim() === "") continue;
-    const m = /^\s*"([^"]+\.marey)": "([0-9a-f]{8}|text|error)",$/.exec(line);
-    if (!m) throw new Error(`${TABLE_FILE}: unexpected BASELINE line: ${line.trim()}`);
-    table.set(resolve(TABLE_DIR, m[1]), m[2]);
-  }
-  return table;
-}
 
 /** Terminal colour codes, removed from vitest's output before it is read or logged. */
 const ANSI = /\x1b\[[0-9;]*m/g;
@@ -138,67 +120,6 @@ function runUnitChecks() {
   });
   if (r.error) throw r.error;
   return { status: r.status, output: `${r.stdout}${r.stderr}` };
-}
-
-function trackedScenes() {
-  const r = spawnSync("git", ["ls-files", "*.marey"], { cwd: REPO_ROOT, encoding: "utf8" });
-  if (r.status !== 0) throw new Error(`git ls-files failed: ${r.stderr}`);
-  return r.stdout.split(/\r?\n/).filter((line) => line !== "");
-}
-
-// ---------------------------------------------------------------------------
-// Building and running.
-
-function runAsync(exe, args) {
-  return new Promise((resolvePromise, reject) => {
-    const child = spawn(exe, args, { windowsHide: true });
-    let stdout = "";
-    let stderr = "";
-    child.stdout.setEncoding("utf8").on("data", (d) => (stdout += d));
-    child.stderr.setEncoding("utf8").on("data", (d) => (stderr += d));
-    child.on("error", reject);
-    child.on("close", (status) => resolvePromise({ status, stdout, stderr }));
-  });
-}
-
-/** `compileC`'s link, without blocking the exports running beside it. */
-async function compileAsync(cc, { sources, output, includes }) {
-  const args = [...C_FLAGS, "-I", RUNTIME_C_DIR, ...includes.flatMap((d) => ["-I", d]), ...sources, "-o", output, "-lm"];
-  const r = await runAsync(cc, args);
-  if (r.status !== 0) throw new Error(`${cc} ${args.join(" ")}\nexited ${r.status}\n${r.stdout}${r.stderr}`);
-  return output;
-}
-
-/** One program holding every header of a scene, as `marey_play_scene.c` binds one. */
-async function buildProgram(cc, libObjects, dir, headers) {
-  const lines = ['#include "marey.h"'];
-  for (const h of headers) {
-    writeFileSync(join(dir, `${h.identifier}.h`), h.text);
-    lines.push(`#include "${h.identifier}.h"`);
-  }
-  lines.push(
-    "extern const marey_scene *const marey_play_scenes[];",
-    "extern const uint32_t marey_play_scene_count;",
-    `const marey_scene *const marey_play_scenes[] = { ${headers.map((h) => `&${h.identifier}`).join(", ")} };`,
-    `const uint32_t marey_play_scene_count = ${headers.length};`,
-    "",
-  );
-  const tu = join(dir, "scenes.c");
-  writeFileSync(tu, lines.join("\n"));
-  return compileAsync(cc, { sources: [tu, ...libObjects], output: join(dir, exeName("marey_play")), includes: [dir] });
-}
-
-/** `marey_play`'s line: `<name>  frames <hash>  objects <n>  evaluated <n>  replayed <n>`. */
-function parsePlayed(stdout) {
-  return stdout
-    .trim()
-    .split(/\r?\n/)
-    .filter((line) => line !== "")
-    .map((line) => {
-      const m = /^(\S+) {2}frames ([0-9a-f]{8}) {2}objects (\d+) {2}evaluated (\d+) {2}replayed (\d+)$/.exec(line);
-      if (!m) throw new Error(`unexpected marey_play output: ${line}`);
-      return { name: m[1], hash: m[2], objects: +m[3], evaluated: +m[4], replayed: +m[5] };
-    });
 }
 
 // ---------------------------------------------------------------------------
@@ -423,7 +344,7 @@ async function main() {
   let failed = 0;
   let session = null;
   try {
-    const libObjects = ["marey.c", "marey_math.c", "marey_hash.c", "marey_play.c"].map((file) =>
+    const libObjects = LIB_SOURCES.map((file) =>
       compileC(cc, { sources: [join(RUNTIME_C_DIR, file)], output: join(buildDir, file.replace(/\.c$/, ".o")), objectOnly: true }),
     );
 

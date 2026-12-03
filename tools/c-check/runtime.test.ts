@@ -182,7 +182,7 @@ beforeAll(() => {
   if (!found.cc) return;
   cc = found.cc;
   dir = makeBuildDir("runtime");
-  libObjects = ["marey.c", "marey_math.c", "marey_hash.c", "marey_play.c"].map((file) =>
+  libObjects = ["marey.c", "marey_math.c", "marey_hash.c", "marey_play.c", "marey_raster.c", "marey_earcut.c", "marey_png.c"].map((file) =>
     compileC(cc, {
       sources: [join(RUNTIME_C_DIR, file)],
       output: join(dir, file.replace(/\.c$/, ".o")),

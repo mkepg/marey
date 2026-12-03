@@ -385,7 +385,8 @@ describe.skipIf(!found.cc)("marey_math.c against the reference", () => {
     }
     const nm = tool.nm;
     // marey.o may also call what marey_math.o defines, the other core unit,
-    // and nothing from the desktop units (marey_hash.c, marey_play.c).
+    // and nothing from the desktop units (marey_hash.c, marey_play.c,
+    // marey_raster.c, marey_earcut.c, marey_png.c).
     const check = coreSymbolCheck(nm, object, coreObject);
     console.info(`[c-check] marey_math.o undefined symbols (${nm}): ${check.math.join(", ")}`);
     console.info(`[c-check] marey.o undefined symbols (${nm}): ${check.core.join(", ")}`);

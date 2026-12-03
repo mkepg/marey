@@ -46,6 +46,7 @@
     "check:export": "node tools/cli-check/export-matrix.mjs",
     "check:pack": "node tools/cli-check/pack-check.mjs",
     "check:c": "node tools/c-check/c-corpus.mjs",
+    "check:c-pixels": "node tools/c-check/pixel-check.mjs",
     "prepublishOnly": "npm test && npm run build && npm run build:package && npm run check:pack"
   },
   "dependencies": {
