@@ -122,9 +122,9 @@ inside the browser's H.264 encoder.
 **C.** `--format c` writes the scene as constant data in one C99 header, and
 the package ships the C runtime that plays it, in
 `node_modules/marey-lang/runtime/c/`: a core that allocates nothing and calls
-only `sqrt`, `fmod`, `floor`, `trunc` and `fabs` from libm, all exactly
-rounded, and a desktop player that prints the
-`frames` hash and writes PNG frames without a browser. On every scene in this
+only `sqrt`, `fmod`, `floor` and `fabs` from libm, all exactly rounded, and
+a desktop player that prints the `frames` hash and writes PNG frames without
+a browser. On every scene in this
 repository its hash equals the export's, bit for bit (`npm run check:c`, in
 CI). Physics is not simulated in C: objects the physics world moves are
 replayed from per-frame tracks, so such a scene plays only at the rate and
@@ -135,10 +135,13 @@ a gallery scene.
 ```bash
 npx marey-lang export scene.marey --format c --out scene.h
 R=node_modules/marey-lang/runtime/c
-gcc -std=c99 -pedantic -Wall -Wextra -Werror -ffp-contract=off -I $R -I . \
+gcc -std=c99 -pedantic -Wall -Wextra -Werror -ffp-contract=off -I $R -iquote . \
   -DMAREY_SCENE_HEADER='"scene.h"' -DMAREY_SCENE=scene $R/*.c -o marey_play -lm
 ./marey_play
 ```
+
+`-iquote .` rather than `-I .` keeps a scene header named like a standard
+header, such as `math.h`, from replacing the one the runtime includes.
 
 **Variants.** `check`, `export` and `describe` take three options that make a
 variant of one source (they need `marey-lang` 0.8.0 or later):

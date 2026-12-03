@@ -47,7 +47,7 @@ unless you say otherwise:
 | `webm` | VP9 video | `lighthouse.webm` | twice the scene's |
 | `mp4` | H.264 video | `lighthouse.mp4` | twice the scene's |
 | `lottie` | Lottie JSON | `lighthouse.json` | the scene's |
-| `c` | A C99 header for the C runtime | `lighthouse.h` | the scene's |
+| `c` | A C99 header for the C runtime | `lighthouse.h` | the scene's (as data) |
 
 The default name is the scene file's name with the format's extension, in the
 directory you run the command from. Video is encoded at twice the scene's

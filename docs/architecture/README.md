@@ -228,7 +228,7 @@ Its new diagnostics are `VALUE_UNKNOWN`, `VALUE_NOT_SETTABLE`, `VALUE_KIND`,
 `eval/RESULTS-PHASE-10D.md`.** It is the last of the four 10A–10D sub-phases.
 `marey export --format c` writes a scene as a C99 header of constant data, and
 `runtime/c/` plays it: a core that allocates nothing and calls only `sqrt`,
-`fmod`, `floor`, `trunc` and `fabs` from libm, all exactly rounded, a desktop
+`fmod`, `floor` and `fabs` from libm, all exactly rounded, a desktop
 player that prints the `frames` hash, and a
 reference rasteriser that writes PNG frames. On every tracked scene the C
 hash equals the export's, bit for bit (`npm run check:c`, in CI). Objects the

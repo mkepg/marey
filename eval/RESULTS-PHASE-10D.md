@@ -27,10 +27,12 @@ each command ran:
 Raw output is in `.visual-check/10d/t8/`, the runs on `887bc2e` and
 `9aa5e08` in its `final/` and `final2/` folders, and the runs after the
 spring fix (below) in `final3/` (git-ignored; re-run the commands to
-regenerate it). The runs on `887bc2e` were made with the laptop
-on battery, which throttled it (section 6.2 measures by how much); those on
-`9aa5e08` and earlier were on mains power. The times below are those of the
-run quoted.
+regenerate it). The runs on `887bc2e` (sections 3 and 6.4, and section 5's
+earlier figures) were made with the laptop on battery, which throttled it
+(section 6.2 measures by how much). Every other run was on mains power:
+those on `9aa5e08`, on `7fa5a53` and on `7f7e4a0`, the four checks run
+before each commit (section 6.2), and the runs after the spring fix. The
+times below are those of the run quoted.
 
 Design: `docs/specs/2026-12-03-marey-phase-10d-portable-c-runtime-design.md`
 (exit evidence in section 6). Plan:
@@ -734,6 +736,7 @@ runtime/c/marey_earcut.c: exit 0 bytes of diagnostics 0
 runtime/c/marey_png.c: exit 0 bytes of diagnostics 0
 marey_play_scene.c without a scene: exit 1
 runtime/c/marey_play_scene.c:20:2: error: #error "Define MAREY_SCENE_HEADER as the scene header to play, quoted: -DMAREY_SCENE_HEADER='\"logo.h\"'"
+...
 ```
 
 The last is `marey_play_scene.c` refusing, as designed, to build without a
@@ -749,12 +752,14 @@ The first run, on `7fa5a53` (`linux/run.txt`), found a defect. gcc refused
 one unit:
 
 ```
+...
 == gcc runtime/c/marey_earcut.c: exit 1 diagnostics 320 bytes
-runtime/c/marey_earcut.c: In function 'marey_earcut':
+runtime/c/marey_earcut.c: In function ‘marey_earcut’:
 runtime/c/marey_earcut.c:380:24: error: comparison is always false due to limited range of data type [-Werror=type-limits]
   380 |   if ((unsigned long)n > (unsigned long)LONG_MAX) return -1;
       |                        ^
 cc1: all warnings being treated as errors
+...
 ```
 
 so `check:c` with gcc stopped before any scene. clang compiled every unit
@@ -766,29 +771,44 @@ with Ubuntu's gcc, so its test, pack and C steps would all have failed.
 The second run, on `9aa5e08` (`linux2/run.txt`):
 
 ```
+...
 == gcc runtime/c/marey.c: exit 0 diagnostics 0 bytes
 ... (each of the seven units: exit 0, 0 bytes, with gcc and with clang)
+...
 == check:c with gcc
+...
 marey_math.o undefined symbols: __stack_chk_fail, floor, fmod, sqrt
 marey.o undefined symbols: __stack_chk_fail, marey_cos_deg, marey_evaluate_easing, marey_js_round, marey_release_end_of, marey_sin_deg, memset
 unit checks (vitest run tools/c-check, MAREY_REQUIRE_CC=1): exit 0
   Test Files  8 passed (8)
   Tests  67 passed (67)
+...
 gated, export hash: 192 of 192 scenes match (160 timeline-only, 32 physics)
 gated, closed table: 130 of 130 timeline-only hashed scenes match
 reported, closed table: 25 of 27 physics hashed scenes match (not gated)
+...
 extra plans: 367 of 367 match (24 and 60 fps, own length; 113 scenes have no own length)
 objects: 7482 evaluated, 484 replayed from tracks
+...
 check:c: all passed  (72.7 s)
+...
 == check:c with clang
+...
 marey_math.o undefined symbols: floor, fmod, sqrt
+marey.o undefined symbols: marey_cos_deg, marey_evaluate_easing, marey_js_round, marey_release_end_of, marey_sin_deg, memset
 unit checks (vitest run tools/c-check, MAREY_REQUIRE_CC=1): exit 0
   Test Files  8 passed (8)
   Tests  66 passed | 1 skipped (67)
+...
 gated, export hash: 192 of 192 scenes match (160 timeline-only, 32 physics)
 gated, closed table: 130 of 130 timeline-only hashed scenes match
+reported, closed table: 25 of 27 physics hashed scenes match (not gated)
+...
 extra plans: 367 of 367 match (24 and 60 fps, own length; 113 scenes have no own length)
+objects: 7482 evaluated, 484 replayed from tracks
+...
 check:c: all passed  (73.1 s)
+...
 ```
 
 The one test clang skips is the x87 guard's, which needs gcc's
@@ -1220,6 +1240,14 @@ The failure is unexplained.
   7.85e33 circle above. No 32-bit target was built.
 - **`marey_png.c`'s size refusals.** The only caller is the rasteriser's
   output, already bounded by 65535.
+- **`marey_earcut.c`'s three guards:** the test of the point count against
+  `LONG_MAX`, the test of the pool's size against
+  `SIZE_MAX / sizeof(ec_node)`, and the refusal when `malloc` returns NULL.
+  The first is compiled only where `long` is 32 bits and fires only for a
+  polygon of more than 2^31 - 1 points; the second fires only where `size_t`
+  is 32 bits; the third only when the machine is out of memory. Each is
+  reachable only on a 32-bit target or out of memory: no 32-bit target was
+  built, and no test exhausts memory.
 - **`marey_play_scene.c`'s `#error` lines** fire when the scene is not named
   (section 4). Without them the build still fails, on the include; they
   change the message, not the outcome.

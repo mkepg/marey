@@ -84,14 +84,21 @@ gives `marey_init` the storage, sized at compile time by
 `MAREY_STORAGE_CELLS(<NAME>_OBJECT_COUNT, <NAME>_ANIMATION_COUNT)` or at run
 time by `marey_storage_size`. It prints nothing. It includes only
 `<stddef.h>`, `<stdint.h>`, `<float.h>`, `<string.h>` and `<math.h>`, and from
-libm calls only `sqrt` (correctly rounded under IEEE-754) and `fmod`, `floor`,
-`trunc` and `fabs` (whose results are exactly representable), so no libm
+libm calls only `sqrt` (correctly rounded under IEEE-754) and `fmod`, `floor`
+and `fabs` (whose results are exactly representable), so no libm
 approximation can enter. Its sine and cosine are `detMath`'s, built from
 operations IEEE-754 specifies exactly. `tools/c-check/cc.mjs`'s
-`CORE_ALLOWED_SYMBOLS` is the list `nm` checks the built objects against: those
-five, four `<string.h>` functions a compiler may also emit on its own, and
-named toolchain routines (the stack protector, the Windows stack probe), each
-with its reason. Anything else fails `check:c`.
+`CORE_ALLOWED_SYMBOLS` is the list `nm` checks the built objects against:
+those four and `trunc` (exact too, and admitted though no code calls it),
+four `<string.h>` functions a compiler may also emit on its own, and named
+toolchain routines (the stack protector, the Windows stack probe), each with
+its reason. Anything else fails `check:c`.
+
+The TypeScript memoises a spring's natural frequency (`springOmega`, a
+60-step bisection) per `bounce`. The core keeps no mutable static state, so
+it is reentrant and has nowhere to hold a memo; it computes the value once,
+when the spring's runner starts, into `marey_runner.omega` in the player's
+storage, not on every evaluation.
 
 The desktop units allocate, print and use libm freely, because nothing they
 compute feeds the hash. The draw list's matrices go through `marey_sin_deg`

@@ -409,7 +409,7 @@ explicitly rather than quietly deviating.
     `runtime/c/` plays it: the timeline is ported from the TypeScript
     operation for operation, objects with physics are replayed from tracks
     the export sampled, and the core allocates nothing and calls only `sqrt`,
-    `fmod`, `floor`, `trunc` and `fabs` from libm. `npm run check:c`, in CI,
+    `fmod`, `floor` and `fabs` from libm. `npm run check:c`, in CI,
     requires the C `frames` hash to equal the export's on every tracked
     scene. `runtime/c/` ships in the package; version notes read
     "`marey-lang` 0.8.0 or later". Design:

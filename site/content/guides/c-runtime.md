@@ -44,10 +44,14 @@ same options: `--fps`, `--duration`, `--out`, `--set`, `--values` and
 
 The header defines one `marey_scene`, named after the file: `lighthouse.h`
 defines `lighthouse`, and `--out out/bar-chart.h` would define `bar_chart`.
-Beside it are macros counting its parts, such as `LIGHTHOUSE_OBJECT_COUNT`
-and `LIGHTHOUSE_ANIMATION_COUNT`, which size the player's memory at compile
-time. Every number is written as a C99 hexadecimal constant, such as
-`0x1.4p+1`, so the C program starts from exactly the doubles the export used.
+Because the identifier comes from the file name, a name such as `exit.h` or
+`log.h` defines a `marey_scene` that collides with a C library function in a
+program that includes `<stdlib.h>` or `<math.h>`, so choose another name with
+`--out`. Beside it are macros counting its parts, such as
+`LIGHTHOUSE_OBJECT_COUNT` and `LIGHTHOUSE_ANIMATION_COUNT`, which size the
+player's memory at compile time. Every number is written as a C99
+hexadecimal constant, such as `0x1.4p+1`, so the C program starts from
+exactly the doubles the export used.
 
 ## Build the desktop player
 
@@ -57,7 +61,7 @@ player. Build it with the header, naming the header and its scene:
 
 ```bash
 R=node_modules/marey-lang/runtime/c
-gcc -std=c99 -pedantic -Wall -Wextra -Werror -ffp-contract=off -I $R -I . \
+gcc -std=c99 -pedantic -Wall -Wextra -Werror -ffp-contract=off -I $R -iquote . \
   -DMAREY_SCENE_HEADER='"lighthouse.h"' -DMAREY_SCENE=lighthouse \
   $R/*.c -o marey_play -lm
 ```
@@ -68,7 +72,11 @@ never does. The runtime also refuses to compile where the compiler would
 evaluate doubles at a higher precision (`FLT_EVAL_METHOD` other than 0, as
 with 32-bit x86's x87 unit). The other flags are the ones the runtime is
 tested with; it compiles under them with no warnings. Leave out
-`-ffast-math` and any flag that implies it.
+`-ffast-math` and any flag that implies it. `-iquote .` searches the current
+directory only for headers included with quotes, as the scene header is, so a
+scene header named like a standard header, such as `math.h`, cannot take the
+place of the one the runtime includes with `#include <math.h>`; `-I .` would
+let it.
 
 ## Play it
 
@@ -122,7 +130,7 @@ variant from [Variants](/guides/variants/) plays the same way:
 
 ```bash
 npx marey export lighthouse.marey --format c --motion reduced --out calm.h
-gcc -std=c99 -pedantic -Wall -Wextra -Werror -ffp-contract=off -I $R -I . \
+gcc -std=c99 -pedantic -Wall -Wextra -Werror -ffp-contract=off -I $R -iquote . \
   -DMAREY_SCENE_HEADER='"calm.h"' -DMAREY_SCENE=calm $R/*.c -o calm_play -lm
 ./calm_play
 ```
@@ -160,9 +168,9 @@ The desktop player is one host of the runtime. On a device you write your
 own: the runtime computes each frame's state, and your code draws it with
 whatever graphics library the device has. A device needs only two of the
 runtime's files, `marey.c` and `marey_math.c`, the core. They allocate nothing,
-print nothing, and call only `sqrt`, `fmod`, `floor`, `trunc` and `fabs` from
-the maths library, functions whose results every conforming library rounds
-the same way. The rest of `runtime/c/` (the hash, the rasteriser, the PNG
+print nothing, and call only `sqrt`, `fmod`, `floor` and `fabs` from the
+maths library, functions whose results every conforming library rounds the
+same way. The rest of `runtime/c/` (the hash, the rasteriser, the PNG
 writer and the player) is for the desktop and for checking.
 
 This program, `host.c`, plays the Lighthouse with its state in a static array
@@ -215,7 +223,7 @@ int main(void) {
 ```
 
 ```bash
-gcc -std=c99 -pedantic -Wall -Wextra -Werror -ffp-contract=off -I $R -I . \
+gcc -std=c99 -pedantic -Wall -Wextra -Werror -ffp-contract=off -I $R -iquote . \
   host.c $R/marey.c $R/marey_math.c -o host -lm
 ./host
 ```
@@ -229,7 +237,10 @@ storage: 27648 bytes
 
 The steps are the same on any host:
 
-1. `marey_init` builds the scene at tick 0 in storage you provide.
+1. `marey_init` builds the scene at tick 0 in storage you provide. The
+   storage must be aligned for a `double`, as an array of
+   `marey_storage_cell` is. The runtime does not check it, and on a part
+   that requires aligned access, a plain `uint8_t` buffer can fault.
    `MAREY_STORAGE_CELLS` sizes it at compile time from the header's macros;
    `marey_storage_size(&scene)` gives the same figure in bytes at run time. The
    figure above is for a 64-bit desktop; it depends on the ABI.
@@ -259,7 +270,7 @@ runtime replays the track. The Hourglass has 228 such objects:
 
 ```bash
 npx marey export hourglass.marey --format c
-gcc -std=c99 -pedantic -Wall -Wextra -Werror -ffp-contract=off -I $R -I . \
+gcc -std=c99 -pedantic -Wall -Wextra -Werror -ffp-contract=off -I $R -iquote . \
   -DMAREY_SCENE_HEADER='"hourglass.h"' -DMAREY_SCENE=hourglass $R/*.c -o hourglass_play -lm
 ./hourglass_play
 ./hourglass_play --fps 60
