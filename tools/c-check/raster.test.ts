@@ -262,7 +262,7 @@ describe.skipIf(!found.cc)("marey_raster.c refuses sizes it cannot hold", () => 
   });
 
   it.each([
-    ["7852244776612221500000000000000000", "the reviewer's scene"],
+    ["7852244776612221500000000000000000", "a radius near 7.85e33, past the circle limit"],
     // 1e300, written out: the language has no exponent notation.
     [`1${"0".repeat(300)}`, "1e300, a radius past any size_t"],
   ])("marey_play reports a scene whose circle has radius %s (%s) as not drawable, and writes nothing", (radius) => {

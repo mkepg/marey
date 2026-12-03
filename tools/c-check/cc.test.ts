@@ -48,6 +48,9 @@ describe("the C toolchain harness", () => {
     );
   });
 
+  // It copies or links the Node executable twice and runs each copy, which
+  // took 6.8 to 13 s on a loaded Windows machine: past vitest's default
+  // 5 s, so it is given the C tests' time.
   it("finds the nm beside a compiler named by its path, its target prefix first", () => {
     // Any program that answers `--version` passes the probe; Node does, so a
     // link to it stands in for nm. Nothing is on PATH, so only the
@@ -70,9 +73,6 @@ describe("the C toolchain harness", () => {
     } finally {
       removeBuildDir(dir);
     }
-    // It copies or links the Node executable twice and runs each copy, which
-    // took 6.8 to 13 s on a loaded Windows machine: past vitest's default
-    // 5 s, so it is given the C tests' time.
   }, 60_000);
 
   it("names executables for the platform", () => {

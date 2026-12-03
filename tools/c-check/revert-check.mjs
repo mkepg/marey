@@ -20,7 +20,8 @@
  *
  * A mutation marked `unreachable` disables a guard no input can reach (the
  * reason is stated beside it): it must stay green, and the run reports it
- * apart from the others rather than as a red.
+ * apart from the others rather than as a red. If one goes red, the guard is
+ * reachable after all: the run counts it on its own line and exits 1.
  *
  * Usage, from the repository root:
  *   node tools/c-check/revert-check.mjs [group] [name-prefix]
@@ -151,6 +152,8 @@ if (dirty.length > 0) {
 
 let stillGreen = 0;
 let unreachable = 0;
+// A guard recorded as unreachable whose tests went red: the record is wrong.
+let unreachableRed = 0;
 try {
   for (const group of [...new Set(chosen.map((m) => m.group))]) {
     const base = summary(run(RUN[group]));
@@ -173,7 +176,7 @@ try {
         writeFileSync(m.file, original.replace(m.from, m.to));
         const s = summary(run(RUN[group]));
         if (m.unreachable) {
-          if (s.status !== 0) stillGreen++;
+          if (s.status !== 0) unreachableRed++;
           unreachable++;
           console.log(`${m.name}  (${m.file})  exit ${s.status}  ${s.status === 0 ? `green, as expected: unreachable (${m.unreachable})` : "RED, but the guard was recorded as unreachable"}`);
         } else {
@@ -195,6 +198,7 @@ try {
 }
 console.log(
   `\nrevert-check: ${chosen.length - unreachable - stillGreen} of ${chosen.length - unreachable} mutations went red` +
-    (unreachable > 0 ? `; ${unreachable} guarded nothing reachable and stayed green` : ""),
+    (unreachable - unreachableRed > 0 ? `; ${unreachable - unreachableRed} guarded nothing reachable and stayed green` : "") +
+    (unreachableRed > 0 ? `; ${unreachableRed} recorded as unreachable went RED` : ""),
 );
-process.exitCode = stillGreen === 0 ? 0 : 1;
+process.exitCode = stillGreen === 0 && unreachableRed === 0 ? 0 : 1;
