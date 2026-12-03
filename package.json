@@ -29,7 +29,8 @@
     "dist/cli/marey.mjs",
     "dist/lib/",
     "dist/export-page/",
-    "dist/player/"
+    "dist/player/",
+    "runtime/c/"
   ],
   "scripts": {
     "dev": "vite",

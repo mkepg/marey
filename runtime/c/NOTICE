@@ -1,0 +1,27 @@
+Marey's C runtime
+
+The files in this directory are part of marey-lang and are under its MIT
+licence (LICENSE at the package root), except for the third-party code listed
+below, which keeps its own licence.
+
+marey_earcut.c
+  A port to C of earcut 3.0.2's triangulation (src/earcut.js,
+  https://github.com/mapbox/earcut). Only the reference rasteriser uses it;
+  the runtime core (marey.c, marey_math.c) does not. The licence is also
+  quoted at the top of marey_earcut.c.
+
+  ISC License
+
+  Copyright (c) 2024, Mapbox
+
+  Permission to use, copy, modify, and/or distribute this software for any
+  purpose with or without fee is hereby granted, provided that the above
+  copyright notice and this permission notice appear in all copies.
+
+  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
