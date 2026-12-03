@@ -6,7 +6,8 @@ import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-export const FORMATS = ["png", "apng", "webm", "mp4", "lottie"];
+// `c` (a C header for runtime/c/) needs marey-lang 0.8.0 or later; an older CLI refuses it.
+export const FORMATS = ["png", "apng", "webm", "mp4", "lottie", "c"];
 
 // The rate `marey export` samples at when no --fps is given: EXPORT_FPS in
 // src/compiler/export/exportDefaults.ts, which run.test.ts compares with this

@@ -9,7 +9,7 @@ inputs:
     description: Git pathspecs of the scenes to check, separated by whitespace or newlines. Only tracked files are listed.
     default: "*.marey"
   export:
-    description: "Formats to export when every scene passes: png, apng, webm, mp4, lottie, separated by whitespace or commas. Empty means check only."
+    description: "Formats to export when every scene passes: png, apng, webm, mp4, lottie, c (c needs marey-lang 0.8.0 or later), separated by whitespace or commas. Empty means check only."
     default: ""
   export-dir:
     description: Directory the exports go into, mirroring each scene's path.

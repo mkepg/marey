@@ -5,8 +5,9 @@ import { dirname, join, resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { escapeData as cliData, escapeProperty as cliProp } from "../src/cli/check";
 import { EXPORT_FPS as CLI_EXPORT_FPS } from "../src/compiler/export/exportDefaults";
+import { EXPORT_USAGE } from "../src/cli/exportArgs";
 // @ts-expect-error plain ESM without type declarations
-import { EXPORT_FPS, countErrors, escapeData, escapeProperty, exportCwd, failureDetail, main, parseFiles, parseFormats } from "./run.mjs";
+import { EXPORT_FPS, FORMATS, countErrors, escapeData, escapeProperty, exportCwd, failureDetail, main, parseFiles, parseFormats } from "./run.mjs";
 
 describe("parsing helpers", () => {
   it("parseFiles defaults and splits on whitespace", () => {
@@ -31,6 +32,11 @@ describe("parsing helpers", () => {
 
   it("checks at the rate marey export uses by default", () => {
     expect(EXPORT_FPS).toBe(CLI_EXPORT_FPS);
+  });
+
+  it("accepts exactly the formats marey export lists, in its order", () => {
+    expect(EXPORT_USAGE).toContain(`--format <${FORMATS.join("|")}>
+`);
   });
 
   it("failureDetail names the signal that killed a child", () => {
@@ -240,7 +246,7 @@ describe("main (end to end)", () => {
   it("validate rejects unknown formats without calling the CLI", async () => {
     const code = await main(["validate"], { ...env, INPUT_EXPORT: "apng gif" }, tmp, (s: string) => log.push(s));
     expect(code).toBe(1);
-    expect(log).toEqual(["::error title=marey action::Unknown export format 'gif'. Valid formats: png, apng, webm, mp4, lottie"]);
+    expect(log).toEqual(["::error title=marey action::Unknown export format 'gif'. Valid formats: png, apng, webm, mp4, lottie, c"]);
     expect(readFileSync(env.STUB_LOG, "utf8")).toBe("");
     expect(await main(["validate"], { ...env, INPUT_EXPORT: "apng" }, tmp, (s: string) => log.push(s))).toBe(0);
   });
