@@ -10,11 +10,13 @@ guide installs the package and covers `marey check` and the library.
 [Export](/guides/export/) covers `marey export`.
 
 :::note
-This site documents version 0.7.0. Everything on this page also works on
-0.6.0, except `--reporter`, which needs 0.7.0 or later; the section on it says
-so. `--set`, `--values`, `--motion` and `marey describe` need `marey-lang` 0.8.0
-or later; [Variants](/guides/variants/) covers them. The commands below install
-the newest version npm has.
+This site documents version 0.8.0. `--set`, `--values`, `--motion`,
+`--format c` and `marey describe` are new in 0.8.0: [Variants](/guides/variants/)
+covers `describe` and the three options, and
+[Run a scene in C](/guides/c-runtime/) covers `--format c`. Everything else on
+this page also works on 0.7.0, and on 0.6.0 except `--reporter`, which needs
+0.7.0 or later; the section on it says so. The commands below install the
+newest version npm has.
 :::
 
 ## Install
@@ -33,14 +35,20 @@ project. `--version` (or `-v`) prints the version you have, and `--help` (or
 
 ```text
 Usage:
-marey check  [--export-ready] [--fps <n>] [--reporter <text|github>] <file...>
-marey export <file> --format <png|apng|webm|mp4|lottie>
+marey check  [--export-ready] [--fps <n>] [--reporter <text|github>]
+             [--set <name=value>]... [--values <file.json>] [--motion <full|reduced>]
+             <file...>
+marey export <file> --format <png|apng|webm|mp4|lottie|c>
              [--fps <n>] [--duration <s>] [--out <path>]
+             [--set <name=value>]... [--values <file.json>] [--motion <full|reduced>]
+marey describe [--set <name=value>]... [--values <file.json>] [--motion <full|reduced>]
+               <file>
 marey --help
 marey --version
 ```
 
-That is 0.7.0's list. 0.6.0 prints the same lines without
+That is 0.8.0's list. 0.7.0's has no `--set`, `--values` or `--motion`, no
+`c` format and no `marey describe`, and 0.6.0's also has no
 `[--reporter <text|github>]`. When this page and your version's `--help`
 disagree, `--help` describes the version you are running.
 
@@ -48,7 +56,7 @@ To run the command once without adding it to a project, name the package and
 pin its version:
 
 ```bash
-npx --yes marey-lang@0.7.0 check scene.marey
+npx --yes marey-lang@0.8.0 check scene.marey
 ```
 
 `--yes` lets npx download the package without asking, which a script or a CI

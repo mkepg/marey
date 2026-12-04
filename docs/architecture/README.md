@@ -237,7 +237,8 @@ text is left to the host to draw. `runtime/c/` ships in the package. Design:
 `docs/specs/2026-12-03-marey-phase-10d-portable-c-runtime-design.md`; plan:
 `docs/plans/2026-12-03-phase-10d-portable-c-runtime.md`; notes:
 `c-runtime.md`. `roadmap-and-process.md`'s Phase 10D bullet carries the same
-status.
+status. 10A–10D ship together as `marey-lang@0.8.0`, published on npm on
+2026-12-04 (the registry lists 150 files).
 
 **9A — the embeddable player is merged into `main`** (fast-forward,
 2026-11-06). It adds `<marey-player>`, a custom element

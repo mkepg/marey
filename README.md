@@ -274,7 +274,7 @@ runs the action against it on every pull request.
 edit: a file the element fetches, or the scene written inline.
 
 ```text
-<script type="module" src="https://cdn.jsdelivr.net/npm/marey-lang@0.7.0/dist/player/marey-player.mjs"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/marey-lang@0.8.0/dist/player/marey-player.mjs"></script>
 
 <marey-player src="bars-reveal.marey" autoplay loop controls></marey-player>
 
@@ -445,11 +445,12 @@ is not in CI: it needs a real browser and a person to read the captures.
 
 ## Status
 
-Version 0.7.0: `check --reporter github`, the GitHub Action and fitted Lottie
-keyframes need it. The player first shipped in 0.6.0. The CLI has three
-commands, `check`, `export` and `describe` (0.8.0 or later), and
-every format above is implemented. Below 1.0, a minor release may change the
-language and the Scene IR, and work past the roadmap's finish line may. Breaking
+Version 0.8.0: `from`, spring easing, `motion`, `maxWidth`, `--set`,
+`--values`, `describe` and `--format c` need it. `check --reporter github`, the
+GitHub Action and fitted Lottie keyframes need 0.7.0 or later, and the player
+first shipped in 0.6.0. The CLI has three commands, `check`, `export` and
+`describe`, and every format above is implemented. Below 1.0, a minor release
+may change the language and the Scene IR, and work past the roadmap's finish line may. Breaking
 syntax changes are weighed on which language is better to live with.
 
 Development runs in numbered phases against a written roadmap with an explicit

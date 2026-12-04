@@ -84,8 +84,8 @@ checks `from` the same way: a `from` of the wrong kind, or a negative `scale`,
 is an error.
 
 :::note
-`from` needs `marey-lang` 0.8.0 or later. Version 0.7.0, the one the rest of
-this site documents, does not have it and rejects the property.
+`from` needs `marey-lang` 0.8.0 or later. Version 0.7.0 does not have it and
+rejects the property.
 :::
 
 ## Five properties
@@ -398,8 +398,8 @@ after another instead.
 ## What an animation is for: motion
 
 :::note
-`motion` needs `marey-lang` 0.8.0 or later. Version 0.7.0, the one the rest of
-this site documents, does not have it and rejects the property.
+`motion` needs `marey-lang` 0.8.0 or later. Version 0.7.0 does not have it and
+rejects the property.
 :::
 
 Some movement is the point of a scene, and some is only decoration. `motion`

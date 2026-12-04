@@ -1452,5 +1452,7 @@ listener on 5199, only connections in `TIME_WAIT`.
   pixels.
 - **Version.** `package.json` is 0.7.0 in every run above (`npx marey
   --version` prints `0.7.0`); it moves to 0.8.0 in the commit after this
-  record. The embed and workflow pins in the docs stay at 0.7.0 until 0.8.0
-  is published.
+  record. 0.8.0 was published on npm on 2026-12-04 (the registry lists 150
+  files, `shasum` `f220cf28b8bff8f5597903c9e2a365276f6e23d5`, the same as the
+  packed tarball), and the embed and workflow pins in the docs then moved to
+  0.8.0.

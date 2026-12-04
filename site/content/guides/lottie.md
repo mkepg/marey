@@ -10,9 +10,10 @@ open it, and what the measurements behind it do and do not show.
 
 :::note
 How keyframes are written changed between versions. **0.6.0** writes one
-keyframe per frame for everything that moves. **0.7.0**, the version this site
-documents, fits a few keyframes with easing handles to each motion; fitted
-keyframes need 0.7.0 or later. The layers and shapes are the same in both.
+keyframe per frame for everything that moves. **0.7.0** fits a few keyframes
+with easing handles to each motion, and so does 0.8.0, the version this site
+documents; fitted keyframes need 0.7.0 or later. The layers and shapes are the
+same in both.
 :::
 
 ## One layer per object

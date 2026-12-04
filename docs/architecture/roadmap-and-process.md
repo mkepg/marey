@@ -404,7 +404,8 @@ explicitly rather than quietly deviating.
 - **Phase 10D — a portable C runtime** (roadmap §13, "Other runtimes"; the
   last of 10A–10D).
   - **Status: merged into `main` (`b4ee80e`); evidence in
-    `eval/RESULTS-PHASE-10D.md`.** `marey export --format c` writes a scene as
+    `eval/RESULTS-PHASE-10D.md`. 10A–10D ship together as 0.8.0, published on
+    npm on 2026-12-04 (150 files).** `marey export --format c` writes a scene as
     a C99 header with every double as an exact hexadecimal constant, and
     `runtime/c/` plays it: the timeline is ported from the TypeScript
     operation for operation, objects with physics are replayed from tracks
@@ -412,7 +413,8 @@ explicitly rather than quietly deviating.
     `fmod`, `floor` and `fabs` from libm. `npm run check:c`, in CI,
     requires the C `frames` hash to equal the export's on every tracked
     scene. `runtime/c/` ships in the package; version notes read
-    "`marey-lang` 0.8.0 or later". Design:
+    "`marey-lang` 0.8.0 or later", and after 0.8.0 was published the embed
+    snippet and the workflow examples moved their pins to 0.8.0. Design:
     `docs/specs/2026-12-03-marey-phase-10d-portable-c-runtime-design.md`.
     Plan: `docs/plans/2026-12-03-phase-10d-portable-c-runtime.md`. Notes:
     `docs/architecture/c-runtime.md`.

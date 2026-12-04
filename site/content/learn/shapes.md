@@ -61,8 +61,8 @@ scene {
 ## Text that fits
 
 :::note
-`maxWidth` needs `marey-lang` 0.8.0 or later. Version 0.7.0, the one the rest of
-this site documents, does not have it and rejects the property.
+`maxWidth` needs `marey-lang` 0.8.0 or later. Version 0.7.0 does not have it
+and rejects the property.
 :::
 
 A `text` is as wide as its words, so a longer wording than the one you drew the

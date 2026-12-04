@@ -12,8 +12,8 @@ so each is as deterministic as the compile itself, and an export of any of them
 prints the hashes that [Export](/guides/export/) explains.
 
 :::note
-Everything on this page needs `marey-lang` 0.8.0 or later. Version 0.7.0, the
-one the rest of this site documents, does not have it. The commands
+Everything on this page needs `marey-lang` 0.8.0 or later. Version 0.7.0 does
+not have it. The commands
 below are written for a checkout of the repository, where `site/gallery/` holds
 the Bakery Sign scene they use; the package's own scenes work the same way.
 :::
