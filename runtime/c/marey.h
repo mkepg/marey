@@ -243,10 +243,11 @@ typedef struct marey_scene {
 typedef enum marey_status {
   MAREY_OK = 0,
   MAREY_ERR_ARGUMENT = 1,    /* a null player or scene */
-  MAREY_ERR_STORAGE = 2,     /* null storage, or less than marey_storage_size(scene) bytes */
+  MAREY_ERR_STORAGE = 2,     /* null storage, less than marey_storage_size(scene) bytes, or a scene too large to size */
   MAREY_ERR_FPS = 3,         /* fps is 0 or does not divide MAREY_TICK_HZ */
   MAREY_ERR_FRAME_COUNT = 4, /* frame_count is 0 */
-  MAREY_ERR_PLAN = 5         /* the scene has tracks, and fps or frame_count is not its export's plan */
+  MAREY_ERR_PLAN = 5,        /* the scene has tracks, and fps or frame_count is not its export's plan */
+  MAREY_ERR_ALIGNMENT = 6    /* storage not aligned for a marey_storage_cell */
 } marey_status;
 
 /*
@@ -305,9 +306,11 @@ typedef struct marey_node {
    (size_t)(object_count) * sizeof(marey_node))
 
 /*
- * Storage must be aligned for a double. An array of marey_storage_cell is,
- * and MAREY_STORAGE_CELLS is how many cells hold MAREY_STORAGE_SIZE bytes
- * (at least one, so the array is never empty).
+ * Storage must be aligned for a marey_storage_cell: a double, a uint64_t and
+ * a pointer. An array of marey_storage_cell is, and marey_init refuses any
+ * other address with MAREY_ERR_ALIGNMENT. MAREY_STORAGE_CELLS is how many
+ * cells hold MAREY_STORAGE_SIZE bytes (at least one, so the array is never
+ * empty).
  */
 typedef union marey_storage_cell {
   double d;
@@ -384,13 +387,17 @@ typedef struct marey_draw_item {
 
 typedef void (*marey_draw_fn)(void *ctx, const marey_draw_item *item);
 
-/* The bytes of storage marey_init needs for `scene`: MAREY_STORAGE_SIZE of its counts. */
+/*
+ * The bytes of storage marey_init needs for `scene`: MAREY_STORAGE_SIZE of its
+ * counts, or 0 when that does not fit in a size_t (only possible where size_t
+ * is 32 bits, with tens of millions of objects), which marey_init refuses.
+ */
 size_t marey_storage_size(const marey_scene *scene);
 
 /*
  * Builds the scene at tick 0 (builder.ts buildNode, then the SceneRuntime
  * constructor) in `storage`, which must hold storage_size bytes, at least
- * marey_storage_size(scene), aligned for a double, and must outlive the
+ * marey_storage_size(scene), aligned for a marey_storage_cell, and must outlive the
  * player. `fps` must divide MAREY_TICK_HZ. A scene with tracks plays only
  * at its export's plan, so fps and frame_count must equal scene->fps and
  * scene->frame_count. A scene without tracks plays at any such fps for as

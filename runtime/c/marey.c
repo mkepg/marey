@@ -398,8 +398,22 @@ static void load_tracks(marey_player *pl, uint32_t frame) {
 /* The player                                                               */
 
 size_t marey_storage_size(const marey_scene *scene) {
+  const size_t per_animation = sizeof(marey_runner) + sizeof(uint32_t);
+  const size_t per_object = sizeof(marey_node);
+  /* MAREY_STORAGE_SIZE without its wrap: 0 when the sum does not fit. */
+  if (scene->animation_count > SIZE_MAX / per_animation || scene->object_count > SIZE_MAX / per_object ||
+      (size_t)scene->animation_count * per_animation > SIZE_MAX - (size_t)scene->object_count * per_object) {
+    return 0;
+  }
   return MAREY_STORAGE_SIZE(scene->object_count, scene->animation_count);
 }
+
+/* The alignment a marey_storage_cell needs, in C99, where there is no _Alignof. */
+typedef struct storage_alignment_probe {
+  char c;
+  marey_storage_cell cell;
+} storage_alignment_probe;
+#define STORAGE_ALIGNMENT offsetof(storage_alignment_probe, cell)
 
 const char *marey_status_text(marey_status status) {
   switch (status) {
@@ -408,13 +422,15 @@ const char *marey_status_text(marey_status status) {
     case MAREY_ERR_ARGUMENT:
       return "no player or no scene";
     case MAREY_ERR_STORAGE:
-      return "the storage is missing or smaller than marey_storage_size";
+      return "the storage is missing or smaller than marey_storage_size, or the scene is too large to size";
     case MAREY_ERR_FPS:
       return "the frame rate must be a positive divisor of 120";
     case MAREY_ERR_FRAME_COUNT:
       return "the frame count must be at least 1";
     case MAREY_ERR_PLAN:
       return "a scene with physics plays only at the frame rate and frame count it was exported with";
+    case MAREY_ERR_ALIGNMENT:
+      return "the storage is not aligned for a marey_storage_cell";
     default:
       return "unknown status";
   }
@@ -431,6 +447,8 @@ marey_status marey_init(marey_player *player, const marey_scene *scene, void *st
 
   if (player == NULL || scene == NULL) return MAREY_ERR_ARGUMENT;
   if (storage == NULL || storage_size < marey_storage_size(scene)) return MAREY_ERR_STORAGE;
+  if (marey_storage_size(scene) == 0 && (scene->object_count > 0 || scene->animation_count > 0)) return MAREY_ERR_STORAGE;
+  if ((uintptr_t)storage % STORAGE_ALIGNMENT != 0) return MAREY_ERR_ALIGNMENT;
   if (fps == 0 || MAREY_TICK_HZ % fps != 0) return MAREY_ERR_FPS;
   if (frame_count == 0) return MAREY_ERR_FRAME_COUNT;
   if (scene->track_count > 0 && (fps != scene->fps || frame_count != scene->frame_count)) return MAREY_ERR_PLAN;

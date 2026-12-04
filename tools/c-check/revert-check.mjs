@@ -89,6 +89,19 @@ const MUTATIONS = [
   { group: "runtime", name: "MAREY_ERR_FPS (a rate that does not divide 120)", file: MAREY_C, from: "  if (fps == 0 || MAREY_TICK_HZ % fps != 0) return MAREY_ERR_FPS;", to: "  if (fps == 0) return MAREY_ERR_FPS;" },
   { group: "runtime", name: "MAREY_ERR_FRAME_COUNT (zero frames)", file: MAREY_C, from: "  if (frame_count == 0) return MAREY_ERR_FRAME_COUNT;", to: "  if (0 && frame_count == 0) return MAREY_ERR_FRAME_COUNT;" },
   { group: "runtime", name: "MAREY_ERR_PLAN (a physics scene at another plan)", file: MAREY_C, from: "  if (scene->track_count > 0 && (fps != scene->fps", to: "  if (0 && scene->track_count > 0 && (fps != scene->fps" },
+  { group: "runtime", name: "MAREY_ERR_ALIGNMENT (storage one byte off)", file: MAREY_C, from: "  if ((uintptr_t)storage % STORAGE_ALIGNMENT != 0) return MAREY_ERR_ALIGNMENT;", to: "  if (0 && (uintptr_t)storage % STORAGE_ALIGNMENT != 0) return MAREY_ERR_ALIGNMENT;" },
+  {
+    group: "runtime",
+    name: "MAREY_ERR_STORAGE (a scene too large to size)",
+    file: MAREY_C,
+    from: "  if (marey_storage_size(scene) == 0 && (scene->object_count > 0 || scene->animation_count > 0)) return MAREY_ERR_STORAGE;",
+    to: "  if (0 && marey_storage_size(scene) == 0 && (scene->object_count > 0 || scene->animation_count > 0)) return MAREY_ERR_STORAGE;",
+    // Two uint32_t counts at most 112 bytes each cannot wrap a 64-bit size_t,
+    // so marey_storage_size never returns 0 for a scene with anything in it
+    // on the hosts these tests run on. A 32-bit build reaches it; the record
+    // of that build is in eval/RESULTS-PHASE-10D.md.
+    unreachable: "a 64-bit size_t holds the storage size of any two uint32_t counts",
+  },
   { group: "runtime", name: "a circle too large to draw", file: RASTER_C, from: "  if (!(segments <= MAX_CIRCLE_SEGMENTS)) {", to: "  if (0 && !(segments <= MAX_CIRCLE_SEGMENTS)) {" },
   { group: "runtime", name: "a polygon earcut could not triangulate", file: RASTER_C, from: "      if (triangles < 0) {", to: "      if (0 && triangles < 0) {" },
   { group: "runtime", name: "earcut's node pool bound", file: "runtime/c/marey_earcut.c", from: "  if (s->used >= s->cap) {", to: "  if (0 && s->used >= s->cap) {" },

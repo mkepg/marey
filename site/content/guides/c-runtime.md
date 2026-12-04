@@ -238,9 +238,11 @@ storage: 27648 bytes
 The steps are the same on any host:
 
 1. `marey_init` builds the scene at tick 0 in storage you provide. The
-   storage must be aligned for a `double`, as an array of
-   `marey_storage_cell` is. The runtime does not check it, and on a part
-   that requires aligned access, a plain `uint8_t` buffer can fault.
+   storage must be aligned for a `marey_storage_cell` (a `double`, a
+   `uint64_t` or a pointer), as an array of them is. After 0.8.0,
+   `marey_init` refuses any other address with `MAREY_ERR_ALIGNMENT`; 0.8.0
+   does not check, and on a part that requires aligned access a plain
+   `uint8_t` buffer can fault.
    `MAREY_STORAGE_CELLS` sizes it at compile time from the header's macros;
    `marey_storage_size(&scene)` gives the same figure in bytes at run time. The
    figure above is for a 64-bit desktop; it depends on the ABI.

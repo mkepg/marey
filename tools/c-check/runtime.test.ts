@@ -574,6 +574,38 @@ describe.skipIf(!found.cc)("the C runtime core's draw list", () => {
     expect(r.stdout.trim()).toBe("1 1 2 0");
   }, 60_000);
 
+  it("refuses storage that is not aligned for a marey_storage_cell, with its own status", () => {
+    const fixture = compileFixture(SEQUENCE_SCENE);
+    const sub = join(dir, `aligned${built++}`);
+    mkdirSync(sub);
+    writeFileSync(join(sub, "demo.h"), cHeader(fixture.ir, fixture.plan, "demo"));
+    const tu = join(sub, "aligned.c");
+    // One byte in is misaligned for any cell, and the array's spare cell
+    // keeps the size large enough, so only the alignment can refuse it.
+    writeFileSync(
+      tu,
+      [
+        "#include <stdio.h>",
+        '#include "demo.h"',
+        "static marey_storage_cell storage[MAREY_STORAGE_CELLS(DEMO_OBJECT_COUNT, DEMO_ANIMATION_COUNT) + 1];",
+        "int main(void) {",
+        "  marey_player player;",
+        "  unsigned char *bytes = (unsigned char *)storage;",
+        "  marey_status off = marey_init(&player, &demo, bytes + 1, sizeof storage - 1, 30, 1);",
+        "  marey_status on = marey_init(&player, &demo, bytes + sizeof(marey_storage_cell), sizeof storage - sizeof(marey_storage_cell), 30, 1);",
+        '  printf("%d %d %s\\n", (int)off, (int)on, marey_status_text(off));',
+        "  return 0;",
+        "}",
+        "",
+      ].join("\n"),
+    );
+    const exe = compileC(cc, { sources: [tu, libObjects[0], libObjects[1]], output: join(sub, exeName("aligned")), includes: [sub] });
+    const r = run(exe);
+    expect(r.status, r.stderr).toBe(0);
+    // MAREY_ERR_ALIGNMENT one byte in; MAREY_OK one whole cell in.
+    expect(r.stdout.trim()).toBe("6 0 the storage is not aligned for a marey_storage_cell");
+  }, 60_000);
+
   it("marey_play refuses --png-frames or --size without --png, and a size past 65535", () => {
     const fixture = compileFixture(SEQUENCE_SCENE);
     const exe = buildPlayer(cHeader(fixture.ir, fixture.plan, "timeline"), "timeline");
