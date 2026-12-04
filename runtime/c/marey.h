@@ -299,7 +299,10 @@ typedef struct marey_node {
  * The bytes of storage a player needs for a scene of `object_count` objects
  * and `animation_count` animations: the header's <NAME>_OBJECT_COUNT and
  * <NAME>_ANIMATION_COUNT. A runner slot per animation (each animation runs at
- * most once), a node per object, and the running list.
+ * most once), a node per object, and the running list. As a constant
+ * expression it wraps where size_t cannot hold the sum (a 32-bit size_t and
+ * tens of millions of objects); marey_storage_size does not, and marey_init
+ * refuses such a scene.
  */
 #define MAREY_STORAGE_SIZE(object_count, animation_count)                 \
   ((size_t)(animation_count) * (sizeof(marey_runner) + sizeof(uint32_t)) + \

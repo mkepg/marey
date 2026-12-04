@@ -18,7 +18,8 @@ Everything on this page needs `marey-lang` 0.8.0 or later. The commands use the
 gallery's [Lighthouse](/gallery/lighthouse/) and [Hourglass](/gallery/hourglass/),
 saved as `lighthouse.marey` and `hourglass.marey` in a directory where the
 package is installed, and gcc. The flags are standard C99 options that gcc
-and clang both accept, but only gcc builds have been measured.
+and clang both accept. On Windows and on Linux, a gcc build and a clang build
+give each other's `frames` hash on every scene the project tests.
 :::
 
 ## Export a header

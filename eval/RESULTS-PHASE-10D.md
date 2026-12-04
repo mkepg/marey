@@ -914,8 +914,8 @@ The figures are this ABI's (x86-64, 8-byte pointers). On Linux with gcc
 13.3 (`x86_64-linux-gnu`, also 8-byte pointers), measured on `9aa5e08`
 with the 96-byte runner, every `sizeof` and every scene's counts, data bytes
 and storage were the same; only toy-box's header size differed, because its
-tracks hold a different simulation (section 4). The 8-byte `omega` was not
-measured there.
+tracks hold a different simulation (section 4). Measured again there on
+`4e1541a`, with the 104-byte runner, the rows are the same again (section 7).
 
 The resources script's own checks, each run red on `7fa5a53`
 (`resources-red.txt`):
@@ -1382,6 +1382,103 @@ All 55 pages report `0 problem(s)`, the new guide "Run a scene in C"
 (`/guides/c-runtime/`) among them, in 691 s. Afterwards `netstat` showed no
 listener on 5199, only connections in `TIME_WAIT`.
 
+## 7. After 0.8.0: three limits closed
+
+Three items this record listed under "What this does not show" were closed
+on 2026-12-05, after 0.8.0 was published. The runtime change is `4e1541a`;
+every measurement below ran on that commit. Raw output is in
+`.visual-check/10d/followup/` (git-ignored).
+
+**Storage alignment and size are checked.** `marey_init` now refuses storage
+that is not aligned for a `marey_storage_cell` with a new status,
+`MAREY_ERR_ALIGNMENT` (6). The alignment is the offset of a
+`marey_storage_cell` after a `char` in a struct, since C99 has no
+`_Alignof`. `marey_storage_size` returns 0 when the storage size does not fit
+in a `size_t`, and `marey_init` refuses such a scene with `MAREY_ERR_STORAGE`;
+`MAREY_STORAGE_SIZE`, a constant expression, still wraps there, and its
+comment says so. A runtime test passes the storage one byte in and one whole
+cell in (`× refuses storage that is not aligned for a marey_storage_cell, with
+its own status` expects `6 0` and the status text). Disabling the alignment
+guard turns it red (`node tools/c-check/revert-check.mjs runtime
+MAREY_ERR_ALIGNMENT`):
+
+```
+MAREY_ERR_ALIGNMENT (storage one byte off)  (runtime/c/marey.c)  exit 1
+  Tests 1 failed | 67 passed (68)
+  AssertionError: expected '0 0 ok' to be '6 0 the storage is not aligned for a …'
+revert-check: 1 of 1 mutations went red
+```
+
+The size guard cannot be reached where `size_t` is 64 bits, since two
+`uint32_t` counts of at most 108 bytes each cannot wrap it, so the revert
+check records it as unreachable and it stays green there. A 32-bit build
+reaches it. In the Linux container, `gcc -m32 -msse2 -mfpmath=sse` built a
+probe (`linux/probe32.c`, `linux/probe.txt`) that asks for one node more than
+a 32-bit `size_t` can count the bytes of:
+
+```
+sizeof(size_t) 4  sizeof(void *) 4  sizeof(marey_node) 60  sizeof(marey_runner) 100
+object_count 71582789  bytes needed 4294967340
+MAREY_STORAGE_SIZE 44  marey_storage_size 0
+too large: marey_init 2
+empty, one byte in: marey_init 6
+empty, aligned: marey_init 0
+```
+
+With the size guard disabled, the same probe is accepted on 44 bytes of
+storage and crashes:
+
+```
+MAREY_STORAGE_SIZE 44  marey_storage_size 0
+/out/probe-run.sh: line 20:   969 Segmentation fault      (core dumped) /tmp/probe32m
+exit 139
+```
+
+The same container's `gcc -m32` without `-msse2 -mfpmath=sse` stops at the
+`FLT_EVAL_METHOD` `#error`, as on x87 it should. CI builds no 32-bit target,
+so the size guard is tested only by this probe.
+
+**clang on Windows.** clang 23.1.6 from MSYS2's CLANG64 environment
+(`clang version 23.1.6`, target `x86_64-w64-windows-gnu`) compiled each of
+the seven runtime units alone with no diagnostics under the flags above
+(`windows-clang-units.txt`). With `MAREY_CC` set to it and
+`MAREY_REQUIRE_CC=1`, the C unit tests passed 67 of 68 with one skipped, the
+x87 guard's, which needs gcc; `check:c` passed
+(`windows-clang-check-c-run.txt`):
+
+```
+compiler: C:/msys64/clang64/bin/clang.exe (clang version 23.1.6 (https://github.com/msys2/MINGW-packages 500b3bebc80e1de9e7e9c35c113016e2f70fda39))  flags: -std=c99 -pedantic -Wall -Wextra -Werror -ffp-contract=off
+marey_math.o undefined symbols: floor, fmod, sqrt
+marey.o undefined symbols: marey_cos_deg, marey_evaluate_easing, marey_js_round, marey_release_end_of, marey_sin_deg, marey_spring_omega, memset
+gated, export hash: 192 of 192 scenes match (160 timeline-only, 32 physics)
+gated, closed table: 130 of 130 timeline-only hashed scenes match
+reported, closed table: 25 of 27 physics hashed scenes match (not gated)
+extra plans: 367 of 367 match (24 and 60 fps, own length; 113 scenes have no own length)
+objects: 7482 evaluated, 484 replayed from tracks
+check:c: all passed  (115.0 s)
+```
+
+Its C hashes equal the Windows gcc run's (`final3/check-c.json`) on all 672
+rows, every scene at every plan. The build command the C runtime guide gives,
+with a Lighthouse header written as `math.h`, was run with both Windows
+compilers (`windows-iquote.txt`): with `-iquote .` gcc 14.2.0 and clang
+23.1.6 each built `marey_play` and printed `frames 679a454e`, the export's
+hash; with `-I .` each refused to build, because the scene header took the
+place of `<math.h>` (`implicit declaration of function 'fmod'` from gcc,
+`call to undeclared library function 'fmod'` from clang).
+
+**Linux figures with the 104-byte runner.** The container of section 4, on
+`4e1541a` (`linux/run.txt`): every runtime unit compiled alone with gcc
+13.3.0 and with clang 18.1.3, with no diagnostics; `check:c` passed with
+each, with the same counts as the Windows runs above, and the two compilers'
+C hashes are equal on all 672 rows. Against Windows they differ on one row,
+toy-box at 30 fps, the platform difference of section 4. `resources.mjs`
+with gcc printed the same `sizeof` line as section 5, `marey_runner 104`
+included, and the same medians and largest figures; row by row, every
+scene's counts, data bytes and storage equal section 5's, and only toy-box's
+header size differs. The Windows clang run's resource rows equal section 5's
+on all 192 scenes.
+
 ## What this does not show
 
 - **No microcontroller.** Nothing ran on embedded hardware, and no build for
@@ -1409,11 +1506,11 @@ listener on 5199, only connections in `TIME_WAIT`.
   is `origin` times the text's measured size, which the header does not
   carry: the host must measure the text with its own font and offset it
   (`marey.h`, `marey_draw_item`). Nothing here checks a host doing that.
-- **The compilers and machines measured.** gcc 14.2.0 on Windows x86-64, and
-  gcc 13.3.0 and clang 18.1.3 on Ubuntu 24.04 x86-64 in a container on the
-  same machine. clang was run only in that container; clang on Windows or
-  macOS, MSVC, and any non-x86 target (ARM, RISC-V, big-endian) were not
-  run. `marey_hash.c` reads a double's bits with `memcpy` into a `uint64_t`,
+- **The compilers and machines measured.** gcc 14.2.0 and, after 0.8.0,
+  clang 23.1.6 on Windows x86-64 (section 7), and gcc 13.3.0 and clang 18.1.3
+  on Ubuntu 24.04 x86-64 in a container on the same machine. clang on macOS,
+  MSVC, and any non-x86 target (ARM, RISC-V, big-endian) were not run; the
+  only 32-bit build is section 7's probe of the storage guards. `marey_hash.c` reads a double's bits with `memcpy` into a `uint64_t`,
   which assumes the two share a byte order; no target where they differ was
   built.
 - **Physics export hashes are specific to the platform's Chromium.**
@@ -1440,12 +1537,12 @@ listener on 5199, only connections in `TIME_WAIT`.
   ending on `-0` checks that the fixture reaches `-0`, and the formatter's
   sweep checks that `-0` is written as `0`; no test compares the sign of a
   zero in the C snapshots themselves.
-- **`marey_init` does not check alignment.** The storage must be aligned for
-  a double (`marey.h`); `MAREY_STORAGE_CELLS` arrays are, but a caller who
-  passes a misaligned pointer is not refused, and on a part that faults on
-  misaligned access the player would crash. `MAREY_STORAGE_SIZE` has no
-  overflow check either; it would need tens of millions of objects to wrap a
-  32-bit `size_t`.
+- **0.8.0's `marey_init` does not check alignment or size overflow.** A
+  caller who passes 0.8.0 a misaligned pointer is not refused, and on a part
+  that faults on misaligned access the player would crash. Since `4e1541a`
+  it refuses both (section 7); the size guard is reached only by a 32-bit
+  build, which CI does not run. `MAREY_STORAGE_SIZE`, a constant expression,
+  still wraps where `size_t` cannot hold it.
 - **`check:c-pixels` is not in CI.** It exports 120 PNG frames for each of
   157 scenes and took 289 s here on mains power and 929 s on battery; it
   runs by hand. CI runs `check:c`, which covers state by hash and not
