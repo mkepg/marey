@@ -377,6 +377,8 @@ describe.skipIf(!found.cc)("marey_math.c against the reference", () => {
     expect(Array.from(got, hex)).toEqual(want.map(hex));
   });
 
+  // It runs nm over two objects, which once took 11.7 s on CI's runner, past
+  // vitest's default 5 s, so it is given the C tests' time.
   it("references no external symbol outside the core's allowlist", (ctx) => {
     // findNm throws under MAREY_REQUIRE_CC=1; otherwise a missing nm marks
     // this test skipped in the report, never passed.
@@ -399,7 +401,7 @@ describe.skipIf(!found.cc)("marey_math.c against the reference", () => {
     expect(check.math).toContain("fmod");
     expect(check.mathDefines).toContain("marey_evaluate_easing");
     expect(check.core).toContain("marey_evaluate_easing");
-  });
+  }, 60_000);
 
   it("includes only the core's allowed headers", () => {
     const allowed = new Set(["stddef.h", "stdint.h", "float.h", "string.h", "math.h", "marey_math.h", "marey.h"]);
@@ -411,6 +413,7 @@ describe.skipIf(!found.cc)("marey_math.c against the reference", () => {
     }
   });
 
+  // Two compiles: given the C tests' time for the same reason.
   it("refuses to compile where doubles are evaluated in x87 extended precision", (ctx) => {
     // gcc on x86 selects x87 arithmetic with -mfpmath=387, which sets
     // FLT_EVAL_METHOD to 2. Other compilers and targets have no such switch,
@@ -433,5 +436,5 @@ describe.skipIf(!found.cc)("marey_math.c against the reference", () => {
         });
       expect(build, file).toThrow("Marey's runtime needs FLT_EVAL_METHOD == 0");
     }
-  });
+  }, 60_000);
 });
