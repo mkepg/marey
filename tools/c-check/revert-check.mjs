@@ -111,6 +111,14 @@ process.on("uncaughtException", (e) => {
   console.error(e);
   process.exit(1);
 });
+/**
+ * Ctrl+C reaches this process as well as the check it is running. Without a
+ * listener, Node's default action ends this process at once, before any
+ * `finally` can put a mutated file back. A listener that does nothing keeps
+ * it alive: the check ends on the signal, `spawnSync` returns, and the
+ * interrupted status below restores the file and stops the run.
+ */
+for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => {});
 
 const CWD = process.cwd().replace(/^[a-z]:/, (d) => d.toUpperCase());
 const run = ([cmd, args]) => {

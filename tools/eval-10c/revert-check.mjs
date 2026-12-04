@@ -17,12 +17,11 @@
  * Every file the chosen mutations touch must have no uncommitted change
  * (`git diff --quiet`) before the run starts, or nothing runs. Each mutated
  * file is restored in a `finally` as soon as its check returns, including
- * when the check throws. The script runs every check synchronously, so a
- * signal handler of its own could not run while a file is mutated, and it
- * has none: Ctrl+C stops the check that is running, the script sees that
- * check end on a signal or on an interrupted exit status (130, or Windows'
- * 0xC000013A), restores the file, and stops with exit 130 instead of going
- * on to the next mutation. A process killed outright (Windows'
+ * when the check throws. Ctrl+C stops the check that is running; the script
+ * ignores the signal itself (a listener that does nothing, so Node does not
+ * end it first), sees that check end on a signal or on an interrupted exit
+ * status (130, or Windows' 0xC000013A), restores the file, and stops with
+ * exit 130 instead of going on to the next mutation. A process killed outright (Windows'
  * TerminateProcess, SIGKILL) restores nothing; since only clean tracked files
  * are mutated, `git checkout -- <file>` then restores the one named in the
  * last "mutating" line. The script writes nothing else: its output goes to
@@ -90,6 +89,14 @@ process.on("uncaughtException", (e) => {
   console.error(e);
   process.exit(1);
 });
+/**
+ * Ctrl+C reaches this process as well as the check it is running. Without a
+ * listener, Node's default action ends this process at once, before any
+ * `finally` can put a mutated file back. A listener that does nothing keeps
+ * it alive: the check ends on the signal, `spawnSync` returns, and the
+ * interrupted status below restores the file and stops the run.
+ */
+for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => {});
 
 /** A child stopped by Ctrl+C: 128 + SIGINT, or Windows' STATUS_CONTROL_C_EXIT. */
 const INTERRUPTED_STATUS = new Set([130, 0xc000013a]);
