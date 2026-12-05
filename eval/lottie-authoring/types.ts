@@ -30,3 +30,24 @@ export interface FrameFeatures {
   points: Record<string, RGB>;
   nonBgBox: Box | null;
 }
+
+export interface FileReport {
+  brief: string;
+  source: "marey" | "json";
+  valid: boolean;
+  error: string | null;
+  fr: number | null;
+  ip: number | null;
+  op: number | null;
+  /** Size of the authored file (the `.marey` source or the JSON), in bytes. */
+  bytes: number;
+  /** Keyed by the sample time printed with `toFixed(3)`. Empty when invalid. */
+  frames: Record<string, FrameFeatures>;
+}
+
+export interface Report {
+  command: string;
+  generated: string;
+  /** Keyed by repo-relative path with forward slashes. */
+  files: Record<string, FileReport>;
+}
