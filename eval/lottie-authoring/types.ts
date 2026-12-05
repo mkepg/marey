@@ -29,6 +29,11 @@ export interface FrameFeatures {
   regions: Record<string, number>;
   points: Record<string, RGB>;
   nonBgBox: Box | null;
+  /** RGBA of the four corner points (`bg_tl`, `bg_tr`, `bg_bl`, `bg_br`, one
+   *  pixel in) as lottie-web drew them, before compositing over the
+   *  background. Recorded by the render stage; `extractFeatures` does not
+   *  compute it. */
+  cornersRaw?: Record<string, [number, number, number, number]>;
 }
 
 export interface FileReport {

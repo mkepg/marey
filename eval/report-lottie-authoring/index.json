@@ -1,9 +1,11 @@
 {
   "command": "node eval/lottie-authoring/render.mjs",
-  "generated": "2026-12-05T17:40:48.712Z",
+  "generated": "2026-12-05T17:51:16.559Z",
   "files": [
     "C1-mid-fade.marey",
     "C1-ok.marey",
+    "C1-visible.marey",
+    "C10-accelerating.marey",
     "C10-floor.marey",
     "C10-ok.marey",
     "C10-rebounds.marey",
@@ -12,6 +14,7 @@
     "C12-ok.marey",
     "C12-turn-half.marey",
     "C2-decelerating.marey",
+    "C2-ok-easeinout.marey",
     "C2-ok.marey",
     "C2-start-hidden.marey",
     "C3-ok.marey",
@@ -20,6 +23,7 @@
     "C4-turn-rate.marey",
     "C5-mid.marey",
     "C5-ok.marey",
+    "C6-background.json",
     "C6-centred.marey",
     "C6-lattice.marey",
     "C6-ok.marey",

@@ -20,7 +20,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, wri
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
-import { BRIEFS, SCENE, briefForFile } from "./briefs.mjs";
+import { BACKGROUND_POINTS, BRIEFS, SCENE, briefForFile } from "./briefs.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const FEATURES_PATH = join(ROOT, "eval/lottie-authoring/features.mjs");
@@ -89,7 +89,7 @@ function prepare(item, { renderMarey }) {
 }
 
 /** Page-side: load one document, then render each time. Returns plain data. */
-async function sampleInPage({ docText, times, spec, extract, scene, bg }) {
+async function sampleInPage({ docText, times, spec, extract, scene, bg, corners }) {
   const doc = JSON.parse(docText);
   const fail = (error) => ({ ok: false, error, frames: {} });
   const container = document.createElement("div");
@@ -133,7 +133,15 @@ async function sampleInPage({ docText, times, spec, extract, scene, bg }) {
       if (!extract) continue;
       const rgba = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
       const flat = window.__features.compositeOver(rgba, bg);
-      frames[t.toFixed(3)] = window.__features.extractFeatures(flat, canvas.width, canvas.height, spec);
+      const features = window.__features.extractFeatures(flat, canvas.width, canvas.height, spec);
+      // The corners before compositing: a file without a background of its
+      // own composites to #101820 and only its alpha tells it apart.
+      features.cornersRaw = {};
+      for (const c of corners) {
+        const i = (c.at[1] * canvas.width + c.at[0]) * 4;
+        features.cornersRaw[c.name] = [rgba[i], rgba[i + 1], rgba[i + 2], rgba[i + 3]];
+      }
+      frames[t.toFixed(3)] = features;
     }
     return { ok: true, error: null, frames };
   } catch (e) {
@@ -163,6 +171,7 @@ async function renderInBrowser(browser, entry, extract) {
       extract,
       scene: SCENE,
       bg: entry.brief.spec.background,
+      corners: BACKGROUND_POINTS,
     });
     await page.waitForTimeout(0);
     if (result.ok && pageErrors.length > 0) return { ok: false, error: pageErrors.join("; "), frames: {} };

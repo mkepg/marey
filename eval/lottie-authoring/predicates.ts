@@ -6,11 +6,14 @@
  *
  * Tolerances are 3 px on positions and lengths and 3 degrees on angles unless
  * a clause states its own. A region is "visible" at mean coverage >= 0.9 and
- * "invisible" at <= 0.05. Clause names are stable identifiers: a wrong
+ * "invisible" at <= 0.05. The briefs fix no easing except where they say
+ * "constant speed", so a clause on the middle of a transition accepts any
+ * easing: a fade half-way through its time is anywhere in [0.1, 0.9] of its
+ * travel. Clause names are stable identifiers: a wrong
  * reference file is named `<brief>-<clause>` after the clause it must fail.
  */
 // @ts-expect-error plain ESM without declarations, shared with the render stage
-import { BACKGROUND, BRIEFS, COLOURS } from "./briefs.mjs";
+import { BACKGROUND, BRIEFS, COLOURS, SCENE } from "./briefs.mjs";
 import type { Box, Component, FileReport, FrameFeatures, RGB } from "./types";
 
 export type BriefId =
@@ -43,6 +46,8 @@ const TOL = 3;
 const ANGLE_TOL = 3;
 const VISIBLE = 0.9;
 const INVISIBLE = 0.05;
+/** Any easing puts the middle of a transition inside this fraction of it. */
+const MID: [number, number] = [0.1, 0.9];
 const CENTRE = { x: 400, y: 300 };
 /** A composited pixel is "the background" or "a colour" within this, per channel:
  *  the same residual `nonBgBox` uses to call a pixel not background. */
@@ -147,13 +152,20 @@ function lengthClause(id: BriefId): Clause {
 
 const background: Clause = {
   name: "background",
+  // Reads the corners as lottie-web drew them, before compositing: the
+  // composited corners of a file with no background are #101820 too.
   check: (f) => {
     const bg = BACKGROUND as RGB;
-    const corners = ["bg_tl", "bg_tr", "bg_bl", "bg_br"].map((n) => [n, point(f, 0, n)] as const);
-    const bad = corners.find(([, p]) => !isRgb(p, bg, BG_TOL));
-    return bad
-      ? ok(false, `${bad[0]} is ${rgbStr(bad[1])} at 0 s, expected ${rgbStr(bg)} within ${BG_TOL}`)
-      : ok(true, `corners within ${BG_TOL} of ${rgbStr(bg)}`);
+    const raw = frame(f, 0).cornersRaw;
+    if (!raw) throw new Missing("no raw corners at 0.000 s");
+    for (const n of ["bg_tl", "bg_tr", "bg_bl", "bg_br"]) {
+      const p = raw[n];
+      if (!p) throw new Missing(`no raw corner ${n} at 0.000 s`);
+      if (p[3] !== 255 || !isRgb([p[0], p[1], p[2]], bg, BG_TOL)) {
+        return ok(false, `${n} is RGBA (${p.join(", ")}) at 0 s before compositing, expected ${rgbStr(bg)} within ${BG_TOL} at alpha 255`);
+      }
+    }
+    return ok(true, `corners opaque and within ${BG_TOL} of ${rgbStr(bg)}`);
   },
 };
 
@@ -172,7 +184,20 @@ const C1: Clause[] = [
     check: (f) => {
       const end = ink(f, 1.9, "white");
       const r = end > 0 ? ink(f, 0.75, "white") / end : NaN;
-      return ok(r >= 0.2 && r <= 0.8, `white ink at 0.75 s is ${f2(r)} of 1.9 s, expected 0.2 to 0.8`);
+      return ok(r >= MID[0] && r <= MID[1], `white ink at 0.75 s is ${f2(r)} of 1.9 s, expected ${MID[0]} to ${MID[1]}`);
+    },
+  },
+  {
+    name: "visible",
+    // Fully visible, not only at its final level: the ink at 1.9 s against the
+    // area the title covers there. Antialiased edges add ink outside the
+    // components, so a fully opaque title sits at or above 1.
+    check: (f) => {
+      const c = colour(f, 1.9, "white");
+      const area = c.components.reduce((a, k) => a + k.area, 0);
+      if (area === 0) return ok(false, "no white components at 1.9 s");
+      const r = c.ink / area;
+      return ok(r >= 0.85, `white ink ${f2(c.ink)} over component area ${area} at 1.9 s is ${f2(r)}, expected >= 0.85`);
     },
   },
   {
@@ -246,12 +271,15 @@ const C2: Clause[] = [
         if (!c) return ok(false, `no red at ${t} s`);
         edges.push(c.box.maxX);
       }
+      // Accepts ease-out and ease-in-out, rejects linear and ease-in: the
+      // last quarter-second moves at most 0.8 of the fastest earlier one.
       const inc = edges.slice(1).map((e, i) => e - edges[i]);
       const rising = inc.every((d) => d > 0);
-      const slowing = inc.slice(1).every((d, i) => d < inc[i]);
+      const fastest = Math.max(inc[0], inc[1]);
+      const slowing = inc[2] <= 0.8 * fastest;
       return ok(
         rising && slowing,
-        `right edge ${edges.join(", ")} at ${ts.join(", ")} s; increments ${inc.join(", ")}, expected positive and strictly decreasing`,
+        `right edge ${edges.join(", ")} at ${ts.join(", ")} s; increments ${inc.join(", ")}, expected all positive and the last <= ${f2(0.8 * fastest)} (0.8 of the largest earlier one)`,
       );
     },
   },
@@ -372,7 +400,7 @@ const C5: Clause[] = [
   {
     name: "mid",
     check: (f) =>
-      all([regionCheck(f, 1, "orange", [0.25, 0.75]), regionCheck(f, 1, "blue", [0.25, 0.75])], "both partly visible at 1 s"),
+      all([regionCheck(f, 1, "orange", MID), regionCheck(f, 1, "blue", MID)], "both partly visible at 1 s"),
   },
   {
     name: "end",
@@ -657,8 +685,14 @@ const C10: Clause[] = [
       if (ys.some((s) => s.y === null)) return ok(false, "no single ball in the first 0.3 s");
       const y = ys.map((s) => s.y as number);
       const inc = y.slice(1).map((v, i) => v - y[i]);
+      // Non-decreasing alone accepts a fall at constant speed; the sixth
+      // increment must also beat the first by 2 px.
       const i = inc.findIndex((d, k) => k > 0 && d < inc[k - 1] - 1);
-      return ok(i === -1, `first increments ${inc.map(f2).join(", ")}, expected non-decreasing within 1 px`);
+      const gains = inc[5] >= inc[0] + 2;
+      return ok(
+        i === -1 && gains,
+        `first increments ${inc.map(f2).join(", ")}, expected non-decreasing within 1 px and the sixth >= the first + 2`,
+      );
     },
   },
   {
@@ -701,6 +735,7 @@ const C10: Clause[] = [
 const C11_BOXES = ["purple", "green", "yellow"] as const;
 const C11_START = { purple: 450, green: 250, yellow: 50 };
 const C11_REST = { purple: 550, green: 450, yellow: 350 };
+const C11_SIDE = 100;
 
 const C11: Clause[] = [
   {
@@ -753,15 +788,33 @@ const C11: Clause[] = [
     // run: a box may not lose more than a 4 px strip along its side (from its
     // largest visible area over the run), and no two visible boxes may
     // intersect by more than 4 px on both axes.
+    //
+    // Area lost past the canvas edge is not an overlap. Where a box's visible
+    // box touches an edge, the strip the canvas cut off is added back, taking
+    // the box as the brief's 100 x 100. That also adds back anything another
+    // box hides on the same axis, so a box covered while it touches an edge
+    // is not caught by the area test.
     check: (f) => {
       const lost: string[] = [];
+      let clippedMost = 0;
       for (const c of C11_BOXES) {
-        const areas = timesFrom("C11").map((t) => ({ t, area: largest(f, t, c)?.area ?? 0 }));
-        const full = Math.max(...areas.map((a) => a.area));
+        const seen: { t: number; area: number; clipped: number }[] = [];
+        for (const t of timesFrom("C11")) {
+          const k = largest(f, t, c);
+          if (!k) return ok(false, `${c} box missing at ${t} s`);
+          const b = k.box;
+          let clipped = 0;
+          if (b.minY <= 0 || b.maxY >= SCENE.height) clipped += Math.max(0, C11_SIDE - h(b)) * w(b);
+          if (b.minX <= 0 || b.maxX >= SCENE.width) clipped += Math.max(0, C11_SIDE - w(b)) * h(b);
+          clippedMost = Math.max(clippedMost, clipped);
+          seen.push({ t, area: k.area + clipped, clipped });
+        }
+        const full = Math.max(...seen.map((a) => a.area));
         const floor = full - 4 * Math.sqrt(full);
-        const least = areas.reduce((a, b) => (b.area < a.area ? b : a));
+        const least = seen.reduce((a, b) => (b.area < a.area ? b : a));
         if (least.area < floor) {
-          return ok(false, `${c} shows ${least.area} px at ${least.t} s of its ${full}, expected at least ${f2(floor)}: another box covers it`);
+          const edge = least.clipped > 0 ? ` (after adding back ${least.clipped} px clipped by the canvas)` : "";
+          return ok(false, `${c} shows ${least.area} px at ${least.t} s${edge} of its ${full}, expected at least ${f2(floor)}: covered by another box`);
         }
         lost.push(`${c} ${full - least.area}`);
       }
@@ -780,7 +833,10 @@ const C11: Clause[] = [
           }
         }
       }
-      return ok(true, `no two boxes overlap by more than 4 px on both axes (worst ${f2(worst)}); most area hidden: ${lost.join(", ")} px`);
+      return ok(
+        true,
+        `no two boxes overlap by more than 4 px on both axes (worst ${f2(worst)}); most area hidden: ${lost.join(", ")} px; most clipped by the canvas: ${clippedMost} px`,
+      );
     },
   },
 ];
@@ -803,7 +859,21 @@ const c12Ink = (f: FileReport, t: number, lo: number, hi: number): Outcome => {
 };
 
 const C12: Clause[] = [
-  { name: "turn-half", check: (f) => c12(f, 0.5, 45, 200) },
+  {
+    name: "turn-half",
+    // Any easing: part-way through the turn, clockwise, still at x 200.
+    check: (f) => {
+      const c = largest(f, 0.5, "purple");
+      if (!c) return ok(false, "no purple at 0.5 s");
+      return all(
+        [
+          [c.orientation >= 5 && c.orientation <= 85, `orientation ${f2(c.orientation)} at 0.5 s, expected clockwise 5 to 85`],
+          [near(c.cx, 200), `centre x ${f2(c.cx)} at 0.5 s, expected 200`],
+        ],
+        `orientation ${f2(c.orientation)}, x ${f2(c.cx)} at 0.5 s`,
+      );
+    },
+  },
   { name: "turn-done", check: (f) => c12(f, 1.0, 90, 200) },
   {
     name: "slide-mid",
@@ -813,7 +883,7 @@ const C12: Clause[] = [
     },
   },
   { name: "slide-done", check: (f) => c12(f, 2.0, null, 600) },
-  { name: "fade-mid", check: (f) => c12Ink(f, 2.5, 0.2, 0.8) },
+  { name: "fade-mid", check: (f) => c12Ink(f, 2.5, MID[0], MID[1]) },
   { name: "fade-done", check: (f) => c12Ink(f, 3.2, 0, INVISIBLE) },
 ];
 

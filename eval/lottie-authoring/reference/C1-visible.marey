@@ -1,0 +1,14 @@
+// C1 wrong (visible): fades to 60% and holds there, never fully visible.
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 2
+
+  text title {
+    position: (400, 300)
+    content: "HELLO"
+    fontSize: 110
+    color: #FFFFFF
+    animate { property: alpha, from: 0, to: 0.6, duration: 1.5, easing: linear }
+  }
+}

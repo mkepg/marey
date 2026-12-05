@@ -28,8 +28,9 @@ const every = (step, start, last) => {
 };
 const union = (...lists) => [...new Set(lists.flat())].sort((a, b) => a - b);
 
-/** One pixel in from each corner, for the `background` clause. */
-const BACKGROUND_POINTS = [
+/** One pixel in from each corner, for the `background` clause. The render
+ *  stage also records these points' raw RGBA before compositing. */
+export const BACKGROUND_POINTS = [
   { name: "bg_tl", at: [1, 1] },
   { name: "bg_tr", at: [SCENE.width - 2, 1] },
   { name: "bg_bl", at: [1, SCENE.height - 2] },

@@ -1,0 +1,13 @@
+// C2 slide-card, correct with symmetric ease-in-out: it still decelerates as it arrives.
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1.5
+
+  rectangle card {
+    position: (400, 300)
+    size: (100, 100)
+    color: #E63946
+    animate { property: position, from: (-50, 300), to: (400, 300), duration: 1, easing: easeInOut }
+  }
+}

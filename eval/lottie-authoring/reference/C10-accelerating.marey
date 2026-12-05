@@ -1,0 +1,20 @@
+// C10 wrong (accelerating): the first fall is at constant speed, not under
+// gravity; the bounces after it are keyframed and correct in every other way.
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 5
+
+  circle ball {
+    position: (400, 100)
+    radius: 30
+    color: #E63946
+    animate { property: position, to: (400, 570), duration: 0.98, easing: linear }
+    sequence {
+      animate { property: position, to: (400, 450), duration: 0.5, easing: easeOut }
+      animate { property: position, to: (400, 570), duration: 0.5, easing: easeIn }
+      animate { property: position, to: (400, 540), duration: 0.25, easing: easeOut }
+      animate { property: position, to: (400, 570), duration: 0.25, easing: easeIn }
+    }
+  }
+}

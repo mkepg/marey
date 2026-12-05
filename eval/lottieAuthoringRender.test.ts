@@ -82,9 +82,17 @@ describe.skipIf(!enabled)("lottie authoring render stage", () => {
     expect(n("1.000")).toBe(0); // wraps to frame 10
   }, 60_000);
 
-  it("a file with no background composites to #101820 at the corners", async () => {
+  it("a file with no background composites to #101820 at the corners, and its raw corners are transparent", async () => {
     const r = await render(write("C2-nobg.json", rect({ colour: RED, size: 100, at: [400, 300] })));
-    for (const k of ["bg_tl", "bg_tr", "bg_bl", "bg_br"]) expect(r.frames["0.000"].points[k]).toEqual([0x10, 0x18, 0x20]);
+    for (const k of ["bg_tl", "bg_tr", "bg_bl", "bg_br"]) {
+      expect(r.frames["0.000"].points[k]).toEqual([0x10, 0x18, 0x20]);
+      expect(r.frames["0.000"].cornersRaw![k][3]).toBe(0);
+    }
+  }, 60_000);
+
+  it("a file with a #101820 solid layer has opaque raw corners of that colour", async () => {
+    const r = await render(write("C2-bg.json", rect({ colour: RED, size: 100, at: [400, 300], bg: true })));
+    for (const k of ["bg_tl", "bg_tr", "bg_bl", "bg_br"]) expect(r.frames["0.000"].cornersRaw![k]).toEqual([0x10, 0x18, 0x20, 255]);
   }, 60_000);
 
   it("a file with layers: [] is valid and has no components", async () => {
