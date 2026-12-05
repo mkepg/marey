@@ -41,8 +41,8 @@ and are not repeated here.
   minimum area 20 px, default tolerances 3 px and 3°.
 - Generated files stay out of git: Marey-arm exports and any PNG go under
   `eval/render/lottie-authoring/` (already ignored by `eval/render/`).
-  `eval/report-lottie-authoring.json` is committed, as the earlier eval
-  reports are.
+  `eval/report-lottie-authoring/` (one JSON per file plus `index.json`) is
+  committed, as the earlier eval reports are.
 - Marey exports need a built CLI and export page: `npm run build:cli` and
   `npm run build:export-page` before `render.mjs` exports anything.
 
@@ -125,12 +125,12 @@ and are not repeated here.
   - CLI: `node eval/lottie-authoring/render.mjs [--only <glob>]` renders every
     file in `eval/lottie-authoring/reference/` and, when it exists,
     `eval/scenes-lottie-authoring/`, and writes
-    `eval/report-lottie-authoring.json`.
+    `eval/report-lottie-authoring/<file>.json` per file plus `index.json`.
   - File naming that ties a file to a brief: `<anything>-<brief file>.<ext>`
     or `<brief id>-<label>.<ext>` in `reference/`; `.marey` files are first
     exported with `node bin/marey.mjs export <f> --format lottie --fps 30
     --duration <brief length> --out eval/render/lottie-authoring/<name>.json`.
-  - Report shape: `{ command: string, generated: string, files: Record<string, FileReport> }`,
+  - Report shape: per file a `FileReport`; `index.json` is `{ command: string, generated: string, files: string[] }`.
     `FileReport = { brief: string, source: "marey" | "json", valid: boolean, error: string | null, fr: number | null, ip: number | null, op: number | null, bytes: number, frames: Record<string, FrameFeatures> }`
     keyed by the sample time printed with `toFixed(3)`. A Marey file that
     fails `check` or `export` is `valid: false` with the CLI's output as
@@ -204,7 +204,7 @@ and are not repeated here.
 **Files:**
 - Create: `eval/lottie-authoring/reference/<id>-ok.json` for G1 to G4 and
   for C1, C3, C4, C5, C12; wrong `<id>-<clause>.json` for each G brief
-- Modify: `eval/report-lottie-authoring.json` (regenerated)
+- Modify: `eval/report-lottie-authoring/` (regenerated)
 
 **Interfaces:**
 - Consumes: `judge` (Task 3); file naming (Task 2).

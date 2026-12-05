@@ -202,8 +202,9 @@ test goes red (engineering-lessons §2c).
 ### 5.5 Where the browser stage stops
 
 The vitest eval suite cannot launch Chromium on every run, so `render.mjs`
-writes `eval/report-lottie-authoring.json`: per file, validity, length and
-the features at every sample time. `eval/lottieAuthoring.test.ts` reads that
+writes one JSON per file to `eval/report-lottie-authoring/` (validity,
+length and the features at every sample time) and an `index.json`; one
+file per source keeps each under the repository's 1 MB limit. `eval/lottieAuthoring.test.ts` reads that
 report, applies the clauses and the §6 rule, and unit-tests `features.mjs` on
 synthetic buffers. The report states the command that regenerates it.
 
