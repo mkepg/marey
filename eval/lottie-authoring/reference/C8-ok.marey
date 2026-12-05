@@ -1,0 +1,15 @@
+// C8 radial-dots: twelve dots on a circle of radius 200, the first at 12 o'clock.
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1
+
+  generate k in 0 to 11 {
+    let angle = k * 30 - 90
+    circle dot {
+      position: (400 + 200 * cos(angle), 300 + 200 * sin(angle))
+      radius: 12
+      color: #FB8500
+    }
+  }
+}

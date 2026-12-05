@@ -1,0 +1,13 @@
+// C3 wrong (radius): grows to radius 80, not 70.
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 4
+
+  circle dot {
+    position: (400, 300)
+    radius: 50
+    color: #2EC4B6
+    animate { property: scale, to: 1.6, duration: 1, easing: easeInOut, loop: true, yoyo: true }
+  }
+}

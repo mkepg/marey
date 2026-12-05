@@ -1,0 +1,15 @@
+// C12 wrong (turn-half): turn, slide and fade run at the same time, not one after another.
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 3.5
+
+  rectangle bar {
+    position: (200, 300)
+    size: (160, 60)
+    color: #8338EC
+    animate { property: rotation, to: 90, duration: 1 }
+    animate { property: position, to: (600, 300), duration: 1 }
+    animate { property: alpha, to: 0, duration: 1 }
+  }
+}

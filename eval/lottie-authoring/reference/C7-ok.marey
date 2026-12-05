@@ -1,0 +1,15 @@
+// C7 stagger-in: eight squares fade in over 0.5 s each, 0.2 s apart, left first.
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 2.5
+
+  generate k in 0 to 7 {
+    rectangle sq {
+      position: (120 + k * 80, 300)
+      size: (40, 40)
+      color: #FF006E
+      animate { property: alpha, from: 0, to: 1, duration: 0.5, delay: k * 0.2, easing: linear }
+    }
+  }
+}

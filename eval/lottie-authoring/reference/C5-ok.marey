@@ -1,0 +1,20 @@
+// C5 cross-fade: orange fades out while blue fades in, over the same 2 s.
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 2.5
+
+  rectangle left {
+    position: (250, 300)
+    size: (200, 200)
+    color: #FB8500
+    animate { property: alpha, from: 1, to: 0, duration: 2, easing: linear }
+  }
+
+  rectangle right {
+    position: (550, 300)
+    size: (200, 200)
+    color: #219EBC
+    animate { property: alpha, from: 0, to: 1, duration: 2, easing: linear }
+  }
+}

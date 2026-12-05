@@ -1,0 +1,21 @@
+// C9 wrong (heights): 35 px per unit, not 40.
+let values = [3, 7, 2, 9, 5, 8, 4]
+let width = 60
+let gap = 20
+let total = length(values) * width + (length(values) - 1) * gap
+let left = (800 - total) / 2
+
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1
+
+  generate v, i in values {
+    rectangle bar {
+      position: (left + width / 2 + i * (width + gap), 500)
+      size: (width, v * 35)
+      origin: (0.5, 1)
+      color: #3A86FF
+    }
+  }
+}

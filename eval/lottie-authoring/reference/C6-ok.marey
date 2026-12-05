@@ -1,0 +1,16 @@
+// C6 grid-16: a 4 x 4 grid of 40 x 40 squares, centres 100 px apart, centred.
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1
+
+  generate r in 0 to 3 {
+    generate c in 0 to 3 {
+      rectangle cell {
+        position: (250 + c * 100, 150 + r * 100)
+        size: (40, 40)
+        color: #8AC926
+      }
+    }
+  }
+}

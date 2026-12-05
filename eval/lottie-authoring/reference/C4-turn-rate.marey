@@ -1,0 +1,13 @@
+// C4 wrong (turn-rate): turns anticlockwise.
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 6
+
+  rectangle bar {
+    position: (400, 300)
+    size: (200, 60)
+    color: #FFBE0B
+    animate { property: rotation, to: -360, duration: 3, easing: linear, loop: true }
+  }
+}

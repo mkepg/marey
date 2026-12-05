@@ -1,0 +1,13 @@
+// C10 wrong (rebounds): no bounce; the ball stops dead on the floor.
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 5
+
+  circle ball {
+    position: (400, 100)
+    radius: 30
+    color: #E63946
+    physics { bounce: 0, lockRotation: true, duration: indefinitely }
+  }
+}

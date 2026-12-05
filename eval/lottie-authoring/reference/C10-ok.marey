@@ -1,0 +1,15 @@
+// C10 drop-ball: falls under gravity, bounces lower each time, rests on the floor by 4 s.
+// Without lockRotation the ball drifts sideways from its first bounce on (rendered
+// x 400 at 0.95 s, 242 at 4.95 s); the brief forbids any sideways movement.
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 5
+
+  circle ball {
+    position: (400, 100)
+    radius: 30
+    color: #E63946
+    physics { bounce: 0.5, lockRotation: true, duration: indefinitely }
+  }
+}

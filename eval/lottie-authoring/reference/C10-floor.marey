@@ -1,0 +1,19 @@
+// C10 wrong (floor): keyframed bounces whose low points sink 20 px into the floor.
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 5
+
+  circle ball {
+    position: (400, 100)
+    radius: 30
+    color: #E63946
+    sequence {
+      animate { property: position, to: (400, 590), duration: 0.98, easing: easeIn }
+      animate { property: position, to: (400, 470), duration: 0.5, easing: easeOut }
+      animate { property: position, to: (400, 590), duration: 0.5, easing: easeIn }
+      animate { property: position, to: (400, 560), duration: 0.25, easing: easeOut }
+      animate { property: position, to: (400, 570), duration: 0.25, easing: easeIn }
+    }
+  }
+}

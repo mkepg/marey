@@ -1,0 +1,16 @@
+// C6 wrong (lattice): centres 90 px apart, still centred.
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1
+
+  generate r in 0 to 3 {
+    generate c in 0 to 3 {
+      rectangle cell {
+        position: (265 + c * 90, 165 + r * 90)
+        size: (40, 40)
+        color: #8AC926
+      }
+    }
+  }
+}

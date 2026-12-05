@@ -1,0 +1,29 @@
+// C11 wrong (no-overlap): the yellow box has no body and is animated down through
+// the green one before settling on top of it.
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 5
+
+  rectangle bottom {
+    position: (400, 450)
+    size: (100, 100)
+    color: #8338EC
+    physics { bounce: 0.2, duration: indefinitely }
+  }
+  rectangle middle {
+    position: (400, 250)
+    size: (100, 100)
+    color: #8AC926
+    physics { bounce: 0.2, duration: indefinitely }
+  }
+  rectangle top {
+    position: (400, 50)
+    size: (100, 100)
+    color: #FFBE0B
+    sequence {
+      animate { property: position, to: (400, 450), duration: 1, easing: easeIn }
+      animate { property: position, to: (400, 350), duration: 0.5 }
+    }
+  }
+}
