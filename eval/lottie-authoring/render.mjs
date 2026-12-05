@@ -1,6 +1,6 @@
 // Browser stage of the Lottie authoring comparison: plays every file in
 // lottie-web (canvas renderer) inside Chromium, extracts pixel features at the
-// brief's sample times and writes eval/report-lottie-authoring.json.
+// brief's sample times and writes eval/report-lottie-authoring/ (one JSON per file plus index.json).
 //
 //   node eval/lottie-authoring/render.mjs [--only <glob>]
 //
@@ -16,7 +16,7 @@
 // layout; the document's fr, ip and op are read for the length clause and to
 // map a time to a frame.
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
@@ -25,7 +25,7 @@ import { BRIEFS, SCENE, briefForFile } from "./briefs.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const FEATURES_PATH = join(ROOT, "eval/lottie-authoring/features.mjs");
 const LOTTIE_PATH = join(ROOT, "node_modules/lottie-web/build/player/lottie.min.js");
-const REPORT_PATH = join(ROOT, "eval/report-lottie-authoring.json");
+const REPORT_DIR = join(ROOT, "eval/report-lottie-authoring");
 const EXPORT_DIR = join(ROOT, "eval/render/lottie-authoring");
 const SEARCH_DIRS = [join(ROOT, "eval/lottie-authoring/reference"), join(ROOT, "eval/scenes-lottie-authoring")];
 const FPS = 30;
@@ -169,7 +169,7 @@ async function renderInBrowser(browser, entry, extract) {
     if (!result.ok && pageErrors.length > 0) return { ...result, error: `${result.error}; ${pageErrors.join("; ")}` };
     return result;
   } finally {
-    await page.close();
+    await page.close().catch(() => {});
   }
 }
 
@@ -196,7 +196,14 @@ export async function renderPaths(items, { extract = true, renderMarey = true } 
         report.fr = num(doc.fr); report.ip = num(doc.ip); report.op = num(doc.op);
       }
       browser ??= await chromium.launch({ headless: true, args: LAUNCH_ARGS });
-      const r = await renderInBrowser(browser, e, extract);
+      let r;
+      try {
+        r = await renderInBrowser(browser, e, extract);
+      } catch (err) {
+        // A page crash or a throw outside the page function: this file is
+        // invalid, the run goes on with the next one.
+        r = { ok: false, error: String(err && err.message ? err.message : err), frames: {} };
+      }
       report.valid = r.ok;
       report.error = r.error;
       report.frames = r.frames;
@@ -236,15 +243,38 @@ function globToRegExp(glob) {
   return new RegExp(`^${body}$`);
 }
 
-function serialise(report) {
-  const names = Object.keys(report.files).sort();
-  const rows = names.map((n) => `    ${JSON.stringify(n)}: ${JSON.stringify(report.files[n], round)}`);
-  return (
-    `{\n  "command": ${JSON.stringify(report.command)},\n  "generated": ${JSON.stringify(report.generated)},\n` +
-    `  "files": {${rows.length ? `\n${rows.join(",\n")}\n  ` : ""}}\n}\n`
-  );
-}
 const round = (_k, v) => (typeof v === "number" && !Number.isInteger(v) ? Math.round(v * 1000) / 1000 : v);
+
+/**
+ * Write one `<source file name>.json` per rendered file plus `index.json`.
+ * `rendered` maps a source path to its FileReport; `existing` lists the base
+ * names of every source file now on disk. A partial run keeps the other files'
+ * JSONs; any JSON whose source is gone is deleted and dropped from the index.
+ */
+export function writeReport(dir, rendered, existing, { partial = false } = {}) {
+  mkdirSync(dir, { recursive: true });
+  const keep = new Set(existing);
+  for (const [key, report] of Object.entries(rendered)) {
+    writeFileSync(join(dir, `${basename(key)}.json`), JSON.stringify(report, round) + "\n");
+  }
+  const names = new Set(Object.keys(rendered).map((k) => basename(k)));
+  if (partial) {
+    for (const f of readdirSync(dir)) {
+      if (f !== "index.json" && f.endsWith(".json")) names.add(f.slice(0, -".json".length));
+    }
+  }
+  for (const f of readdirSync(dir)) {
+    if (f === "index.json" || !f.endsWith(".json")) continue;
+    const src = f.slice(0, -".json".length);
+    if (!keep.has(src) || (!partial && !names.has(src))) {
+      rmSync(join(dir, f));
+      names.delete(src);
+    }
+  }
+  const index = { command: COMMAND, generated: new Date().toISOString(), files: [...names].sort() };
+  writeFileSync(join(dir, "index.json"), JSON.stringify(index, null, 2) + "\n");
+  return index;
+}
 
 async function main() {
   const started = Date.now();
@@ -257,19 +287,11 @@ async function main() {
   if (re) paths = paths.filter((p) => re.test(basename(p)) || re.test(keyFor(p)));
 
   const files = await renderPaths(paths);
-  let previous = {};
-  if (re && existsSync(REPORT_PATH)) {
-    try { previous = JSON.parse(readFileSync(REPORT_PATH, "utf8")).files ?? {}; } catch { previous = {}; }
-  }
-  const merged = {};
-  for (const [k, v] of Object.entries({ ...previous, ...files })) {
-    if (existsSync(resolve(ROOT, k))) merged[k] = v;
-  }
-  const report = { command: COMMAND, generated: new Date().toISOString(), files: merged };
-  writeFileSync(REPORT_PATH, serialise(report));
+  const existing = SEARCH_DIRS.flatMap(walk).map((p) => basename(p));
+  writeReport(REPORT_DIR, files, existing, { partial: Boolean(re) });
   const invalid = Object.entries(files).filter(([, f]) => !f.valid);
   console.log(
-    `rendered ${paths.length} file(s) in ${((Date.now() - started) / 1000).toFixed(1)} s; ${invalid.length} invalid; wrote ${keyFor(REPORT_PATH)}`,
+    `rendered ${paths.length} file(s) in ${((Date.now() - started) / 1000).toFixed(1)} s; ${invalid.length} invalid; wrote ${keyFor(REPORT_DIR)}/`,
   );
   for (const [k, f] of invalid) console.log(`  invalid ${k}: ${String(f.error).split("\n")[0]}`);
 }

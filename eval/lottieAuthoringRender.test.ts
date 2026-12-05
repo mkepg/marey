@@ -1,4 +1,4 @@
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -110,4 +110,41 @@ describe.skipIf(!enabled)("lottie authoring render stage", () => {
     expect(r.error ?? "").not.toBe("");
     expect(r.frames).toEqual({});
   }, 60_000);
+});
+
+describe("lottie authoring report directory", () => {
+  const fr = (brief: string): FileReport => ({
+    brief, source: "json", valid: true, error: null, fr: 30, ip: 0, op: 30, bytes: 1, frames: {},
+  });
+
+  it("a run writes one JSON per file plus an index listing them", async () => {
+    // @ts-expect-error plain ESM without declarations
+    const { writeReport } = await import("./lottie-authoring/render.mjs");
+    const out = mkdtempSync(join(tmpdir(), "lottie-report-"));
+    try {
+      writeReport(out, { "a/C2-ok.marey": fr("C2"), "b/C3-ok.json": fr("C3") }, ["C2-ok.marey", "C3-ok.json"]);
+      expect(JSON.parse(readFileSync(join(out, "index.json"), "utf8")).files).toEqual(["C2-ok.marey", "C3-ok.json"]);
+      expect(JSON.parse(readFileSync(join(out, "C2-ok.marey.json"), "utf8")).brief).toBe("C2");
+      expect(readdirSync(out).sort()).toEqual(["C2-ok.marey.json", "C3-ok.json.json", "index.json"]);
+    } finally {
+      rmSync(out, { recursive: true, force: true });
+    }
+  });
+
+  it("an --only run rewrites its files, keeps the rest, and drops files whose source is gone", async () => {
+    // @ts-expect-error plain ESM without declarations
+    const { writeReport } = await import("./lottie-authoring/render.mjs");
+    const out = mkdtempSync(join(tmpdir(), "lottie-report-"));
+    try {
+      writeReport(out, { "C2-ok.marey": fr("C2"), "C3-ok.json": fr("C3"), "C4-ok.json": fr("C4") }, ["C2-ok.marey", "C3-ok.json", "C4-ok.json"]);
+      const updated = { ...fr("C2"), bytes: 99 };
+      const index = writeReport(out, { "C2-ok.marey": updated }, ["C2-ok.marey", "C3-ok.json"], { partial: true });
+      expect(index.files).toEqual(["C2-ok.marey", "C3-ok.json"]);
+      expect(JSON.parse(readFileSync(join(out, "C2-ok.marey.json"), "utf8")).bytes).toBe(99);
+      expect(existsSync(join(out, "C4-ok.json.json"))).toBe(false);
+      expect(existsSync(join(out, "C3-ok.json.json"))).toBe(true);
+    } finally {
+      rmSync(out, { recursive: true, force: true });
+    }
+  });
 });

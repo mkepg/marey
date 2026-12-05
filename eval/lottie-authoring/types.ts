@@ -45,9 +45,11 @@ export interface FileReport {
   frames: Record<string, FrameFeatures>;
 }
 
+/** `eval/report-lottie-authoring/index.json`; each listed name has a
+ *  `<name>.json` beside it holding that file's `FileReport`. */
 export interface Report {
   command: string;
   generated: string;
-  /** Keyed by repo-relative path with forward slashes. */
-  files: Record<string, FileReport>;
+  /** Source file base names, extension included (e.g. `C2-ok.marey`). */
+  files: string[];
 }
