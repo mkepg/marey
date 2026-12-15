@@ -419,8 +419,7 @@ explicitly rather than quietly deviating.
     Plan: `docs/plans/2026-12-03-phase-10d-portable-c-runtime.md`. Notes:
     `docs/architecture/c-runtime.md`.
 - **Lottie authoring comparison** (past the finish line).
-  - **Status: recorded on branch `lottie-authoring`, not yet merged into
-    `main`; evidence in `eval/RESULTS-LOTTIE-AUTHORING.md`.** Eight blind
+  - **Status: merged into `main` (fast-forward, 2026-12-16); evidence in `eval/RESULTS-LOTTIE-AUTHORING.md`.** Eight blind
     authors wrote sixteen briefs each, four in Marey and four in raw Lottie
     JSON, and one pixel judge in lottie-web scored every file. Both arms
     passed 44 of 48 core scenes, so under the rule fixed before the round

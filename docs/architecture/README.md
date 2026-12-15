@@ -240,8 +240,8 @@ text is left to the host to draw. `runtime/c/` ships in the package. Design:
 status. 10A–10D ship together as `marey-lang@0.8.0`, published on npm on
 2026-12-04 (the registry lists 150 files).
 
-**Lottie authoring comparison (past the finish line) is recorded on branch
-`lottie-authoring`, not yet merged into `main`; evidence in
+**Lottie authoring comparison (past the finish line) is merged into
+`main` (fast-forward, 2026-12-16); evidence in
 `eval/RESULTS-LOTTIE-AUTHORING.md`.** Eight blind authors wrote sixteen briefs
 each, four in Marey and four in raw Lottie JSON, and one pixel judge in
 lottie-web scored every file. Both arms passed 44 of 48 core scenes, so under
