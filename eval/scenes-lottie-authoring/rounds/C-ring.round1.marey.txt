@@ -1,0 +1,30 @@
+let rad = 100
+
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1
+
+  // Marey has no stroke-only circle, so the outline is a closed line of 36 segments
+  // (10 degree steps, last point repeating the first) 10 px thick at radius 100.
+  line ring {
+    position: (400, 300)
+    thickness: 10
+    color: #2EC4B6
+    points: [
+      (rad*cos(0), rad*sin(0)),     (rad*cos(10), rad*sin(10)),   (rad*cos(20), rad*sin(20)),
+      (rad*cos(30), rad*sin(30)),   (rad*cos(40), rad*sin(40)),   (rad*cos(50), rad*sin(50)),
+      (rad*cos(60), rad*sin(60)),   (rad*cos(70), rad*sin(70)),   (rad*cos(80), rad*sin(80)),
+      (rad*cos(90), rad*sin(90)),   (rad*cos(100), rad*sin(100)), (rad*cos(110), rad*sin(110)),
+      (rad*cos(120), rad*sin(120)), (rad*cos(130), rad*sin(130)), (rad*cos(140), rad*sin(140)),
+      (rad*cos(150), rad*sin(150)), (rad*cos(160), rad*sin(160)), (rad*cos(170), rad*sin(170)),
+      (rad*cos(180), rad*sin(180)), (rad*cos(190), rad*sin(190)), (rad*cos(200), rad*sin(200)),
+      (rad*cos(210), rad*sin(210)), (rad*cos(220), rad*sin(220)), (rad*cos(230), rad*sin(230)),
+      (rad*cos(240), rad*sin(240)), (rad*cos(250), rad*sin(250)), (rad*cos(260), rad*sin(260)),
+      (rad*cos(270), rad*sin(270)), (rad*cos(280), rad*sin(280)), (rad*cos(290), rad*sin(290)),
+      (rad*cos(300), rad*sin(300)), (rad*cos(310), rad*sin(310)), (rad*cos(320), rad*sin(320)),
+      (rad*cos(330), rad*sin(330)), (rad*cos(340), rad*sin(340)), (rad*cos(350), rad*sin(350)),
+      (rad*cos(360), rad*sin(360))
+    ]
+  }
+}

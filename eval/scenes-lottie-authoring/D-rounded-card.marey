@@ -1,0 +1,37 @@
+// Marey has no corner-radius property. The card is one polygon: a 300 x 200
+// rectangle whose four corners are quarter-circle arcs of radius 40, each
+// sampled every 15 degrees. Angles are clockwise from 12 o'clock.
+let r = 40
+
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1
+
+  polygon card {
+    position: (400, 300)
+    color: #FFFFFF
+    points: [
+      // top-right corner, centre (110, -60)
+      (110 + r * sin(0),   -60 - r * cos(0)),   (110 + r * sin(15),  -60 - r * cos(15)),
+      (110 + r * sin(30),  -60 - r * cos(30)),  (110 + r * sin(45),  -60 - r * cos(45)),
+      (110 + r * sin(60),  -60 - r * cos(60)),  (110 + r * sin(75),  -60 - r * cos(75)),
+      (110 + r * sin(90),  -60 - r * cos(90)),
+      // bottom-right corner, centre (110, 60)
+      (110 + r * sin(90),  60 - r * cos(90)),   (110 + r * sin(105), 60 - r * cos(105)),
+      (110 + r * sin(120), 60 - r * cos(120)),  (110 + r * sin(135), 60 - r * cos(135)),
+      (110 + r * sin(150), 60 - r * cos(150)),  (110 + r * sin(165), 60 - r * cos(165)),
+      (110 + r * sin(180), 60 - r * cos(180)),
+      // bottom-left corner, centre (-110, 60)
+      (-110 + r * sin(180), 60 - r * cos(180)), (-110 + r * sin(195), 60 - r * cos(195)),
+      (-110 + r * sin(210), 60 - r * cos(210)), (-110 + r * sin(225), 60 - r * cos(225)),
+      (-110 + r * sin(240), 60 - r * cos(240)), (-110 + r * sin(255), 60 - r * cos(255)),
+      (-110 + r * sin(270), 60 - r * cos(270)),
+      // top-left corner, centre (-110, -60)
+      (-110 + r * sin(270), -60 - r * cos(270)), (-110 + r * sin(285), -60 - r * cos(285)),
+      (-110 + r * sin(300), -60 - r * cos(300)), (-110 + r * sin(315), -60 - r * cos(315)),
+      (-110 + r * sin(330), -60 - r * cos(330)), (-110 + r * sin(345), -60 - r * cos(345)),
+      (-110 + r * sin(360), -60 - r * cos(360))
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+// Marey has no gradient fill, so the panel is 20 abutting vertical strips, each a flat
+// colour sampled at its own centre between #FF0000 and #0000FF.
+let ramp = [#F90006, #EC0013, #DF0020, #D2002D, #C60039, #B90046, #AC0053, #9F0060,
+            #93006C, #860079, #790086, #6C0093, #60009F, #5300AC, #4600B9, #3900C6,
+            #2D00D2, #2000DF, #1300EC, #0600F9]
+
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1
+
+  // Strips are 20 wide, from x = 200 to 600. Each is drawn 1 px wider than its slot
+  // (the last is not) so no background shows between them.
+  generate c, i in ramp {
+    rectangle strip {
+      position: (if i == 19 then 590 else 210.5 + i * 20, 300)
+      size: (if i == 19 then 20 else 21, 200)
+      color: c
+    }
+  }
+}

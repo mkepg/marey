@@ -1,0 +1,31 @@
+fade-title: Unsure whether "about 80 px tall" means font size 80 or cap height 80. I used font size 80 (cap height about 57 px).
+fade-title: Unsure how to centre text vertically. I put the baseline at y=329 from an estimated Arial cap height of 0.716 em, so it may be a few px off.
+fade-title: Unsure the text layer renders correctly. It needs the "fonts" list with Arial and no glyph data, so it depends on the player's font fallback.
+fade-title: Unsure of the fade easing. The brief gave none, so I used linear.
+slide-card: Unsure of "decelerating". I used ease-out bezier (0,0)-(0.58,1) over 30 frames; any other ease-out would also fit.
+slide-card: Not certain whether the start position is -50 or 0 for the centre. I put the right edge at x=0, so the centre is -50.
+pulse-dot: Unsure how to express "repeating forever". I wrote no loop and unrolled two full cycles into the 4 s (120 frames), relying on the player to loop the file.
+pulse-dot: Radius is expressed as an ellipse size animated 100 to 140 (diameter), not radius. "Smoothly" is ease-in-out (0.42,0)-(0.58,1).
+spin-bar: Same "forever" question. I animated 0 to 720 deg over the 6 s with linear easing instead of using a loopOut expression.
+spin-bar: Unsure the sign. I assumed positive Lottie rotation is clockwise on screen with y down.
+cross-fade: Unsure of easing. The brief gave none, so I used linear for both fades.
+stagger-in: Unsure of easing. The brief gave none, so I used linear. Frame rate is 30, so 0.2 s = 6 frames and 0.5 s = 15 frames.
+stagger-in: Unsure whether the layers should be hidden before they start. Opacity holds its first keyframe (0) before the start, which should work.
+radial-dots: Unsure whether the dot coordinates should be rounded. I used 3 decimals (126.795 and so on).
+bar-chart: Unsure of the horizontal centring arithmetic. Total width is 7*60+6*20=540, so the first bar's left edge is at x=130 and the centres are 160+80i.
+drop-ball: Unsure what restitution to use. I chose gravity 1918 px/s^2 (a 0.7 s first fall) and restitution 0.6. The ball settles at about 2.7 s, within the 4 s limit.
+drop-ball: Unsure the bezier easing is accurate. I built parabolas from cubic beziers: ease-in (1/3,0)-(2/3,1/3) for falls and (1/3,2/3)-(2/3,1) for rises. Keyframe times at fractional frames may be rounded by the player.
+drop-ball: Unsure about the "bottom edge". I took it to be y=600, so the resting centre is y=570.
+collide-stack: Unsure whether the boxes should bounce or stay put on impact. I made all impacts perfectly inelastic with g=2000 px/s^2. Each box free-falls, then stops exactly where it touches the one below. Landing frames are 9.49, 13.42 and 16.43.
+collide-stack: Unsure whether this counts as a real collision. The boxes never overlap by construction because they free-fall at the same rate, but there is no momentum exchange or bounce.
+three-act: Unsure whether the bar stays rotated while sliding. I kept the 90 deg rotation (vertical bar) during the slide and fade.
+three-act: Unsure of easing. The brief gave none, so all three steps are linear and consecutive at frames 0-30, 30-60 and 60-90.
+gradient-panel: Unsure of the gradient coordinate space. I assumed start/end points are in layer space (the layer is at 400,300), so they are -200,0 and 200,0.
+gradient-panel: Unsure of the "g.k" layout. I used the flat [offset,r,g,b,...] form with p=2 and no alpha stops.
+rounded-card: Unsure of the rectangle "r" meaning. I used 40 as the corner radius in pixels, which is within the 100 px limit.
+draw-line: Unsure whether trim path end on a two-vertex open path is reliable in lottie-web. At 1 s the end is 50%, which is x=400.
+draw-line: Unsure of the line cap. The brief gave none, so I used butt (lc=1).
+ring: Unsure whether the ellipse stroke is centred on the path. I assumed it is, so size 200 gives a radius of 100 to the middle of the 10 px stroke.
+all: Unsure of the background method. I used a solid layer with sc "#101820" at the bottom, sized 800x600, rather than a rectangle shape.
+all: Unsure of the frame rate and end frame. I used 30 fps, and op is seconds*30 (for example 2 s = 60), which I believe is exclusive.
+all: Unsure of the keyframe format. I wrote both "e" end values and "s" start values on each keyframe, with scalar i/o easing, for compatibility with older and newer lottie-web.

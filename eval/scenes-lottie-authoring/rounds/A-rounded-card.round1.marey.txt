@@ -1,0 +1,34 @@
+// Marey has no corner radius on a rectangle, so the card is a polygon: four straight
+// edges joined by 15-degree arcs of radius 40 about the corner centres (+-110, +-60).
+let r  = 40
+let hx = 110
+let hy = 60
+
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1
+
+  polygon card {
+    position: (400, 300)
+    color: #FFFFFF
+    points: [
+      (hx + r * cos(-90), -hy + r * sin(-90)), (hx + r * cos(-75), -hy + r * sin(-75)),
+      (hx + r * cos(-60), -hy + r * sin(-60)), (hx + r * cos(-45), -hy + r * sin(-45)),
+      (hx + r * cos(-30), -hy + r * sin(-30)), (hx + r * cos(-15), -hy + r * sin(-15)),
+      (hx + r * cos(0),   -hy + r * sin(0)),
+      (hx + r * cos(0),    hy + r * sin(0)),   (hx + r * cos(15),  hy + r * sin(15)),
+      (hx + r * cos(30),   hy + r * sin(30)),  (hx + r * cos(45),  hy + r * sin(45)),
+      (hx + r * cos(60),   hy + r * sin(60)),  (hx + r * cos(75),  hy + r * sin(75)),
+      (hx + r * cos(90),   hy + r * sin(90)),
+      (-hx + r * cos(90),  hy + r * sin(90)),  (-hx + r * cos(105), hy + r * sin(105)),
+      (-hx + r * cos(120), hy + r * sin(120)), (-hx + r * cos(135), hy + r * sin(135)),
+      (-hx + r * cos(150), hy + r * sin(150)), (-hx + r * cos(165), hy + r * sin(165)),
+      (-hx + r * cos(180), hy + r * sin(180)),
+      (-hx + r * cos(180), -hy + r * sin(180)), (-hx + r * cos(195), -hy + r * sin(195)),
+      (-hx + r * cos(210), -hy + r * sin(210)), (-hx + r * cos(225), -hy + r * sin(225)),
+      (-hx + r * cos(240), -hy + r * sin(240)), (-hx + r * cos(255), -hy + r * sin(255)),
+      (-hx + r * cos(270), -hy + r * sin(270))
+    ]
+  }
+}

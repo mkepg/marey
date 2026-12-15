@@ -1,0 +1,21 @@
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1
+
+  // No gradient fill exists: a red panel under 200 blue strips whose alpha
+  // rises from 0 to 1 gives an exact linear red-to-blue blend.
+  rectangle base {
+    position: (400, 300)
+    size: (400, 200)
+    color: #FF0000
+  }
+  generate i in 0 to 199 {
+    rectangle strip {
+      position: (201 + i * 2, 300)
+      size: (2, 200)
+      color: #0000FF
+      alpha: i / 199
+    }
+  }
+}

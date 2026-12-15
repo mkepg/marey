@@ -1,0 +1,13 @@
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 4
+
+  // radius 50 scaled by 1.4 is 70; one direction takes 1 s, so the cycle is 2 s
+  circle dot {
+    position: (400, 300)
+    radius: 50
+    color: #2EC4B6
+    animate { property: scale, from: 1, to: 1.4, duration: 1, easing: easeInOut, loop: true, yoyo: true }
+  }
+}

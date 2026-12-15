@@ -1,0 +1,16 @@
+let values = [3, 7, 2, 9, 5, 8, 4]
+
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1
+
+  generate v, i in values {
+    rectangle bar {
+      position: (160 + i * 80, 500)
+      size: (60, v * 40)
+      origin: (0.5, 1)
+      color: #3A86FF
+    }
+  }
+}

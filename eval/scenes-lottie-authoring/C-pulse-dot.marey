@@ -1,0 +1,13 @@
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 4
+
+  // Radius 50 grows to 70 (scale 1.4) in 1 s and back in the next: a 2 s cycle.
+  circle dot {
+    position: (400, 300)
+    radius: 50
+    color: #2EC4B6
+    animate { property: scale, to: 1.4, duration: 1, easing: easeInOut, loop: true, yoyo: true }
+  }
+}

@@ -1,0 +1,29 @@
+fade-title: unsure how "80 px tall" maps to font size; used size 80 (cap height is only about 57 px) and a guessed baseline y=329 to centre the caps.
+fade-title: unsure whether lottie-web renders a text layer with no embedded glyph data and a system font entry (Arial Bold); font availability is a guess. Used justification j=2 for centring.
+fade-title: unsure the text layer needs the empty "p"/"m"/"a" fields; included them from memory.
+slide-card: unsure how to express decelerating easing exactly; used out handle (0.2,0.5) and in handle (0.2,1), a guess at a strong ease-out.
+slide-card: spatial "to"/"ti" set to zeros; unsure whether they are needed for a straight-line move.
+pulse-dot: "repeating forever" has no native Lottie form without an expression; keyframed two full cycles to fill the 4 s and rely on the player looping. Unsure that satisfies "forever".
+pulse-dot: animated the ellipse size 100 to 140 (diameter) rather than a radius; unsure that "smoothly" means ease-in-out; used (0.333,0)/(0.667,1).
+spin-bar: "forever" handled by keyframing 0 to 720 degrees over the 6 s and relying on loop; unsure if a loopOut expression was expected. Unsure that 720 at the end frame renders identically to 0 at the loop seam (it should).
+spin-bar: unsure whether rotation about the layer anchor is the centre; I put the rect centred on the layer anchor at (0,0) with layer position (400,300).
+cross-fade: unsure whether fade should be linear or eased; used linear. Unsure whether overlapping translucent squares are expected to be drawn in the order I chose.
+grid-16: unsure whether putting 16 rects in one group with one fill is acceptable vs 16 groups; I assumed it renders the same.
+stagger-in: unsure whether opacity before a layer's first keyframe is held at 0 (I assumed yes, since the first keyframe value holds). Frame rate 30 so 0.2 s = 6 frames exactly.
+stagger-in: easing linear assumed; brief did not specify.
+radial-dots: computed the 12 positions by hand with 3 decimals; unsure the rounding is accurate enough. Ellipse size is diameter 24.
+bar-chart: unsure whether "chart centred horizontally" means the bar block (540 wide, from x=130 to 670); that is what I used.
+drop-ball: bounce physics are mine: fall from y=100 to y=570 (rest centre, ball bottom at 600) in 0.8 s, restitution 0.6, so g is about 1469 px/s^2. Unsure the brief intended a specific g.
+drop-ball: unsure of the parabola Bezier handles (1/3,0),(2/3,1/3) for fall and (1/3,2/3),(2/3,1) for rise; I believe they are exact for a quadratic but did not verify. Also unsure how lottie-web treats single-element x/y arrays on a 3-D position.
+drop-ball: used 60 fps for resolution; settle time about 3.0 s, so at rest by 4 s. Fractional keyframe times (76.8 etc.) may be rounded by the player; unsure.
+collide-stack: no bounce chosen (inelastic landings); free fall with g=2000 px/s^2 for all three, so all land by 0.55 s. Unsure whether a pure stop looks acceptable; unsure whether the tiny gaps from rounded landing frames (19, 26.8, 32.9 vs exact 18.97, 26.83, 32.86) create overlap or gap.
+collide-stack: purple at y=450 is 100 px above the bottom edge, so I let it fall to 550; assumed that is the intent.
+three-act: used ease-in-out on each step (unspecified); unsure whether I should have used linear. Keyframes for position start at frame 30 and rely on holding the first value.
+three-act: unsure the rotation keyframe order relative to other props matters; layer is one bar with three animated properties.
+gradient-panel: unsure of the gradient point coordinate space (I used layer-local -200..200, because the rect is centred on the layer origin) and of the packed colour array format [offset,r,g,b,...] with "p":2.
+rounded-card: unsure whether the "r" on rc is clamped by lottie-web (40 is under half of 200, so it should not be).
+draw-line: used a trim-paths modifier on end 0 to 100 linear over 60 frames. Unsure whether the order shape, trim, stroke matters; unsure about butt cap (lc 1) so the line starts exactly at x=100.
+ring: radius 100 to the middle of the stroke means ellipse diameter 200 with stroke 10 centred on the path; assumed lottie strokes centre on the path. No "fl" at all means no fill; unsure that is enough.
+all: background done as a solid layer (ty 1) with sc "#101820" at the bottom of the stack; unsure whether a solid is the preferred approach versus a full-size rectangle shape.
+all: used frame rate 30 (60 for the physics scenes); lengths set via op = seconds x fr, assuming op is exclusive of the final frame.
+all: "v" 5.7.0 and many boilerplate fields (sr, ao, bm, ddd) written from memory; unsure which are required.

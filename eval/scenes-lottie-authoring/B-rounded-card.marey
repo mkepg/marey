@@ -1,0 +1,14 @@
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1
+
+  // No corner radius property: two overlapping rectangles and four circles
+  // of radius 40 make the rounded shape.
+  rectangle wide { position: (400, 300), size: (300, 120), color: #FFFFFF }
+  rectangle tall { position: (400, 300), size: (220, 200), color: #FFFFFF }
+  circle tl { position: (290, 240), radius: 40, color: #FFFFFF }
+  circle tr { position: (510, 240), radius: 40, color: #FFFFFF }
+  circle bl { position: (290, 360), radius: 40, color: #FFFFFF }
+  circle br { position: (510, 360), radius: 40, color: #FFFFFF }
+}

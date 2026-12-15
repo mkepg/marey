@@ -1,0 +1,13 @@
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1.5
+
+  // Starts with its right edge on x = 0 (centre at -50) and ends centred at x = 400.
+  rectangle card {
+    position: (-50, 300)
+    size: (100, 100)
+    color: #E63946
+    animate { property: position, to: (400, 300), duration: 1, easing: easeOut }
+  }
+}

@@ -1,0 +1,30 @@
+// Marey has no stroke-only circle. The ring is one closed line of 36 chords
+// (every 10 degrees) on a circle of radius 100, 10 px thick, last point = first.
+let R = 100
+
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1
+
+  line ring {
+    position: (400, 300)
+    thickness: 10
+    color: #2EC4B6
+    points: [
+      (R * sin(0),   -R * cos(0)),   (R * sin(10),  -R * cos(10)),  (R * sin(20),  -R * cos(20)),
+      (R * sin(30),  -R * cos(30)),  (R * sin(40),  -R * cos(40)),  (R * sin(50),  -R * cos(50)),
+      (R * sin(60),  -R * cos(60)),  (R * sin(70),  -R * cos(70)),  (R * sin(80),  -R * cos(80)),
+      (R * sin(90),  -R * cos(90)),  (R * sin(100), -R * cos(100)), (R * sin(110), -R * cos(110)),
+      (R * sin(120), -R * cos(120)), (R * sin(130), -R * cos(130)), (R * sin(140), -R * cos(140)),
+      (R * sin(150), -R * cos(150)), (R * sin(160), -R * cos(160)), (R * sin(170), -R * cos(170)),
+      (R * sin(180), -R * cos(180)), (R * sin(190), -R * cos(190)), (R * sin(200), -R * cos(200)),
+      (R * sin(210), -R * cos(210)), (R * sin(220), -R * cos(220)), (R * sin(230), -R * cos(230)),
+      (R * sin(240), -R * cos(240)), (R * sin(250), -R * cos(250)), (R * sin(260), -R * cos(260)),
+      (R * sin(270), -R * cos(270)), (R * sin(280), -R * cos(280)), (R * sin(290), -R * cos(290)),
+      (R * sin(300), -R * cos(300)), (R * sin(310), -R * cos(310)), (R * sin(320), -R * cos(320)),
+      (R * sin(330), -R * cos(330)), (R * sin(340), -R * cos(340)), (R * sin(350), -R * cos(350)),
+      (R * sin(360), -R * cos(360))
+    ]
+  }
+}

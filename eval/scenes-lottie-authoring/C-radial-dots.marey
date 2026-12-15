@@ -1,0 +1,17 @@
+let ring = 200
+
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1
+
+  // Dot k sits at angle 30 k - 90 degrees, so dot 0 is at 12 o'clock and the
+  // dots run clockwise on screen.
+  generate k in 0 to 11 {
+    circle dot {
+      position: (400 + ring * cos(k * 30 - 90), 300 + ring * sin(k * 30 - 90))
+      radius: 12
+      color: #FB8500
+    }
+  }
+}

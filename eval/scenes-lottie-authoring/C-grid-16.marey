@@ -1,0 +1,16 @@
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1
+
+  // Centres at 250, 350, 450, 550 across and 150, 250, 350, 450 down.
+  generate row in 0 to 3 {
+    generate col in 0 to 3 {
+      rectangle cell {
+        position: (250 + col * 100, 150 + row * 100)
+        size: (40, 40)
+        color: #8AC926
+      }
+    }
+  }
+}

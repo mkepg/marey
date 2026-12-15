@@ -1,0 +1,15 @@
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 2.5
+
+  line stroke {
+    position: (100, 300)
+    points: [(0, 0), (600, 0)]
+    thickness: 6
+    color: #FFFFFF
+    origin: (0, 0.5)
+    scale: (0, 1)
+    animate { property: scale, from: (0, 1), to: (1, 1), duration: 2, easing: linear }
+  }
+}

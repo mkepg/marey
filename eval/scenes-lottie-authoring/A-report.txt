@@ -1,0 +1,20 @@
+fade-title: Unsure whether fontSize 80 gives "about 80 px tall"; I read fontSize as the em size, so the capitals will be shorter than 80 px (probably about 60 px). I did not adjust it.
+fade-title: Unsure which easing a fade should use; I chose linear.
+slide-card: Declared the start with `from: (-50, 300)` so the right edge touches x = 0 (centre = -50). Unsure that "decelerating" means easeOut specifically; I used easeOut.
+pulse-dot: Radius cannot be animated (only position, rotation, scale, alpha, color), so I animate scale 1 to 1.4 (70/50) on a radius-50 circle, with yoyo and loop. Unsure whether a Lottie export of a scaled circle differs from a radius change; the visible size is the same.
+pulse-dot: "smoothly" taken as the default easeInOut; duration 1 per direction so the full cycle is 2 s.
+spin-bar: Unsure whether `loop: true` with `to: 360` and linear easing exports as a seamless repeat in Lottie (360 and 0 are the same angle, so I believe it does).
+cross-fade: Unsure whether linear or the default easing is wanted for the two fades; I chose linear for both so the two alphas always sum to 1.
+grid-16: Nested `generate` names the squares cell_<c>_<r>; I assumed the order of nesting does not matter to the output.
+stagger-in: Unsure whether `from: 0` with a `delay` holds each square invisible during its delay in the Lottie export; the language reference says it does.
+radial-dots: Unsure of sin/cos being in degrees with y down; I used x = 400 + 200 sin(a), y = 300 - 200 cos(a) with a = 30 i, which puts dot 0 at 12 o'clock and runs clockwise on screen.
+bar-chart: Unsure of the chart centring; I computed total width 7*60 + 6*20 = 540, left edge 130, first centre 160, centres 80 apart, and used origin (0.5, 1) at y = 500.
+drop-ball: Unsure what the engine does to reach rest by 4 s; I set bounce 0.5 (my estimate is rest by about 3 s) rather than the default 0.65, which my estimate puts at about 4.6 s. Unsure the body is exactly at rest, not merely asleep, at 4 s.
+drop-ball: Unsure whether `physics duration: indefinitely` or a number is better for export; I used indefinitely.
+collide-stack: Unsure that the stack stays perfectly aligned and settles by 4 s; I set bounce 0.1 and lockRotation: true on all three to stop tumbling. The 50 px gap below purple and 100 px gaps between boxes mean they fall from rest.
+three-act: Unsure which easing each step should use; I left the default easeInOut. The first step starts one tick after the scene, so the sequence ends about 3.01 s, inside 3.5 s.
+three-act: After the 90 degree turn the bar is vertical when it slides, since rotation is not undone; I assumed that is what "one step after another" means.
+gradient-panel: Marey has no gradient fill, so I could not express this directly. I wrote 20 flat vertical strips of 20 px, coloured by a hand-computed list from #F90006 to #0600F9, each drawn 1 px wider than its slot so no seam shows. The ends are not pure #FF0000 and #0000FF but the colour at each end strip's centre, and there are visible steps. The hex values were calculated by hand, not checked.
+rounded-card: Marey has no corner radius, so I wrote a 28-point polygon with 15 degree arcs of radius 40. Unsure that polygon points are measured from the bounding-box centre when the pivot is the default; the shape is symmetric about (0,0) so I believe it sits centred at (400, 300). The arcs are faceted, with the facets about 0.5 px off a true curve.
+draw-line: A line cannot be trimmed or drawn progressively, so I used a 600 x 6 rectangle with origin (0, 0.5), position (100, 300) and scale animating from (0, 1) to (1, 1) with linear easing over 2 s. It is a rectangle, not a line, and its ends are square. Unsure whether the Lottie export of a zero x scale at 0 s is fully invisible.
+ring: Marey has no stroke-only circle, so I used a closed 36-segment `line` of radius 100 and thickness 10. Unsure how line joins and the seam at the start and end point export (round or mitred); I did not choose a join. The ring is a 36-gon (about 0.4 px from a true circle), not a circle.

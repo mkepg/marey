@@ -1,0 +1,26 @@
+fade-title: Unsure how the text is positioned. I set the layer position to the baseline (400,329) and used justify 2 (centre) at 80 px. The 329 is a guess for vertical centring, taken from a cap height of about 0.716 em.
+fade-title: Unsure that lottie-web will render text with no embedded glyph data. I declared a font in fonts.list ("Arial-BoldMT") and assumed it falls back to a system font. I did not know whether fStyle "Bold" or a normal weight is right.
+fade-title: Unsure whether the text document needs more fields (sz, sc, sw, of, fc as 0-1 floats vs 0-255) for lottie-web. I used fc [1,1,1].
+fade-title: Unsure whether 80 px "tall" means font size or cap height. I used font size 80.
+slide-card: Unsure how Lottie expresses an ease-out. I used a cubic-bezier (0.215,0.61) to (0.355,1) as o/i handles on the first keyframe, assuming i belongs with the starting keyframe.
+slide-card: Unsure whether position keyframes need spatial tangents (to/ti). I left them out.
+pulse-dot: Lottie has no "repeat forever" on a shape property. I unrolled the loop into 5 keyframes across the 4 s instead of using an expression or player loop.
+pulse-dot: Unsure that the ellipse size of 100 to 140 (diameter) is the right reading of radius 50 to 70. "Smoothly" is an ease-in-out of (0.42,0)-(0.58,1).
+spin-bar: Unsure that positive rotation is clockwise on screen. I assumed it is, since y is down. I wrote 0 to 720 deg linear over 180 frames to get forever (within 6 s) at 360 deg per 3 s.
+cross-fade: Unsure of the layer opacity scale. I assumed 0-100. Also assumed the overlapping fades are linear.
+grid-16: Unsure whether many rc items in one group sharing one fill is fine. I assumed yes, and put all 16 rects in one group.
+stagger-in: Unsure whether an opacity keyframe at t=6 holds the value 0 before frame 6. I assumed the first keyframe value holds before its time. Start frames are 0, 6, 12, ..., 42, with a 15 frame fade each at 30 fps.
+radial-dots: Dot positions came from sin/cos and I rounded to 3 decimals (e.g. 126.795, 573.205). I did not know whether those are precise enough. I assumed clockwise from 12 o'clock.
+bar-chart: Bar centres are x = 160 + 80*i, from left edge 130 (total width 540, so centred). I did not know whether the bars should be anchored at the base instead. I wrote each as a centred rect at y = 500 - h/2.
+drop-ball: Unsure how to make a physically correct bounce in keyframes. I used gravity of 1468.75 px/s^2, a restitution of 0.5, and quadratic ease-in (0.333,0)/(0.667,0.333) on falls and ease-out (0.333,0.667)/(0.667,1) on rises, with keyframes at fractional frames (e.g. 63, 67.5, 69.75). It rests at y=570 (centre) from 2.35 s.
+drop-ball: Unsure whether fractional frame times (t:67.5) are allowed in keyframes. Also unsure whether those quadratic bezier approximations are exact.
+drop-ball: Unsure whether "bottom edge" means the ball's bottom touches y=600 (centre 570). I assumed yes.
+collide-stack: Did not simulate contact. I assumed each box falls freely onto its final rest spot (drop of 100, 200 and 300 px, g = 2000 px/s^2), with no bounce, and the gaps between boxes stay at 100 px so no overlap. Landing times 9.49, 13.42 and 16.43 frames. Unsure if no bounce is acceptable for "under gravity".
+collide-stack: Unsure whether the purple box ending at y=550 (bottom edge 600) is right. Yes, I assumed the box centre rests at 600 - 50.
+three-act: Unsure of the easing wanted. I used ease-in-out on all three steps. Keyframes begin at 0, 30 and 60, and the layer holds the first value before each. Unsure whether the position before frame 30 holds [200,300] (assumed yes).
+gradient-panel: Unsure of the gradient colour stop encoding. I used p:2 and k [0,1,0,0, 1,0,0,1] (offset,r,g,b per stop). The start/end points (-200,0) and (200,0) are in the group's local space, assumed relative to the layer position (400,300).
+rounded-card: Unsure whether rc "r" of 40 is the radius or whether it gets clamped. I assumed radius 40 px.
+draw-line: Unsure of the order of items in the group (sh, st, tm, tr) and whether trim path applies to the stroke. The trim end goes 0 to 100 linear over 60 frames, and I used a butt cap so a zero-length line draws nothing. Unsure of the trim "m":1 value (simultaneous).
+ring: Unsure whether an "el" with a stroke and no fill is enough. I used diameter 200 and stroke 10, centred on the path so the stroke is 95 to 105 radius.
+all: Unsure whether the solid layer background (ty 1, sc "#101820") is read as intended. Unsure of fr: I used 30 fps for all. Unsure whether op must be exactly length*fr, I set op to that value.
+all: I computed the sRGB to 0-1 values by hand (e.g. #E63946 as 0.902, 0.2235, 0.2745), rounded to 4 decimals.

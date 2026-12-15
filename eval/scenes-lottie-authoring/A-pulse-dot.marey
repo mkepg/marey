@@ -1,0 +1,13 @@
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 4
+
+  // Radius cannot be animated, so the circle is drawn at 50 and scaled to 70 / 50 = 1.4.
+  circle dot {
+    position: (400, 300)
+    radius: 50
+    color: #2EC4B6
+    animate { property: scale, from: 1, to: 1.4, duration: 1, easing: easeInOut, loop: true, yoyo: true }
+  }
+}

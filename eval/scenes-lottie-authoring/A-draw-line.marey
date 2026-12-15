@@ -1,0 +1,16 @@
+// A line cannot be trimmed, so the stroke is a 600 x 6 rectangle pinned at its left end
+// and grown in x from nothing to full length at a constant speed.
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 2.5
+
+  rectangle stroke {
+    position: (100, 300)
+    size: (600, 6)
+    origin: (0, 0.5)
+    color: #FFFFFF
+    scale: (0, 1)
+    animate { property: scale, to: (1, 1), duration: 2, easing: linear }
+  }
+}

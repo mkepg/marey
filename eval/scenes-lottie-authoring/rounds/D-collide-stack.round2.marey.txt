@@ -1,0 +1,26 @@
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 5
+
+  rectangle bottomBox {
+    position: (400, 450)
+    size: (100, 100)
+    color: #8338EC
+    physics { bounce: 0, collideBounds: true, duration: indefinitely }
+  }
+
+  rectangle middleBox {
+    position: (400, 250)
+    size: (100, 100)
+    color: #8AC926
+    physics { bounce: 0, collideBounds: true, duration: indefinitely }
+  }
+
+  rectangle topBox {
+    position: (400, 50)
+    size: (100, 100)
+    color: #FFBE0B
+    physics { bounce: 0, collideBounds: true, duration: indefinitely }
+  }
+}

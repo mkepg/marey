@@ -1,0 +1,23 @@
+fade-title: unsure "about 80 px tall" maps to fontSize 80; the docs do not say whether fontSize is the em size or the glyph height.
+fade-title: unsure the text is optically centred; position (400, 300) with the default centre origin, using the bounding box.
+fade-title: easing was not stated; I chose linear.
+slide-card: "decelerating" taken as easeOut; the exact curve is a guess.
+pulse-dot: radius cannot be animated, so I animated scale 1 to 1.4 (50 to 70) with loop and yoyo, duration 1; easeInOut for "smoothly" is a guess.
+pulse-dot: unsure whether the Lottie export of a looping yoyo repeats forever or is baked only to 4 s.
+spin-bar: loop with from 0 to 360 over 3 s, linear; unsure the loop restart at 360 to 0 shows no hitch in Lottie.
+cross-fade: easing not stated; I chose linear for both fades.
+stagger-in: easing not stated; I chose linear. Squares are declared alpha 0 and also use from: 0, so they are hidden during their delay.
+radial-dots: used sin/cos in degrees with y = 300 - 200*cos(a); unsure of float noise at multiples of 90 (docs say exact).
+bar-chart: bars use origin (0.5, 1) at y = 500 instead of computing centres; unsure the Lottie export keeps the bottom pivot exactly on y = 500.
+drop-ball: bounce 0.5 chosen by hand calculation so it is at rest before 4 s; I could not run the scene, so the number is unverified. Physics duration 4 freezes the ball at 4 s.
+drop-ball: unsure the ball rests with its bottom exactly on y = 600 (the wall may sit a pixel off).
+collide-stack: bounce 0.1 and lockRotation true are guesses that keep the stack upright and settled by 4 s; unverified.
+collide-stack: unsure whether the boxes, which start exactly touching (purple spans 400-500, green 200-300, yellow 0-100), jitter or end with small gaps.
+three-act: easing not stated; I chose easeInOut on all three steps. The sequence starts one tick late and ends at about 3.01 s.
+gradient-panel: Marey has no gradient fill that I could find. I wrote a red rectangle under 200 blue strips, each 2 px wide, with alpha i/199. This is an approximation made of 201 objects, not a true gradient, and the strips may show faint seams in Lottie.
+gradient-panel: unsure the left and right edges are exactly #FF0000 and #0000FF after anti-aliasing and 8-bit alpha rounding.
+rounded-card: Marey has no corner-radius property that I could find. I built the shape from two overlapping rectangles and four circles of radius 40. It is six objects, not one rounded rectangle.
+draw-line: Marey has no draw-on or trim property that I could find. I scaled the line's x from 0 to 1 with origin (0, 0.5), linear over 2 s. It is a scale animation, not a stroke trim.
+draw-line: unsure a line with scale 0 draws nothing at 0 s, and unsure thickness stays 6 px under a non-uniform scale.
+ring: Marey has no stroke-only circle that I could find. I wrote a closed 36-segment polyline of thickness 10 and radius 100. The segments are straight, so it is a polygon, and the joins may show tiny gaps or miters at the corners.
+ring: unsure the closed join (first point repeated at the end) is drawn without a cap notch.

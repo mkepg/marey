@@ -1,0 +1,15 @@
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 2.5
+
+  generate i in 0 to 7 {
+    rectangle sq {
+      position: (120 + i * 80, 300)
+      size: (40, 40)
+      color: #FF006E
+      alpha: 0
+      animate { property: alpha, from: 0, to: 1, duration: 0.5, delay: i * 0.2, easing: linear }
+    }
+  }
+}

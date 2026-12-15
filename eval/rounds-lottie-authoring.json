@@ -1,0 +1,773 @@
+{
+ "protocol": "first valid version, validity checked per spec 6; all files valid by the round shown",
+ "files": {
+  "A-bar-chart.marey": {
+   "author": "A",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "A-collide-stack.marey": {
+   "author": "A",
+   "arm": "M",
+   "validRound": 2,
+   "round1Valid": false
+  },
+  "A-cross-fade.marey": {
+   "author": "A",
+   "arm": "M",
+   "validRound": 2,
+   "round1Valid": false
+  },
+  "A-draw-line.marey": {
+   "author": "A",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "A-drop-ball.marey": {
+   "author": "A",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "A-fade-title.marey": {
+   "author": "A",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "A-gradient-panel.marey": {
+   "author": "A",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "A-grid-16.marey": {
+   "author": "A",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "A-pulse-dot.marey": {
+   "author": "A",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "A-radial-dots.marey": {
+   "author": "A",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "A-ring.marey": {
+   "author": "A",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "A-rounded-card.marey": {
+   "author": "A",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "A-slide-card.marey": {
+   "author": "A",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "A-spin-bar.marey": {
+   "author": "A",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "A-stagger-in.marey": {
+   "author": "A",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "A-three-act.marey": {
+   "author": "A",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "B-bar-chart.marey": {
+   "author": "B",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "B-collide-stack.marey": {
+   "author": "B",
+   "arm": "M",
+   "validRound": 2,
+   "round1Valid": false
+  },
+  "B-cross-fade.marey": {
+   "author": "B",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "B-draw-line.marey": {
+   "author": "B",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "B-drop-ball.marey": {
+   "author": "B",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "B-fade-title.marey": {
+   "author": "B",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "B-gradient-panel.marey": {
+   "author": "B",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "B-grid-16.marey": {
+   "author": "B",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "B-pulse-dot.marey": {
+   "author": "B",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "B-radial-dots.marey": {
+   "author": "B",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "B-ring.marey": {
+   "author": "B",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "B-rounded-card.marey": {
+   "author": "B",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "B-slide-card.marey": {
+   "author": "B",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "B-spin-bar.marey": {
+   "author": "B",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "B-stagger-in.marey": {
+   "author": "B",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "B-three-act.marey": {
+   "author": "B",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "C-bar-chart.marey": {
+   "author": "C",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "C-collide-stack.marey": {
+   "author": "C",
+   "arm": "M",
+   "validRound": 2,
+   "round1Valid": false
+  },
+  "C-cross-fade.marey": {
+   "author": "C",
+   "arm": "M",
+   "validRound": 2,
+   "round1Valid": false
+  },
+  "C-draw-line.marey": {
+   "author": "C",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "C-drop-ball.marey": {
+   "author": "C",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "C-fade-title.marey": {
+   "author": "C",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "C-gradient-panel.marey": {
+   "author": "C",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "C-grid-16.marey": {
+   "author": "C",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "C-pulse-dot.marey": {
+   "author": "C",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "C-radial-dots.marey": {
+   "author": "C",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "C-ring.marey": {
+   "author": "C",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "C-rounded-card.marey": {
+   "author": "C",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "C-slide-card.marey": {
+   "author": "C",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "C-spin-bar.marey": {
+   "author": "C",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "C-stagger-in.marey": {
+   "author": "C",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "C-three-act.marey": {
+   "author": "C",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "D-bar-chart.marey": {
+   "author": "D",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "D-collide-stack.marey": {
+   "author": "D",
+   "arm": "M",
+   "validRound": 2,
+   "round1Valid": false
+  },
+  "D-cross-fade.marey": {
+   "author": "D",
+   "arm": "M",
+   "validRound": 2,
+   "round1Valid": false
+  },
+  "D-draw-line.marey": {
+   "author": "D",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "D-drop-ball.marey": {
+   "author": "D",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "D-fade-title.marey": {
+   "author": "D",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "D-gradient-panel.marey": {
+   "author": "D",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "D-grid-16.marey": {
+   "author": "D",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "D-pulse-dot.marey": {
+   "author": "D",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "D-radial-dots.marey": {
+   "author": "D",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "D-ring.marey": {
+   "author": "D",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "D-rounded-card.marey": {
+   "author": "D",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "D-slide-card.marey": {
+   "author": "D",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "D-spin-bar.marey": {
+   "author": "D",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "D-stagger-in.marey": {
+   "author": "D",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "D-three-act.marey": {
+   "author": "D",
+   "arm": "M",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "E-bar-chart.json": {
+   "author": "E",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "E-collide-stack.json": {
+   "author": "E",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "E-cross-fade.json": {
+   "author": "E",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "E-draw-line.json": {
+   "author": "E",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "E-drop-ball.json": {
+   "author": "E",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "E-fade-title.json": {
+   "author": "E",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "E-gradient-panel.json": {
+   "author": "E",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "E-grid-16.json": {
+   "author": "E",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "E-pulse-dot.json": {
+   "author": "E",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "E-radial-dots.json": {
+   "author": "E",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "E-ring.json": {
+   "author": "E",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "E-rounded-card.json": {
+   "author": "E",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "E-slide-card.json": {
+   "author": "E",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "E-spin-bar.json": {
+   "author": "E",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "E-stagger-in.json": {
+   "author": "E",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "E-three-act.json": {
+   "author": "E",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "F-bar-chart.json": {
+   "author": "F",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "F-collide-stack.json": {
+   "author": "F",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "F-cross-fade.json": {
+   "author": "F",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "F-draw-line.json": {
+   "author": "F",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "F-drop-ball.json": {
+   "author": "F",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "F-fade-title.json": {
+   "author": "F",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "F-gradient-panel.json": {
+   "author": "F",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "F-grid-16.json": {
+   "author": "F",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "F-pulse-dot.json": {
+   "author": "F",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "F-radial-dots.json": {
+   "author": "F",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "F-ring.json": {
+   "author": "F",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "F-rounded-card.json": {
+   "author": "F",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "F-slide-card.json": {
+   "author": "F",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "F-spin-bar.json": {
+   "author": "F",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "F-stagger-in.json": {
+   "author": "F",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "F-three-act.json": {
+   "author": "F",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "G-bar-chart.json": {
+   "author": "G",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "G-collide-stack.json": {
+   "author": "G",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "G-cross-fade.json": {
+   "author": "G",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "G-draw-line.json": {
+   "author": "G",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "G-drop-ball.json": {
+   "author": "G",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "G-fade-title.json": {
+   "author": "G",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "G-gradient-panel.json": {
+   "author": "G",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "G-grid-16.json": {
+   "author": "G",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "G-pulse-dot.json": {
+   "author": "G",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "G-radial-dots.json": {
+   "author": "G",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "G-ring.json": {
+   "author": "G",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "G-rounded-card.json": {
+   "author": "G",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "G-slide-card.json": {
+   "author": "G",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "G-spin-bar.json": {
+   "author": "G",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "G-stagger-in.json": {
+   "author": "G",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "G-three-act.json": {
+   "author": "G",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "H-bar-chart.json": {
+   "author": "H",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "H-collide-stack.json": {
+   "author": "H",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "H-cross-fade.json": {
+   "author": "H",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "H-draw-line.json": {
+   "author": "H",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "H-drop-ball.json": {
+   "author": "H",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "H-fade-title.json": {
+   "author": "H",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "H-gradient-panel.json": {
+   "author": "H",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "H-grid-16.json": {
+   "author": "H",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "H-pulse-dot.json": {
+   "author": "H",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "H-radial-dots.json": {
+   "author": "H",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "H-ring.json": {
+   "author": "H",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "H-rounded-card.json": {
+   "author": "H",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "H-slide-card.json": {
+   "author": "H",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "H-spin-bar.json": {
+   "author": "H",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "H-stagger-in.json": {
+   "author": "H",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  },
+  "H-three-act.json": {
+   "author": "H",
+   "arm": "L",
+   "validRound": 1,
+   "round1Valid": true
+  }
+ }
+}

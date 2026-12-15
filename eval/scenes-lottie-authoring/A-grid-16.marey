@@ -1,0 +1,16 @@
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1
+
+  // Centres run 250..550 in x and 150..450 in y, so the grid is centred on (400, 300).
+  generate r in 0 to 3 {
+    generate c in 0 to 3 {
+      rectangle cell {
+        position: (250 + c * 100, 150 + r * 100)
+        size: (40, 40)
+        color: #8AC926
+      }
+    }
+  }
+}

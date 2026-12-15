@@ -1,0 +1,34 @@
+fade-title: unsure whether "about 80 px tall" means font size 80 (cap height is then only ~57 px) or glyph height 80; I used font size 80.
+fade-title: unsure how lottie-web positions a text layer. I assumed position is the baseline origin with centre justification (j:2), so I put the baseline at y=328 (300 + half of an estimated cap height of ~57) to centre the word vertically. The 328 is a guess.
+fade-title: unsure whether Arial exists on the playing machine, whether the fonts list needs more fields (fPath, origin) or glyph data (chars), and whether lottie-web renders a text layer with no embedded glyphs. I gave the font only fName, fFamily, fStyle and ascent (71.6, a guess).
+fade-title: unsure about the minimum text-document fields (lh, ls, tr, the empty "p" and "a" blocks); I included them as AE exports them.
+fade-title: "fully visible" is opacity 100 reached at frame 45 (1.5 s at 30 fps); the text holds because the last keyframe persists.
+slide-card: "decelerating" has no exact curve. I used ease-out cubic-bezier (0.215,0.61)/(0.355,1) over frames 0-30. Unsure whether to use scalar or array x/y in the position keyframe easing; I used scalars.
+slide-card: unsure whether the starting x is -50 (the layer centre, so the right edge touches x=0). I am fairly sure but did not check it.
+pulse-dot: unsure how to express "repeating forever". The file is 4 s, so I keyframed two full cycles (0, 30, 60, 90, 120 frames) and rely on the player's loop setting for forever; the file does not say it loops.
+pulse-dot: unsure whether the ellipse "s" is a diameter (yes, I used 100 to 140, i.e. radius 50 to 70). "Smoothly" was taken as ease-in-out (0.333,0)/(0.667,1) on every segment.
+spin-bar: unsure of the rotation sign. I assumed positive Lottie rotation is clockwise on screen. Two turns over 6 s = 0 to 720 degrees over 180 frames, linear. I did not check that lottie-web does not wrap or clamp 720.
+spin-bar: unsure whether linear easing needs x/y in array or scalar form for a 1-D property; I used arrays with x 1,1 and 0,0.
+cross-fade: easing was unspecified, so I used linear. The frame-60 end (2 s at 30 fps) is assumed to be the full-visibility point.
+grid-16: unsure whether 16 rects in one group with one fill render correctly in lottie-web; I believed they do. Centres at x = 250/350/450/550 and y = 150/250/350/450.
+stagger-in: each square is its own layer with a linear opacity keyframe pair; the first keyframe sits at the start frame (6 frames = 0.2 s apart, 15 frames = 0.5 s long), which should hold opacity 0 before it. I did not check this.
+stagger-in: unsure whether opacity before the first keyframe holds at that first value; I believed it does.
+radial-dots: angle convention. I put the first dot at 12 o'clock and went clockwise on screen (x = 400 + 200 sin t, y = 300 - 200 cos t). The twelve centres are hand-computed to 5 decimals.
+bar-chart: unsure of "chart centred horizontally". Total width 7*60 + 6*20 = 540, so the left edge is 130 and the first bar centre is 160. Each rect is given as centre-position and size (height = 40 * value).
+drop-ball: gravity, restitution and timing are my own choice, not given in the brief. I used g=1160 px/s^2 (fall takes 0.9 s, frame 27), restitution 0.6, and ended at rest by about 3.4 s. Unsure whether a hand-built bezier-eased keyframe chain looks physically right.
+drop-ball: unsure whether the ball's bottom touches the scene bottom exactly: I set the rest centre y=570 (600 - radius 30).
+drop-ball: unsure that the easing (ease-in 0.333,0/0.667,0.333 for falling, ease-out 0.333,0.667/0.667,1 for rising) reproduces parabolas. I derived it by hand: a cubic with those control points has y = s^2, which I believe is exact.
+drop-ball: I used fractional frame times (43.2, 59.4, 69.12, 84.67, ...); unsure that lottie-web accepts non-integer keyframe times. I believe it does.
+collide-stack: no restitution on any box (perfectly inelastic). I computed the impact times by hand (purple at frame 12.46, green at 17.62, yellow at 21.58) assuming g=1160 px/s^2 and took each box's whole fall as a single ease-in parabola, since each box keeps accelerating until it hits.
+collide-stack: unsure whether the boxes only touch (and never overlap) at the impact frames given fractional frame times and the bezier approximation; small overlap or gap of a pixel or so is possible.
+collide-stack: unsure whether the brief wants some bounce between boxes. I chose none because it risks passing through.
+three-act: slide happens with the bar already rotated 90 degrees (stays vertical), which I assumed is intended. Linear easing on all three steps (unspecified). Rotation stays at 90 after frame 30; the position holds at 200 before frame 30 because the first keyframe is at 30.
+three-act: unsure whether position before its first keyframe holds the first value; I believed it does. The fade is 100 to 0 from frame 60 to 90, so the bar is invisible from 3 s to 3.5 s.
+gradient-panel: unsure of the gradient stop encoding ("g":{"p":2,"k":{"a":0,"k":[0,1,0,0, 1,0,0,1]}}: offset,r,g,b per stop). The start and end points (-200,0) and (200,0) are relative to the layer origin, which I put at the panel centre. I believe gradient coordinates are in the shape group's local space, not scene space.
+rounded-card: rect "r":40 is a corner radius; unsure it is not clamped or doubled (I believe it is the radius in px).
+draw-line: unsure of the trim path order in the group (I put sh, st, tm, tr as AE exports it) and whether "m":1 (simultaneous) is right for a single path. End value animates 0 to 100 linearly over frames 0-60, so the line reaches x=400 at frame 30. Butt cap (lc 1) chosen, which means at 0 s nothing is drawn; a round cap would show a dot (I believe).
+draw-line: I put the path in layer coordinates with the layer at the origin (0,0) rather than centred.
+ring: the ellipse size is the diameter to the stroke middle (200 = 2 x 100), and a stroke is centred on the path, so the outer radius is 105 and the inner 95. No fill item at all, to keep the inside empty.
+all: background is a solid layer (ty 1, sc "#101820") sized 800x600 as the bottom layer. Unsure that lottie-web draws solids with a hex "sc"; a full-size rect shape in a shape layer would be the alternative.
+all: version "5.7.4", 30 fps, op set to seconds x 30 (60, 45, 120, 180, 75, 30, 75, 30, 30, 150, 150, 105, 30, 30, 75, 30). Unsure whether "exactly the stated length" is judged by op-ip over fr, which is what I assumed.
+all: I wrote every file without validating it by parsing; a missing comma or bracket is possible in the longer ones (stagger-in, grid-16, drop-ball).

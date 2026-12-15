@@ -1,0 +1,15 @@
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1
+
+  // Angle is measured clockwise from 12 o'clock; y grows downward.
+  generate i in 0 to 11 {
+    let angle = i * 30
+    circle dot {
+      position: (400 + 200 * sin(angle), 300 - 200 * cos(angle))
+      radius: 12
+      color: #FB8500
+    }
+  }
+}

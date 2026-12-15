@@ -1,0 +1,19 @@
+let values   = [3, 7, 2, 9, 5, 8, 4]
+let unit     = 40
+let baseline = 500
+
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1
+
+  // Seven 60 px bars with 20 px gaps span 540 px, so the first bar's left edge is
+  // at 130 and its centre at 160. Each bar's centre is half its height above the baseline.
+  generate v, i in values {
+    rectangle bar {
+      position: (160 + i * 80, baseline - v * unit / 2)
+      size: (60, v * unit)
+      color: #3A86FF
+    }
+  }
+}

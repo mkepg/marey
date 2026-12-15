@@ -1,0 +1,27 @@
+fade-title: Unsure whether "about 80 px tall" means fontSize 80 or a cap height of 80; I used fontSize: 80, so the capitals are shorter than 80 px. I also did not know the font's real glyph width, so the centring is by pivot only.
+fade-title: Easing is not stated; I used linear.
+slide-card: "Decelerating" is mapped to easeOut; I do not know its exact curve shape, and linear vs ease-out is a guess.
+pulse-dot: Marey cannot animate radius, so I animated scale 1 to 1.4 (50 to 70) with yoyo and loop, duration 1 per direction. Unsure how this exports to Lottie (scale keyframes, not a radius change) and whether "smoothly" wants easeInOut, which I used.
+spin-bar: Unsure that loop: true with rotation 0 to 360 restarts exactly at 0 with no frame held at 360, which would double a frame at the seam.
+spin-bar: Unsure whether a Lottie export of an infinite loop is cut to 6 s or kept as a loop.
+cross-fade: Easing not stated; I used linear for both fades.
+grid-16: Unsure whether nested generate gives object names that clash; I relied on the suffix rule (cell_c_r).
+stagger-in: Unsure whether from: 0 with a delay holds each square invisible until its start; the docs say it does, so I relied on that.
+stagger-in: The last fade ends at 1.9 s, so the scene is still for 0.6 s; I assumed that is fine.
+radial-dots: Relied on sin and cos being exact at multiples of 90 so the 12, 3, 6, 9 o'clock dots land on whole pixels; positions at other angles are fractional, as expected.
+bar-chart: Marey has no baseline primitive; I used origin (0.5, 1) with position y = 500 so each bar stands on the line. Left edge computed as (800 - 540) / 2 = 130.
+drop-ball: bounce 0.5 chosen by my own estimate that the ball is at rest by about 3 s; I could not run the physics to check "at rest by 4 s". Default 0.65 felt too slow to settle.
+drop-ball: Starting y is 100 as in the brief; I do not know if the physics world starts the body exactly at rest at tick 0 or one tick later.
+drop-ball: Unsure how a physics simulation reaches Lottie (baked keyframes at 30 fps?), and whether a 30 fps sampling of 120 Hz physics loses the bounce peaks.
+collide-stack: Chose bounce 0 so the stack settles quickly and cleanly; unsure whether the brief wants any bounce. Unsure whether exact vertical stacking stays perfectly still or jitters/drifts sideways in the simulation.
+collide-stack: duration: indefinitely used so bodies sleep rather than freeze; I believe this is right but could not verify rest by 4 s.
+three-act: Easing not stated; I used linear. The sequence starts one tick late and ends at about 3.008 s, inside 3.5 s.
+three-act: Unsure that animating rotation 0 to 90 then position then alpha in a sequence keeps the rotation (not reset) when the later steps run; the docs say each step starts from the value the last left.
+gradient-panel: Marey has no gradient fill; I could not express it. Closest scene: 40 flat vertical strips of 10 px each, colours stepped linearly from #ff0000 to #0000ff, computed by hand (rounding may be off by 1 per channel). Strips overlap by 1 px to hide seams. This is a stepped banding, not a smooth gradient, and will export as 40 shapes.
+rounded-card: Marey has no corner-radius property; I could not express it directly. Closest scene: one polygon with 28 points sampling four radius-40 quarter-circle corners every 15 degrees. The corners are faceted, not true curves.
+draw-line: Marey has no trim-path; closest is scaling the line's x from 0 to 1 about its left end (origin (0, 0.5), position (100, 300)). Unsure whether scale on a line with zero x scale at 0 s exports correctly and whether the origin pivot lands exactly at x = 100.
+draw-line: I assumed thickness stays 6 because only the x scale animates.
+ring: Marey has no unfilled circle or stroke-only circle; I could not express it directly. Closest scene: a closed polyline of 36 chords on radius 100, thickness 10. It is a polygon outline, not a true circle, so the stroke may show faint corners at the joins, and the join style is unknown.
+ring: I did not know whether a line's ends are capped or the start and end points visibly overlap at 12 o'clock.
+All scenes: Unsure whether the scene needs duration written as a number matching the brief exactly; I wrote it as the stated length in seconds. I could not compile or run anything, so none of these files has been checked for syntax errors.
+All scenes: Unsure how to write the background colour case (#101820 lowercase digits); I used it as written.

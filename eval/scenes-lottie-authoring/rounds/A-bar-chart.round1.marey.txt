@@ -1,0 +1,18 @@
+let values = [3, 7, 2, 9, 5, 8, 4]
+
+// 7 bars of 60 with 6 gaps of 20 span 540, so the first bar's left edge is at 130
+// and its centre at 160. Centres are 80 apart.
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1
+
+  generate v, i in values {
+    rectangle bar {
+      position: (160 + i * 80, 500)
+      size: (60, v * 40)
+      origin: (0.5, 1)
+      color: #3A86FF
+    }
+  }
+}

@@ -1,0 +1,36 @@
+let hx = 110   // corner-arc centres sit 110 px across and 60 px down from the middle
+let hy = 60
+let rr = 40    // corner radius
+
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1
+
+  // Marey rectangles have no corner radius, so the card is one polygon: a 300 x 200
+  // outline whose four corners are quarter-circle arcs of radius 40, in 15 degree
+  // steps. Points run clockwise from the top-right corner; the straight sides are
+  // the gaps between one arc's last point and the next arc's first.
+  polygon card {
+    position: (400, 300)
+    color: #FFFFFF
+    points: [
+      (hx + rr*cos(270), -hy + rr*sin(270)), (hx + rr*cos(285), -hy + rr*sin(285)),
+      (hx + rr*cos(300), -hy + rr*sin(300)), (hx + rr*cos(315), -hy + rr*sin(315)),
+      (hx + rr*cos(330), -hy + rr*sin(330)), (hx + rr*cos(345), -hy + rr*sin(345)),
+      (hx + rr*cos(360), -hy + rr*sin(360)),
+      (hx + rr*cos(0),   hy + rr*sin(0)),    (hx + rr*cos(15),  hy + rr*sin(15)),
+      (hx + rr*cos(30),  hy + rr*sin(30)),   (hx + rr*cos(45),  hy + rr*sin(45)),
+      (hx + rr*cos(60),  hy + rr*sin(60)),   (hx + rr*cos(75),  hy + rr*sin(75)),
+      (hx + rr*cos(90),  hy + rr*sin(90)),
+      (-hx + rr*cos(90),  hy + rr*sin(90)),  (-hx + rr*cos(105), hy + rr*sin(105)),
+      (-hx + rr*cos(120), hy + rr*sin(120)), (-hx + rr*cos(135), hy + rr*sin(135)),
+      (-hx + rr*cos(150), hy + rr*sin(150)), (-hx + rr*cos(165), hy + rr*sin(165)),
+      (-hx + rr*cos(180), hy + rr*sin(180)),
+      (-hx + rr*cos(180), -hy + rr*sin(180)), (-hx + rr*cos(195), -hy + rr*sin(195)),
+      (-hx + rr*cos(210), -hy + rr*sin(210)), (-hx + rr*cos(225), -hy + rr*sin(225)),
+      (-hx + rr*cos(240), -hy + rr*sin(240)), (-hx + rr*cos(255), -hy + rr*sin(255)),
+      (-hx + rr*cos(270), -hy + rr*sin(270))
+    ]
+  }
+}

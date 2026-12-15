@@ -1,0 +1,21 @@
+let values = [3, 7, 2, 9, 5, 8, 4]
+let unit   = 40
+let barW   = 60
+let gap    = 20
+// total width is 7 * 60 + 6 * 20 = 540, so the first bar's left edge is at 130
+let left   = (800 - (length(values) * barW + (length(values) - 1) * gap)) / 2
+
+scene {
+  size: (800, 600)
+  background: #101820
+  duration: 1
+
+  generate v, i in values {
+    rectangle bar {
+      position: (left + barW / 2 + i * (barW + gap), 500)
+      size: (barW, v * unit)
+      origin: (0.5, 1)
+      color: #3A86FF
+    }
+  }
+}

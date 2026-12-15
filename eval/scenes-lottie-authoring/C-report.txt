@@ -1,0 +1,20 @@
+fade-title: unsure whether "about 80 px tall" means fontSize 80 (the em size) or a cap height of 80; I used fontSize 80, so the capitals will be shorter than 80 px.
+fade-title: unsure the fade should be linear; the brief names no easing, so I chose linear, and I used `from: 0` (documented as needing marey-lang 0.8.0 or later).
+slide-card: "decelerating" read as easeOut; unsure how strong a deceleration is wanted. Start centre x = -50 so the right edge touches x = 0.
+pulse-dot: radius 50 to 70 written as scale 1.4 because radius cannot be animated; unsure whether a Lottie export keeps this as a scale or as radius. "Smoothly" read as the default easeInOut with loop and yoyo, duration 1 per direction.
+spin-bar: unsure whether rotation 0 to 360 with loop restarts exactly on the boundary in the Lottie; the 6 s length holds exactly two turns.
+cross-fade: easing not stated, so I used linear on both fades; the blue fade uses `from: 0`.
+grid-16: none unsure; centres 250/350/450/550 and 150/250/350/450.
+stagger-in: easing not stated, so I used linear; the last square finishes at 1.9 s, which leaves 0.6 s of hold.
+radial-dots: unsure the sin/cos rounding gives pixel-exact centres at the 30 degree angles; exact only at multiples of 90, so other dots carry sub-pixel float values.
+bar-chart: unsure whether to anchor bars with origin (0.5, 1) at the baseline or compute centres; I computed centres (y = 500 - 20 v) to avoid depending on origin handling in the export.
+drop-ball: the 4 s rest deadline is a guess. With bounce 0.5 the ideal bounce series should be done by about 3 s, but I cannot run it to see when the engine puts the ball to sleep. I also assumed the bottom wall is the scene edge at y = 600, so the resting centre is y = 570.
+drop-ball: unsure what counts as "several bounces"; bounce 0.5 gives roughly five or six visible bounces and the default 0.65 would risk resting after 4 s.
+collide-stack: unsure the stack comes to rest by 4 s and stays straight; I set bounce 0.1 and lockRotation on all three to help, but cannot confirm. Resting centres should be y = 550, 450, 350.
+three-act: a sequence's first step starts one tick (1/120 s) late, so every step is 1/120 s later than the brief's 1 s grid; unsure whether that matters at 30 fps. Hold of the final 0.5 s is at alpha 0.
+three-act: unsure the default easeInOut is wanted on each step; the brief names no easing.
+gradient-panel: Marey cannot express a gradient fill. Closest scene: 40 adjacent 10 px rectangles with hand-computed hex colours stepping from #ff0000 to #0000ff. Unsure whether the 1 px overlap I added to avoid seams is acceptable, and the Lottie will hold 40 solid fills, not one gradient.
+rounded-card: Marey has no corner radius. Closest scene: one white polygon with 28 points approximating four radius-40 quarter-arcs in 15 degree steps; the corners are polygonal, not true curves. Unsure the arc points are accurate to the pixel (max error about 0.3 px).
+draw-line: Marey has no trim-path or stroke-draw property. Closest scene: a 600 px line with origin (0, 0.5) whose x scale grows from 0 to 1 over 2 s, linear. Unsure whether scaling a line at scale x = 0 draws nothing in the Lottie and whether the end caps look the same as a trimmed stroke.
+ring: Marey has no stroke-only circle. Closest scene: a closed line through 37 points (36 segments, 10 degree steps) at radius 100, thickness 10; it is a polygonal approximation, not a true circle, and the join between the first and last point may show a seam. A filled larger disc with a background-colour disc on top would be exact but would not be "nothing inside it".
+all: every scene sets the scene `duration` to the stated length and background #101820; I could not check any of them compiles because I was told not to run commands.
