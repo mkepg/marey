@@ -246,7 +246,10 @@ status. 10A–10D ship together as `marey-lang@0.8.0`, published on npm on
 each, four in Marey and four in raw Lottie JSON, and one pixel judge in
 lottie-web scored every file. Both arms passed 44 of 48 core scenes, so under
 the rule fixed before the round there is no clear difference (Fisher's exact
-p = 1); no gap feature became a language candidate. Design:
+p = 1); no gap feature became a language candidate. Each arm's four core
+failures sit on one brief with one cause: arm L's C1 text is not drawn by the
+judge's canvas renderer, and arm M's C10 ball drifts sideways in Marey's
+physics. Design:
 `docs/specs/2026-12-06-marey-lottie-authoring-comparison-design.md`; plan:
 `docs/plans/2026-12-06-lottie-authoring-comparison.md`.
 

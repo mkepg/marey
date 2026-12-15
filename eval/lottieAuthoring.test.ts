@@ -11,7 +11,7 @@
  * (`LOTTIE_RESULTS_WRITE=1` rewrites it). An author's failing scene never
  * fails this test; results that drift from the report do.
  */
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain ESM without declarations, shared with the render stage
@@ -39,6 +39,15 @@ function report(file: string): FileReport {
   return JSON.parse(readFileSync(join(REPORT_DIR, `${file}.json`), "utf8")) as FileReport;
 }
 
+/** Files whose report records a size other than the source's current one: a
+ *  source edited after `render.mjs` last ran. */
+function staleReports(dir: string, files: string[]): string[] {
+  return files
+    .map((f) => ({ f, recorded: report(f).bytes, now: statSync(join(dir, f)).size }))
+    .filter((x) => x.recorded !== x.now)
+    .map((x) => `${x.f}: report says ${x.recorded} bytes, file has ${x.now}; rerun node eval/lottie-authoring/render.mjs`);
+}
+
 const isOk = (label: string) => label === "ok" || label.startsWith("ok-");
 const okRefs = refs.filter((f) => isOk(parse(f).label));
 const wrongRefs = refs.filter((f) => !isOk(parse(f).label));
@@ -64,6 +73,10 @@ describe("lottie authoring references", () => {
     expect(index.command).toBe("node eval/lottie-authoring/render.mjs");
     const missing = refs.filter((f) => !index.files.includes(f) || !existsSync(join(REPORT_DIR, `${f}.json`)));
     expect(missing).toEqual([]);
+  });
+
+  it("the report is not stale: every reference's recorded size is its size on disk", () => {
+    expect(staleReports(REF_DIR, refs)).toEqual([]);
   });
 
   it("every core brief has a Marey -ok reference and at least one wrong reference", () => {
@@ -100,7 +113,7 @@ describe("judge", () => {
     brief, source: "json", valid: false, error: "boom", fr: null, ip: null, op: null, bytes: 0, frames: {},
   });
 
-  it.each(["C1", "C4", "C10", "C11", "G2"] as BriefId[])("an invalid file fails %s without throwing", (id) => {
+  it.each(Object.keys(BRIEFS) as BriefId[])("an invalid file fails %s without throwing", (id) => {
     const verdict = judge(id, empty(id));
     expect(verdict.pass).toBe(false);
     expect(verdict.results.find((c) => c.clause === "valid")!.pass).toBe(false);
@@ -398,6 +411,7 @@ describe.runIf(existsSync(CORPUS_DIR))("lottie authoring corpus", () => {
     const finals = readdirSync(CORPUS_DIR).filter((f) => /\.(marey|json)$/.test(f));
     expect(finals).toHaveLength(128);
     expect(finals.filter((f) => !index.files.includes(f) || !existsSync(join(REPORT_DIR, `${f}.json`)))).toEqual([]);
+    expect(staleReports(CORPUS_DIR, finals)).toEqual([]);
     const rounds = (JSON.parse(readFileSync(ROUNDS_PATH, "utf8")) as { files: Record<string, unknown> }).files;
     expect(Object.keys(rounds).sort()).toEqual([...finals].sort());
   });

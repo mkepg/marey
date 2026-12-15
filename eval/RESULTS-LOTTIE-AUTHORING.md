@@ -24,7 +24,17 @@ npx vitest run --config eval/vitest.config.ts eval/lottieAuthoring.test.ts
 
 The test recomputes every number in `results-lottie-authoring.json` from the
 report and fails if they differ; `LOTTIE_RESULTS_WRITE=1` rewrites the file.
-It never fails because an author's scene fails.
+It never fails because an author's scene fails, and it fails if a source's
+size on disk differs from the size its report records (a source edited
+without re-rendering).
+
+The report was produced at commit `68bf4f3` with lottie-web 5.13.0, the
+pinned dev dependency, and the Marey files were exported by the CLI built
+from that commit; `src/` is unchanged from there to this record. The corpus
+sits under CI's `marey check` of every tracked `.marey` and under the closed
+frame-hash table in `src/compiler/renderer/sceneFrameHashes.test.ts`, so a
+later breaking syntax change may migrate these files. The outcomes here are
+as of `68bf4f3`.
 
 ## Headline
 
@@ -56,6 +66,14 @@ files: arm L on C1, where no text was drawn, and arm M on C10, where the ball
 rolled sideways. Every other core brief passed in all eight files (§2). With
 C1 left out of both arms (spec amendment A10, §4), arm L leads 44 to 40 of 44,
 a difference of 4, which is under the rule's threshold of 8 (p = 0.12).
+
+**Arm L's four failures come from the judge's choice of renderer, not from
+authoring.** The arm-L prompt said only "Each will be played in lottie-web"
+and named no renderer. lottie-web's default renderer is SVG, which draws the
+four C1 files correctly; the judge plays every file in the canvas renderer,
+which does not (§3, §4). Counting those four files as passes gives arm L 48
+and arm M 44, a difference of 4, still under 8, so the verdict is unchanged.
+The verdict above, under the canvas judge as pre-registered, stands.
 
 ## 1. Protocol as run
 
@@ -114,17 +132,28 @@ Per author, core passes are 11 of 12 for all eight.
 ## 3. Why scenes failed
 
 **C1, arm L: no text drawn.** All four raw files draw HELLO from a text layer
-that names a system font (Arial) and embeds no glyph outlines (`chars`).
+that names an Arial system font and embeds no glyph outlines (`chars`).
 lottie-web's canvas renderer draws text only from embedded outlines, so each
 file loads without error and draws nothing: white `ink` is 0 at every sample.
 `start-invisible` and `monotonic` pass on an empty canvas, and the four
 clauses that need the word to appear fail. All four authors flagged this risk
 in their reports: each was unsure whether lottie-web draws a text layer that
 embeds no glyph data and relies on a system font. Marey exports text as glyph
-outlines, and all four Marey files pass. A side check outside the judge, run
-by hand with lottie-web's SVG renderer on the same four files, drew the word
-in each: a white box about 60 px tall, centred within 2 px of (400, 300). That
-check is not part of the repository and was not run through the clauses.
+outlines, and all four Marey files pass.
+
+This failure is a property of the judge's renderer, not of the files. The
+arm-L prompt said "Each will be played in lottie-web" and named no renderer,
+and lottie-web's default, when `loadAnimation` is given none, is SVG. The
+canvas limitation was known before any author ran (spec amendment A10, fixed
+while the raw C1 reference was written), and the author prompt was kept
+verbatim: it was not changed to name the renderer. A side check outside the
+judge played the four files in lottie-web's SVG renderer, read the screen at
+C1's sample times, extracted the same features and applied the same clauses.
+All four passed every C1 clause: the white box is 60 px tall and centred
+within 2 px of (400, 300), and the ink at 0.75 s is 0.50 of the ink at 1.9 s.
+The raw C1 reference passed the same way. That check's script is not part of
+the repository, and its screen capture differs from the judge's canvas read,
+so it supports the counterfactual in §4 but does not replace the judge.
 
 **C10, arm M: the ball rolls away.** All four Marey files drop a `physics`
 circle with `gravity: (0, 980)` and `bounce: 0.5` and leave `lockRotation` at
@@ -171,10 +200,15 @@ Descriptive; it does not replace the verdict.
 
 With C1 out of both arms the difference is 4 in arm L's favour (Fisher's
 p = 0.1164), under the threshold of 8. The verdict would be the same under
-the rule. C1 measures text in lottie-web's canvas renderer specifically. A
-raw author writing for a player that draws fonts would likely have passed it,
-by the SVG check in §3. A raw author writing for the canvas renderer has to
-embed glyph outlines by hand.
+the rule.
+
+The counterfactual the SVG check in §3 supports goes further: counted as
+passes, the four arm-L C1 files give arm L 48 of 48 against arm M's 44, a
+difference of 4 in arm L's favour (Fisher's p = 0.117), still under 8 and
+still no clear difference. Every core failure in arm L traces to the judge's
+renderer, which the prompt did not name and which is not lottie-web's
+default. A raw author writing for the canvas renderer specifically would have
+to embed glyph outlines by hand; none was asked to.
 
 ## 5. Gap briefs
 
@@ -213,6 +247,10 @@ briefs measure. They are not the same artefact.
   badly: 3 to 6 further messages follow, such as "Property 'size' is defined
   more than once" and "Only one scene block is allowed per file", which
   describe the cascade, not the file. All seven were valid in round 2.
+- **`length` cannot fail in arm M.** `render.mjs` exports every Marey file
+  with `--duration` set to the brief's length, so the exported Lottie is the
+  right length whatever the scene says. No arm-L file failed `length` either:
+  every raw file's `(op − ip) / fr` is the brief's length.
 - **Arm L, round 1: 64 of 64 valid.** Every raw file parsed and loaded in
   lottie-web first time, including the hand-keyframed bounce and stack files
   (1.7 to 2.5 KB each); the largest raw file is 5.6 KB.
@@ -299,7 +337,29 @@ the lines per arm (M / L):
   boilerplate fields written from memory, and colours converted to 0–1 by
   hand.
 
-## 9. What this cannot show
+## 9. Follow-ups
+
+Both are deferred because this comparison changes nothing in `src/` (spec §2,
+non-goals): each is a change to the language or its engine, which needs its
+own design and moves recorded output.
+
+- **A circle dropped exactly vertically onto a flat floor gains sideways
+  motion in Marey's physics (C10, §3).** It is reproducible, identical across
+  the four files, and absent with `lockRotation: true`. Why it happens, and
+  whether it affects existing scenes, is unexamined. Every first-party scene
+  is pinned by the frame-hash table, so its current output is recorded, but
+  that table records output and does not say whether any of it drifts. Any
+  fix to the engine may move the hashes of physics scenes.
+- **An object named after a colour keyword, and the parser's recovery from
+  it (§6).** Naming a `rectangle` `green` or `orange` is an error, which is
+  reasonable while colour keywords are values. The first message says so;
+  the 3 to 6 that follow, such as "Property 'size' is defined more than once"
+  and "Only one scene block is allowed per file", describe the parser's
+  recovery, not the file. Seven of the 64 Marey files hit this in round 1.
+  Two changes are possible: stop after the first error in an object's header,
+  or allow colour keywords as names. The second is a grammar decision.
+
+## 10. What this cannot show
 
 From spec §7, unchanged:
 

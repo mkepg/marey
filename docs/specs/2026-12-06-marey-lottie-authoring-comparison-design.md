@@ -342,8 +342,12 @@ was prepared, and the location of the results in A9 after the round had run.
   glyph outlines embedded in the file (`chars`); a text layer that names a
   font and embeds no glyphs loads without error and draws nothing.
   lottie-web's SVG renderer draws such a layer from a system font; other
-  players were not checked.
-  The judge stays on the canvas renderer, as pre-registered, and the verdict
-  is reported under the rule as written. The results add, as a descriptive
-  line, the core-pass difference with C1 left out of both arms and the
-  number of arm-L C1 files whose text layer embeds no glyphs.
+  players were not checked. The arm-L prompt says only "Each will be played
+  in lottie-web" and names no renderer, and lottie-web's default renderer is
+  SVG. This was known before any author ran, and the prompt was kept
+  verbatim. The judge stays on the canvas renderer, as pre-registered, and
+  the verdict is reported under the rule as written. The results add, as a
+  descriptive line, the core-pass difference with C1 left out of both arms,
+  the number of arm-L C1 files whose text layer embeds no glyphs, and the
+  totals if those files are counted as passes. An arm-L C1 failure of this
+  kind comes from the judge's renderer, not from the file.

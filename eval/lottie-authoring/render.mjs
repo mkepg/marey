@@ -293,6 +293,14 @@ async function main() {
   const re = only ? globToRegExp(only) : null;
 
   let paths = SEARCH_DIRS.flatMap(walk);
+  // Report files are named by the source's base name, so two sources with one
+  // name would overwrite each other's report.
+  const seen = new Map();
+  for (const p of paths) {
+    const name = basename(p);
+    if (seen.has(name)) throw new Error(`two sources share the name ${name}: ${keyFor(seen.get(name))} and ${keyFor(p)}`);
+    seen.set(name, p);
+  }
   if (re) paths = paths.filter((p) => re.test(basename(p)) || re.test(keyFor(p)));
 
   const files = await renderPaths(paths);
