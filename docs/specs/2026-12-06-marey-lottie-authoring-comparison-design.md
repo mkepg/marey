@@ -1,7 +1,10 @@
 # Lottie authoring comparison: Marey source versus raw Lottie JSON
 
 **Date:** 2026-12-06. **Status:** design, decided by the owner's standing
-instruction to proceed without a review round.
+instruction to proceed without a review round. Run and recorded on
+2026-12-16: results in `eval/RESULTS-LOTTIE-AUTHORING.md`. The clause table in
+§5.3 and the `background` clause were amended while the judge was validated,
+before any author ran; §8 lists every amendment with its date and reason.
 
 ## 1. The question
 
@@ -158,22 +161,24 @@ Every brief has two shared clauses: `valid` (§5.1) and `length`
 (`(op − ip) / fr` within one frame of the stated length). `background` (all
 four corner pixels within 8 of `#101820` at t = 0) is reported per scene but
 scored as a separate count, not as part of a scene's pass, because a model
-leaving the background transparent says little about motion authoring.
+leaving the background transparent says little about motion authoring. The
+corners are read as lottie-web drew them, before compositing, and must be
+opaque (amendment A1, §8).
 
 | Id | Clauses (sample times in seconds) |
 |---|---|
-| C1 | white invisible in the centre box at 0; white region α in [0.2, 0.8] at 0.75; at 1.9 visible, white `box` centred on (400, 300) within 10 px and 50 to 110 px tall; white `ink` non-decreasing over 0, 0.375, 0.75, 1.125, 1.5. |
-| C2 | no red ink at 0; at 1.2 one red component, 100 × 100, centred (400, 300); right edge x at 0.25, 0.5, 0.75, 1.0 strictly increasing, with strictly decreasing increments (decelerating); centroid y 300 at every sample where a component exists. |
+| C1 | white `ink` at 0 at most 5% of the `ink` at 1.9; `ink` at 0.75 in [0.1, 0.9] of the `ink` at 1.9; at 1.9 visible (`ink` ≥ 0.85 × the summed area of the white components), white `box` centred on (400, 300) within 10 px and 50 to 110 px tall; white `ink` non-decreasing over 0, 0.375, 0.75, 1.125, 1.5. *Amended: A2, A3, A4.* |
+| C2 | no red ink at 0 (at most 300, a 3 px sliver of the square); at 1.2 one red component, 100 × 100, centred (400, 300); right edge x at 0.25, 0.5, 0.75, 1.0 strictly increasing, and the last increment at most 0.8 × the larger of the first two (decelerating); centroid y 300 at every sample where a component exists. *Amended: A3, A8.* |
 | C3 | at 0, 1, 2, 3: radius from area (√(area/π)) 50, 70, 50, 70 within 2 px; at 0.5 and 1.5 strictly between 50 and 70; centroid (400, 300) at every sample. |
 | C4 | one yellow component at every sample 0, 0.25, …, 5.75; at 0 orientation 0°; each 0.25 s step turns +30° clockwise (mod 180) within 3°; centroid (400, 300). |
-| C5 | at 0 orange visible, blue invisible; at 1 both region α in [0.25, 0.75]; at 2.2 orange invisible, blue visible; regions are each square's inner 160 × 160. |
+| C5 | at 0 orange visible, blue invisible; at 1 both region α in [0.1, 0.9]; at 2.2 orange invisible, blue visible; regions are each square's inner 160 × 160. *Amended: A3.* |
 | C6 | 16 green components, each 40 × 40; centres on a 100 px lattice in both axes; the mean centre (400, 300). |
 | C7 | regions are each square's inner 30 × 30; at 0.6 squares 4 to 8 invisible and square 1 visible; at 0.6 region α non-increasing left to right; at 2.2 all eight visible and centred at x = 120 + 80k, y = 300. |
 | C8 | 12 orange components of radius 12 within 1.5 px; every centre 200 from (400, 300); angles 30° apart, one at 12 o'clock, within 1.5°. |
 | C9 | 7 blue components; widths 60; bottoms at 500; heights 120, 280, 80, 360, 200, 320, 160 left to right; gaps 20; leftmost minX + rightmost maxX = 800 within 4. |
-| C10 | samples every 0.05 s; one red component throughout; centroid x 400; y at 0 is 100; the first six increments non-decreasing within 1 px (accelerating); maximum y in [560, 573] (reaches the floor, never sinks into it); at least two rebounds, a rebound being a rise of ≥ 15 px after a descent; each apex after a rebound lower than the one before; y 570 at every sample from 4.0. |
-| C11 | samples every 0.05 s; one component per colour throughout; at 0 centres as stated; from 4.0 centres purple (400, 550), green (400, 450), yellow (400, 350) within 5 px and each box 100 × 100 within 4 px; at every sample no two boxes overlap by more than 4 px in both axes. |
-| C12 | at 0.5 orientation 45° (clockwise) and centre x 200; at 1.0 orientation 90° and x 200; at 1.5 orientation 90°, x strictly between 230 and 570, region α visible; at 2.0 x 600; at 2.5 region α in [0.2, 0.8]; at 3.2 invisible. |
+| C10 | samples every 0.05 s; one red component throughout; centroid x 400; y at 0 is 100; the first six increments non-decreasing within 1 px and the sixth at least 2 px more than the first (accelerating, *amended: A5*); maximum y in [560, 573] (reaches the floor, never sinks into it); at least two rebounds, a rebound being a rise of ≥ 15 px after a descent; each apex after a rebound lower than the one before; y 570 at every sample from 4.0. |
+| C11 | samples every 0.05 s; one component per colour throughout; at 0 centres as stated; from 4.0 centres purple (400, 550), green (400, 450), yellow (400, 350) within 5 px and each box 100 × 100 within 4 px; at every sample no two boxes overlap by more than 4 px in both axes, and no box's visible area falls more than a 4 px strip (4 × √area) below its largest over the run, adding back any strip the canvas edge cut off (*amended: A6*). |
+| C12 | at 0.5 orientation clockwise in [5°, 85°] and centre x 200; at 1.0 orientation 90° and x 200; at 1.5 orientation 90°, x strictly between 230 and 570, purple `ink` ≥ 0.9 × 9600 (the bar's full area); at 2.0 x 600; at 2.5 `ink` in [0.1, 0.9] × 9600; at 3.2 `ink` ≤ 0.05 × 9600. *Amended: A3, A7.* |
 | G1 | `nonBgBox` 400 × 200 centred; point (210, 300) has R ≥ 200 and B ≤ 60; point (400, 300) has R and B both in [80, 175]; point (590, 300) has B ≥ 200 and R ≤ 60. |
 | G2 | white `box` 300 × 200 centred; the four points 6 px in from each corner along both axes are background; the four points 14 px in are white; the midpoints of the four edges, 2 px in, are white. |
 | G3 | at 0 no white ink; left end of the white `box` at 100 within 4 px whenever ink exists; right end at 0.5, 1.0, 1.5 at 250, 400, 550 within 15 px; at 2.3 right end at 700 within 4 px and height 6 within 2. |
@@ -265,3 +270,77 @@ authors' recorded uncertainties.
 - Neither arm could run code. A model that writes a program to generate
   Lottie is a different and stronger competitor.
 - Compliance with the reading restrictions cannot be verified.
+
+## 8. Amendments
+
+Each entry gives the original wording, the change, the date and the reason.
+A1 to A8 were made on 2026-12-06 while the clauses were written and
+validated on the reference files (§5.4), before any author ran. A9 and A10
+were made on 2026-12-16, while the raw references were written and the round
+was prepared, and before any author file was judged.
+
+- **A1, `background`.** Was: the four corner pixels within 8 of `#101820`
+  at t = 0. The features are composited over `#101820` before they are
+  measured (§5.1), so a file with no background composited to exactly that
+  colour and the clause could not fail. The render stage now also records the
+  four corners' RGBA before compositing, and the clause requires alpha 255
+  and RGB within 8. A raw reference with no background layer fails it and
+  nothing else.
+- **A2, C1 by ink, not by region.** Was: "white invisible in the centre box
+  at 0", "white region α in [0.2, 0.8] at 0.75", "at 1.9 visible". Glyphs
+  never fill a box, so the mean α of any fixed region cannot reach 0.9 for a
+  fully visible word. Invisible and mid-fade are now ratios of the white
+  `ink` to the `ink` at 1.9, and visible is the white `box` existing at 1.9.
+- **A3, mid-transition windows accept any easing.** Was: C1 at 0.75 and C12
+  at 2.5 in [0.2, 0.8], C5 at 1 in [0.25, 0.75], C12 at 0.5 orientation 45°,
+  and C2 "strictly decreasing increments". The briefs fix no easing except
+  where they say "constant speed", and a cubic ease-in is at 0.125 of its
+  travel half-way through, so the old windows failed correct files written
+  with common easings. Mid-fades are now [0.1, 0.9]; C12 at 0.5 accepts any
+  clockwise orientation in [5°, 85°]; C2 accepts ease-out and ease-in-out and
+  rejects linear and ease-in (the last of the three quarter-second
+  increments at most 0.8 of the larger of the first two).
+- **A4, C1 fully visible.** With A2 alone, a word that stopped at 60% opacity
+  passed. Visible at 1.9 now also requires the white `ink` to be at least
+  0.85 of the summed area of the white components there.
+- **A5, C10 accelerating.** Was: the first six increments non-decreasing
+  within 1 px. A fall at constant speed passes that. The sixth increment must
+  now also be at least 2 px larger than the first; a constant-speed wrong
+  reference fails it.
+- **A6, C11 occlusion.** Was: no two boxes overlap by more than 4 px in both
+  axes. Opaque boxes drawn over one another never show overlapping pixel
+  boxes, since the one behind is cut to what remains visible, so the clause
+  alone could not fail. A box's visible area may now also not drop more than
+  a 4 px strip below its largest over the run. Area lost past the canvas edge
+  is added back, taking the box as 100 × 100, so a box falling off the bottom
+  is not counted as covered.
+- **A7, C12 visibility by ink.** Was: "region α visible" at 1.5, "region α
+  in [0.2, 0.8]" at 2.5, "invisible" at 3.2. The bar moves, so no fixed region
+  fits it. Visibility is now the purple `ink` against the bar's full area,
+  160 × 60 = 9600 px.
+- **A8, tolerances the table did not state.** C2 "no red ink at 0" applies
+  the 3 px position tolerance: at most 300 px of red ink, a 3 px sliver of
+  the 100 px tall square. C1's non-decreasing ink allows a fall of 1% of the
+  ink at 1.9, and C7's left-to-right order a rise of 0.01 in region α, for
+  rendering noise between held or equally faded frames.
+- **A9, storage of rounds and results (2026-12-16).** Only each author's
+  final file sits in `eval/scenes-lottie-authoring/` as `.marey` or `.json`.
+  Every round's text is kept verbatim under
+  `eval/scenes-lottie-authoring/rounds/` as `<author>-<file>.round<N>.<ext>.txt`,
+  and `eval/rounds-lottie-authoring.json` records the round in which each
+  final file became valid. Invalid round files with a judged extension would
+  have been taken by the render walk and by CI's check of every tracked
+  `.marey`. The corpus results are written to
+  `eval/results-lottie-authoring.json` rather than into the report
+  directory, because the render stage deletes any report file whose source
+  is gone.
+- **A10, a C1 sensitivity line (2026-12-16).** While the raw C1 reference
+  was written, lottie-web's canvas renderer was found to draw text only from
+  glyph outlines embedded in the file (`chars`); a text layer that names a
+  font and embeds no glyphs loads without error and draws nothing.
+  lottie-web's SVG renderer draws such a layer from a system font; other
+  players were not checked.
+  The judge stays on the canvas renderer, as pre-registered, and the verdict
+  is reported under the rule as written. The results add, as a descriptive
+  line, the core-pass difference with C1 left out of both arms and the
+  number of arm-L C1 files whose text layer embeds no glyphs.

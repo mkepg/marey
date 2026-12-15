@@ -1,0 +1,1640 @@
+{
+  "note": "Recomputed from eval/report-lottie-authoring/ by eval/lottieAuthoring.test.ts; LOTTIE_RESULTS_WRITE=1 rewrites it.",
+  "rule": "Marey better if arm M passes at least 8 more core scenes and its first-round validity is not lower; raw Lottie better if arm L passes at least 8 more; otherwise no clear difference (spec section 6). First-round validity counts all 64 files per arm.",
+  "verdict": "No clear difference",
+  "corePassDifference": 0,
+  "fisherP": 1,
+  "sensitivityWithoutC1": {
+    "corePassDifference": -4,
+    "fisherP": 0.1164,
+    "armLC1FontOnlyText": 4,
+    "armLC1Files": 4
+  },
+  "arms": {
+    "M": {
+      "files": 64,
+      "corePass": 44,
+      "coreFiles": 48,
+      "coreBackground": 48,
+      "round1Valid": 57,
+      "round1ValidCore": 41,
+      "validRounds": {
+        "1": 57,
+        "2": 7
+      },
+      "bytes": {
+        "total": 33012,
+        "median": 347.5
+      },
+      "corePassWithoutC1": 40,
+      "coreFilesWithoutC1": 44
+    },
+    "L": {
+      "files": 64,
+      "corePass": 44,
+      "coreFiles": 48,
+      "coreBackground": 48,
+      "round1Valid": 64,
+      "round1ValidCore": 48,
+      "validRounds": {
+        "1": 64
+      },
+      "bytes": {
+        "total": 105043,
+        "median": 1196
+      },
+      "corePassWithoutC1": 44,
+      "coreFilesWithoutC1": 44
+    }
+  },
+  "perBrief": {
+    "C1": {
+      "M": 4,
+      "L": 0,
+      "medianBytes": {
+        "M": 252.5,
+        "L": 882.5
+      }
+    },
+    "C2": {
+      "M": 4,
+      "L": 4,
+      "medianBytes": {
+        "M": 255,
+        "L": 1027.5
+      }
+    },
+    "C3": {
+      "M": 4,
+      "L": 4,
+      "medianBytes": {
+        "M": 326.5,
+        "L": 1218
+      }
+    },
+    "C4": {
+      "M": 4,
+      "L": 4,
+      "medianBytes": {
+        "M": 254,
+        "L": 1002
+      }
+    },
+    "C5": {
+      "M": 4,
+      "L": 4,
+      "medianBytes": {
+        "M": 418.5,
+        "L": 1655.5
+      }
+    },
+    "C6": {
+      "M": 4,
+      "L": 4,
+      "medianBytes": {
+        "M": 326.5,
+        "L": 2226.5
+      }
+    },
+    "C7": {
+      "M": 4,
+      "L": 4,
+      "medianBytes": {
+        "M": 305.5,
+        "L": 5415
+      }
+    },
+    "C8": {
+      "M": 4,
+      "L": 4,
+      "medianBytes": {
+        "M": 306.5,
+        "L": 1694.5
+      }
+    },
+    "C9": {
+      "M": 4,
+      "L": 4,
+      "medianBytes": {
+        "M": 437,
+        "L": 1447.5
+      }
+    },
+    "C10": {
+      "M": 0,
+      "L": 4,
+      "medianBytes": {
+        "M": 262,
+        "L": 1972.5
+      }
+    },
+    "C11": {
+      "M": 4,
+      "L": 4,
+      "medianBytes": {
+        "M": 604.5,
+        "L": 2417
+      }
+    },
+    "C12": {
+      "M": 4,
+      "L": 4,
+      "medianBytes": {
+        "M": 381.5,
+        "L": 1179
+      }
+    },
+    "G1": {
+      "M": 4,
+      "L": 4,
+      "medianBytes": {
+        "M": 823,
+        "L": 993
+      }
+    },
+    "G2": {
+      "M": 4,
+      "L": 4,
+      "medianBytes": {
+        "M": 1695.5,
+        "L": 915.5
+      }
+    },
+    "G3": {
+      "M": 4,
+      "L": 4,
+      "medianBytes": {
+        "M": 426,
+        "L": 1107
+      }
+    },
+    "G4": {
+      "M": 2,
+      "L": 4,
+      "medianBytes": {
+        "M": 1533.5,
+        "L": 931
+      }
+    }
+  },
+  "gaps": {
+    "G1": "not needed for this brief: Marey approximates it",
+    "G2": "not needed for this brief: Marey approximates it",
+    "G3": "not needed for this brief: Marey approximates it",
+    "G4": "no decision: neither condition met"
+  },
+  "clauseFailures": {
+    "M": {
+      "C10 vertical": 4,
+      "G4 ring": 2
+    },
+    "L": {
+      "C1 mid-fade": 4,
+      "C1 visible": 4,
+      "C1 end-centred": 4,
+      "C1 end-size": 4
+    }
+  },
+  "files": {
+    "A-bar-chart.marey": {
+      "author": "A",
+      "arm": "M",
+      "brief": "C9",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 396,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "A-collide-stack.marey": {
+      "author": "A",
+      "arm": "M",
+      "brief": "C11",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 622,
+      "validRound": 2,
+      "round1Valid": false
+    },
+    "A-cross-fade.marey": {
+      "author": "A",
+      "arm": "M",
+      "brief": "C5",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 425,
+      "validRound": 2,
+      "round1Valid": false
+    },
+    "A-draw-line.marey": {
+      "author": "A",
+      "arm": "M",
+      "brief": "G3",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 424,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "A-drop-ball.marey": {
+      "author": "A",
+      "arm": "M",
+      "brief": "C10",
+      "pass": false,
+      "background": true,
+      "failed": [
+        "vertical"
+      ],
+      "bytes": 262,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "A-fade-title.marey": {
+      "author": "A",
+      "arm": "M",
+      "brief": "C1",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 259,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "A-gradient-panel.marey": {
+      "author": "A",
+      "arm": "M",
+      "brief": "G1",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 763,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "A-grid-16.marey": {
+      "author": "A",
+      "arm": "M",
+      "brief": "C6",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 342,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "A-pulse-dot.marey": {
+      "author": "A",
+      "arm": "M",
+      "brief": "C3",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 340,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "A-radial-dots.marey": {
+      "author": "A",
+      "arm": "M",
+      "brief": "C8",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 313,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "A-ring.marey": {
+      "author": "A",
+      "arm": "M",
+      "brief": "G4",
+      "pass": false,
+      "background": true,
+      "failed": [
+        "ring"
+      ],
+      "bytes": 1538,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "A-rounded-card.marey": {
+      "author": "A",
+      "arm": "M",
+      "brief": "G2",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1603,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "A-slide-card.marey": {
+      "author": "A",
+      "arm": "M",
+      "brief": "C2",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 255,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "A-spin-bar.marey": {
+      "author": "A",
+      "arm": "M",
+      "brief": "C4",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 262,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "A-stagger-in.marey": {
+      "author": "A",
+      "arm": "M",
+      "brief": "C7",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 299,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "A-three-act.marey": {
+      "author": "A",
+      "arm": "M",
+      "brief": "C12",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 353,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "B-bar-chart.marey": {
+      "author": "B",
+      "arm": "M",
+      "brief": "C9",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 265,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "B-collide-stack.marey": {
+      "author": "B",
+      "arm": "M",
+      "brief": "C11",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 587,
+      "validRound": 2,
+      "round1Valid": false
+    },
+    "B-cross-fade.marey": {
+      "author": "B",
+      "arm": "M",
+      "brief": "C5",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 428,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "B-draw-line.marey": {
+      "author": "B",
+      "arm": "M",
+      "brief": "G3",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 306,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "B-drop-ball.marey": {
+      "author": "B",
+      "arm": "M",
+      "brief": "C10",
+      "pass": false,
+      "background": true,
+      "failed": [
+        "vertical"
+      ],
+      "bytes": 251,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "B-fade-title.marey": {
+      "author": "B",
+      "arm": "M",
+      "brief": "C1",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 259,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "B-gradient-panel.marey": {
+      "author": "B",
+      "arm": "M",
+      "brief": "G1",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 451,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "B-grid-16.marey": {
+      "author": "B",
+      "arm": "M",
+      "brief": "C6",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 254,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "B-pulse-dot.marey": {
+      "author": "B",
+      "arm": "M",
+      "brief": "C3",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 250,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "B-radial-dots.marey": {
+      "author": "B",
+      "arm": "M",
+      "brief": "C8",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 233,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "B-ring.marey": {
+      "author": "B",
+      "arm": "M",
+      "brief": "G4",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1504,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "B-rounded-card.marey": {
+      "author": "B",
+      "arm": "M",
+      "brief": "G2",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 596,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "B-slide-card.marey": {
+      "author": "B",
+      "arm": "M",
+      "brief": "C2",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 255,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "B-spin-bar.marey": {
+      "author": "B",
+      "arm": "M",
+      "brief": "C4",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 246,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "B-stagger-in.marey": {
+      "author": "B",
+      "arm": "M",
+      "brief": "C7",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 312,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "B-three-act.marey": {
+      "author": "B",
+      "arm": "M",
+      "brief": "C12",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 410,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "C-bar-chart.marey": {
+      "author": "C",
+      "arm": "M",
+      "brief": "C9",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 478,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "C-collide-stack.marey": {
+      "author": "C",
+      "arm": "M",
+      "brief": "C11",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 642,
+      "validRound": 2,
+      "round1Valid": false
+    },
+    "C-cross-fade.marey": {
+      "author": "C",
+      "arm": "M",
+      "brief": "C5",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 412,
+      "validRound": 2,
+      "round1Valid": false
+    },
+    "C-draw-line.marey": {
+      "author": "C",
+      "arm": "M",
+      "brief": "G3",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 464,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "C-drop-ball.marey": {
+      "author": "C",
+      "arm": "M",
+      "brief": "C10",
+      "pass": false,
+      "background": true,
+      "failed": [
+        "vertical"
+      ],
+      "bytes": 262,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "C-fade-title.marey": {
+      "author": "C",
+      "arm": "M",
+      "brief": "C1",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 246,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "C-gradient-panel.marey": {
+      "author": "C",
+      "arm": "M",
+      "brief": "G1",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 971,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "C-grid-16.marey": {
+      "author": "C",
+      "arm": "M",
+      "brief": "C6",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 333,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "C-pulse-dot.marey": {
+      "author": "C",
+      "arm": "M",
+      "brief": "C3",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 322,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "C-radial-dots.marey": {
+      "author": "C",
+      "arm": "M",
+      "brief": "C8",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 365,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "C-ring.marey": {
+      "author": "C",
+      "arm": "M",
+      "brief": "G4",
+      "pass": false,
+      "background": true,
+      "failed": [
+        "ring"
+      ],
+      "bytes": 1529,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "C-rounded-card.marey": {
+      "author": "C",
+      "arm": "M",
+      "brief": "G2",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1788,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "C-slide-card.marey": {
+      "author": "C",
+      "arm": "M",
+      "brief": "C2",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 323,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "C-spin-bar.marey": {
+      "author": "C",
+      "arm": "M",
+      "brief": "C4",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 237,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "C-stagger-in.marey": {
+      "author": "C",
+      "arm": "M",
+      "brief": "C7",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 381,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "C-three-act.marey": {
+      "author": "C",
+      "arm": "M",
+      "brief": "C12",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 353,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "D-bar-chart.marey": {
+      "author": "D",
+      "arm": "M",
+      "brief": "C9",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 497,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "D-collide-stack.marey": {
+      "author": "D",
+      "arm": "M",
+      "brief": "C11",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 556,
+      "validRound": 2,
+      "round1Valid": false
+    },
+    "D-cross-fade.marey": {
+      "author": "D",
+      "arm": "M",
+      "brief": "C5",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 412,
+      "validRound": 2,
+      "round1Valid": false
+    },
+    "D-draw-line.marey": {
+      "author": "D",
+      "arm": "M",
+      "brief": "G3",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 428,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "D-drop-ball.marey": {
+      "author": "D",
+      "arm": "M",
+      "brief": "C10",
+      "pass": false,
+      "background": true,
+      "failed": [
+        "vertical"
+      ],
+      "bytes": 262,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "D-fade-title.marey": {
+      "author": "D",
+      "arm": "M",
+      "brief": "C1",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 246,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "D-gradient-panel.marey": {
+      "author": "D",
+      "arm": "M",
+      "brief": "G1",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 883,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "D-grid-16.marey": {
+      "author": "D",
+      "arm": "M",
+      "brief": "C6",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 320,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "D-pulse-dot.marey": {
+      "author": "D",
+      "arm": "M",
+      "brief": "C3",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 331,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "D-radial-dots.marey": {
+      "author": "D",
+      "arm": "M",
+      "brief": "C8",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 300,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "D-ring.marey": {
+      "author": "D",
+      "arm": "M",
+      "brief": "G4",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1559,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "D-rounded-card.marey": {
+      "author": "D",
+      "arm": "M",
+      "brief": "G2",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1836,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "D-slide-card.marey": {
+      "author": "D",
+      "arm": "M",
+      "brief": "C2",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 237,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "D-spin-bar.marey": {
+      "author": "D",
+      "arm": "M",
+      "brief": "C4",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 262,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "D-stagger-in.marey": {
+      "author": "D",
+      "arm": "M",
+      "brief": "C7",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 297,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "D-three-act.marey": {
+      "author": "D",
+      "arm": "M",
+      "brief": "C12",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 417,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "E-bar-chart.json": {
+      "author": "E",
+      "arm": "L",
+      "brief": "C9",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1429,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "E-collide-stack.json": {
+      "author": "E",
+      "arm": "L",
+      "brief": "C11",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 2443,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "E-cross-fade.json": {
+      "author": "E",
+      "arm": "L",
+      "brief": "C5",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1627,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "E-draw-line.json": {
+      "author": "E",
+      "arm": "L",
+      "brief": "G3",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1095,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "E-drop-ball.json": {
+      "author": "E",
+      "arm": "L",
+      "brief": "C10",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 2463,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "E-fade-title.json": {
+      "author": "E",
+      "arm": "L",
+      "brief": "C1",
+      "pass": false,
+      "background": true,
+      "failed": [
+        "mid-fade",
+        "visible",
+        "end-centred",
+        "end-size"
+      ],
+      "bytes": 872,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "E-gradient-panel.json": {
+      "author": "E",
+      "arm": "L",
+      "brief": "G1",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 971,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "E-grid-16.json": {
+      "author": "E",
+      "arm": "L",
+      "brief": "C6",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 2208,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "E-pulse-dot.json": {
+      "author": "E",
+      "arm": "L",
+      "brief": "C3",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1225,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "E-radial-dots.json": {
+      "author": "E",
+      "arm": "L",
+      "brief": "C8",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1676,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "E-ring.json": {
+      "author": "E",
+      "arm": "L",
+      "brief": "G4",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 916,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "E-rounded-card.json": {
+      "author": "E",
+      "arm": "L",
+      "brief": "G2",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 894,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "E-slide-card.json": {
+      "author": "E",
+      "arm": "L",
+      "brief": "C2",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1025,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "E-spin-bar.json": {
+      "author": "E",
+      "arm": "L",
+      "brief": "C4",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 982,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "E-stagger-in.json": {
+      "author": "E",
+      "arm": "L",
+      "brief": "C7",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 5416,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "E-three-act.json": {
+      "author": "E",
+      "arm": "L",
+      "brief": "C12",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1181,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "F-bar-chart.json": {
+      "author": "F",
+      "arm": "L",
+      "brief": "C9",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1462,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "F-collide-stack.json": {
+      "author": "F",
+      "arm": "L",
+      "brief": "C11",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 2441,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "F-cross-fade.json": {
+      "author": "F",
+      "arm": "L",
+      "brief": "C5",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1691,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "F-draw-line.json": {
+      "author": "F",
+      "arm": "L",
+      "brief": "G3",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1119,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "F-drop-ball.json": {
+      "author": "F",
+      "arm": "L",
+      "brief": "C10",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 2165,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "F-fade-title.json": {
+      "author": "F",
+      "arm": "L",
+      "brief": "C1",
+      "pass": false,
+      "background": true,
+      "failed": [
+        "mid-fade",
+        "visible",
+        "end-centred",
+        "end-size"
+      ],
+      "bytes": 916,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "F-gradient-panel.json": {
+      "author": "F",
+      "arm": "L",
+      "brief": "G1",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1010,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "F-grid-16.json": {
+      "author": "F",
+      "arm": "L",
+      "brief": "C6",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 2241,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "F-pulse-dot.json": {
+      "author": "F",
+      "arm": "L",
+      "brief": "C3",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1252,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "F-radial-dots.json": {
+      "author": "F",
+      "arm": "L",
+      "brief": "C8",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1709,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "F-ring.json": {
+      "author": "F",
+      "arm": "L",
+      "brief": "G4",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 941,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "F-rounded-card.json": {
+      "author": "F",
+      "arm": "L",
+      "brief": "G2",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 932,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "F-slide-card.json": {
+      "author": "F",
+      "arm": "L",
+      "brief": "C2",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1065,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "F-spin-bar.json": {
+      "author": "F",
+      "arm": "L",
+      "brief": "C4",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1025,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "F-stagger-in.json": {
+      "author": "F",
+      "arm": "L",
+      "brief": "C7",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 5414,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "F-three-act.json": {
+      "author": "F",
+      "arm": "L",
+      "brief": "C12",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1222,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "G-bar-chart.json": {
+      "author": "G",
+      "arm": "L",
+      "brief": "C9",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1433,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "G-collide-stack.json": {
+      "author": "G",
+      "arm": "L",
+      "brief": "C11",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 2324,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "G-cross-fade.json": {
+      "author": "G",
+      "arm": "L",
+      "brief": "C5",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1629,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "G-draw-line.json": {
+      "author": "G",
+      "arm": "L",
+      "brief": "G3",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1095,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "G-drop-ball.json": {
+      "author": "G",
+      "arm": "L",
+      "brief": "C10",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1747,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "G-fade-title.json": {
+      "author": "G",
+      "arm": "L",
+      "brief": "C1",
+      "pass": false,
+      "background": true,
+      "failed": [
+        "mid-fade",
+        "visible",
+        "end-centred",
+        "end-size"
+      ],
+      "bytes": 880,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "G-gradient-panel.json": {
+      "author": "G",
+      "arm": "L",
+      "brief": "G1",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 976,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "G-grid-16.json": {
+      "author": "G",
+      "arm": "L",
+      "brief": "C6",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 2212,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "G-pulse-dot.json": {
+      "author": "G",
+      "arm": "L",
+      "brief": "C3",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1169,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "G-radial-dots.json": {
+      "author": "G",
+      "arm": "L",
+      "brief": "C8",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1680,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "G-ring.json": {
+      "author": "G",
+      "arm": "L",
+      "brief": "G4",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 921,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "G-rounded-card.json": {
+      "author": "G",
+      "arm": "L",
+      "brief": "G2",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 899,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "G-slide-card.json": {
+      "author": "G",
+      "arm": "L",
+      "brief": "C2",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 996,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "G-spin-bar.json": {
+      "author": "G",
+      "arm": "L",
+      "brief": "C4",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 985,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "G-stagger-in.json": {
+      "author": "G",
+      "arm": "L",
+      "brief": "C7",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 5399,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "G-three-act.json": {
+      "author": "G",
+      "arm": "L",
+      "brief": "C12",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1161,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "H-bar-chart.json": {
+      "author": "H",
+      "arm": "L",
+      "brief": "C9",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1522,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "H-collide-stack.json": {
+      "author": "H",
+      "arm": "L",
+      "brief": "C11",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 2393,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "H-cross-fade.json": {
+      "author": "H",
+      "arm": "L",
+      "brief": "C5",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1682,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "H-draw-line.json": {
+      "author": "H",
+      "arm": "L",
+      "brief": "G3",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1140,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "H-drop-ball.json": {
+      "author": "H",
+      "arm": "L",
+      "brief": "C10",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1780,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "H-fade-title.json": {
+      "author": "H",
+      "arm": "L",
+      "brief": "C1",
+      "pass": false,
+      "background": true,
+      "failed": [
+        "mid-fade",
+        "visible",
+        "end-centred",
+        "end-size"
+      ],
+      "bytes": 885,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "H-gradient-panel.json": {
+      "author": "H",
+      "arm": "L",
+      "brief": "G1",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1013,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "H-grid-16.json": {
+      "author": "H",
+      "arm": "L",
+      "brief": "C6",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 2382,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "H-pulse-dot.json": {
+      "author": "H",
+      "arm": "L",
+      "brief": "C3",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1211,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "H-radial-dots.json": {
+      "author": "H",
+      "arm": "L",
+      "brief": "C8",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1830,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "H-ring.json": {
+      "author": "H",
+      "arm": "L",
+      "brief": "G4",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 955,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "H-rounded-card.json": {
+      "author": "H",
+      "arm": "L",
+      "brief": "G2",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 933,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "H-slide-card.json": {
+      "author": "H",
+      "arm": "L",
+      "brief": "C2",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1030,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "H-spin-bar.json": {
+      "author": "H",
+      "arm": "L",
+      "brief": "C4",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1019,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "H-stagger-in.json": {
+      "author": "H",
+      "arm": "L",
+      "brief": "C7",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 5557,
+      "validRound": 1,
+      "round1Valid": true
+    },
+    "H-three-act.json": {
+      "author": "H",
+      "arm": "L",
+      "brief": "C12",
+      "pass": true,
+      "background": true,
+      "failed": [],
+      "bytes": 1177,
+      "validRound": 1,
+      "round1Valid": true
+    }
+  }
+}
