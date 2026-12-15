@@ -53,9 +53,9 @@ The rule's three outcomes, applied:
 
 The two arms failed on different briefs, each in all four of its authors'
 files: arm L on C1, where no text was drawn, and arm M on C10, where the ball
-rolled sideways. Every other core brief passed in all eight files (§3). With
-C1 left out of both arms (ruling R17, §4), arm L leads 44 to 40 of 44, a
-difference of 4, which is under the rule's threshold of 8 (p = 0.12).
+rolled sideways. Every other core brief passed in all eight files (§2). With
+C1 left out of both arms (spec amendment A10, §4), arm L leads 44 to 40 of 44,
+a difference of 4, which is under the rule's threshold of 8 (p = 0.12).
 
 ## 1. Protocol as run
 
@@ -64,7 +64,7 @@ differences. Authors A–H were isolated instances of one model at one tier.
 Each wrote all sixteen briefs blind; the rounds that followed returned only
 the validator's output.
 
-- **D1, the repository root in the prompt.** Each author prompt gained one
+- **The repository root in the prompt.** Each author prompt gained one
   line giving the absolute path of the repository root, because the authors'
   file tools take absolute paths. Nothing else in the verbatim prompts
   changed.
@@ -75,7 +75,7 @@ the validator's output.
   CI's check of every tracked `.marey` takes an invalid round as a scene.
   Results go to `eval/results-lottie-authoring.json`, because the render
   stage deletes any report file whose source is gone.
-- **A C1 sensitivity line (spec amendment A10, ruling R17).** Fixed while
+- **A C1 sensitivity line (spec amendment A10).** Fixed while
   the raw C1 reference was written, before any author file was judged:
   lottie-web's canvas renderer draws text only from glyph outlines embedded
   in the file. The verdict stays under the pre-registered canvas judge, and
@@ -118,29 +118,35 @@ that names a system font (Arial) and embeds no glyph outlines (`chars`).
 lottie-web's canvas renderer draws text only from embedded outlines, so each
 file loads without error and draws nothing: white `ink` is 0 at every sample.
 `start-invisible` and `monotonic` pass on an empty canvas, and the four
-clauses that need the word to appear fail. All four authors flagged this
-exact risk in their reports ("unsure whether lottie-web renders a text layer
-with no embedded glyph data"). Marey exports text as glyph outlines, and all
-four Marey files pass. A side check outside the judge, run by hand with
-lottie-web's SVG renderer on the same four files, drew the word in each: a
-white box about 60 px tall, centred within 2 px of (400, 300). That check is
-not part of the repository and was not run through the clauses.
+clauses that need the word to appear fail. All four authors flagged this risk
+in their reports: each was unsure whether lottie-web draws a text layer that
+embeds no glyph data and relies on a system font. Marey exports text as glyph
+outlines, and all four Marey files pass. A side check outside the judge, run
+by hand with lottie-web's SVG renderer on the same four files, drew the word
+in each: a white box about 60 px tall, centred within 2 px of (400, 300). That
+check is not part of the repository and was not run through the clauses.
 
 **C10, arm M: the ball rolls away.** All four Marey files drop a `physics`
-circle with `gravity: (0, 980)` and `bounce: 0.5` and leave
-`lockRotation` at its default. The ball falls straight, then from about
-1.2 s, after its first impact, starts to drift sideways: x 396.8 at 1.7 s,
-where `vertical` (x 400 within 3 px) first fails, and x 241.6 (three files)
-or 294.0 (B, whose physics stops at 4 s) by 4.95 s. Every other C10 clause
-passes, including `rest`, which reads only y. The brief says "it does not move
-sideways". The Marey reference passes because it sets `lockRotation: true`;
-its comment records the same drift without it. `docs/LANGUAGE.md` describes
-`lockRotation` as stopping contacts from rotating a body, but nothing an
-author could read says that a circle dropped straight onto a flat floor will
-roll off. No Marey author mentioned sideways motion in their report; three of
-the four did use `lockRotation` in C11, where they expected boxes to tumble.
-The raw authors keyframed the bounce by hand (parabolic Bezier easing) and
-had no simulation to drift.
+circle with `gravity: (0, 980)` and `bounce: 0.5` and leave `lockRotation` at
+its default. The ball falls straight to its first impact at about 1.0 s (y
+562.6, x 399.85) and drifts sideways from then on: x 399.0 at 1.2 s, x 396.8
+at 1.7 s, where `vertical` (x 400 within 3 px) first fails, and x 241.6 (three
+files) or 294.0 (B, whose physics stops at 4 s) by 4.95 s. Every other C10
+clause passes, including `rest`, which reads only y. The brief says "it does
+not move sideways". The four files drift identically: their ball positions
+agree to within 0.1 px at every sample through 3.95 s, and A, C and D, which
+run their physics to the end, agree through 4.95 s. A circle dropped exactly
+vertically onto a flat floor gains sideways motion in Marey's physics, the
+same way in all four files, so this is reproducible engine behaviour, not only
+a gap in the documentation. The Marey reference passes because it sets
+`lockRotation: true`; its comment records the same drift without it.
+`docs/LANGUAGE.md` describes `lockRotation` as stopping contacts from rotating
+a body, but nothing an author could read says that a circle dropped straight
+onto a flat floor will roll off. No Marey author mentioned sideways motion for
+C10. In C11, three of the four used `lockRotation` because they expected the
+boxes to tumble, and D wondered whether the stack might drift sideways. The
+raw authors keyframed the bounce by hand (parabolic Bezier easing) and had no
+simulation to drift.
 
 **G4, authors A and C: a seam at a sampled point.** Marey has no stroke-only
 circle, and all four authors drew the ring as a closed 36-segment `line`,
@@ -154,7 +160,7 @@ reads full cyan. The clause reads what is drawn, but which files fail turned
 on where each author started the line. All four Marey authors flagged the
 join at the closing point as a risk.
 
-## 4. C1 sensitivity (ruling R17)
+## 4. C1 sensitivity (spec amendment A10)
 
 Descriptive; it does not replace the verdict.
 
@@ -240,8 +246,9 @@ Each author's report lists the places they were unsure, one line per place:
 the lines per arm (M / L):
 
 - **C1 `fade-title` (9 / 16).** Both arms: whether "about 80 px tall" means
-  font size or cap height (everyone used size 80; the measured boxes passed
-  the 50–110 px clause), and which easing (linear). Arm L also: whether
+  font size or cap height (everyone used size 80; the four Marey boxes passed
+  the 50–110 px clause, and the raw files drew nothing to measure), and which
+  easing (linear). Arm L also: whether
   lottie-web draws a text layer with no glyph data (all four authors; this is
   what failed), how to place the baseline to centre the word, and which
   text-document fields are required.
@@ -267,9 +274,9 @@ the lines per arm (M / L):
   left edge 130). Arm M: bottom pivot with `origin: (0.5, 1)`.
 - **C10 `drop-ball` (9 / 13).** Arm M: whether the ball is at rest by 4 s
   (bounce 0.5 chosen by estimate), what physics bakes to at 30 fps. No author
-  raised sideways motion, which is what failed. Arm L: the choice of g and
-  restitution, whether the Bezier handles make exact parabolas, and whether
-  fractional keyframe times are allowed.
+  raised sideways motion for this brief, which is what failed. Arm L: the
+  choice of g and restitution, whether the Bezier handles make exact
+  parabolas, and whether fractional keyframe times are allowed.
 - **C11 `collide-stack` (6 / 9).** Arm M: whether the stack settles straight
   by 4 s (bounce 0 or 0.1, `lockRotation`). Arm L: whether inelastic landings
   with no momentum exchange count as a collision, and whether rounded landing

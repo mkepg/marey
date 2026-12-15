@@ -265,7 +265,7 @@ function gapDecision(passM: number, passL: number): string {
   return "no decision: neither condition met";
 }
 
-/** Descriptive (ruling R17): does this Lottie document draw text from a text
+/** Descriptive (spec amendment A10): does this Lottie document draw text from a text
  *  layer with no embedded glyph outlines? Reads the document, not pixels, and
  *  feeds no clause. */
 function fontOnlyText(doc: { chars?: unknown[]; layers?: { ty?: number }[]; assets?: { layers?: { ty?: number }[] }[] }): boolean {
@@ -373,7 +373,7 @@ function corpusResults() {
   };
 }
 
-describe.runIf(existsSync(CORPUS_DIR))("lottie authoring corpus", () => {
+describe("section 6 statistics and rules", () => {
   it("fisherTwoSided matches known values", () => {
     // Expected values summed exactly over integer binomial coefficients.
     expect(fisherTwoSided(3, 1, 1, 3)).toBeCloseTo(0.4857143, 6);
@@ -390,7 +390,9 @@ describe.runIf(existsSync(CORPUS_DIR))("lottie authoring corpus", () => {
     expect(gapDecision(2, 4)).toBe("no decision: neither condition met");
     expect(gapDecision(3, 4)).toBe("not needed for this brief: Marey approximates it");
   });
+});
 
+describe.runIf(existsSync(CORPUS_DIR))("lottie authoring corpus", () => {
   it("the report covers every final corpus file, and the round log every one", () => {
     const index = JSON.parse(readFileSync(join(REPORT_DIR, "index.json"), "utf8")) as Report;
     const finals = readdirSync(CORPUS_DIR).filter((f) => /\.(marey|json)$/.test(f));

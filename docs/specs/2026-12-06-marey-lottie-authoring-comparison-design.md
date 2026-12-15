@@ -276,8 +276,9 @@ authors' recorded uncertainties.
 Each entry gives the original wording, the change, the date and the reason.
 A1 to A8 were made on 2026-12-06 while the clauses were written and
 validated on the reference files (§5.4), before any author ran. A9 and A10
-were made on 2026-12-16, while the raw references were written and the round
-was prepared, and before any author file was judged.
+were made on 2026-12-16, before any author file was judged: A10 and the
+storage of rounds in A9 while the raw references were written and the round
+was prepared, and the location of the results in A9 after the round had run.
 
 - **A1, `background`.** Was: the four corner pixels within 8 of `#101820`
   at t = 0. The features are composited over `#101820` before they are
@@ -323,8 +324,10 @@ was prepared, and before any author file was judged.
   the 100 px tall square. C1's non-decreasing ink allows a fall of 1% of the
   ink at 1.9, and C7's left-to-right order a rise of 0.01 in region α, for
   rendering noise between held or equally faded frames.
-- **A9, storage of rounds and results (2026-12-16).** Only each author's
-  final file sits in `eval/scenes-lottie-authoring/` as `.marey` or `.json`.
+- **A9, storage of rounds and results (2026-12-16).** The storage of
+  rounds was fixed before the round, and the location of the results after
+  it had run, before any judging. Only each author's final file sits in
+  `eval/scenes-lottie-authoring/` as `.marey` or `.json`.
   Every round's text is kept verbatim under
   `eval/scenes-lottie-authoring/rounds/` as `<author>-<file>.round<N>.<ext>.txt`,
   and `eval/rounds-lottie-authoring.json` records the round in which each
